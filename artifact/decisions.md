@@ -1359,3 +1359,19 @@ Evidence: `artifact/20261130_figure2_math_check.md`, "Third revision",
 paragraph "Uniform"; legacy DualSimplex 089c982 / Uniform Ṽ = n entrywise.
 
 Revisit if: Figure 1 switches to another scaling.
+
+## 2026-11-30 — Distinguish Figure 1E boxplots by fill
+
+Context: the user wanted black outlines for both stages and a lighter
+version of the After colour as its fill.
+
+Decision: use white for Before and pale orange (#F7D7BF) for After, with
+black outlines and matching legend swatches. Keep the point colours for
+visibility against the fills.
+
+Evidence: the main SVG, PDF and 600 dpi preview, and the ratio chunk in
+figure/fig1/revised/figure1_components.Rmd. The render uses the saved ratio
+data. Box and point geometry match backup 005. Inkscape measured the text
+inside the panel, and the rendered crop was opened.
+
+Revisit if: the scaling palette changes.

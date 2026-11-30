@@ -253,12 +253,14 @@ ratio_data <- rbind(ratio_before, ratio_after)
 ratio_data[, scaling := factor(scaling, levels = c("Before", "After"))]
 
 dodge <- position_dodge(width = 0.8)
-p <- ggplot(ratio_data, aes(NOISE_LEVEL, value, colour = scaling)) +
-  geom_boxplot(position = dodge, outlier.shape = NA, linewidth = 0.15) +
-  geom_point(position = dodge, size = 0.22) +
+p <- ggplot(ratio_data, aes(NOISE_LEVEL, value, group = interaction(NOISE_LEVEL, scaling))) +
+  geom_boxplot(aes(fill = scaling), colour = "black",
+    position = dodge, outlier.shape = NA, linewidth = 0.15) +
+  geom_point(aes(colour = scaling), position = dodge, size = 0.22, show.legend = FALSE) +
   facet_grid(cols = vars(NOISE), space = "free", scales = "free_x",
     labeller = labeller(NOISE = noise_strip_labels)) +
   scale_colour_manual(values = c(Before = "black", After = "#D55E00")) +
+  scale_fill_manual(values = c(Before = "white", After = "#F7D7BF")) +
   labs(x = "Noise level",
     y = "σ<sub><span style='font-size:5pt'>4</span></sub> / σ<sub><span style='font-size:5pt'>3</span></sub>") +
   theme(axis.text.x = element_text(angle = 60, hjust = 1),
