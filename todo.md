@@ -23,3 +23,11 @@ Context: `artifact/20261026_figure1_discussion.md` (Open decisions).
 - [ ] **Commit** panel C, its records, the handoffs and the rewritten
   discussion note. `AGENTS.md` and the other session's decision entry
   stay out unless the user says otherwise.
+
+## Figure 2
+
+Context: `artifact/20261130_figure2_math_check.md`, `figure/fig2/README.md`.
+
+- [ ] **Old panel drafts.** Delete `figure/fig2/panelA/` and `panelB/`
+  (2026-11-19 drafts, superseded by `figure2.svg`; kept on branch
+  `backup/figure2-2026-11-30`). Ask the user before deleting.

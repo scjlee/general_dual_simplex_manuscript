@@ -1197,3 +1197,107 @@ assembler reproduces the master. This is a file and workflow change for
 already reviewed artwork.
 
 Revisit if: the author chooses another layout.
+
+## 2026-11-30 — Redraw Figure 2 as one five-panel concept figure from the new draft
+
+Context: the user supplied a new five-panel outline (figure2_outline_long.pdf)
+and asked to back up the old Figure 2, redraw it in Figure 1's style under the
+NRJ artwork guide, and verify all mathematics.
+
+Options: keep separate panel masters (2026-11-19 approach) or draw one
+180 mm master. Chosen: one master, figure/fig2/figure2.svg, from
+figure/fig2/make_fig2.py. The old drafts stay on backup/figure2-2026-11-30
+(1ffd7d8) and in panelA/, panelB/ until the user decides.
+
+Decision: follow the draft's layout and wording. Correct the A indices,
+replace E's C formula by C_ij = (row sum i)(column sum j) of V with a constant κ,
+and state that E is exact for Expression and Homoskedastic, and for Uniform and
+Landa when V has rank one. C and E designs remain open.
+
+Evidence: artifact/20261130_figure2_math_check.md (GeneralDualSimplex 0.44.0,
+18a2f2151b6d3601e033c3d10f96765259b34394). The Codex review
+(artifact/handoff/20261130-0445_codex_figure2_math_review.md) found the A, C and D
+formulas and the E exponents correct. Its scope and label fixes were applied.
+The PDF embeds only Liberation Sans and holds no bitmaps; text is 5–7 pt and
+lies inside the canvas and its boxes.
+
+Revisit if: the user picks a new design for C or E, or labels A as Ṽ.
+
+## 2026-11-30 — Keep unscaled V in Figure 2A and draw alternative C and E
+
+Context: the user chose the unscaled V for A, asked for drawn alternatives
+of C and E, put the deletion of panelA/ and panelB/ on todo.md, declined
+the proposed house rule and asked not to commit yet.
+
+Decision: A keeps V (r = c = 1). The alternative
+figure/fig2/alternative/figure2-alt.svg draws C as the block SVD of Z
+(leading triplet, components 2..k, zero components k+1..n, first rows of
+ones in Φ and Ψ). E adds the marginal exponent α, the rule p = α/2 − 1 and a
+"Schematic slopes" sketch. Both figures stay uncommitted until the user
+chooses.
+
+Evidence: artifact/20261130_figure2_math_check.md, "Alternative C and E";
+exponent.R (GeneralDualSimplex 0.44.0, 18a2f2151b6d3601e033c3d10f96765259b34394)
+gives α = β = 0, 1, 1, 2 for rank-1 V. The Codex review
+(artifact/handoff/20261130-0503_codex_figure2_alternative_review.md) found C
+correct and E's exponents correct for the rank-one model. All requested changes
+were applied: footnote wording, staggered crossings, ρ/γ for the sums and
+defined constants. They change wording and illustrative offsets only, so no
+second review was run. The refactored make_fig2.py reproduces figure2.svg
+byte for byte.
+
+Revisit if: the user picks parts of either version, or E should claim an
+approximation for a class of higher-rank matrices; that needs measured errors.
+
+## 2026-11-30 — Merge the alternative C and E into Figure 2 and drop the E sketch
+
+Context: the user approved the alternative and asked to make A's key
+properties concise, give C more space with √a and (√b)ᵀ drawn as labelled
+lines in the matrices, remove σ₁ = 1, remove E's sketch and α row (real
+trends belong in Figure 3 or the supplement), and fix misalignments.
+
+Decision: one generator again. figure/fig2/make_fig2.py draws the block-SVD
+C and an E table with p only. Text is centred by one baseline rule. The D
+vertex labels sit outside the triangles and inside the planes, and the
+projection arrows drop from the 3D origins. Uncommitted, as the user asked.
+
+Evidence: figure/fig2/figure2.svg, its PDF and 600 dpi PNG (180 × 140.9 mm).
+The verify script found all 109 text objects inside the page, sizes 5–7 pt,
+embedded Liberation Sans only and no bitmaps. The PNG was opened. No review:
+layout changes and removal of reviewed content only.
+
+Revisit if: E needs measured trends; those belong in Figure 3 or the
+supplement.
+
+## 2026-11-30 — Label Ṽ as scaled and give Z its own colour scale in Figure 2C
+
+Context: the user asked to write "Ṽ (scaled)" in C and found Ṽ and Z too
+similar; both used the same log-scaled blue–green–orange palette.
+
+Decision: label Ṽ "Ṽ (scaled)" and colour Z on a separate violet scale
+(#efe8f6–#9f86c4–#4a2c80, log rule unchanged). At the user's request, all
+text inside matrices (C strips and Σ entries, the 1s of X and Ω in D) is bold.
+The Σ entries go from 5 to 6 pt.
+
+Evidence: figure/fig2/figure2.svg and its 600 dpi PNG, which was opened; the
+verify script passes. No review: label and colour only.
+
+Revisit if: the violet is confused with the pink accent in print.
+
+## 2026-11-30 — Reuse the Figure 1A dots in Figure 2D
+
+Context: the user asked that the points in both simplices of Figure 2D match
+Figure 1A.
+
+Decision: make_fig2.py reads the 300 feature dots, 200 sample dots and both
+true-simplex triangles from figure/fig1/figure1.svg (1ffd7d8). The 3D views
+reproduce Figure 1A, including its distinct sample triangle and the up axis
+above the plane. The GSVD plots place each dot at its barycentric coordinates.
+The Dirichlet draws are removed.
+
+Evidence: figure/fig2/figure2.svg and its 600 dpi PNG, opened beside Figure 1A.
+The generator reports 0 dots outside their triangles, and the verify script
+passes. No review: illustrative dot positions that no claim relies on, and
+the caption notes say they are illustrative.
+
+Revisit if: Figure 1A's schematic changes; rerun the generator.

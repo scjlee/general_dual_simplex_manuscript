@@ -1,0 +1,4 @@
+This schematic uses no package code; values are illustrative.
+commit 18a2f2151b6d3601e033c3d10f96765259b34394
+version 0.44.0
+git status --porcelain R src:

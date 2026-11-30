@@ -1,50 +1,38 @@
-# Figure 2 working draft
+# Figure 2
 
-Panels a and b are separate editable SVG masters, drawn from the user's draft
-of 2026-11-19 (`261119_figure2_draft.pdf`, pages 3–4). Panel c is not drawn yet.
+Concept figure (no data), drawn from the user's draft of 2026-11-30
+(`figure2_outline_long.pdf`, page 2). The previous working draft (separate
+panels a and b, 2026-11-19) is kept on branch `backup/figure2-2026-11-30`.
 
-| Panel | Master | Generator | Size |
-|---|---|---|---|
-| a, pipeline | `panelA/fig2A.svg` | `panelA/make_fig2A.py` | 176 × 29.2 mm |
-| b, factorization of Ṽ | `panelB/fig2B.svg` | `panelB/make_fig2B.py` | 176 × 34.4 mm |
+| File | Role |
+|---|---|
+| `figure2.svg` | Master, 180 mm wide, panels A–E in Inkscape layers |
+| `figure2.pdf`, `figure2.png` | Previews (PNG at 600 dpi) |
+| `make_fig2.py` | Generator; imports `schematic.py` |
+| `input_data.json`, `package_commit.txt` | Illustrative values and package state |
+| `caption_notes.md` | Draft caption and the origin of every illustrative value |
 
-`fig2A.pdf`/`.png` and `fig2B.pdf`/`.png` are previews (PNG at 600 dpi).
-Each panel folder holds `input_data.json` (all illustrative matrices) and
-`package_commit.txt`. The shared matrices and drawing helpers are in
-`schematic.py`; b's Ṽ is the same matrix as a's Ṽ.
-
-Run from the repository root, once, before any hand edit:
+Run once from the repository root, before any hand edit:
 
 ```sh
-python3 -B figure/fig2/panelA/make_fig2A.py
-python3 -B figure/fig2/panelB/make_fig2B.py
+python3 -B figure/fig2/make_fig2.py
 ```
 
-The generators open the SVG with mode `x` and stop if it exists: after the
+The generator opens the SVG with mode `x` and stops if it exists: after the
 first hand edit the SVG is the master.
+
+`panelA/` and `panelB/` hold the 2026-11-19 drafts. The new figure supersedes
+them; they stay until the user decides to remove them.
 
 ## Style
 
-Follows Figure 1a/b: Liberation Sans, 6 pt text, bold symbols with plain
-words, 8 pt operator; grey rounded step boxes (`#f2f2f2`, `#404040` outline);
-black 0.5 pt matrix frames, 0.4 pt white cell lines, 0.6 pt arrows; dashed
-outline around the generative model W H = V as in Figure 1b. Colours: W and
-W̃ `#D55E00`, H and H̃ `#0072B2` (as Figure 1b), V, Ṽ and Z on Figure 1b's
-`#56B4E9`–`#009E73`–`#E69F00` scale, M `#CC79A7`. Panel letters are left to
-the assembly, as in Figure 1. Every object has a readable id prefixed `A_`
-or `B_`, grouped in Inkscape layers.
+C draws Z = SᵀΣR as blocks. Pink marks the leading triplet (√a, σ₁ = 1,
+(√b)ᵀ) and the first rows 1ᵀ of Φ and Ψ, each drawn as one strip with a
+labelled line. Grey marks components 2..k and light grey components k+1..n
+(σ = 0 without noise). The S, Σ and R shades are schematic; Ṽ and Z use the
+`schematic.py` matrices.
 
-## Choices made while drawing (open for the user)
-
-- Step headers read "Prescribed marginal scaling" and "Bi-marginal whitening";
-  the draft's circled numbers 1 and 2 are omitted.
-- In b, symbols sit above the matrices (Figure 1 style) rather than on top
-  of them as in the page-4 example; "Column marginal = **b**" sits above Ṽ's
-  label and "Row marginal = **a**" runs along Ṽ's left side.
-- The page-4 example reads "Row marginal = b"; the handwritten draft and
-  README.md define the row marginal as **a** = Ṽ**1**, so b uses **a**.
-- "Columns of W̃ sum to 1s" is written "Columns of W̃ sum to 1" (same for H̃).
-- Not drawn yet, as requested: the dashed box around b's factorization and
-  the zoom lines from a's Ṽ. Space is left for them around b's matrices.
-- The note on page 4 (any common value c for sum(M), sum(Ṽ), sum(a), sum(b);
-  c = 1 is used) is not in the artwork; it may belong in the legend or text.
+Follows Figure 1: Liberation Sans 5–7 pt (subscripts at least 5 pt), bold
+7 pt panel letters, grey step boxes (`#f2f2f2`, `#595959` outline), 0.4–0.45
+pt lines, orange feature simplex and blue sample simplex with the Figure 1a
+geometry, and matrix colours from `schematic.py`.
