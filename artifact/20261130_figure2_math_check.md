@@ -134,3 +134,92 @@ row and the sketch are removed; their derivation above stays as background.
 A's key properties keep the reviewed formulas without the index ranges. E's
 note reuses the reviewed caption wording. No formula or claim was added, so
 no review was run. `figure/fig2/alternative/` was removed.
+
+## Second draft (2026-11-30, afternoon): new A, B and E
+
+Source: user's revised `figure2_outline_long.pdf` (one page;
+`out/20261130_fig2_check/draft2_page1.png`). A is now the workflow with the
+marginal choice (a, b) as an input; B is the scaling and factorization of Ṽ;
+E covers the three marginals tested.
+
+B, key properties (Ṽ = D_r V D_c with Σ Ṽ = 1, README notation; μ = diag(M)):
+
+- 1ᵀW̃ = 1ᵀ, H̃1 = 1 and Σ μ = 1ᵀṼ1 = 1 (as in A of the first version).
+- a = Ṽ1_n = W̃MH̃1_n = W̃M1_k = W̃μ, and b = Ṽᵀ1_m = H̃ᵀMW̃ᵀ1_m = H̃ᵀμ.
+- Generator check on the illustrative matrices: max |a − W̃μ| = 2.8e-17,
+  max |b − H̃ᵀμ| = 5.6e-17.
+
+E, the a, b row (ScaleDSO, GeneralDualSimplex 0.44.0, 18a2f21):
+
+| Marginal | Draft | Figure | Source |
+|---|---|---|---|
+| Uniform | a_i = 1/n, b_j = 1/m | a_i = 1/m, b_j = 1/n | a has m entries: `target_a <- rep(1 / m_prime, m_prime)` |
+| Expression | a_i ∝ ρ_i, b_i ∝ γ_j | a_i = ρ_i/T, b_j = γ_j/T | r = 1/T, c = 1; Σa = 1. Fixes the index b_i, and Liberation Sans lacks ∝ |
+| Landa | (empty) | a_i = l_i², b_j = h_j² | targets `triplet$l^2`, `triplet$h^2` of Q = D_f V D_g with f ∝ √u, g = √v and (u, v) the uniform Sinkhorn weights |
+
+Footnotes in the figure: "‡ Ṽ = V/T: no Sinkhorn iterations." (proposed
+meaning of the draft's ‡; to be confirmed by the user). "† l, h: leading
+singular vectors of D_u^1/2 V D_v^1/2, where D_u V D_v has uniform marginals."
+"≈ is exact for Expression, and for all three when V has rank one."
+Homoskedastic is removed, as the user asked.
+
+Review: Codex, `artifact/handoff/20261130-1642_codex_figure2_second_draft_review.md`.
+Verdict: B's five properties, C's label, E's exponents, targets and footnotes
+correct; ‡ consistent with B's Sinkhorn example. Applied: E row label
+"Target a, b" (the package stores targets and achieved sums separately), and
+the caption now states the prescribed-target scope of B and the rank-one
+basis of the Uniform and Landa approximation. Left to the user: "H
+(proportions)" versus "H (coefficients)" in A, and the meaning of ‡.
+
+## Third revision (2026-11-30, evening): B properties and E footnotes
+
+User requests: B keeps four properties (a = Ṽ1_n, b = Ṽᵀ1_m; columns of W̃ sum
+to 1; rows of H̃ sum to 1; diagonal of M sums to 1), dropping a = W̃μ and
+b = H̃ᵀμ; E states that the Expression marginal is correspondence analysis of Ṽ
+with the trivial dimension kept and that the Landa marginal reproduces Landa's
+bi-whitening. The user wrote "corresponding analysis"; the figure says
+"correspondence analysis".
+
+Expression. Ṽ = V/T = P, a = P1 = r, b = Pᵀ1 = c, so
+Z = D_r^{-1/2} P D_c^{-1/2}. Correspondence analysis takes the SVD of
+D_r^{-1/2}(P − rcᵀ)D_c^{-1/2} = Z − √r√cᵀ. Since Z√c = √r and Zᵀ√r = √c,
+(√r, 1, √c) is a singular triplet of Z and the remaining triplets of Z are
+those of the CA matrix. So the SVD of Z is CA with the trivial dimension kept.
+The trivial triplet is always leading (σ = 1 is the largest singular value
+of Z); it is unique only when the support of V is connected. With
+disconnected support an SVD can mix it with other directions at σ = 1.
+Landa additionally needs the uniform balancing to exist and the leading
+singular pair of B to be positive (Codex review, third revision).
+
+Landa. Let D_u V D_v have uniform marginals and B = D_u^{1/2} V D_v^{1/2} with
+positive leading triplet (l, s, h), ‖l‖ = ‖h‖ = 1. Put Ṽ = D_l (B/s) D_h, a
+diagonal scaling of V. Its row sums are D_l B h/s = l² and column sums
+D_h Bᵀ l/s = h², the Landa targets; by uniqueness of the diagonal scaling to
+given marginals, this is the package's Ṽ. Then Z = D_l^{-1} Ṽ D_h^{-1} = B/s.
+The package's Q = D_f V D_g with f = √(mn)√u, g = √v (dso-scaling.R lines
+178–179, GeneralDualSimplex 0.44.0, 18a2f2151b6d3601e033c3d10f96765259b34394)
+is √(mn) B, Landa, Zhang and Kluger (2022) Algorithm 1.1 as cited in the
+package documentation (dso-scaling.R lines 111–114). So Z = Q/σ₁(Q): the
+bi-whitened matrix up to a constant.
+
+Numerical check (`out/20261130_fig2_check/ca_landa.R`, random positive rank-3
+V, 60 × 25, package 0.44.0 at 18a2f21): Expression max |Z − √a√bᵀ − CA| =
+4.9e-17, max |Z√b − √a| = 5.6e-17, σ₂(Z) = σ₁(CA) = 0.3248; Landa max relative
+|Z − B/σ₁(B)| = 4.8e-13 (own Sinkhorn, 5000 iterations) and |Z − Q/s| = 2.1e-16
+(package f, g, s).
+
+Uniform (§, added at the user's request). Figure 1 uses the uniform-marginal
+runs (`figure/fig1/README.md`, "Full Figure 1g"), the Sinkhorn scaling of
+the original DualSimplex. Diagonal scaling of V to given marginals is unique,
+so any two converged Sinkhorn variants differ only in their target totals.
+Check (`out/20261130_fig2_check/uniform_sinkhorn.R`, random positive rank-3 V,
+60 × 25): legacy DualSimplex 1.2 (`sinkhorn_scale`, renv.lock RemoteSha
+089c982f8ea41e60365675c8e8013d095c3e5eaf, 200 iterations, `V_column`) divided
+by the GeneralDualSimplex 0.44.0 (18a2f21) Uniform Ṽ is 25.000000 ± 2e-6 = n
+in every entry. Legacy DualSimplex therefore matches up to the factor n. Codex review (handoff
+20261130-1709) checked the archive behind the current Figure 1
+(`figure/fig1/revised/figure1_components.Rmd:78`): all 340 runs record
+GeneralDualSimplex 0.42.0 Uniform scaling with Sinkhorn converged, and saved
+scaled matrices match 0.44.0 Uniform Ṽ to relative error 2.3e-15 (factor 1).
+So Ṽ reproduces Figure 1's Sinkhorn scaling exactly; "up to a constant" was
+dropped. The exact package commit for that archive is not recorded.

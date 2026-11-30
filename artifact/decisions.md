@@ -1301,3 +1301,61 @@ passes. No review: illustrative dot positions that no claim relies on, and
 the caption notes say they are illustrative.
 
 Revisit if: Figure 1A's schematic changes; rerun the generator.
+
+## 2026-11-30 — Restructure Figure 2 to the second draft (workflow A, scaling B, three-marginal E)
+
+Context: the user's revised outline swaps A and B. A becomes a one-row
+workflow with "Marginal choice (a, b)" as an input. B shows the scaling of V
+to Ṽ (Sinkhorn arrow, marginal bars) and Ṽ = W̃MH̃ with five key properties.
+C's arrow reads "1..k components". E drops Homoskedastic and adds a marginal
+row.
+
+Decision: implement the draft and correct its maths. Uniform targets are
+1/m and 1/n, not 1/n and 1/m. Expression is written ρ_i/T, γ_j/T, because
+Liberation Sans lacks ∝. Landa's empty cell becomes l_i², h_j² with a footnote.
+The row is labelled "Target a, b". μ is defined as the diagonal of M. The ‡
+footnote ("Ṽ = V/T: no Sinkhorn iterations") is a proposal awaiting the user.
+
+Evidence: artifact/20261130_figure2_math_check.md, "Second draft"; the Codex
+review artifact/handoff/20261130-1642_codex_figure2_second_draft_review.md.
+It found B, C and E correct and asked for the target label and caption scope,
+both applied. figure/fig2/figure2.svg (180 × 167.6 mm) passes the verify
+script, and the PNG was opened.
+
+Revisit if: the user changes ‡ or the "H (proportions)" label in A.
+
+## 2026-11-30 — Trim B key properties to four and name CA and bi-whitening in E
+
+Context: user review of the second draft. Requests: move "Marginal choice"
+next to (a, b) in A; shorter marginal bars in B; B properties reduced to four
+with a = Ṽ1_n, b = Ṽᵀ1_m first and "Diagonal of M sums to 1"; a smaller box;
+E footnotes saying Expression is correspondence analysis of Ṽ with the
+trivial dimension kept and Landa reproduces Landa's bi-whitening.
+
+Options: state the two equivalences in a new table row or in the existing ‡
+and † footnotes. Chosen: footnotes, so the Uniform column needs no entry.
+
+Decision: implemented as requested; a = W̃μ and b = H̃ᵀμ removed from the
+figure (still in the caption draft as (a, b) = (Ṽ1, Ṽᵀ1) only). Bi-whitening
+stated "up to a constant" because Z = Q/σ₁(Q).
+
+Evidence: derivations and check in `artifact/20261130_figure2_math_check.md`,
+section "Third revision"; package GeneralDualSimplex 0.44.0, 18a2f21.
+
+Revisit if: the package changes the Landa construction or the Expression
+scaling.
+
+## 2026-11-30 — Footnote that Uniform reproduces Figure 1's Sinkhorn scaling
+
+Context: the user asked for a 2E note that the Uniform marginal reproduces the
+Sinkhorn scaling used in Figure 1.
+
+Decision: footnote § on Uniform: "Ṽ reproduces the Sinkhorn scaling used in
+Figure 1." Same sentence in the caption draft. A first version said "up to a
+constant"; review found the factor is 1 for the current Figure 1 archive
+(GeneralDualSimplex 0.42.0 Uniform), n only against legacy DualSimplex.
+
+Evidence: `artifact/20261130_figure2_math_check.md`, "Third revision",
+paragraph "Uniform"; legacy DualSimplex 089c982 / Uniform Ṽ = n entrywise.
+
+Revisit if: Figure 1 switches to another scaling.

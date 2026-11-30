@@ -3,8 +3,8 @@
 Run once from the repository root: python3 -B figure/fig2/make_fig2.py
 The SVG is opened with mode "x": after the first hand edit it is the master.
 
-All values are illustrative. A uses W and H from schematic.py (the Figure 1b draws)
-with r = c = 1, so W~ = W D_w^-1, H~ = D_h^-1 H, M = D_w D_h and V = W~ M H~.
+All values are illustrative. B and C use the schematic.py matrices: W and H are the
+Figure 1b draws, V = WH, and V~ = D_r V D_c has prescribed Dirichlet(4) marginals (README notation).
 D reuses the dots and triangles of Figure 1A. The projections in D are linear (affine on
 the simplex plane), so each dot keeps its barycentric coordinates in the 3D and GSVD views.
 Style follows Figure 1 (figure/fig1/figure1.svg): Liberation Sans, 5-7 pt, grey boxes.
@@ -34,12 +34,6 @@ WIDTH, HEIGHT = 180, 150
 
 # ---------------------------------------------------------------- illustrative values
 m, k, n = s.m, s.k, s.n
-w0 = [sum(s.W[i][j] for i in range(m)) for j in range(k)]
-h0 = [sum(s.H[j]) for j in range(k)]
-Wt = [[s.W[i][j] / w0[j] for j in range(k)] for i in range(m)]
-Ht = [[s.H[j][q] / h0[j] for q in range(n)] for j in range(k)]
-Mdiag = [w0[j] * h0[j] for j in range(k)]
-M = [[Mdiag[i] if i == j else 0.0 for j in range(k)] for i in range(k)]
 
 # D reuses the Figure 1A dots and triangles (figure/fig1/figure1.svg, schematic coordinates).
 FIG1 = HERE.parent / "fig1" / "figure1.svg"
@@ -182,64 +176,87 @@ def matrix(id_, colours, x, y, cell, frame=LINE):
     return group(id_, [group(f"{id_}_cells", cells), outline])
 
 
-# ---------------------------------------------------------------- panel A: V = W~ M H~
+# ---------------------------------------------------------------- panel A: workflow (one row)
 def panel_a():
-    cell, top = 2.5, 9.0
-    x_v, x_w, x_m, x_h = 6.0, 25.0, 35.0, 45.5
-    items = [panel_letter("A", 2, 2.8)]
-    for id_, label, x, cols in [("V", "V", x_v, n), ("Wt", "W" + TILDE, x_w, k),
-                                ("M", "M", x_m, k), ("Ht", "H" + TILDE, x_h, n)]:
-        items.append(text(f"A_{id_}_label", x + cols * cell / 2, top - 1.2, label, T6, bold=True))
-    items += [
-        matrix("A_V", s.log_colours(s.V), x_v, top, cell),
-        text("A_equals", 21.5, top + m * cell / 2 + 1.0, "=", T7),
-        matrix("A_Wt", s.rank_colours(Wt, s.W_COLOUR), x_w, top, cell),
-        matrix("A_M", s.diagonal_colours(M, s.M_COLOUR), x_m, top, cell),
-        matrix("A_Ht", s.rank_colours(Ht, s.H_COLOUR), x_h, top, cell),
-    ]
-    # Key properties: header level with the matrix labels, body level with V.
-    x_box, w_box, header_h = 60.0, 23.0, 3.6
-    y_box = top - header_h - 0.6
-    body_top, body_h = top, m * cell
-    items += [box("A_key_title", x_box, y_box, w_box, header_h, ["Key properties"], T55),
-              rect("A_key_frame", x_box, body_top, w_box, body_h, "#ffffff", BOX_STROKE, LINE)]
-    formulas = ["Σ_{i}W" + TILDE + "_{ij} = 1", "Σ_{j}H" + TILDE + "_{ij} = 1", "Σ_{j}M_{jj} = Σ_{ij}V_{ij}"]
-    step = body_h / len(formulas)
-    items += [text(f"A_key_{number}", x_box + 2.5, middle(body_top + (number - 0.5) * step, T6), formula, T6, "start")
-              for number, formula in enumerate(formulas, 1)]
+    top, h, w, step = 4.5, 9.0, 20.0, 23.5
+    xs = [28.5 + i * step for i in range(5)]
+    mid = top + h / 2
+    items = [panel_letter("A", 2, 2.8),
+             text("A_data_label", 6.75, top + 0.9, "V (data)", T5, bold=True),
+             matrix("A_data_grid", s.log_colours(s.V), 4.0, top + 1.6, 1.1, THIN),
+             text("A_plus", 12.6, middle(mid + 0.6, T6), "+", T6),
+             text("A_marginal_label", 18.6, mid - 1.0, "Marginal choice", T5),
+             text("A_marginal_symbols", 18.6, middle(mid + 0.6, T6), "(**a**, **b**)", T6),
+             arrow("A_arrow_in", [(24.4, mid), (xs[0] - 0.3, mid)])]
+    steps = [("scale", ["Scale to", "prescribed", "marginals"]), ("standardize", ["Marginal", "standardization"]),
+             ("subspace", ["Subspace", "estimation"]), ("solution", ["Find", "solution"]),
+             ("reverse", ["Reverse", "scaling"])]
+    items += [box(f"A_step_{name}", x, top, w, h, lines) for x, (name, lines) in zip(xs, steps)]
+    items += [arrow(f"A_arrow_{i}", [(xs[i - 1] + w + 0.4, mid), (xs[i] - 0.3, mid)]) for i in range(1, 5)]
+    ex, ew, eh = xs[4] + w + 4.5, 0.0, 9.8
+    ew = WIDTH - 2.0 - ex
+    ey = mid - eh / 2
+    items += [arrow("A_arrow_out", [(xs[4] + w + 0.4, mid), (ex - 0.3, mid)]),
+              text("A_estimate_title", ex + ew / 2, ey - 0.9, "Estimate", T55, bold=True),
+              rect("A_estimate_frame", ex, ey, ew, eh, "none", "#666666", LINE, extra=";stroke-dasharray:0.65,0.45"),
+              text("A_estimate_W_label", ex + ew * 0.25, ey + 2.4, "W (profiles)", T5),
+              text("A_estimate_H_label", ex + ew * 0.73, ey + 2.4, "H (proportions)", T5),
+              matrix("A_estimate_W", s.rank_colours(s.W, s.W_COLOUR), ex + ew * 0.25 - 1.5, ey + 3.1, 1.0, THIN),
+              text("A_estimate_times", ex + ew * 0.49, middle(ey + 6.1, T6), "×", T6),
+              matrix("A_estimate_H", s.rank_colours(s.H, s.H_COLOUR), ex + ew * 0.73 - 2.5, ey + 4.6, 1.0, THIN)]
     return layer("layer_panelA", "Panel A", items)
 
 
-# ---------------------------------------------------------------- panel B: workflow
-def panel_b():
-    bx = 86.0
-    top, bottom, h = 4.0, 17.5, 9.0
-    xs = [bx + 21.0, bx + 45.5, bx + 70.0]
-    w = 21.0
-    items = [panel_letter("B", 84, 2.8),
-             text("B_data_label", bx, top + h / 2 + 0.7, "V (data)", T55, "start", bold=True),
-             matrix("B_data_grid", s.log_colours(s.V), bx + 9.6, top + h / 2 - 3.3, 1.1, THIN),
-             box("B_step_scale", xs[0], top, w, h, ["Scale to", "prescribed", "marginals"]),
-             box("B_step_standardize", xs[1], top, w, h, ["Marginal", "standardization"]),
-             box("B_step_subspace", xs[2], top, w, h, ["Subspace", "estimation"]),
-             box("B_step_solution", xs[2], bottom, w, h, ["Find", "solution"]),
-             box("B_step_reverse", xs[1], bottom, w, h, ["Reverse", "scaling"]),
-             arrow("B_arrow_1", [(bx + 16.0, top + h / 2), (xs[0] - 0.3, top + h / 2)]),
-             arrow("B_arrow_2", [(xs[0] + w + 0.4, top + h / 2), (xs[1] - 0.3, top + h / 2)]),
-             arrow("B_arrow_3", [(xs[1] + w + 0.4, top + h / 2), (xs[2] - 0.3, top + h / 2)]),
-             arrow("B_arrow_4", [(xs[2] + w / 2, top + h + 0.4), (xs[2] + w / 2, bottom - 0.3)]),
-             arrow("B_arrow_5", [(xs[2] - 0.4, bottom + h / 2), (xs[1] + w + 0.3, bottom + h / 2)]),
-             arrow("B_arrow_6", [(xs[1] - 0.4, bottom + h / 2), (bx + 38.8, bottom + h / 2)])]
-    ex, ey, ew, eh = bx + 0.5, bottom - 0.2, 38.0, 9.8
-    items += [text("B_estimate_title", ex + ew / 2, ey - 0.9, "Estimate", T55, bold=True),
-              rect("B_estimate_frame", ex, ey, ew, eh, "none", "#666666", LINE,
-                   extra=";stroke-dasharray:0.65,0.45"),
-              text("B_estimate_W_label", ex + 9.5, ey + 2.4, "W (profiles)", T5),
-              text("B_estimate_H_label", ex + 28.0, ey + 2.4, "H (proportions)", T5),
-              matrix("B_estimate_W", s.rank_colours(s.W, s.W_COLOUR), ex + 8.0, ey + 3.1, 1.0, THIN),
-              text("B_estimate_times", ex + 18.5, ey + 6.5, "×", T6),
-              matrix("B_estimate_H", s.rank_colours(s.H, s.H_COLOUR), ex + 25.5, ey + 4.6, 1.0, THIN)]
-    return layer("layer_panelB", "Panel B", items)
+# ---------------------------------------------------------------- panel B: scaling and factorization of V~
+BAR = "#8c8c8c"
+
+
+def panel_b(y0):
+    cell, top = 2.5, y0 + 7.5
+    x_v, x_vt, x_w, x_m, x_h = 8.0, 58.0, 90.0, 100.0, 110.5
+    height = m * cell
+    items = [panel_letter("B", 2, y0 + 2.8)]
+    for id_, label, x, cols in [("V", "**V**", x_v, n), ("Vt", "**Ṽ**", x_vt, n), ("Wt", "**W" + TILDE + "**", x_w, k),
+                                ("M", "**M**", x_m, k), ("Ht", "**H" + TILDE + "**", x_h, n)]:
+        items.append(text(f"B_{id_}_label", x + cols * cell / 2, top - 1.3, label, T6))
+    arrow_x0, arrow_x1 = x_v + n * cell + 2.0, x_vt - 2.0
+    centre = (arrow_x0 + arrow_x1) / 2
+    items += [matrix("B_V", s.log_colours(s.V), x_v, top, cell),
+              arrow("B_scaling_arrow", [(arrow_x0, top + height / 2), (arrow_x1, top + height / 2)]),
+              text("B_scaling_label_1", centre, top + height / 2 - 3.6, "Find scaling matrices D_{r}, D_{c}", T5),
+              text("B_scaling_label_2", centre, top + height / 2 - 1.4, "(Sinkhorn algorithm)", T5),
+              text("B_scaling_formula", centre, top + height / 2 + 3.4, "Ṽ = D_{r} V D_{c}", T6),
+              matrix("B_Vt", s.log_colours(s.Vtilde), x_vt, top, cell)]
+    # marginal bars: row sums a to the right of V~, column sums b below it
+    bar_gap, bar_max, thick = 0.8, 3.0, cell * 0.7
+    a_max, b_max = max(s.a), max(s.b)
+    row_bars = [rect(f"B_row_sum_{i + 1}", x_vt + n * cell + bar_gap, top + i * cell + (cell - thick) / 2,
+                     bar_max * value / a_max, thick, BAR) for i, value in enumerate(s.a)]
+    col_bars = [rect(f"B_col_sum_{j + 1}", x_vt + j * cell + (cell - thick) / 2, top + height + bar_gap,
+                     thick, bar_max * value / b_max, BAR) for j, value in enumerate(s.b)]
+    items += [group("B_row_sums", row_bars), group("B_col_sums", col_bars),
+              text("B_row_sum_label", x_vt + n * cell + bar_gap, top - 1.3, "row sums: **a**", T5, "start"),
+              text("B_col_sum_label", x_vt + n * cell / 2, top + height + bar_gap + bar_max + 2.4,
+                   "column sums: **b**^{T}", T5),
+              text("B_equals", x_vt + n * cell + bar_gap + bar_max + (x_w - x_vt - n * cell - bar_gap - bar_max) / 2,
+                   middle(top + height / 2, T7), "=", T7),
+              matrix("B_Wt", s.rank_colours(s.Wtilde, s.W_COLOUR), x_w, top, cell),
+              matrix("B_M", s.diagonal_colours(s.M, s.M_COLOUR), x_m, top, cell),
+              matrix("B_Ht", s.rank_colours(s.Htilde, s.H_COLOUR), x_h, top, cell)]
+    # key properties
+    x_box, w_box, header_h, line_step = 130.0, 28.5, 3.6, 3.3
+    properties = ["**a** = Ṽ**1**_{n},  **b** = Ṽ^{T}**1**_{m}", "Columns of **W" + TILDE + "** sum to 1",
+                  "Rows of **H" + TILDE + "** sum to 1", "Diagonal of **M** sums to 1"]
+    y_box = top - header_h - 0.6
+    body_h = len(properties) * line_step + 1.4
+    items += [box("B_key_title", x_box, y_box, w_box, header_h, ["Key properties"], T55),
+              rect("B_key_frame", x_box, top, w_box, body_h, "#ffffff", BOX_STROKE, LINE)]
+    for number, line in enumerate(properties, 1):
+        baseline = middle(top + 0.7 + (number - 0.5) * line_step, T6)
+        items += [text(f"B_key_{number}_bullet", x_box + 2.0, baseline, "•", T6),
+                  text(f"B_key_{number}", x_box + 3.8, baseline, line, T6, "start")]
+    bottom = max(top + height + bar_gap + bar_max + 3.4, top + body_h)
+    return layer("layer_panelB", "Panel B", items), bottom + 1.5
 
 
 # ---------------------------------------------------------------- panel C: standardization and GSVD
@@ -304,7 +321,7 @@ def panel_c(y0):
         group("C_Sigma", sigma),
         strip_matrix("C_R", n, n, x_r, top, cell, lambda i, j: tier(i), "row", "(√b)^{T}", 3.0),
         arrow("C_keep_arrow", [(x_r + n * cell + 3.0, keep_y), (x_phi - 3.0, keep_y)]),
-        text("C_keep_label", (x_r + n * cell + x_phi) / 2, keep_y - 1.4, "rows 1..k", T5),
+        text("C_keep_label", (x_r + n * cell + x_phi) / 2, keep_y - 1.4, "1..k components", T5),
         strip_matrix("C_Phi", k, m, x_phi, top, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
         strip_matrix("C_Psi", k, n, x_psi, top, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
         text("C_Phi_formula", x_phi + m * cell / 2, top + k * cell + 3.4, "Φ = S_{1..k,*} D_{a}^{−1/2}", T6),
@@ -439,16 +456,23 @@ def panel_d(y0):
     return layer("layer_panelD", "Panel D", items), elbow_y + 9.5
 
 
-# ---------------------------------------------------------------- panel E: re-weighting by the marginal choice
-SCALINGS = [("Uniform", "−1"), ("Expression", "−1/2"), ("Landa", "−1/2"), ("Homoskedastic", "0")]
+# ---------------------------------------------------------------- panel E: the three marginal choices tested
+# (name, marginals a and b, exponent p). Uniform: package targets 1/m and 1/n. Expression: r = 1/T, c = 1,
+# so a = rho/T and b = gamma/T. Landa: a = l^2, b = h^2 for the leading singular vectors (l, h) of the
+# variance-balanced matrix (ScaleDSO, GeneralDualSimplex 0.44.0).
+SCALINGS = [("Uniform§", "a_{i} = 1/m,  b_{j} = 1/n", "−1"),
+            ("Expression‡", "a_{i} = ρ_{i}/T,  b_{j} = γ_{j}/T", "−1/2"),
+            ("Landa†", "a_{i} = l_{i}^{2},  b_{j} = h_{j}^{2}", "−1/2")]
 
 
 def panel_e(y0):
-    x, first_w, cw, rh = 8.0, 24.0, 22.0, 3.6
+    x, first_w, cw, rh = 8.0, 20.0, 31.0, 3.8
     y = y0 + 9.0
     items = [panel_letter("E", 2, y0 + 2.8),
              text("E_relation", x, y0 + 6.6, "**Z**_{ij} ≈ κ C_{ij}^{p} **V**_{ij}", T7, "start")]
-    rows = [("Scaling", [name for name, _ in SCALINGS], True), ("Exponent p", [p for _, p in SCALINGS], False)]
+    rows = [("Marginal", [name for name, _, _ in SCALINGS], True),
+            ("Target a, b", [marginals for _, marginals, _ in SCALINGS], False),
+            ("Exponent p", [p for _, _, p in SCALINGS], False)]
     for r, (head, values, header) in enumerate(rows):
         top = y + r * rh
         items += [rect(f"E_table_r{r}_c0_cell", x, top, first_w, rh, BOX_FILL, "#666666", LINE),
@@ -458,28 +482,32 @@ def panel_e(y0):
             size = T5 if header else T6
             items += [rect(f"E_table_r{r}_c{c}_cell", left, top, cw, rh, BOX_FILL if header else "#ffffff", "#666666", LINE),
                       text(f"E_table_r{r}_c{c}", left + cw / 2, middle(top + rh / 2, size), value, size, bold=header)]
-    x_def = x + first_w + 4 * cw + 6.0
-    definitions = ["ρ_{i}, γ_{j}: row and column sums of V", "C_{ij} = ρ_{i}γ_{j}", "κ > 0: a constant"]
-    note_y = y + 2 * rh + 2.8
-    baselines = [middle(y + rh / 2, T6), middle(y + 1.5 * rh, T6), note_y]
-    items += [text(f"E_definition_{number}", x_def, baseline, line, T6, "start")
-              for number, (baseline, line) in enumerate(zip(baselines, definitions), 1)]
-    items.append(text("E_exactness", x, note_y,
-                      "Exact for Expression and Homoskedastic (non-negative V with connected support), "
-                      "and for all four choices when V has rank one.", T5, "start", colour="#404040"))
-    return layer("layer_panelE", "Panel E", items), y + 2 * rh + 4.0
+    notes = ["§ Ṽ reproduces the Sinkhorn scaling used in Figure 1.",
+             "‡ Ṽ = V/T, no Sinkhorn iterations. The SVD of Z is correspondence analysis of Ṽ with the trivial dimension kept.",
+             "† Z reproduces Landa's bi-whitening D_{u}^{1/2} V D_{v}^{1/2} up to a constant, where D_{u} V D_{v} has uniform "
+             "marginals; l, h: leading singular vectors of this bi-whitened matrix.",
+             "≈ is exact for Expression, and for all three when V has rank one."]
+    note_top = y + 3 * rh + 2.8
+    items += [text(f"E_note_{number}", x, note_top + (number - 1) * 2.5, line, T5, "start", colour="#404040")
+              for number, line in enumerate(notes, 1)]
+    x_def = x + first_w + 3 * cw + 7.0
+    definitions = ["ρ_{i}, γ_{j}: row and column sums of V", "T: total of V", "C_{ij} = ρ_{i}γ_{j}", "κ > 0: a constant"]
+    items += [text(f"E_definition_{number}", x_def, middle(y + (number - 0.5) * rh, T6), line, T6, "start")
+              for number, line in enumerate(definitions, 1)]
+    return layer("layer_panelE", "Panel E", items), note_top + (len(notes) - 1) * 2.5 + 1.5
 
 
 # ---------------------------------------------------------------- assemble
 def document(panel_c, panel_e):
     """Stack the panels."""
-    panel_c_layer, c_bottom = panel_c(34.0)
+    panel_b_layer, b_bottom = panel_b(17.0)
+    panel_c_layer, c_bottom = panel_c(b_bottom)
     panel_d_layer, d_bottom = panel_d(c_bottom)
     panel_e_layer, e_bottom = panel_e(d_bottom + 2.5)
     height = round(e_bottom + 1.0, 1)
     body = "\n".join([
         layer("layer_page", "Page", [rect("page_white", 0, 0, WIDTH, height, "#ffffff")]),
-        panel_a(), panel_b(), panel_c_layer, panel_d_layer, panel_e_layer])
+        panel_a(), panel_b_layer, panel_c_layer, panel_d_layer, panel_e_layer])
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
            f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
            f'xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" id="figure2" '
@@ -494,18 +522,18 @@ def main():
     with open(HERE / "figure2.svg", "x") as handle:
         handle.write(svg)
     (HERE / "input_data.json").write_text(json.dumps({
-        "note": "Illustrative values only; no data. A uses schematic.py W and H with r = c = 1.",
-        "W": s.W, "H": s.H, "V": s.V, "w": w0, "h": h0, "Wtilde": Wt, "Htilde": Ht, "M_diagonal": Mdiag,
+        "note": "Illustrative values only; no data. B and C use the schematic.py matrices (prescribed marginals).",
+        "W": s.W, "H": s.H, "V": s.V, "a": s.a, "b": s.b, "Vtilde": s.Vtilde, "Wtilde": s.Wtilde,
+        "M_diagonal": [s.M[j][j] for j in range(k)], "Htilde": s.Htilde, "Z": s.Z,
         "D_source": "figure/fig1/figure1.svg (Figure 1A schematic dots and true simplices)",
         "D_triangles_feature_frame": TRIANGLES, "D_sample_shift": SAMPLE_SHIFT,
         "feature_barycentric": feature_bary, "sample_barycentric": sample_bary}, indent=1) + "\n")
     s.write_package_commit(HERE / "package_commit.txt")
-    product = [[sum(Wt[i][j] * Mdiag[j] * Ht[j][q] for j in range(k)) for q in range(n)] for i in range(m)]
-    print(f"page {WIDTH} x {height} mm; m={m} k={k} n={n}; A uses r = c = 1")
-    print(f"max |V - W~ M H~| = {max(abs(x - y) for x, y in zip(s.entries(s.V), s.entries(product))):.1e}")
-    print(f"column sums of W~: {[round(sum(Wt[i][j] for i in range(m)), 15) for j in range(k)]}")
-    print(f"row sums of H~: {[round(sum(row), 15) for row in Ht]}")
-    print(f"trace(M) = {sum(Mdiag):.12f}, sum(V) = {sum(s.entries(s.V)):.12f}")
+    mu = [s.M[j][j] for j in range(k)]
+    print(f"page {WIDTH} x {height} mm; m={m} k={k} n={n}")
+    s.print_properties()
+    print(f"B: max |a - W~ mu| = {max(abs(s.a[i] - sum(s.Wtilde[i][j] * mu[j] for j in range(k))) for i in range(m)):.1e}, "
+          f"max |b - H~^T mu| = {max(abs(s.b[q] - sum(s.Htilde[j][q] * mu[j] for j in range(k))) for q in range(n)):.1e}")
     outside = {kind: sum(min(b) < 0 for b in bary) for kind, bary in [("feature", feature_bary), ("sample", sample_bary)]}
     print(f"D: Figure 1A dots, {len(feature_bary)} features and {len(sample_bary)} samples; sample shift {SAMPLE_SHIFT}; "
           f"dots outside the triangle: {outside}; each dot keeps its barycentric coordinates in the 3D and GSVD views")
