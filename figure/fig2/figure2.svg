@@ -885,7 +885,7 @@
 </g>
 <path id="D_feature_edges" d="M 37.841,106.521 L 12.127,102.616 M 12.127,102.616 L 28.583,92.900 M 28.583,92.900 L 37.841,106.521" style="fill:none;stroke:#000000;stroke-width:0.1588;stroke-dasharray:1.0,0.6"/>
 <text id="D_feature_vertex_1" x="37.541" y="109.521" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_feature_vertex_1_run1" style="font-weight:bold">h̃</tspan><tspan id="D_feature_vertex_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
-<text id="D_feature_vertex_2" x="11.127" y="103.516" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_feature_vertex_2_run1" style="font-weight:bold">h̃</tspan><tspan id="D_feature_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
+<text id="D_feature_vertex_2" x="10.327" y="103.516" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_feature_vertex_2_run1" style="font-weight:bold">h̃</tspan><tspan id="D_feature_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
 <text id="D_feature_vertex_3" x="29.983" y="94.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_vertex_3_run1" style="font-weight:bold">h̃</tspan><tspan id="D_feature_vertex_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
 <text id="D_feature_axis_left_label" x="4.478" y="115.043" transform="rotate(-10.7,4.478,115.043)" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:start;fill:#4d4d4d"><tspan id="D_feature_axis_left_label_run1" style="font-weight:normal">scaled sample₁</tspan></text>
 <text id="D_feature_axis_right_label" x="36.709" y="117.332" transform="rotate(22.2,36.709,117.332)" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:end;fill:#4d4d4d"><tspan id="D_feature_axis_right_label_run1" style="font-weight:normal">scaled sample₂</tspan></text>
@@ -1113,7 +1113,7 @@
 </g>
 <path id="D_sample_edges" d="M 167.858,105.494 L 144.475,101.660 M 144.475,101.660 L 160.425,92.476 M 160.425,92.476 L 167.858,105.494" style="fill:none;stroke:#000000;stroke-width:0.1588;stroke-dasharray:1.0,0.6"/>
 <text id="D_sample_vertex_1" x="167.558" y="108.494" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_sample_vertex_1_run1" style="font-weight:bold">w̃</tspan><tspan id="D_sample_vertex_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
-<text id="D_sample_vertex_2" x="143.475" y="102.560" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_sample_vertex_2_run1" style="font-weight:bold">w̃</tspan><tspan id="D_sample_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
+<text id="D_sample_vertex_2" x="144.275" y="100.060" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_sample_vertex_2_run1" style="font-weight:bold">w̃</tspan><tspan id="D_sample_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
 <text id="D_sample_vertex_3" x="161.825" y="93.876" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_vertex_3_run1" style="font-weight:bold">w̃</tspan><tspan id="D_sample_vertex_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
 <text id="D_sample_axis_left_label" x="138.478" y="115.043" transform="rotate(-10.7,138.478,115.043)" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:start;fill:#4d4d4d"><tspan id="D_sample_axis_left_label_run1" style="font-weight:normal">scaled feature₁</tspan></text>
 <text id="D_sample_axis_right_label" x="170.709" y="117.332" transform="rotate(22.2,170.709,117.332)" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:end;fill:#4d4d4d"><tspan id="D_sample_axis_right_label_run1" style="font-weight:normal">scaled feature₂</tspan></text>
@@ -1128,330 +1128,330 @@
 <path id="D_feature_gsvd_axis_y_head" d="M 49.000,89.900 L 49.450,90.800 L 48.550,90.800 Z" style="fill:#000000;stroke:none"/>
 </g>
 <text id="D_feature_gsvd_axis_x_label" x="85.800" y="124.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_gsvd_axis_x_label_run1" style="font-weight:normal">ψ</tspan><tspan id="D_feature_gsvd_axis_x_label_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
-<text id="D_feature_gsvd_axis_y_label" x="50.000" y="90.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_gsvd_axis_y_label_run1" style="font-weight:normal">ψ</tspan><tspan id="D_feature_gsvd_axis_y_label_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
-<path id="D_feature_gsvd_triangle" d="M 81.000,105.090 L 53.500,121.900 L 52.000,92.900 Z" style="fill:#e69f00;stroke:#404040;stroke-width:0.1588;fill-opacity:0.16;stroke-dasharray:1.0,0.6"/>
+<text id="D_feature_gsvd_axis_y_label" x="48.000" y="91.500" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_feature_gsvd_axis_y_label_run1" style="font-weight:normal">ψ</tspan><tspan id="D_feature_gsvd_axis_y_label_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
+<path id="D_feature_gsvd_triangle" d="M 81.000,105.090 L 53.500,120.400 L 52.000,92.900 Z" style="fill:#e69f00;stroke:#404040;stroke-width:0.1588;fill-opacity:0.16;stroke-dasharray:1.0,0.6"/>
 <g id="D_feature_gsvd_dots">
-<circle id="D_feature_gsvd_dot_001" cx="59.893" cy="105.972" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_002" cx="63.981" cy="104.326" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_003" cx="55.610" cy="117.164" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_004" cx="54.701" cy="120.658" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_005" cx="64.842" cy="105.531" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_006" cx="58.332" cy="116.247" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_007" cx="74.836" cy="105.547" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_008" cx="53.164" cy="94.567" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_009" cx="52.293" cy="93.864" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_010" cx="56.831" cy="115.179" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_011" cx="67.141" cy="105.920" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_012" cx="61.720" cy="103.365" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_013" cx="54.526" cy="118.574" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_014" cx="56.945" cy="113.360" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_015" cx="59.748" cy="112.611" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_016" cx="53.869" cy="96.947" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_017" cx="59.340" cy="111.419" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_018" cx="73.871" cy="105.817" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_019" cx="71.831" cy="106.126" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_020" cx="56.184" cy="97.593" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_021" cx="57.675" cy="99.489" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_022" cx="73.050" cy="106.738" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_023" cx="64.085" cy="107.584" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_024" cx="58.678" cy="110.006" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_025" cx="77.679" cy="105.519" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_026" cx="58.247" cy="111.046" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_027" cx="65.958" cy="105.290" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_028" cx="60.661" cy="112.030" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_029" cx="52.879" cy="93.813" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_030" cx="57.874" cy="113.197" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_031" cx="59.998" cy="108.850" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_032" cx="56.373" cy="114.432" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_033" cx="67.486" cy="104.231" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_034" cx="65.962" cy="106.110" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_035" cx="53.013" cy="95.798" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_036" cx="57.752" cy="101.474" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_037" cx="60.285" cy="107.496" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_038" cx="57.061" cy="110.271" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_039" cx="57.883" cy="106.788" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_040" cx="59.321" cy="102.694" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_041" cx="54.359" cy="96.204" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_042" cx="57.535" cy="115.647" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_043" cx="64.641" cy="106.914" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_044" cx="76.812" cy="104.852" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_045" cx="59.328" cy="105.448" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_046" cx="56.706" cy="116.014" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_047" cx="59.221" cy="113.531" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_048" cx="57.510" cy="100.737" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_049" cx="71.018" cy="105.733" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_050" cx="55.718" cy="101.096" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_051" cx="55.515" cy="118.812" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_052" cx="55.427" cy="94.931" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_053" cx="57.180" cy="111.854" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_054" cx="54.512" cy="119.847" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_055" cx="56.023" cy="118.098" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_056" cx="61.113" cy="110.095" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_057" cx="56.001" cy="115.971" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_058" cx="63.692" cy="110.706" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_059" cx="56.011" cy="99.787" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_060" cx="53.453" cy="95.441" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_061" cx="67.821" cy="106.549" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_062" cx="79.148" cy="105.498" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_063" cx="57.634" cy="110.926" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_064" cx="58.227" cy="104.353" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_065" cx="54.689" cy="119.416" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_066" cx="54.850" cy="96.770" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_067" cx="55.233" cy="98.198" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_068" cx="62.219" cy="106.990" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_069" cx="62.491" cy="105.325" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_070" cx="62.545" cy="109.026" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_071" cx="57.634" cy="114.705" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_072" cx="64.488" cy="105.916" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_073" cx="59.683" cy="104.286" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_074" cx="69.693" cy="105.054" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_075" cx="69.272" cy="105.367" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_076" cx="60.296" cy="111.311" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_077" cx="59.498" cy="106.749" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_078" cx="71.328" cy="104.824" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_079" cx="54.509" cy="97.078" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_080" cx="57.207" cy="101.530" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_081" cx="57.450" cy="104.439" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_082" cx="52.760" cy="94.940" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_083" cx="54.621" cy="95.315" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_084" cx="58.109" cy="114.612" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_085" cx="60.820" cy="111.274" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_086" cx="63.039" cy="106.461" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_087" cx="57.189" cy="99.590" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_088" cx="57.701" cy="113.851" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_089" cx="56.197" cy="103.243" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_090" cx="56.086" cy="110.966" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_091" cx="68.504" cy="106.006" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_092" cx="54.877" cy="96.009" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_093" cx="77.984" cy="104.839" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_094" cx="63.763" cy="106.210" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_095" cx="54.377" cy="117.027" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_096" cx="77.079" cy="105.650" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_097" cx="64.671" cy="107.493" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_098" cx="58.306" cy="103.537" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_099" cx="71.215" cy="106.459" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_100" cx="69.319" cy="106.160" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_101" cx="56.958" cy="98.492" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_102" cx="58.313" cy="102.290" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_103" cx="56.165" cy="113.149" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_104" cx="56.892" cy="100.773" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_105" cx="69.284" cy="107.364" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_106" cx="78.850" cy="105.827" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_107" cx="67.734" cy="107.477" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_108" cx="60.478" cy="108.114" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_109" cx="55.794" cy="116.738" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_110" cx="70.763" cy="106.755" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_111" cx="78.974" cy="104.917" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_112" cx="53.602" cy="97.427" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_113" cx="59.864" cy="105.182" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_114" cx="56.706" cy="101.601" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_115" cx="75.096" cy="104.576" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_116" cx="62.060" cy="105.586" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_117" cx="76.025" cy="105.204" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_118" cx="58.674" cy="101.738" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_119" cx="54.576" cy="117.890" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_120" cx="55.860" cy="115.293" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_121" cx="56.319" cy="102.520" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_122" cx="55.812" cy="98.728" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_123" cx="75.371" cy="106.241" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_124" cx="62.606" cy="107.628" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_125" cx="54.987" cy="117.262" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_126" cx="68.839" cy="107.730" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_127" cx="55.272" cy="115.913" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_128" cx="58.015" cy="112.039" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_129" cx="55.326" cy="99.035" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_130" cx="66.695" cy="106.740" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_131" cx="73.092" cy="105.847" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_132" cx="70.229" cy="106.789" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_133" cx="56.634" cy="100.069" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_134" cx="57.384" cy="102.845" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_135" cx="60.290" cy="104.939" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_136" cx="57.984" cy="102.867" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_137" cx="59.102" cy="108.597" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_138" cx="73.675" cy="107.031" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_139" cx="60.487" cy="106.762" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_140" cx="61.005" cy="109.525" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_141" cx="65.416" cy="106.189" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_142" cx="55.616" cy="100.020" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_143" cx="53.849" cy="120.666" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_144" cx="54.543" cy="116.182" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_145" cx="58.517" cy="113.426" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_146" cx="74.195" cy="104.891" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_147" cx="59.647" cy="107.748" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_148" cx="59.524" cy="101.905" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_149" cx="66.177" cy="107.368" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_150" cx="55.085" cy="119.217" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_151" cx="56.440" cy="99.231" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_152" cx="61.373" cy="105.303" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_153" cx="61.675" cy="109.101" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_154" cx="58.260" cy="106.026" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_155" cx="67.696" cy="105.023" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_156" cx="63.049" cy="105.291" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_157" cx="56.495" cy="117.891" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_158" cx="68.362" cy="106.580" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_159" cx="55.611" cy="114.376" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_160" cx="56.992" cy="110.930" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_161" cx="66.665" cy="104.720" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_162" cx="59.303" cy="106.143" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_163" cx="58.409" cy="111.631" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_164" cx="60.021" cy="99.801" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_165" cx="59.006" cy="103.573" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_166" cx="57.658" cy="109.214" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_167" cx="53.697" cy="96.101" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_168" cx="72.271" cy="106.963" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_169" cx="54.327" cy="97.913" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_170" cx="61.494" cy="103.852" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_171" cx="61.603" cy="107.925" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_172" cx="57.188" cy="114.945" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_173" cx="53.874" cy="120.054" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_174" cx="64.887" cy="108.112" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_175" cx="69.562" cy="103.725" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_176" cx="56.878" cy="117.307" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_177" cx="70.806" cy="107.331" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_178" cx="56.302" cy="98.544" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_179" cx="59.273" cy="110.501" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_180" cx="59.959" cy="111.699" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_181" cx="75.348" cy="105.362" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_182" cx="59.002" cy="111.724" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_183" cx="53.547" cy="94.328" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_184" cx="70.187" cy="104.785" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_185" cx="73.433" cy="104.736" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_186" cx="58.732" cy="114.979" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_187" cx="59.002" cy="107.555" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_188" cx="59.778" cy="114.173" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_189" cx="56.492" cy="118.927" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_190" cx="58.280" cy="110.262" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_191" cx="62.376" cy="110.890" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_192" cx="71.854" cy="105.484" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_193" cx="55.860" cy="96.745" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_194" cx="55.073" cy="114.912" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_195" cx="68.271" cy="104.934" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_196" cx="60.107" cy="110.227" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_197" cx="56.390" cy="100.829" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_198" cx="74.884" cy="106.431" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_199" cx="55.486" cy="97.696" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_200" cx="63.171" cy="108.175" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_201" cx="56.794" cy="112.135" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_202" cx="61.124" cy="111.878" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_203" cx="59.153" cy="112.873" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_204" cx="60.407" cy="104.325" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_205" cx="54.067" cy="118.969" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_206" cx="74.235" cy="104.321" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_207" cx="54.034" cy="95.454" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_208" cx="76.526" cy="106.237" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_209" cx="57.516" cy="103.594" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_210" cx="58.889" cy="100.642" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_211" cx="63.049" cy="103.496" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_212" cx="61.031" cy="112.750" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_213" cx="54.654" cy="99.208" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_214" cx="58.409" cy="101.135" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_215" cx="57.747" cy="117.052" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_216" cx="55.785" cy="113.880" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_217" cx="61.835" cy="106.285" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_218" cx="61.201" cy="104.672" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_219" cx="79.602" cy="105.388" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_220" cx="58.329" cy="108.384" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_221" cx="69.346" cy="104.224" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_222" cx="67.225" cy="107.497" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_223" cx="65.499" cy="107.639" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_224" cx="72.903" cy="105.105" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_225" cx="57.464" cy="112.565" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_226" cx="62.957" cy="108.685" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_227" cx="61.663" cy="109.989" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_228" cx="60.217" cy="103.618" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_229" cx="54.727" cy="99.818" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_230" cx="59.281" cy="109.727" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_231" cx="63.170" cy="107.027" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_232" cx="70.056" cy="105.943" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_233" cx="71.988" cy="104.861" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_234" cx="65.049" cy="106.723" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_235" cx="74.601" cy="103.882" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_236" cx="60.149" cy="113.364" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_237" cx="55.205" cy="103.919" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_238" cx="74.276" cy="105.518" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_239" cx="65.434" cy="104.609" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_240" cx="53.765" cy="119.357" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_241" cx="62.307" cy="104.683" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_242" cx="61.893" cy="107.587" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_243" cx="54.197" cy="98.520" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_244" cx="70.329" cy="104.171" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_245" cx="55.479" cy="95.617" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_246" cx="57.100" cy="112.831" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_247" cx="57.276" cy="114.045" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_248" cx="58.399" cy="114.012" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_249" cx="61.357" cy="106.872" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_250" cx="58.245" cy="112.754" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_251" cx="58.232" cy="98.975" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_252" cx="60.493" cy="112.750" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_253" cx="56.617" cy="109.466" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_254" cx="72.462" cy="106.252" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_255" cx="59.650" cy="109.256" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_256" cx="72.602" cy="104.412" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_257" cx="58.050" cy="104.905" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_258" cx="72.720" cy="103.626" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_259" cx="76.319" cy="103.867" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_260" cx="58.758" cy="106.685" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_261" cx="63.045" cy="104.641" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_262" cx="55.999" cy="112.387" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_263" cx="64.045" cy="108.448" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_264" cx="55.337" cy="120.196" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_265" cx="59.014" cy="109.089" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_266" cx="77.623" cy="106.274" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_267" cx="54.563" cy="100.262" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_268" cx="56.938" cy="116.772" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_269" cx="60.831" cy="103.922" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_270" cx="68.206" cy="108.253" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_271" cx="56.278" cy="116.660" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_272" cx="63.577" cy="109.664" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_273" cx="57.813" cy="108.457" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_274" cx="55.362" cy="118.184" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_275" cx="52.576" cy="96.022" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_276" cx="57.554" cy="118.521" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_277" cx="77.399" cy="104.349" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_278" cx="76.190" cy="106.703" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_279" cx="61.226" cy="106.104" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_280" cx="59.083" cy="114.555" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_281" cx="67.346" cy="108.707" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_282" cx="55.368" cy="101.767" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_283" cx="75.844" cy="104.275" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_284" cx="60.550" cy="106.080" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_285" cx="65.078" cy="104.985" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_286" cx="58.366" cy="100.037" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_287" cx="55.699" cy="119.845" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_288" cx="67.762" cy="105.927" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_289" cx="61.374" cy="100.901" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_290" cx="75.870" cy="106.000" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_291" cx="56.978" cy="106.720" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_292" cx="68.993" cy="104.667" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_293" cx="66.663" cy="103.997" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_294" cx="60.372" cy="102.993" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_295" cx="73.037" cy="107.290" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_296" cx="56.945" cy="103.542" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_297" cx="55.046" cy="113.696" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_298" cx="55.487" cy="97.101" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_299" cx="68.528" cy="103.927" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_feature_gsvd_dot_300" cx="53.807" cy="117.474" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_001" cx="59.893" cy="105.456" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_002" cx="63.981" cy="103.988" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_003" cx="55.610" cy="115.961" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_004" cx="54.701" cy="119.250" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_005" cx="64.842" cy="105.149" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_006" cx="58.332" cy="115.153" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_007" cx="74.836" cy="105.386" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_008" cx="53.164" cy="94.504" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_009" cx="52.293" cy="93.819" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_010" cx="56.831" cy="114.109" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_011" cx="67.141" cy="105.568" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_012" cx="61.720" cy="103.028" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_013" cx="54.526" cy="117.273" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_014" cx="56.945" cy="112.388" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_015" cx="59.748" cy="111.741" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_016" cx="53.869" cy="96.775" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_017" cx="59.340" cy="110.603" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_018" cx="73.871" cy="105.620" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_019" cx="71.831" cy="105.867" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_020" cx="56.184" cy="97.438" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_021" cx="57.675" cy="99.267" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_022" cx="73.050" cy="106.474" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_023" cx="64.085" cy="107.076" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_024" cx="58.678" cy="109.250" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_025" cx="77.679" cy="105.423" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_026" cx="58.247" cy="110.226" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_027" cx="65.958" cy="104.945" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_028" cx="60.661" cy="111.211" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_029" cx="52.879" cy="93.784" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_030" cx="57.874" cy="112.254" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_031" cx="59.998" cy="108.185" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_032" cx="56.373" cy="113.390" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_033" cx="67.486" cy="103.977" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_034" cx="65.962" cy="105.722" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_035" cx="53.013" cy="95.667" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_036" cx="57.752" cy="101.149" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_037" cx="60.285" cy="106.908" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_038" cx="57.061" cy="109.465" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_039" cx="57.883" cy="106.184" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_040" cx="59.321" cy="102.339" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_041" cx="54.359" cy="96.082" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_042" cx="57.535" cy="114.568" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_043" cx="64.641" cy="106.454" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_044" cx="76.812" cy="104.772" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_045" cx="59.328" cy="104.947" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_046" cx="56.706" cy="114.896" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_047" cx="59.221" cy="112.601" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_048" cx="57.510" cy="100.445" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_049" cx="71.018" cy="105.477" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_050" cx="55.718" cy="100.746" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_051" cx="55.515" cy="117.520" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_052" cx="55.427" cy="94.899" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_053" cx="57.180" cy="110.967" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_054" cx="54.512" cy="118.478" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_055" cx="56.023" cy="116.855" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_056" cx="61.113" cy="109.388" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_057" cx="56.001" cy="114.840" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_058" cx="63.692" cy="110.025" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_059" cx="56.011" cy="99.512" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_060" cx="53.453" cy="95.339" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_061" cx="67.821" cy="106.179" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_062" cx="79.148" cy="105.435" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_063" cx="57.634" cy="110.098" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_064" cx="58.227" cy="103.885" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_065" cx="54.689" cy="118.074" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_066" cx="54.850" cy="96.628" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_067" cx="55.233" cy="97.990" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_068" cx="62.219" cy="106.472" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_069" cx="62.491" cy="104.901" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_070" cx="62.545" cy="108.407" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_071" cx="57.634" cy="113.677" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_072" cx="64.488" cy="105.505" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_073" cx="59.683" cy="103.855" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_074" cx="69.693" cy="104.804" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_075" cx="69.272" cy="105.091" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_076" cx="60.296" cy="110.522" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_077" cx="59.498" cy="106.183" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_078" cx="71.328" cy="104.623" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_079" cx="54.509" cy="96.913" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_080" cx="57.207" cy="101.189" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_081" cx="57.450" cy="103.950" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_082" cx="52.760" cy="94.849" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_083" cx="54.621" cy="95.245" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_084" cx="58.109" cy="113.600" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_085" cx="60.820" cy="110.498" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_086" cx="63.039" cy="105.989" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_087" cx="57.189" cy="99.351" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_088" cx="57.701" cy="112.870" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_089" cx="56.197" cy="102.789" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_090" cx="56.086" cy="110.102" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_091" cx="68.504" cy="105.680" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_092" cx="54.877" cy="95.908" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_093" cx="77.984" cy="104.785" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_094" cx="63.763" cy="105.768" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_095" cx="54.377" cy="115.804" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_096" cx="77.079" cy="105.533" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_097" cx="64.671" cy="107.003" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_098" cx="58.306" cy="103.115" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_099" cx="71.215" cy="106.169" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_100" cx="69.319" cy="105.844" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_101" cx="56.958" cy="98.306" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_102" cx="58.313" cy="101.934" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_103" cx="56.165" cy="112.171" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_104" cx="56.892" cy="100.465" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_105" cx="69.284" cy="106.984" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_106" cx="78.850" cy="105.741" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_107" cx="67.734" cy="107.056" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_108" cx="60.478" cy="107.498" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_109" cx="55.794" cy="115.562" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_110" cx="70.763" cy="106.440" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_111" cx="78.974" cy="104.882" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_112" cx="53.602" cy="97.224" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_113" cx="59.864" cy="104.707" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_114" cx="56.706" cy="101.246" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_115" cx="75.096" cy="104.471" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_116" cx="62.060" cy="105.139" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_117" cx="76.025" cy="105.088" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_118" cx="58.674" cy="101.419" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_119" cx="54.576" cy="116.626" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_120" cx="55.860" cy="114.195" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_121" cx="56.319" cy="102.107" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_122" cx="55.812" cy="98.505" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_123" cx="75.371" cy="106.055" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_124" cx="62.606" cy="107.085" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_125" cx="54.987" cy="116.040" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_126" cx="68.839" cy="107.320" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_127" cx="55.272" cy="114.769" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_128" cx="58.015" cy="111.161" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_129" cx="55.326" cy="98.785" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_130" cx="66.695" cy="106.335" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_131" cx="73.092" cy="105.631" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_132" cx="70.229" cy="106.459" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_133" cx="56.634" cy="99.793" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_134" cx="57.384" cy="102.438" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_135" cx="60.290" cy="104.486" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_136" cx="57.984" cy="102.473" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_137" cx="59.102" cy="107.925" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_138" cx="73.675" cy="106.765" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_139" cx="60.487" cy="106.217" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_140" cx="61.005" cy="108.846" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_141" cx="65.416" cy="105.784" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_142" cx="55.616" cy="99.724" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_143" cx="53.849" cy="119.239" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_144" cx="54.543" cy="115.008" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_145" cx="58.517" cy="112.486" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_146" cx="74.195" cy="104.751" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_147" cx="59.647" cy="107.133" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_148" cx="59.524" cy="101.596" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_149" cx="66.177" cy="106.918" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_150" cx="55.085" cy="117.895" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_151" cx="56.440" cy="98.995" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_152" cx="61.373" cy="104.856" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_153" cx="61.675" cy="108.460" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_154" cx="58.260" cy="105.471" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_155" cx="67.696" cy="104.731" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_156" cx="63.049" cy="104.881" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_157" cx="56.495" cy="116.669" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_158" cx="68.362" cy="106.221" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_159" cx="55.611" cy="113.321" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_160" cx="56.992" cy="110.088" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_161" cx="66.665" cy="104.421" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_162" cx="59.303" cy="105.605" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_163" cx="58.409" cy="110.783" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_164" cx="60.021" cy="99.614" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_165" cx="59.006" cy="103.165" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_166" cx="57.658" cy="108.477" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_167" cx="53.697" cy="95.969" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_168" cx="72.271" cy="106.670" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_169" cx="54.327" cy="97.700" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_170" cx="61.494" cy="103.484" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_171" cx="61.603" cy="107.344" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_172" cx="57.188" cy="113.894" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_173" cx="53.874" cy="118.660" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_174" cx="64.887" cy="107.594" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_175" cx="69.562" cy="103.543" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_176" cx="56.878" cy="116.125" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_177" cx="70.806" cy="106.986" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_178" cx="56.302" cy="98.341" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_179" cx="59.273" cy="109.732" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_180" cx="59.959" cy="110.882" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_181" cx="75.348" cy="105.222" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_182" cx="59.002" cy="110.884" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_183" cx="53.547" cy="94.287" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_184" cx="70.187" cy="104.560" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_185" cx="73.433" cy="104.587" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_186" cx="58.732" cy="113.962" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_187" cx="59.002" cy="106.936" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_188" cx="59.778" cy="113.221" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_189" cx="56.492" cy="117.651" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_190" cx="58.280" cy="109.483" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_191" cx="62.376" cy="110.170" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_192" cx="71.854" cy="105.260" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_193" cx="55.860" cy="96.628" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_194" cx="55.073" cy="113.817" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_195" cx="68.271" cy="104.659" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_196" cx="60.107" cy="109.491" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_197" cx="56.390" cy="100.507" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_198" cx="74.884" cy="106.224" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_199" cx="55.486" cy="97.520" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_200" cx="63.171" cy="107.615" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_201" cx="56.794" cy="111.225" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_202" cx="61.124" cy="111.078" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_203" cx="59.153" cy="111.976" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_204" cx="60.407" cy="103.908" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_205" cx="54.067" cy="117.636" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_206" cx="74.235" cy="104.211" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_207" cx="54.034" cy="95.364" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_208" cx="76.526" cy="106.077" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_209" cx="57.516" cy="103.151" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_210" cx="58.889" cy="100.385" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_211" cx="63.049" cy="103.181" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_212" cx="61.031" cy="111.901" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_213" cx="54.654" cy="98.933" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_214" cx="58.409" cy="100.842" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_215" cx="57.747" cy="115.903" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_216" cx="55.785" cy="112.855" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_217" cx="61.835" cy="105.796" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_218" cx="61.201" cy="104.255" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_219" cx="79.602" cy="105.341" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_220" cx="58.329" cy="107.706" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_221" cx="69.346" cy="104.011" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_222" cx="67.225" cy="107.064" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_223" cx="65.499" cy="107.160" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_224" cx="72.903" cy="104.924" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_225" cx="57.464" cy="111.647" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_226" cx="62.957" cy="108.094" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_227" cx="61.663" cy="109.300" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_228" cx="60.217" cy="103.234" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_229" cx="54.727" cy="99.513" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_230" cx="59.281" cy="108.999" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_231" cx="63.170" cy="106.528" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_232" cx="70.056" cy="105.654" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_233" cx="71.988" cy="104.673" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_234" cx="65.049" cy="106.282" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_235" cx="74.601" cy="103.804" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_236" cx="60.149" cy="112.463" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_237" cx="55.205" cy="103.407" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_238" cx="74.276" cy="105.346" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_239" cx="65.434" cy="104.289" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_240" cx="53.765" cy="117.997" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_241" cx="62.307" cy="104.289" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_242" cx="61.893" cy="107.030" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_243" cx="54.197" cy="98.272" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_244" cx="70.329" cy="103.982" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_245" cx="55.479" cy="95.551" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_246" cx="57.100" cy="111.891" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_247" cx="57.276" cy="113.045" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_248" cx="58.399" cy="113.038" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_249" cx="61.357" cy="106.341" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_250" cx="58.245" cy="111.843" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_251" cx="58.232" cy="98.792" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_252" cx="60.493" cy="111.889" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_253" cx="56.617" cy="108.692" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_254" cx="72.462" cy="106.001" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_255" cx="59.650" cy="108.562" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_256" cx="72.602" cy="104.261" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_257" cx="58.050" cy="104.405" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_258" cx="72.720" cy="103.520" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_259" cx="76.319" cy="103.827" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_260" cx="58.758" cy="106.106" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_261" cx="63.045" cy="104.266" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_262" cx="55.999" cy="111.445" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_263" cx="64.045" cy="107.894" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_264" cx="55.337" cy="118.827" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_265" cx="59.014" cy="108.389" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_266" cx="77.623" cy="106.137" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_267" cx="54.563" cy="99.930" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_268" cx="56.938" cy="115.619" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_269" cx="60.831" cy="103.535" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_270" cx="68.206" cy="107.801" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_271" cx="56.278" cy="115.499" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_272" cx="63.577" cy="109.035" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_273" cx="57.813" cy="107.764" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_274" cx="55.362" cy="116.922" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_275" cx="52.576" cy="95.870" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_276" cx="57.554" cy="117.290" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_277" cx="77.399" cy="104.308" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_278" cx="76.190" cy="106.511" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_279" cx="61.226" cy="105.611" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_280" cx="59.083" cy="113.568" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_281" cx="67.346" cy="108.212" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_282" cx="55.368" cy="101.373" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_283" cx="75.844" cy="104.203" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_284" cx="60.550" cy="105.573" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_285" cx="65.078" cy="104.637" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_286" cx="58.366" cy="99.802" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_287" cx="55.699" cy="118.502" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_288" cx="67.762" cy="105.589" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_289" cx="61.374" cy="100.687" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_290" cx="75.870" cy="105.838" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_291" cx="56.978" cy="106.100" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_292" cx="68.993" cy="104.422" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_293" cx="66.663" cy="103.736" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_294" cx="60.372" cy="102.645" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_295" cx="73.037" cy="106.997" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_296" cx="56.945" cy="103.089" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_297" cx="55.046" cy="112.665" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_298" cx="55.487" cy="96.956" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_299" cx="68.528" cy="103.711" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_feature_gsvd_dot_300" cx="53.807" cy="116.215" r="0.17" style="fill:#4d4d4d;stroke:none"/>
 </g>
-<text id="D_feature_gsvd_vertex_1" x="82.000" y="105.890" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_gsvd_vertex_1_run1" style="font-weight:bold">x</tspan><tspan id="D_feature_gsvd_vertex_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
-<text id="D_feature_gsvd_vertex_2" x="54.800" y="122.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_gsvd_vertex_2_run1" style="font-weight:bold">x</tspan><tspan id="D_feature_gsvd_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
+<text id="D_feature_gsvd_vertex_1" x="82.200" y="105.890" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_gsvd_vertex_1_run1" style="font-weight:bold">x</tspan><tspan id="D_feature_gsvd_vertex_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
+<text id="D_feature_gsvd_vertex_2" x="54.900" y="121.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_gsvd_vertex_2_run1" style="font-weight:bold">x</tspan><tspan id="D_feature_gsvd_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
 <text id="D_feature_gsvd_vertex_3" x="53.600" y="92.500" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_feature_gsvd_vertex_3_run1" style="font-weight:bold">x</tspan><tspan id="D_feature_gsvd_vertex_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
 <g id="D_X">
-<rect id="D_X_cell_r0_c0" x="73.600" y="113.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r0_c1" x="76.600" y="113.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r0_c2" x="79.600" y="113.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r1_c0" x="73.600" y="116.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r1_c1" x="76.600" y="116.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r1_c2" x="79.600" y="116.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r2_c0" x="73.600" y="119.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r2_c1" x="76.600" y="119.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_X_cell_r2_c2" x="79.600" y="119.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<text id="D_X_one_1" x="75.100" y="115.758" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_X_one_1_run1" style="font-weight:bold">1</tspan></text>
-<text id="D_X_row_label_1" x="83.200" y="115.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_X_row_label_1_run1" style="font-weight:normal">x</tspan><tspan id="D_X_row_label_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
-<text id="D_X_one_2" x="75.100" y="118.758" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_X_one_2_run1" style="font-weight:bold">1</tspan></text>
-<text id="D_X_row_label_2" x="83.200" y="118.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_X_row_label_2_run1" style="font-weight:normal">x</tspan><tspan id="D_X_row_label_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
-<text id="D_X_one_3" x="75.100" y="121.758" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_X_one_3_run1" style="font-weight:bold">1</tspan></text>
-<text id="D_X_row_label_3" x="83.200" y="121.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_X_row_label_3_run1" style="font-weight:normal">x</tspan><tspan id="D_X_row_label_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
-<text id="D_X_name" x="72.800" y="118.750" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_X_name_run1" style="font-weight:bold">X</tspan><tspan id="D_X_name_run2" style="font-weight:normal"> =</tspan></text>
+<rect id="D_X_cell_r0_c0" x="73.500" y="113.100" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r0_c1" x="76.700" y="113.100" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r0_c2" x="79.900" y="113.100" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r1_c0" x="73.500" y="116.300" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r1_c1" x="76.700" y="116.300" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r1_c2" x="79.900" y="116.300" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r2_c0" x="73.500" y="119.500" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r2_c1" x="76.700" y="119.500" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_X_cell_r2_c2" x="79.900" y="119.500" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<text id="D_X_one_1" x="75.100" y="115.458" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_X_one_1_run1" style="font-weight:bold">1</tspan></text>
+<text id="D_X_row_label_1" x="84.100" y="115.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_X_row_label_1_run1" style="font-weight:normal">x</tspan><tspan id="D_X_row_label_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
+<text id="D_X_one_2" x="75.100" y="118.658" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_X_one_2_run1" style="font-weight:bold">1</tspan></text>
+<text id="D_X_row_label_2" x="84.100" y="118.600" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_X_row_label_2_run1" style="font-weight:normal">x</tspan><tspan id="D_X_row_label_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
+<text id="D_X_one_3" x="75.100" y="121.858" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_X_one_3_run1" style="font-weight:bold">1</tspan></text>
+<text id="D_X_row_label_3" x="84.100" y="121.800" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_X_row_label_3_run1" style="font-weight:normal">x</tspan><tspan id="D_X_row_label_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
+<text id="D_X_name" x="72.300" y="118.650" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_X_name_run1" style="font-weight:bold">X</tspan><tspan id="D_X_name_run2" style="font-weight:normal"> =</tspan></text>
 </g>
 </g>
 <g id="D_sample_projection_plot">
@@ -1464,230 +1464,230 @@
 <path id="D_sample_gsvd_axis_y_head" d="M 93.000,89.900 L 93.450,90.800 L 92.550,90.800 Z" style="fill:#000000;stroke:none"/>
 </g>
 <text id="D_sample_gsvd_axis_x_label" x="129.800" y="124.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_gsvd_axis_x_label_run1" style="font-weight:normal">φ</tspan><tspan id="D_sample_gsvd_axis_x_label_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
-<text id="D_sample_gsvd_axis_y_label" x="94.000" y="90.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_gsvd_axis_y_label_run1" style="font-weight:normal">φ</tspan><tspan id="D_sample_gsvd_axis_y_label_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
-<path id="D_sample_gsvd_triangle" d="M 125.000,105.090 L 97.500,121.900 L 96.000,92.900 Z" style="fill:#56b4e9;stroke:#404040;stroke-width:0.1588;fill-opacity:0.18;stroke-dasharray:1.0,0.6"/>
+<text id="D_sample_gsvd_axis_y_label" x="92.000" y="91.500" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_sample_gsvd_axis_y_label_run1" style="font-weight:normal">φ</tspan><tspan id="D_sample_gsvd_axis_y_label_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
+<path id="D_sample_gsvd_triangle" d="M 125.000,105.090 L 97.500,120.400 L 96.000,92.900 Z" style="fill:#56b4e9;stroke:#404040;stroke-width:0.1588;fill-opacity:0.18;stroke-dasharray:1.0,0.6"/>
 <g id="D_sample_gsvd_dots">
-<circle id="D_sample_gsvd_dot_001" cx="99.034" cy="107.952" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_002" cx="112.750" cy="110.719" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_003" cx="101.611" cy="102.448" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_004" cx="97.839" cy="118.057" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_005" cx="98.461" cy="119.766" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_006" cx="100.269" cy="101.770" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_007" cx="106.310" cy="104.610" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_008" cx="112.951" cy="107.333" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_009" cx="100.288" cy="98.452" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_010" cx="103.689" cy="104.965" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_011" cx="101.005" cy="112.585" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_012" cx="102.303" cy="109.957" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_013" cx="104.365" cy="113.350" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_014" cx="103.332" cy="109.450" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_015" cx="101.329" cy="108.596" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_016" cx="97.559" cy="108.487" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_017" cx="104.515" cy="105.086" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_018" cx="110.883" cy="100.259" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_019" cx="105.519" cy="108.846" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_020" cx="104.162" cy="98.428" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_021" cx="105.621" cy="100.181" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_022" cx="98.280" cy="95.093" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_023" cx="108.384" cy="108.731" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_024" cx="100.278" cy="99.724" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_025" cx="97.468" cy="113.415" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_026" cx="96.704" cy="96.243" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_027" cx="106.696" cy="109.621" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_028" cx="103.244" cy="99.461" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_029" cx="97.165" cy="97.109" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_030" cx="100.905" cy="104.235" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_031" cx="108.397" cy="107.640" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_032" cx="122.835" cy="105.448" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_033" cx="100.622" cy="114.911" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_034" cx="105.913" cy="102.089" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_035" cx="101.268" cy="115.011" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_036" cx="98.002" cy="99.580" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_037" cx="111.202" cy="101.198" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_038" cx="105.584" cy="111.051" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_039" cx="112.161" cy="100.287" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_040" cx="97.127" cy="103.129" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_041" cx="100.256" cy="104.396" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_042" cx="112.266" cy="101.956" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_043" cx="108.019" cy="106.631" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_044" cx="96.937" cy="94.230" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_045" cx="104.791" cy="104.101" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_046" cx="111.527" cy="104.138" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_047" cx="109.532" cy="105.472" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_048" cx="112.073" cy="110.290" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_049" cx="104.788" cy="101.400" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_050" cx="107.035" cy="98.770" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_051" cx="99.173" cy="114.409" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_052" cx="114.476" cy="107.028" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_053" cx="99.699" cy="110.270" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_054" cx="102.463" cy="107.712" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_055" cx="97.901" cy="102.675" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_056" cx="99.193" cy="98.509" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_057" cx="106.463" cy="112.290" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_058" cx="100.959" cy="105.271" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_059" cx="101.536" cy="110.247" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_060" cx="101.031" cy="101.602" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_061" cx="101.375" cy="106.912" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_062" cx="107.635" cy="107.382" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_063" cx="100.729" cy="118.607" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_064" cx="99.271" cy="95.165" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_065" cx="96.666" cy="97.940" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_066" cx="104.151" cy="107.356" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_067" cx="111.438" cy="112.686" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_068" cx="99.463" cy="111.022" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_069" cx="100.539" cy="96.699" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_070" cx="111.803" cy="100.741" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_071" cx="101.542" cy="95.548" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_072" cx="105.123" cy="98.790" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_073" cx="109.829" cy="107.472" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_074" cx="105.068" cy="97.018" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_075" cx="108.202" cy="102.819" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_076" cx="102.921" cy="96.121" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_077" cx="110.661" cy="104.049" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_078" cx="99.933" cy="112.669" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_079" cx="98.579" cy="108.375" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_080" cx="102.819" cy="97.384" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_081" cx="103.548" cy="97.196" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_082" cx="113.121" cy="106.394" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_083" cx="110.443" cy="106.743" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_084" cx="97.748" cy="117.133" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_085" cx="98.873" cy="113.238" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_086" cx="99.724" cy="100.863" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_087" cx="106.596" cy="111.250" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_088" cx="99.507" cy="101.611" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_089" cx="102.687" cy="109.020" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_090" cx="98.775" cy="115.028" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_091" cx="96.750" cy="99.449" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_092" cx="99.553" cy="109.548" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_093" cx="114.661" cy="109.665" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_094" cx="104.424" cy="112.284" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_095" cx="101.630" cy="109.559" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_096" cx="105.329" cy="114.144" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_097" cx="96.788" cy="93.623" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_098" cx="102.844" cy="100.298" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_099" cx="116.250" cy="104.121" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_100" cx="98.157" cy="101.546" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_101" cx="98.907" cy="116.275" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_102" cx="97.701" cy="98.532" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_103" cx="106.246" cy="99.472" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_104" cx="112.147" cy="109.022" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_105" cx="103.217" cy="101.507" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_106" cx="109.517" cy="103.496" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_107" cx="98.045" cy="109.438" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_108" cx="120.035" cy="107.508" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_109" cx="110.710" cy="101.633" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_110" cx="109.943" cy="105.056" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_111" cx="115.446" cy="108.779" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_112" cx="111.788" cy="111.183" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_113" cx="102.666" cy="111.784" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_114" cx="108.539" cy="98.973" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_115" cx="104.554" cy="110.848" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_116" cx="106.548" cy="105.491" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_117" cx="106.355" cy="106.777" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_118" cx="97.733" cy="94.234" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_119" cx="99.664" cy="103.679" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_120" cx="100.972" cy="117.199" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_121" cx="103.114" cy="98.239" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_122" cx="109.932" cy="99.384" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_123" cx="96.497" cy="94.752" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_124" cx="107.351" cy="103.122" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_125" cx="105.555" cy="102.965" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_126" cx="114.642" cy="102.826" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_127" cx="109.390" cy="102.068" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_128" cx="104.100" cy="106.622" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_129" cx="99.542" cy="95.929" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_130" cx="102.945" cy="108.450" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_131" cx="113.652" cy="111.221" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_132" cx="106.894" cy="100.400" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_133" cx="106.944" cy="107.502" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_134" cx="103.182" cy="107.456" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_135" cx="111.426" cy="102.711" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_136" cx="99.601" cy="107.029" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_137" cx="121.150" cy="104.348" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_138" cx="97.574" cy="115.093" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_139" cx="116.588" cy="103.047" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_140" cx="101.650" cy="98.296" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_141" cx="98.591" cy="101.056" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_142" cx="109.958" cy="112.375" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_143" cx="114.468" cy="104.333" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_144" cx="96.944" cy="101.557" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_145" cx="105.093" cy="97.601" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_146" cx="97.641" cy="104.996" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_147" cx="99.208" cy="107.448" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_148" cx="103.838" cy="101.535" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_149" cx="100.500" cy="107.705" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_150" cx="103.522" cy="99.074" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_151" cx="107.469" cy="103.944" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_152" cx="112.674" cy="103.143" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_153" cx="102.042" cy="117.134" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_154" cx="98.665" cy="94.382" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_155" cx="110.298" cy="102.943" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_156" cx="109.859" cy="113.221" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_157" cx="108.557" cy="114.181" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_158" cx="103.825" cy="103.152" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_159" cx="99.688" cy="120.066" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_160" cx="101.920" cy="114.408" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_161" cx="101.986" cy="118.081" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_162" cx="107.136" cy="111.988" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_163" cx="104.920" cy="98.143" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_164" cx="100.669" cy="97.614" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_165" cx="106.035" cy="114.075" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_166" cx="116.238" cy="106.059" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_167" cx="116.395" cy="107.475" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_168" cx="123.286" cy="105.190" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_169" cx="115.066" cy="103.537" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_170" cx="101.212" cy="111.122" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_171" cx="99.699" cy="97.697" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_172" cx="108.960" cy="102.724" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_173" cx="115.885" cy="102.239" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_174" cx="101.661" cy="112.130" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_175" cx="99.979" cy="95.296" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_176" cx="98.230" cy="110.302" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_177" cx="101.358" cy="98.936" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_178" cx="110.574" cy="107.391" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_179" cx="109.084" cy="104.459" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_180" cx="99.852" cy="119.407" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_181" cx="106.417" cy="115.078" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_182" cx="98.728" cy="112.358" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_183" cx="103.360" cy="110.172" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_184" cx="118.080" cy="105.628" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_185" cx="111.742" cy="109.446" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_186" cx="117.174" cy="106.842" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_187" cx="111.735" cy="108.078" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_188" cx="96.804" cy="95.455" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_189" cx="100.129" cy="102.849" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_190" cx="98.855" cy="100.628" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_191" cx="105.749" cy="113.403" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_192" cx="103.192" cy="117.701" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_193" cx="109.135" cy="107.662" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_194" cx="107.851" cy="100.477" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_195" cx="121.415" cy="106.663" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_196" cx="106.045" cy="108.005" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_197" cx="104.403" cy="96.865" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_198" cx="105.343" cy="112.403" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_199" cx="99.476" cy="105.785" r="0.17" style="fill:#4d4d4d;stroke:none"/>
-<circle id="D_sample_gsvd_dot_200" cx="99.418" cy="116.116" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_001" cx="99.034" cy="107.223" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_002" cx="112.750" cy="110.149" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_003" cx="101.611" cy="102.068" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_004" cx="97.839" cy="116.768" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_005" cx="98.461" cy="118.400" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_006" cx="100.269" cy="101.396" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_007" cx="106.310" cy="104.220" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_008" cx="112.951" cy="106.946" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_009" cx="100.288" cy="98.254" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_010" cx="103.689" cy="104.498" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_011" cx="101.005" cy="111.655" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_012" cx="102.303" cy="109.195" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_013" cx="104.365" cy="112.455" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_014" cx="103.332" cy="108.738" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_015" cx="101.329" cy="107.884" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_016" cx="97.559" cy="107.698" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_017" cx="104.515" cy="104.631" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_018" cx="110.883" cy="100.201" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_019" cx="105.519" cy="108.215" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_020" cx="104.162" cy="98.318" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_021" cx="105.621" cy="100.010" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_022" cx="98.280" cy="95.027" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_023" cx="108.384" cy="108.169" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_024" cx="100.278" cy="99.458" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_025" cx="97.468" cy="112.363" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_026" cx="96.704" cy="96.082" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_027" cx="106.696" cy="108.975" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_028" cx="103.244" cy="99.275" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_029" cx="97.165" cy="96.912" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_030" cx="100.905" cy="103.744" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_031" cx="108.397" cy="107.136" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_032" cx="122.835" cy="105.381" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_033" cx="100.622" cy="113.850" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_034" cx="105.913" cy="101.823" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_035" cx="101.268" cy="113.959" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_036" cx="98.002" cy="99.272" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_037" cx="111.202" cy="101.097" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_038" cx="105.584" cy="110.304" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_039" cx="112.161" cy="100.256" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_040" cx="97.127" cy="102.613" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_041" cx="100.256" cy="103.883" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_042" cx="112.266" cy="101.839" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_043" cx="108.019" cy="106.172" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_044" cx="96.937" cy="94.181" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_045" cx="104.791" cy="103.704" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_046" cx="111.527" cy="103.889" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_047" cx="109.532" cy="105.108" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_048" cx="112.073" cy="109.728" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_049" cx="104.788" cy="101.146" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_050" cx="107.035" cy="98.705" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_051" cx="99.173" cy="113.342" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_052" cx="114.476" cy="106.692" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_053" cx="99.699" cy="109.434" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_054" cx="102.463" cy="107.073" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_055" cx="97.901" cy="102.200" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_056" cx="99.193" cy="98.283" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_057" cx="106.463" cy="111.497" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_058" cx="100.959" cy="104.727" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_059" cx="101.536" cy="109.453" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_060" cx="101.031" cy="101.254" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_061" cx="101.375" cy="106.291" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_062" cx="107.635" cy="106.875" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_063" cx="100.729" cy="117.353" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_064" cx="99.271" cy="95.118" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_065" cx="96.666" cy="97.689" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_066" cx="104.151" cy="106.773" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_067" cx="111.438" cy="111.983" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_068" cx="99.463" cy="110.141" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_069" cx="100.539" cy="96.599" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_070" cx="111.803" cy="100.678" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_071" cx="101.542" cy="95.531" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_072" cx="105.123" cy="98.681" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_073" cx="109.829" cy="107.009" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_074" cx="105.068" cy="97.002" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_075" cx="108.202" cy="102.565" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_076" cx="102.921" cy="96.104" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_077" cx="110.661" cy="103.786" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_078" cx="99.933" cy="111.711" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_079" cx="98.579" cy="107.614" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_080" cx="102.819" cy="97.298" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_081" cx="103.548" cy="97.137" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_082" cx="113.121" cy="106.061" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_083" cx="110.443" cy="106.332" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_084" cx="97.748" cy="115.890" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_085" cx="98.873" cy="112.227" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_086" cx="99.724" cy="100.525" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_087" cx="106.596" cy="110.515" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_088" cx="99.507" cy="101.228" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_089" cx="102.687" cy="108.316" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_090" cx="98.775" cy="113.920" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_091" cx="96.750" cy="99.120" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_092" cx="99.553" cy="108.746" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_093" cx="114.661" cy="109.193" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_094" cx="104.424" cy="111.446" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_095" cx="101.630" cy="108.804" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_096" cx="105.329" cy="113.228" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_097" cx="96.788" cy="93.602" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_098" cx="102.844" cy="100.059" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_099" cx="116.250" cy="103.977" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_100" cx="98.157" cy="101.137" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_101" cx="98.907" cy="115.103" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_102" cx="97.701" cy="98.272" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_103" cx="106.246" cy="99.352" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_104" cx="112.147" cy="108.528" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_105" cx="103.217" cy="101.212" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_106" cx="109.517" cy="103.236" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_107" cx="98.045" cy="108.609" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_108" cx="120.035" cy="107.270" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_109" cx="110.710" cy="101.498" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_110" cx="109.943" cy="104.723" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_111" cx="115.446" cy="108.371" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_112" cx="111.788" cy="110.567" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_113" cx="102.666" cy="110.933" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_114" cx="108.539" cy="98.931" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_115" cx="104.554" cy="110.089" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_116" cx="106.548" cy="105.060" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_117" cx="106.355" cy="106.273" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_118" cx="97.733" cy="94.202" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_119" cx="99.664" cy="103.191" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_120" cx="100.972" cy="116.024" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_121" cx="103.114" cy="98.115" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_122" cx="109.932" cy="99.351" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_123" cx="96.497" cy="94.665" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_124" cx="107.351" cy="102.834" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_125" cx="105.555" cy="102.645" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_126" cx="114.642" cy="102.716" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_127" cx="109.390" cy="101.881" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_128" cx="104.100" cy="106.076" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_129" cx="99.542" cy="95.847" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_130" cx="102.945" cy="107.782" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_131" cx="113.652" cy="110.645" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_132" cx="106.894" cy="100.245" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_133" cx="106.944" cy="106.974" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_134" cx="103.182" cy="106.846" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_135" cx="111.426" cy="102.535" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_136" cx="99.601" cy="106.362" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_137" cx="121.150" cy="104.302" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_138" cx="97.574" cy="113.955" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_139" cx="116.588" cy="102.968" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_140" cx="101.650" cy="98.136" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_141" cx="98.591" cy="100.683" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_142" cx="109.958" cy="111.656" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_143" cx="114.468" cy="104.139" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_144" cx="96.944" cy="101.121" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_145" cx="105.093" cy="97.554" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_146" cx="97.641" cy="104.393" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_147" cx="99.208" cy="106.750" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_148" cx="103.838" cy="101.252" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_149" cx="100.500" cy="107.022" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_150" cx="103.522" cy="98.915" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_151" cx="107.469" cy="103.615" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_152" cx="112.674" cy="102.972" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_153" cx="102.042" cy="115.987" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_154" cx="98.665" cy="94.362" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_155" cx="110.298" cy="102.730" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_156" cx="109.859" cy="112.455" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_157" cx="108.557" cy="113.335" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_158" cx="103.825" cy="102.783" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_159" cx="99.688" cy="118.711" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_160" cx="101.920" cy="113.402" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_161" cx="101.986" cy="116.883" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_162" cx="107.136" cy="111.226" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_163" cx="104.920" cy="98.064" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_164" cx="100.669" cy="97.468" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_165" cx="106.035" cy="113.178" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_166" cx="116.238" cy="105.813" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_167" cx="116.395" cy="107.158" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_168" cx="123.286" cy="105.146" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_169" cx="115.066" cy="103.399" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_170" cx="101.212" cy="110.275" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_171" cx="99.699" cy="97.526" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_172" cx="108.960" cy="102.493" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_173" cx="115.885" cy="102.187" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_174" cx="101.661" cy="111.239" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_175" cx="99.979" cy="95.258" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_176" cx="98.230" cy="109.431" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_177" cx="101.358" cy="98.736" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_178" cx="110.574" cy="106.949" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_179" cx="109.084" cy="104.138" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_180" cx="99.852" cy="118.091" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_181" cx="106.417" cy="114.137" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_182" cx="98.728" cy="111.390" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_183" cx="103.360" cy="109.423" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_184" cx="118.080" cy="105.445" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_185" cx="111.742" cy="108.921" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_186" cx="117.174" cy="106.575" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_187" cx="111.735" cy="107.626" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_188" cx="96.804" cy="95.338" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_189" cx="100.129" cy="102.415" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_190" cx="98.855" cy="100.283" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_191" cx="105.749" cy="112.536" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_192" cx="103.192" cy="116.549" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_193" cx="109.135" cy="107.173" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_194" cx="107.851" cy="100.340" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_195" cx="121.415" cy="106.500" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_196" cx="106.045" cy="107.430" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_197" cx="104.403" cy="96.843" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_198" cx="105.343" cy="111.580" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_199" cx="99.476" cy="105.181" r="0.17" style="fill:#4d4d4d;stroke:none"/>
+<circle id="D_sample_gsvd_dot_200" cx="99.418" cy="114.965" r="0.17" style="fill:#4d4d4d;stroke:none"/>
 </g>
-<text id="D_sample_gsvd_vertex_1" x="126.000" y="105.890" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_gsvd_vertex_1_run1" style="font-weight:bold">ω</tspan><tspan id="D_sample_gsvd_vertex_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
-<text id="D_sample_gsvd_vertex_2" x="98.800" y="122.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_gsvd_vertex_2_run1" style="font-weight:bold">ω</tspan><tspan id="D_sample_gsvd_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
+<text id="D_sample_gsvd_vertex_1" x="126.200" y="105.890" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_gsvd_vertex_1_run1" style="font-weight:bold">ω</tspan><tspan id="D_sample_gsvd_vertex_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
+<text id="D_sample_gsvd_vertex_2" x="98.900" y="121.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_gsvd_vertex_2_run1" style="font-weight:bold">ω</tspan><tspan id="D_sample_gsvd_vertex_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
 <text id="D_sample_gsvd_vertex_3" x="97.600" y="92.500" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="D_sample_gsvd_vertex_3_run1" style="font-weight:bold">ω</tspan><tspan id="D_sample_gsvd_vertex_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
 <g id="D_Omega">
-<rect id="D_Omega_cell_r0_c0" x="119.800" y="114.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r0_c1" x="122.800" y="114.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r0_c2" x="125.800" y="114.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r1_c0" x="119.800" y="117.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r1_c1" x="122.800" y="117.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r1_c2" x="125.800" y="117.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r2_c0" x="119.800" y="120.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r2_c1" x="122.800" y="120.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<rect id="D_Omega_cell_r2_c2" x="125.800" y="120.500" width="3.000" height="3.000" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
-<text id="D_Omega_one_1" x="121.300" y="116.758" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_one_1_run1" style="font-weight:bold">1</tspan></text>
-<text id="D_Omega_col_label_1" x="121.300" y="113.900" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_col_label_1_run1" style="font-weight:normal">ω</tspan><tspan id="D_Omega_col_label_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
-<text id="D_Omega_one_2" x="124.300" y="116.758" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_one_2_run1" style="font-weight:bold">1</tspan></text>
-<text id="D_Omega_col_label_2" x="124.300" y="113.900" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_col_label_2_run1" style="font-weight:normal">ω</tspan><tspan id="D_Omega_col_label_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
-<text id="D_Omega_one_3" x="127.300" y="116.758" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_one_3_run1" style="font-weight:bold">1</tspan></text>
-<text id="D_Omega_col_label_3" x="127.300" y="113.900" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_col_label_3_run1" style="font-weight:normal">ω</tspan><tspan id="D_Omega_col_label_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
-<text id="D_Omega_name" x="119.000" y="119.750" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_Omega_name_run1" style="font-weight:bold">Ω</tspan><tspan id="D_Omega_name_run2" style="font-weight:normal"> =</tspan></text>
+<rect id="D_Omega_cell_r0_c0" x="117.500" y="113.100" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r0_c1" x="120.700" y="113.100" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r0_c2" x="123.900" y="113.100" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r1_c0" x="117.500" y="116.300" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r1_c1" x="120.700" y="116.300" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r1_c2" x="123.900" y="116.300" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r2_c0" x="117.500" y="119.500" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r2_c1" x="120.700" y="119.500" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<rect id="D_Omega_cell_r2_c2" x="123.900" y="119.500" width="3.200" height="3.200" style="fill:#ffffff;stroke:#000000;stroke-width:0.1411"/>
+<text id="D_Omega_one_1" x="119.100" y="115.458" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_one_1_run1" style="font-weight:bold">1</tspan></text>
+<text id="D_Omega_col_label_1" x="119.100" y="112.100" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_col_label_1_run1" style="font-weight:normal">ω</tspan><tspan id="D_Omega_col_label_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
+<text id="D_Omega_one_2" x="122.300" y="115.458" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_one_2_run1" style="font-weight:bold">1</tspan></text>
+<text id="D_Omega_col_label_2" x="122.300" y="112.100" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_col_label_2_run1" style="font-weight:normal">ω</tspan><tspan id="D_Omega_col_label_2_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
+<text id="D_Omega_one_3" x="125.500" y="115.458" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_one_3_run1" style="font-weight:bold">1</tspan></text>
+<text id="D_Omega_col_label_3" x="125.500" y="112.100" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="D_Omega_col_label_3_run1" style="font-weight:normal">ω</tspan><tspan id="D_Omega_col_label_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
+<text id="D_Omega_name" x="116.300" y="118.650" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#000000"><tspan id="D_Omega_name_run1" style="font-weight:bold">Ω</tspan><tspan id="D_Omega_name_run2" style="font-weight:normal"> =</tspan></text>
 </g>
 </g>
 <g id="D_feature_projection_arrow">
@@ -1736,6 +1736,6 @@
 <text id="E_definition_1" x="128.000" y="145.558" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="E_definition_1_run1" style="font-weight:normal">ρ</tspan><tspan id="E_definition_1_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">i</tspan><tspan id="E_definition_1_run3" style="font-weight:normal">, γ</tspan><tspan id="E_definition_1_run4" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">j</tspan><tspan id="E_definition_1_run5" style="font-weight:normal">: row and column sums of V</tspan></text>
 <text id="E_definition_2" x="128.000" y="149.358" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="E_definition_2_run1" style="font-weight:normal">T: total of V</tspan></text>
 <text id="E_definition_3" x="128.000" y="153.158" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="E_definition_3_run1" style="font-weight:normal">C</tspan><tspan id="E_definition_3_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">ij</tspan><tspan id="E_definition_3_run3" style="font-weight:normal"> = ρ</tspan><tspan id="E_definition_3_run4" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">i</tspan><tspan id="E_definition_3_run5" style="font-weight:normal">γ</tspan><tspan id="E_definition_3_run6" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">j</tspan></text>
-<text id="E_definition_4" x="128.000" y="156.958" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="E_definition_4_run1" style="font-weight:normal">κ &gt; 0: a constant</tspan></text>
+<text id="E_definition_4" x="128.000" y="156.958" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan id="E_definition_4_run1" style="font-weight:normal">κ: a positive constant</tspan></text>
 </g>
 </svg>

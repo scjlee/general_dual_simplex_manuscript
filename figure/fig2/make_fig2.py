@@ -369,7 +369,9 @@ def simplex_3d(prefix, x0, y0, scale, fill, stroke, opacity, vertex, axis_word, 
                      for a, b in zip(vertices, vertices[1:] + vertices[:1]))
     items.append(path(f"{prefix}_edges", edges, "#000000", LINE, extra=";stroke-dasharray:1.0,0.6"))
     # Each label sits outside the triangle (no dots) and inside the plane.
-    offsets = [(-0.3, 3.0, "middle"), (-1.0, 0.9, "end"), (1.4, 1.4, "start")]
+    # Vertex 2 of the sample simplex is near the plane edge: its label goes above the vertex instead.
+    left = (-1.8, 0.9, "end") if prefix == "D_feature" else (-0.2, -1.6, "middle")
+    offsets = [(-0.3, 3.0, "middle"), left, (1.4, 1.4, "start")]
     items += [text(f"{prefix}_vertex_{i}", x + dx, y + dy, f"**{vertex}{TILDE}**_{{{i}}}", T6, anchor)
               for i, ((x, y), (dx, dy, anchor)) in enumerate(zip(vertices, offsets), 1)]
     (lx, ly), (rx, ry) = p(AXIS_LEFT), p(AXIS_RIGHT)
@@ -382,17 +384,17 @@ def simplex_3d(prefix, x0, y0, scale, fill, stroke, opacity, vertex, axis_word, 
 
 def projection_plot(prefix, x0, y0, w, h, fill, opacity, axis, vertex_name, bary, inset):
     """Coordinates 2 and 3 of the projection; vertex 1 right, 2 bottom left, 3 top left (as in the draft)."""
-    vertices = [(x0 + w - 4.0, y0 + 0.43 * h), (x0 + 4.5, y0 + h - 2.0), (x0 + 3.0, y0 + 2.0)]
+    vertices = [(x0 + w - 4.0, y0 + 0.43 * h), (x0 + 4.5, y0 + h - 3.5), (x0 + 3.0, y0 + 2.0)]
     items = [arrow(f"{prefix}_axis_x", [(x0, y0 + h), (x0 + w, y0 + h)], "#000000", LINE, 0.9),
              arrow(f"{prefix}_axis_y", [(x0, y0 + h), (x0, y0 - 1.0)], "#000000", LINE, 0.9),
              text(f"{prefix}_axis_x_label", x0 + w + 0.8, y0 + h + 0.8, f"{axis}_{{2}}", T6, "start"),
-             text(f"{prefix}_axis_y_label", x0 + 1.0, y0 - 0.2, f"{axis}_{{3}}", T6, "start"),
+             text(f"{prefix}_axis_y_label", x0 - 1.0, y0 + 0.6, f"{axis}_{{3}}", T6, "end"),
              path(f"{prefix}_triangle", "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in vertices) + " Z",
                   "#404040", LINE, fill, f";fill-opacity:{opacity};stroke-dasharray:1.0,0.6")]
     items.append(group(f"{prefix}_dots", [
         f'<circle id="{prefix}_dot_{i:03d}" cx="{x:.3f}" cy="{y:.3f}" r="0.17" style="fill:{GREY};stroke:none"/>'
         for i, (x, y) in enumerate((combine(b, vertices) for b in bary), 1)]))
-    offsets = [(1.0, 0.8, "start"), (1.3, 0.4, "start"), (1.6, -0.4, "start")]
+    offsets = [(1.2, 0.8, "start"), (1.4, 0.9, "start"), (1.6, -0.4, "start")]
     items += [text(f"{prefix}_vertex_{i}", x + dx, y + dy, f"**{vertex_name}**_{{{i}}}", T6, anchor)
               for i, ((x, y), (dx, dy, anchor)) in enumerate(zip(vertices, offsets), 1)]
     items.append(inset)
@@ -408,12 +410,12 @@ def ones_matrix(prefix, name, x, y, cell, first, labels):
         items.append(text(f"{prefix}_one_{i + 1}", x + (col + 0.5) * cell, middle(y + (row + 0.5) * cell, T6), "1", T6,
                           bold=True))
         if first == "column":
-            items.append(text(f"{prefix}_row_label_{i + 1}", x + 3 * cell + 0.6, y + (i + 0.5) * cell + 0.7,
+            items.append(text(f"{prefix}_row_label_{i + 1}", x + 3 * cell + 1.0, y + (i + 0.5) * cell + 0.7,
                               f"{labels}_{{{i + 1}}}", T6, "start"))
         else:
-            items.append(text(f"{prefix}_col_label_{i + 1}", x + (i + 0.5) * cell, y - 0.6,
+            items.append(text(f"{prefix}_col_label_{i + 1}", x + (i + 0.5) * cell, y - 1.0,
                               f"{labels}_{{{i + 1}}}", T6))
-    items.append(text(f"{prefix}_name", x - 0.8, y + 1.5 * cell + 0.75, f"**{name}** =", T6, "end"))
+    items.append(text(f"{prefix}_name", x - 1.2, y + 1.5 * cell + 0.75, f"**{name}** =", T6, "end"))
     return group(prefix, items)
 
 
@@ -430,9 +432,10 @@ def panel_d(y0):
                          "h", "sample", TRIANGLES["feature"], feature_bary)
     sample, sample_origin = simplex_3d("D_sample", right_x, y0 + 11.0, scale, SAMPLE_FILL, SAMPLE_STROKE, SAMPLE_OPACITY,
                         "w", "feature", TRIANGLES["sample"], sample_bary)
-    cell = 3.0
-    x_inset = ones_matrix("D_X", "X", fx + plot_w - 11.4, plot_top + plot_h - 10.4, cell, "column", "x")
-    omega_inset = ones_matrix("D_Omega", "Ω", sx + plot_w - 9.2, plot_top + plot_h - 9.4, cell, "row", "ω")
+    # X and Omega: same size and the same place in their plots, clear of the axes.
+    cell, inset_dx, inset_dy = 3.2, plot_w - 11.5, plot_h - 10.8
+    x_inset = ones_matrix("D_X", "X", fx + inset_dx, plot_top + inset_dy, cell, "column", "x")
+    omega_inset = ones_matrix("D_Omega", "Ω", sx + inset_dx, plot_top + inset_dy, cell, "row", "ω")
     feature_plot, _ = projection_plot("D_feature_gsvd", fx, plot_top, plot_w, plot_h, FEATURE_FILL, FEATURE_OPACITY,
                                       "ψ", "x", feature_bary, x_inset)
     sample_plot, _ = projection_plot("D_sample_gsvd", sx, plot_top, plot_w, plot_h, SAMPLE_FILL, SAMPLE_OPACITY,
@@ -491,7 +494,7 @@ def panel_e(y0):
     items += [text(f"E_note_{number}", x, note_top + (number - 1) * 2.5, line, T5, "start", colour="#404040")
               for number, line in enumerate(notes, 1)]
     x_def = x + first_w + 3 * cw + 7.0
-    definitions = ["ρ_{i}, γ_{j}: row and column sums of V", "T: total of V", "C_{ij} = ρ_{i}γ_{j}", "κ > 0: a constant"]
+    definitions = ["ρ_{i}, γ_{j}: row and column sums of V", "T: total of V", "C_{ij} = ρ_{i}γ_{j}", "κ: a positive constant"]
     items += [text(f"E_definition_{number}", x_def, middle(y + (number - 0.5) * rh, T6), line, T6, "start")
               for number, line in enumerate(definitions, 1)]
     return layer("layer_panelE", "Panel E", items), note_top + (len(notes) - 1) * 2.5 + 1.5
