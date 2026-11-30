@@ -1065,3 +1065,135 @@ positive.
 
 Revisit if: the user prefers overlaid symbols, other sizes or colours, or
 wants the step numbers or the common-total note in the artwork.
+
+## 2026-11-29 — Rebuild Figure 1 around the new A–G outline
+
+Context: the user supplied page 2 of overall_figures_outline_long.pdf and
+asked for a backup, a new R Markdown collection, and a figure built from
+the coordinate-optimization archive. They requested F's histogram labels
+and straight green cutoffs matching the Before variance-share bars.
+
+Options: refresh the earlier master in place, or keep the new assembly and
+its plotted inputs together in a revised directory.
+
+Decision: back up the previous Figure 1 on backup/figure1-2026-11-29 at
+14e9f5081378d203168e9932a74e0b31be52fb59. Put the new 180 × 200 mm master and
+gallery in figure/fig1/revised. Use paired W and H error plots, the draft's
+before/after spectral ratio, and its variance-share layout. Colour the pooled
+histogram at its two pooled tertiles. Keep the source Rmd's within-run rank
+bins for the share plots. For F and G, average the same complete runs in
+both stages and list the omissions in the caption notes.
+
+Evidence: figure/fig1/revised/README.md gives the archive checksum, source
+paths, formula definitions, missing-run counts and covariance caveat. The
+fresh Claude review in artifact/handoff/20261129-1742_claude_figure1_redesign_review.md
+checked the saved inputs and artwork. The final 600 dpi render was opened,
+and the Inkscape text-box and saved-data checks passed.
+
+Revisit if: the missing scaled shares can be recovered, or the author
+wants to show the covariance term or use seed-specific histogram cutoffs.
+
+## 2026-11-29 — Give Figure 1F and 1G separate rows
+
+Context: the user asked to try A–C together, D–E together, and a row each for
+F and G. They wanted C and D to share an aspect ratio and A's flowchart and
+simplex illustration to balance each other.
+
+Decision: save a separate 180 × 200 mm master in
+figure/fig1/revised/row-layout. C and D each use a pair of 36 × 36 mm plots
+with a 2 mm gutter. Print W's RMSE ticks in units of 10⁻⁴ for facet label
+space. Build A's workflow on an even two-row grid with the linked simplex
+artwork directly below it across the panel width.
+
+Evidence: row-layout/plot-slots.csv and the R Markdown re-export use the
+same archive checksum and plotting formulas as the first revised figure.
+The 600 dpi preview was opened and Inkscape measured all editable text inside
+its page and slot, with matching C/D footprints and no duplicate IDs.
+Layout and display units only. The former Figure 1 design remains available
+one directory above the new master.
+
+Revisit if: the workflow direction or panel proportions change.
+
+## 2026-11-29 — Put the horizontal noise table above Figure 1C
+
+Context: the user asked to place the noise model names and their variance
+properties in two horizontal rows and move B above C.
+
+Decision: use four equal columns across C's width. Put the bold model names
+above the corresponding variance descriptions and place the B label at left.
+
+Evidence: figure/fig1/revised/row-layout/figure1.svg and its PDF and 600 dpi PNG.
+Inkscape measured every table label inside its cell. The rendered crop was
+opened. XML comparison against backups/figure1-001.svg found changes only
+in the B layer.
+
+Revisit if: the table needs row headers or the available width changes.
+
+## 2026-11-29 — Use noise level 1/16 in the Figure 1 examples
+
+Context: the user asked to widen A, match the widths of B–D, increase the
+B-to-C gap, fit the titles and E legends on single lines, and check the
+supplied NRJ artwork guide.
+
+Decision: adjust the existing row-layout master after saving backup 002.
+Keep C and D matched at 74 mm and align B to C. Use 1/16 for fixed-level
+examples in E-left, F and G. Keep the noiseless references and level sweeps.
+Give E-left more width and make the F rank points vector. Keep the
+180 × 200 mm page with a caption under 150 words.
+
+Evidence: row-layout/caption.md is 111 words. The figure PDF is RGB,
+embeds 5–7 pt sans-serif text and contains no bitmap images. The 600 dpi
+preview was opened and Inkscape measured the text inside its allotted bounds.
+The per-panel inputs and provenance record GeneralDualSimplex 0.38.0, checkout
+4a580a0874a99dafd44ce7df832478d8120ddf65. The Claude review
+(artifact/handoff/20261129-1818_claude_figure1_one-sixteenth.md) confirmed
+the fixed-level selection, sweep inputs and four paired Normal omissions.
+
+Revisit if: the caption reaches 150 words or the missing Normal shares
+can be recovered.
+
+## 2026-11-29 — Compact Figure 1A and shorten the F and G rows
+
+Context: the user requested 80% row height for F and G, a shorter workflow
+aligned to B and C, and 30° rotation for the already angled x labels.
+
+Decision: reduce the F and G plot heights from 41 to 32.8 mm and tighten
+the page to 180 × 183.6 mm. Use four compact workflow boxes, open space
+around the matrix groups, and a top-aligned label at the left of V.
+Stagger the narrow C, D and E-right ticks at 30° so adjacent fractions fit.
+
+Evidence: the row-layout master, PDF and 600 dpi preview and SVG backup 003.
+Inkscape checks the text and alignment. The saved panel input checksums
+match the prior 1/16 figure. The edits concern layout and typography.
+
+Revisit if: the label placement or row heights change.
+
+## 2026-11-29 — Restore Figure 1 tick angles and tighten the row spacing
+
+Context: the user asked to restore the earlier x-label angles, frame W and H
+with a dashed outline below the Estimate heading, and close the gap above D/E.
+
+Decision: restore 77° in C and D and 60° in the other angled plots. Raise the
+estimate group and keep its heading above the dashed frame. Shift D/E, F and G
+up 5.5 mm, giving a 180 × 178.1 mm page.
+
+Evidence: figure/fig1/revised/row-layout/figure1.svg, the PDF and the 600 dpi
+preview. Backup 004 preserves the previous arrangement. The checks compare
+the plot inputs and measure the text, estimate frame and row bounds.
+
+Revisit if: the row spacing changes during figure assembly.
+
+## 2026-11-30 — Promote the approved layout to the main Figure 1
+
+Context: the user approved the last row layout and asked to make it the
+main Figure 1 and commit it.
+
+Decision: promote the approved SVG, PDF and PNG to figure/fig1. Keep the
+caption, data and plotting sources in revised/row-layout, and direct its
+assembler to the main SVG. The pre-redesign master is backup 021.
+
+Evidence: byte comparisons match the approved outputs, and the promoted
+assembler reproduces the master. This is a file and workflow change for
+already reviewed artwork.
+
+Revisit if: the author chooses another layout.

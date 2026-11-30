@@ -86,7 +86,7 @@ panel_labels = [
  ('panel-label-f', 'layer-panelF', 'f', 2, 126.15),
  ('panel-label-g', 'layer-panelG', 'g', 2, 160.25),
 ]
-def assemble(master=HERE/'figure1.svg', *, panel_g_only=False):
+def assemble(master=HERE/'backups/figure1-021.svg', *, panel_g_only=False):
     if master.exists():
         tree=ET.parse(master); root=tree.getroot()
     else:

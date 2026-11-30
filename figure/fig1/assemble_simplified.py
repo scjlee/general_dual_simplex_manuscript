@@ -27,7 +27,7 @@ def refresh_simplified_plots(root):
 
 
 if __name__ == '__main__':
-    tree = ET.parse(MASTER if MASTER.exists() else HERE / 'figure1.svg')
+    tree = ET.parse(MASTER if MASTER.exists() else HERE / 'backups/figure1-021.svg')
     root = tree.getroot()
     if not MASTER.exists():
         root.set('height', '168mm')

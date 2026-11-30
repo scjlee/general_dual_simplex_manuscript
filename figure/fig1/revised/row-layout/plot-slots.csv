@@ -1,0 +1,12 @@
+panel,plot,x,y,width,height
+C,deconvolution,104,22,36,36
+C,projection,142,22,36,36
+D,deconvolution,2,64.5,36,36
+D,projection,40,64.5,36,36
+E,spectrum,79,64.5,49,36
+E,ratio,130,64.5,48,36
+F,expression,2,105.5,43,32.8
+F,rank,47,105.5,72,32.8
+F,bins,121,105.5,57,32.8
+G,by-bin,18,143.3,98,32.8
+G,total,118,143.3,44,32.8

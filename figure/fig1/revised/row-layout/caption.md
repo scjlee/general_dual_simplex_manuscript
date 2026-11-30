@@ -1,0 +1,11 @@
+**Figure 1 | DualSimplex workflow and simulated noise comparisons.**
+**A** Workflow and linked simplex geometry. Matrix tiles, point clouds and
+trajectories are illustrative. **B** Variance properties of the simulated
+noise models. ‡ Normal noise is clipped to keep observations nonnegative.
+**C, D** Deconvolution and oracle projection RMSE for profiles and proportions.
+**E** Normalized spectra for noiseless data and noise level 1/16, and
+singular-value ratios before and after scaling across noise levels.
+**F** Noiseless expression and variance shares by expression rank and bin.
+**G** Signal and noise variance shares, omitting covariance.
+F and G use noise level 1/16 for perturbed runs. Both stages exclude four
+Normal runs with missing post-scaling variance shares.

@@ -1,8 +1,8 @@
 # File export and provenance only. All plot styling and labels live in the Rmd.
-export_plot <- function(p, name, width_mm, height_mm, data) {
+export_plot <- function(p, name, width_mm, height_mm, data, figure_dir = "figure/fig1") {
   panel <- dirname(name)
   stem <- basename(name)
-  folder <- file.path("figure/fig1", panel, "generated")
+  folder <- file.path(figure_dir, panel, "generated")
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   inputs[[panel]][[stem]] <<- data
   ggsave(file.path(folder, paste0(stem, ".svg")), p, device = svglite::svglite,
@@ -11,7 +11,8 @@ export_plot <- function(p, name, width_mm, height_mm, data) {
   invisible(p)
 }
 
-write_provenance <- function(simulation_archive) {
+write_provenance <- function(simulation_archive, figure_dir = "figure/fig1",
+  generator = "figure1_components.Rmd") {
   commit <- system2("git", c("-C", "../general_dual_simplex", "rev-parse", "HEAD"), stdout = TRUE)
   dirty <- system2("git", c("-C", "../general_dual_simplex", "status", "--porcelain", "R", "src"), stdout = TRUE)
   note <- c(paste("Package commit:", commit),
@@ -19,9 +20,9 @@ write_provenance <- function(simulation_archive) {
     "git status --porcelain R src:", dirty,
     paste0("Input: ", simulation_archive, " (supplied archive; generating commit unknown)"),
     "Marginal: uniform",
-    "Generator: figure/fig1/figure1_components.Rmd")
+    paste("Generator:", file.path(figure_dir, generator)))
   for (panel in names(inputs)) {
-    writeLines(note, file.path("figure/fig1", panel,
+    writeLines(note, file.path(figure_dir, panel,
       if (panel == "panelB") "results_package_commit.txt" else "package_commit.txt"))
   }
 }

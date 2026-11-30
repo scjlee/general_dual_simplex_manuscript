@@ -1,9 +1,17 @@
-# Figure 1 working draft
+# Figure 1
 
-Open **figure1.svg** in Inkscape. It is the editable single-page master;
-figure1.pdf is the PDF preview and figure1.png is the 600 dpi raster preview.
-The page is 180 × 200 mm and has display panels a–g. The long slide captions
-and definitions are in reference/outline-text.txt.
+The main figure is the 180 × 178.1 mm layout using noise level 1/16 for fixed
+examples. Open [figure1.svg](figure1.svg) in Inkscape. The matching
+[PDF](figure1.pdf) is the submission artwork, and [PNG](figure1.png) is the
+600 dpi preview. The [caption](revised/row-layout/caption.md),
+[render instructions](revised/row-layout/README.md), and plotted inputs are
+in `revised/row-layout/`.
+
+## Earlier Figure 1 layouts
+
+The first redesign is in [revised/](revised/README.md). The layout below
+describes the pre-redesign artwork archived at
+`backups/figure1-021.svg` and on `backup/figure1-2026-11-29`.
 
 ## Files and editing
 
@@ -30,8 +38,8 @@ Rerun from the repository root in its renv:
 ```sh
 Rscript figure/fig1/render.R
 python figure/fig1/assemble.py
-inkscape figure/fig1/figure1.svg --export-type=pdf
-inkscape figure/fig1/figure1.svg --export-type=png --export-dpi=600
+inkscape figure/fig1/backups/figure1-021.svg --export-type=pdf
+inkscape figure/fig1/backups/figure1-021.svg --export-type=png --export-dpi=600
 ```
 
 Rerendering overwrites the generated individual SVGs. The assembler replaces
