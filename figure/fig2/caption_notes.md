@@ -57,5 +57,5 @@ code); stored in `input_data.json`.
   sd of log(Z/V) 0.054 (Uniform) and 0.027 (Landa).
 - Cell colours: V and Ṽ are linear in log(value) between each matrix's own
   minimum and maximum on the Figure 1b blue–green–orange scale. Z uses the same
-  log rule on its own violet scale (`Z_STOPS` in `make_fig2.py`), so it is not
+  log rule on a white-to-dark-grey scale (`Z_STOPS` in `make_fig2.py`), so it is not
   mistaken for Ṽ. Colours are not comparable across matrices.

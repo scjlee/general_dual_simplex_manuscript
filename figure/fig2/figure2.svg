@@ -148,7 +148,7 @@
 <g id="layer_panelB" inkscape:groupmode="layer" inkscape:label="Panel B">
 <text id="panel_label_B" x="2.000" y="19.800" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.4694px;text-anchor:start;fill:#000000"><tspan id="panel_label_B_run1" style="font-weight:bold">B</tspan></text>
 <text id="B_V_label" x="14.250" y="23.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="B_V_label_run1" style="font-weight:bold">V</tspan></text>
-<text id="B_Vt_label" x="64.250" y="23.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="B_Vt_label_run1" style="font-weight:bold">Ṽ</tspan></text>
+<text id="B_Vt_label" x="64.250" y="23.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="B_Vt_label_run1" style="font-weight:bold">Ṽ</tspan><tspan id="B_Vt_label_run2" style="font-weight:normal"> (scaled)</tspan></text>
 <text id="B_Wt_label" x="93.750" y="23.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="B_Wt_label_run1" style="font-weight:bold">W̃</tspan></text>
 <text id="B_M_label" x="103.750" y="23.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="B_M_label_run1" style="font-weight:bold">M</tspan></text>
 <text id="B_Ht_label" x="116.750" y="23.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="B_Ht_label_run1" style="font-weight:bold">H̃</tspan></text>
@@ -320,13 +320,17 @@
 </g>
 <g id="layer_panelC" inkscape:groupmode="layer" inkscape:label="Panel C">
 <text id="panel_label_C" x="2.000" y="51.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.4694px;text-anchor:start;fill:#000000"><tspan id="panel_label_C_run1" style="font-weight:bold">C</tspan></text>
-<text id="C_Vt_label" x="15.500" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Vt_label_run1" style="font-weight:bold">Ṽ</tspan><tspan id="C_Vt_label_run2" style="font-weight:normal"> (scaled)</tspan></text>
+<text id="C_Vt_label" x="15.500" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Vt_label_run1" style="font-weight:bold">Ṽ</tspan></text>
 <text id="C_Z_label" x="58.000" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Z_label_run1" style="font-weight:bold">Z</tspan></text>
 <text id="C_St_label" x="79.500" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_St_label_run1" style="font-weight:bold">S</tspan><tspan id="C_St_label_run2" style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan></text>
 <text id="C_Sigma_label" x="96.500" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Sigma_label_run1" style="font-weight:bold">Σ</tspan></text>
 <text id="C_R_label" x="113.500" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_R_label_run1" style="font-weight:bold">R</tspan></text>
-<text id="C_Phi_label" x="149.000" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Phi_label_run1" style="font-weight:bold">Φ</tspan></text>
-<text id="C_Psi_label" x="169.500" y="54.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Psi_label_run1" style="font-weight:bold">Ψ</tspan></text>
+<g id="C_gsvd_title">
+<rect id="C_gsvd_title_box" x="140.000" y="52.876" width="37.000" height="3.400" rx="0.6" style="fill:#f2f2f2;stroke:#595959;stroke-width:0.1588"/>
+<text id="C_gsvd_title_line1" x="158.500" y="55.275" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.9403px;text-anchor:middle;fill:#000000"><tspan id="C_gsvd_title_line1_run1" style="font-weight:bold">GSVD coordinates</tspan></text>
+</g>
+<text id="C_Phi_label" x="149.000" y="58.976" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Phi_label_run1" style="font-weight:bold">Φ</tspan></text>
+<text id="C_Psi_label" x="169.500" y="58.976" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Psi_label_run1" style="font-weight:bold">Ψ</tspan></text>
 <g id="C_Vt">
 <g id="C_Vt_cells">
 <rect id="C_Vt_r1_c1" x="8.000" y="55.700" width="3.000" height="3.000" style="fill:#37acbf;stroke:#ffffff;stroke-width:0.1411"/>
@@ -370,36 +374,36 @@
 <text id="C_standardize_formula" x="36.750" y="68.100" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_standardize_formula_run1" style="font-weight:normal">Z = D</tspan><tspan id="C_standardize_formula_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan id="C_standardize_formula_run3" style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan><tspan id="C_standardize_formula_run4" style="font-weight:normal"> Ṽ D</tspan><tspan id="C_standardize_formula_run5" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan><tspan id="C_standardize_formula_run6" style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
 <g id="C_Z">
 <g id="C_Z_cells">
-<rect id="C_Z_r1_c1" x="50.500" y="55.700" width="3.000" height="3.000" style="fill:#c7b7dd;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r1_c2" x="53.500" y="55.700" width="3.000" height="3.000" style="fill:#7e63a9;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r1_c3" x="56.500" y="55.700" width="3.000" height="3.000" style="fill:#674a97;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r1_c4" x="59.500" y="55.700" width="3.000" height="3.000" style="fill:#8d73b5;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r1_c5" x="62.500" y="55.700" width="3.000" height="3.000" style="fill:#5b3e8d;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r2_c1" x="50.500" y="58.700" width="3.000" height="3.000" style="fill:#d7cae7;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r2_c2" x="53.500" y="58.700" width="3.000" height="3.000" style="fill:#795da5;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r2_c3" x="56.500" y="58.700" width="3.000" height="3.000" style="fill:#664a96;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r2_c4" x="59.500" y="58.700" width="3.000" height="3.000" style="fill:#8167ac;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r2_c5" x="62.500" y="58.700" width="3.000" height="3.000" style="fill:#56398a;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r3_c1" x="50.500" y="61.700" width="3.000" height="3.000" style="fill:#886db1;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r3_c2" x="53.500" y="61.700" width="3.000" height="3.000" style="fill:#af99ce;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r3_c3" x="56.500" y="61.700" width="3.000" height="3.000" style="fill:#a992ca;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r3_c4" x="59.500" y="61.700" width="3.000" height="3.000" style="fill:#7a5fa7;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r3_c5" x="62.500" y="61.700" width="3.000" height="3.000" style="fill:#b39fd1;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r4_c1" x="50.500" y="64.700" width="3.000" height="3.000" style="fill:#7a5fa6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r4_c2" x="53.500" y="64.700" width="3.000" height="3.000" style="fill:#7459a2;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r4_c3" x="56.500" y="64.700" width="3.000" height="3.000" style="fill:#5a3d8d;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r4_c4" x="59.500" y="64.700" width="3.000" height="3.000" style="fill:#6f539e;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r4_c5" x="62.500" y="64.700" width="3.000" height="3.000" style="fill:#593c8c;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r5_c1" x="50.500" y="67.700" width="3.000" height="3.000" style="fill:#886eb2;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r5_c2" x="53.500" y="67.700" width="3.000" height="3.000" style="fill:#a188c5;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r5_c3" x="56.500" y="67.700" width="3.000" height="3.000" style="fill:#ede6f5;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r5_c4" x="59.500" y="67.700" width="3.000" height="3.000" style="fill:#593c8c;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r5_c5" x="62.500" y="67.700" width="3.000" height="3.000" style="fill:#b9a6d4;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r6_c1" x="50.500" y="70.700" width="3.000" height="3.000" style="fill:#7e64aa;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r6_c2" x="53.500" y="70.700" width="3.000" height="3.000" style="fill:#9178b9;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r6_c3" x="56.500" y="70.700" width="3.000" height="3.000" style="fill:#efe8f6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r6_c4" x="59.500" y="70.700" width="3.000" height="3.000" style="fill:#4a2c80;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Z_r6_c5" x="62.500" y="70.700" width="3.000" height="3.000" style="fill:#a892ca;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r1_c1" x="50.500" y="55.700" width="3.000" height="3.000" style="fill:#d0d0d0;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r1_c2" x="53.500" y="55.700" width="3.000" height="3.000" style="fill:#7a7a7a;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r1_c3" x="56.500" y="55.700" width="3.000" height="3.000" style="fill:#606060;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r1_c4" x="59.500" y="55.700" width="3.000" height="3.000" style="fill:#8b8b8b;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r1_c5" x="62.500" y="55.700" width="3.000" height="3.000" style="fill:#535353;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r2_c1" x="50.500" y="58.700" width="3.000" height="3.000" style="fill:#e2e2e2;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r2_c2" x="53.500" y="58.700" width="3.000" height="3.000" style="fill:#747474;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r2_c3" x="56.500" y="58.700" width="3.000" height="3.000" style="fill:#606060;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r2_c4" x="59.500" y="58.700" width="3.000" height="3.000" style="fill:#7e7e7e;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r2_c5" x="62.500" y="58.700" width="3.000" height="3.000" style="fill:#4e4e4e;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r3_c1" x="50.500" y="61.700" width="3.000" height="3.000" style="fill:#858585;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r3_c2" x="53.500" y="61.700" width="3.000" height="3.000" style="fill:#b2b2b2;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r3_c3" x="56.500" y="61.700" width="3.000" height="3.000" style="fill:#ababab;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r3_c4" x="59.500" y="61.700" width="3.000" height="3.000" style="fill:#767676;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r3_c5" x="62.500" y="61.700" width="3.000" height="3.000" style="fill:#b8b8b8;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r4_c1" x="50.500" y="64.700" width="3.000" height="3.000" style="fill:#767676;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r4_c2" x="53.500" y="64.700" width="3.000" height="3.000" style="fill:#707070;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r4_c3" x="56.500" y="64.700" width="3.000" height="3.000" style="fill:#525252;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r4_c4" x="59.500" y="64.700" width="3.000" height="3.000" style="fill:#6a6a6a;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r4_c5" x="62.500" y="64.700" width="3.000" height="3.000" style="fill:#515151;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r5_c1" x="50.500" y="67.700" width="3.000" height="3.000" style="fill:#868686;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r5_c2" x="53.500" y="67.700" width="3.000" height="3.000" style="fill:#a1a1a1;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r5_c3" x="56.500" y="67.700" width="3.000" height="3.000" style="fill:#fdfdfd;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r5_c4" x="59.500" y="67.700" width="3.000" height="3.000" style="fill:#515151;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r5_c5" x="62.500" y="67.700" width="3.000" height="3.000" style="fill:#bebebe;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r6_c1" x="50.500" y="70.700" width="3.000" height="3.000" style="fill:#7b7b7b;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r6_c2" x="53.500" y="70.700" width="3.000" height="3.000" style="fill:#909090;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r6_c3" x="56.500" y="70.700" width="3.000" height="3.000" style="fill:#ffffff;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r6_c4" x="59.500" y="70.700" width="3.000" height="3.000" style="fill:#404040;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Z_r6_c5" x="62.500" y="70.700" width="3.000" height="3.000" style="fill:#ababab;stroke:#ffffff;stroke-width:0.1411"/>
 </g>
 <rect id="C_Z_frame" x="50.500" y="55.700" width="15.000" height="18.000" style="fill:none;stroke:#000000;stroke-width:0.1588"/>
 </g>
@@ -497,50 +501,50 @@
 <rect id="C_R_frame" x="106.000" y="55.700" width="15.000" height="15.000" style="fill:none;stroke:#000000;stroke-width:0.1588"/>
 </g>
 <g id="C_keep_arrow">
-<path id="C_keep_arrow_line" d="M 124.000,60.200 L 136.200,60.200" style="fill:none;stroke:#262626;stroke-width:0.1588"/>
-<path id="C_keep_arrow_head" d="M 137.000,60.200 L 136.000,60.700 L 136.000,59.700 Z" style="fill:#262626;stroke:none"/>
+<path id="C_keep_arrow_line" d="M 124.000,64.776 L 136.200,64.776" style="fill:none;stroke:#262626;stroke-width:0.1588"/>
+<path id="C_keep_arrow_head" d="M 137.000,64.776 L 136.000,65.276 L 136.000,64.276 Z" style="fill:#262626;stroke:none"/>
 </g>
-<text id="C_keep_label" x="130.500" y="58.800" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#000000"><tspan id="C_keep_label_run1" style="font-weight:normal">1..k components</tspan></text>
+<text id="C_keep_label" x="130.500" y="63.376" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#000000"><tspan id="C_keep_label_run1" style="font-weight:normal">1..k components</tspan></text>
 <g id="C_Phi">
 <g id="C_Phi_cells">
-<rect id="C_Phi_r2_c1" x="140.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r2_c2" x="143.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r2_c3" x="146.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r2_c4" x="149.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r2_c5" x="152.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r2_c6" x="155.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r3_c1" x="140.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r3_c2" x="143.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r3_c3" x="146.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r3_c4" x="149.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r3_c5" x="152.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Phi_r3_c6" x="155.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r2_c1" x="140.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r2_c2" x="143.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r2_c3" x="146.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r2_c4" x="149.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r2_c5" x="152.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r2_c6" x="155.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r3_c1" x="140.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r3_c2" x="143.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r3_c3" x="146.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r3_c4" x="149.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r3_c5" x="152.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Phi_r3_c6" x="155.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
 </g>
-<rect id="C_Phi_strip" x="140.000" y="55.700" width="18.000" height="3.000" style="fill:#CC79A7;stroke:#ffffff;stroke-width:0.1411"/>
-<path id="C_Phi_strip_rule" d="M 140.500,57.200 H 147.000 M 151.000,57.200 H 157.500" style="fill:none;stroke:#000000;stroke-width:0.1411"/>
-<text id="C_Phi_strip_label" x="149.000" y="57.958" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Phi_strip_label_run1" style="font-weight:bold">1</tspan><tspan id="C_Phi_strip_label_run2" style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan></text>
-<rect id="C_Phi_frame" x="140.000" y="55.700" width="18.000" height="9.000" style="fill:none;stroke:#000000;stroke-width:0.1588"/>
+<rect id="C_Phi_strip" x="140.000" y="60.276" width="18.000" height="3.000" style="fill:#CC79A7;stroke:#ffffff;stroke-width:0.1411"/>
+<path id="C_Phi_strip_rule" d="M 140.500,61.776 H 147.000 M 151.000,61.776 H 157.500" style="fill:none;stroke:#000000;stroke-width:0.1411"/>
+<text id="C_Phi_strip_label" x="149.000" y="62.534" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Phi_strip_label_run1" style="font-weight:bold">1</tspan><tspan id="C_Phi_strip_label_run2" style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan></text>
+<rect id="C_Phi_frame" x="140.000" y="60.276" width="18.000" height="9.000" style="fill:none;stroke:#000000;stroke-width:0.1588"/>
 </g>
 <g id="C_Psi">
 <g id="C_Psi_cells">
-<rect id="C_Psi_r2_c1" x="162.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r2_c2" x="165.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r2_c3" x="168.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r2_c4" x="171.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r2_c5" x="174.000" y="58.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r3_c1" x="162.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r3_c2" x="165.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r3_c3" x="168.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r3_c4" x="171.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="C_Psi_r3_c5" x="174.000" y="61.700" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r2_c1" x="162.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r2_c2" x="165.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r2_c3" x="168.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r2_c4" x="171.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r2_c5" x="174.000" y="63.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r3_c1" x="162.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r3_c2" x="165.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r3_c3" x="168.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r3_c4" x="171.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="C_Psi_r3_c5" x="174.000" y="66.276" width="3.000" height="3.000" style="fill:#a6a6a6;stroke:#ffffff;stroke-width:0.1411"/>
 </g>
-<rect id="C_Psi_strip" x="162.000" y="55.700" width="15.000" height="3.000" style="fill:#CC79A7;stroke:#ffffff;stroke-width:0.1411"/>
-<path id="C_Psi_strip_rule" d="M 162.500,57.200 H 167.500 M 171.500,57.200 H 176.500" style="fill:none;stroke:#000000;stroke-width:0.1411"/>
-<text id="C_Psi_strip_label" x="169.500" y="57.958" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Psi_strip_label_run1" style="font-weight:bold">1</tspan><tspan id="C_Psi_strip_label_run2" style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan></text>
-<rect id="C_Psi_frame" x="162.000" y="55.700" width="15.000" height="9.000" style="fill:none;stroke:#000000;stroke-width:0.1588"/>
+<rect id="C_Psi_strip" x="162.000" y="60.276" width="15.000" height="3.000" style="fill:#CC79A7;stroke:#ffffff;stroke-width:0.1411"/>
+<path id="C_Psi_strip_rule" d="M 162.500,61.776 H 167.500 M 171.500,61.776 H 176.500" style="fill:none;stroke:#000000;stroke-width:0.1411"/>
+<text id="C_Psi_strip_label" x="169.500" y="62.534" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Psi_strip_label_run1" style="font-weight:bold">1</tspan><tspan id="C_Psi_strip_label_run2" style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan></text>
+<rect id="C_Psi_frame" x="162.000" y="60.276" width="15.000" height="9.000" style="fill:none;stroke:#000000;stroke-width:0.1588"/>
 </g>
-<text id="C_Phi_formula" x="149.000" y="68.100" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Phi_formula_run1" style="font-weight:normal">Φ = S</tspan><tspan id="C_Phi_formula_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1..k,*</tspan><tspan id="C_Phi_formula_run3" style="font-weight:normal"> D</tspan><tspan id="C_Phi_formula_run4" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan id="C_Phi_formula_run5" style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
-<text id="C_Psi_formula" x="169.500" y="68.100" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Psi_formula_run1" style="font-weight:normal">Ψ = R</tspan><tspan id="C_Psi_formula_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1..k,*</tspan><tspan id="C_Psi_formula_run3" style="font-weight:normal"> D</tspan><tspan id="C_Psi_formula_run4" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan><tspan id="C_Psi_formula_run5" style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
+<text id="C_Phi_formula" x="149.000" y="72.676" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Phi_formula_run1" style="font-weight:normal">Φ = S</tspan><tspan id="C_Phi_formula_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1..k,*</tspan><tspan id="C_Phi_formula_run3" style="font-weight:normal"> D</tspan><tspan id="C_Phi_formula_run4" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan id="C_Phi_formula_run5" style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
+<text id="C_Psi_formula" x="169.500" y="72.676" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan id="C_Psi_formula_run1" style="font-weight:normal">Ψ = R</tspan><tspan id="C_Psi_formula_run2" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1..k,*</tspan><tspan id="C_Psi_formula_run3" style="font-weight:normal"> D</tspan><tspan id="C_Psi_formula_run4" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan><tspan id="C_Psi_formula_run5" style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
 <rect id="C_legend_1_swatch" x="72.000" y="75.900" width="2.000" height="2.000" style="fill:#CC79A7;stroke:#000000;stroke-width:0.1411"/>
 <text id="C_legend_1_text" x="74.800" y="77.531" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:start;fill:#000000"><tspan id="C_legend_1_text_run1" style="font-weight:normal">leading singular triplet</tspan></text>
 <rect id="C_legend_2_swatch" x="97.300" y="75.900" width="2.000" height="2.000" style="fill:#a6a6a6;stroke:#000000;stroke-width:0.1411"/>

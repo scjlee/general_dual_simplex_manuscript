@@ -216,7 +216,7 @@ def panel_b(y0):
     x_v, x_vt, x_w, x_m, x_h = 8.0, 58.0, 90.0, 100.0, 110.5
     height = m * cell
     items = [panel_letter("B", 2, y0 + 2.8)]
-    for id_, label, x, cols in [("V", "**V**", x_v, n), ("Vt", "**Ṽ**", x_vt, n), ("Wt", "**W" + TILDE + "**", x_w, k),
+    for id_, label, x, cols in [("V", "**V**", x_v, n), ("Vt", "**Ṽ** (scaled)", x_vt, n), ("Wt", "**W" + TILDE + "**", x_w, k),
                                 ("M", "**M**", x_m, k), ("Ht", "**H" + TILDE + "**", x_h, n)]:
         items.append(text(f"B_{id_}_label", x + cols * cell / 2, top - 1.3, label, T6))
     arrow_x0, arrow_x1 = x_v + n * cell + 2.0, x_vt - 2.0
@@ -261,7 +261,7 @@ def panel_b(y0):
 
 # ---------------------------------------------------------------- panel C: standardization and GSVD
 ACCENT, MID, LIGHT = s.M_COLOUR, "#a6a6a6", "#e6e6e6"
-Z_STOPS = ["#efe8f6", "#9f86c4", "#4a2c80"]   # Z gets its own scale so it does not look like V~
+Z_STOPS = ["#ffffff", "#404040"]   # Z: white to dark grey, so it does not look like V~
 
 
 def z_colours(values):
@@ -298,9 +298,15 @@ def panel_c(y0):
     tier = lambda index: ACCENT if index == 0 else (MID if index < k else LIGHT)  # noqa: E731
     x_vt, x_z, x_st, x_sig, x_r, x_phi, x_psi = 8.0, 50.5, 72.0, 89.0, 106.0, 140.0, 162.0
     items = [panel_letter("C", 2, y0 + 2.8)]
-    labels = [("Vt", "**Ṽ** (scaled)", x_vt, n), ("Z", "**Z**", x_z, n), ("St", "**S^{T}**", x_st, n), ("Sigma", "**Σ**", x_sig, n),
-              ("R", "**R**", x_r, n), ("Phi", "**Φ**", x_phi, m), ("Psi", "**Ψ**", x_psi, n)]
+    labels = [("Vt", "**Ṽ**", x_vt, n), ("Z", "**Z**", x_z, n), ("St", "**S^{T}**", x_st, n), ("Sigma", "**Σ**", x_sig, n),
+              ("R", "**R**", x_r, n)]
     items += [text(f"C_{id_}_label", x + cols * cell / 2, top - 1.3, label, T6) for id_, label, x, cols in labels]
+    # "GSVD coordinates" box: its top lines up with the cap tops of the labels above; Phi and Psi sit below it.
+    title_top, title_h = top - 1.3 - 0.72 * T6, 3.4
+    top_k = title_top + title_h + 4.0
+    items += [box("C_gsvd_title", x_phi, title_top, x_psi + n * cell - x_phi, title_h, ["GSVD coordinates"], T55)]
+    items += [text(f"C_{id_}_label", x + cols * cell / 2, top_k - 1.3, label, T6)
+              for id_, label, x, cols in [("Phi", "**Φ**", x_phi, m), ("Psi", "**Ψ**", x_psi, n)]]
     z_mid = top + m * cell / 2
     arrow_x0, arrow_x1 = x_vt + n * cell + 2.0, x_z - 2.0
     sigma = [rect(f"C_Sigma_r{i + 1}_c{j + 1}", x_sig + j * cell, top + i * cell, cell, cell,
@@ -308,7 +314,7 @@ def panel_c(y0):
     sigma += [text(f"C_Sigma_value_{i + 1}", x_sig + (i + 0.5) * cell, middle(top + (i + 0.5) * cell, T6), value, T6, bold=True)
               for i, value in [(0, "1")] + [(i, "0") for i in range(k, n)]]
     sigma.append(rect("C_Sigma_frame", x_sig, top, n * cell, n * cell, "none", "#000000", LINE))
-    keep_y = top + k * cell / 2
+    keep_y = top_k + k * cell / 2
     items += [
         matrix("C_Vt", s.log_colours(s.Vtilde), x_vt, top, cell),
         arrow("C_standardize_arrow", [(arrow_x0, z_mid), (arrow_x1, z_mid)]),
@@ -322,10 +328,10 @@ def panel_c(y0):
         strip_matrix("C_R", n, n, x_r, top, cell, lambda i, j: tier(i), "row", "(√b)^{T}", 3.0),
         arrow("C_keep_arrow", [(x_r + n * cell + 3.0, keep_y), (x_phi - 3.0, keep_y)]),
         text("C_keep_label", (x_r + n * cell + x_phi) / 2, keep_y - 1.4, "1..k components", T5),
-        strip_matrix("C_Phi", k, m, x_phi, top, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
-        strip_matrix("C_Psi", k, n, x_psi, top, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
-        text("C_Phi_formula", x_phi + m * cell / 2, top + k * cell + 3.4, "Φ = S_{1..k,*} D_{a}^{−1/2}", T6),
-        text("C_Psi_formula", x_psi + n * cell / 2, top + k * cell + 3.4, "Ψ = R_{1..k,*} D_{b}^{−1/2}", T6),
+        strip_matrix("C_Phi", k, m, x_phi, top_k, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
+        strip_matrix("C_Psi", k, n, x_psi, top_k, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
+        text("C_Phi_formula", x_phi + m * cell / 2, top_k + k * cell + 3.4, "Φ = S_{1..k,*} D_{a}^{−1/2}", T6),
+        text("C_Psi_formula", x_psi + n * cell / 2, top_k + k * cell + 3.4, "Ψ = R_{1..k,*} D_{b}^{−1/2}", T6),
     ]
     legend_y = top + m * cell + 3.2
     swatches = [(ACCENT, "leading singular triplet"), (MID, "components 2..k"),
