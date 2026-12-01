@@ -536,7 +536,7 @@ def trend_plot(x0, y0, w, h):
     # Bands, then binned means, then fitted lines; Expression is wide and solid under the dashed Landa line.
     items += [group(f"E_trend_{kind}s", layers[kind]) for kind in ("band", "means", "fit")]
     # Inset (top left, empty): the fitted constants. Legend (bottom right, empty): marginal names.
-    ix, iy, iw, row = x0 + 1.0, y0 + 0.4, 21.0, 2.2
+    ix, iy, iw, row = x0 + 1.0, y0 + 0.4, 24.0, 2.2
     inset = [rect("E_fit_frame", ix, iy, iw, 1.3 + 3 * row, "#ffffff", BOX_STROKE, THIN, 0.4)]
     legend = []
     for number, (key, name, colour, dash) in enumerate(TREND_ORDER, 1):

@@ -2315,7 +2315,7 @@
 <path id="E_trend_Landa_fit" d="M 132.283,163.736 L 176.704,152.387" style="fill:none;stroke:#0072B2;stroke-width:0.2822;stroke-dasharray:1.1,0.7;stroke-linecap:butt"/>
 </g>
 <g id="E_fit_inset">
-<rect id="E_fit_frame" x="132.000" y="142.800" width="21.000" height="7.900" rx="0.4" style="fill:#ffffff;stroke:#595959;stroke-width:0.1411"/>
+<rect id="E_fit_frame" x="132.000" y="142.800" width="24.000" height="7.900" rx="0.4" style="fill:#ffffff;stroke:#595959;stroke-width:0.1411"/>
 <path id="E_fit_uniform_swatch" d="M 133.000,144.400 h 2.9" style="fill:none;stroke:#D55E00;stroke-width:0.2117"/>
 <text id="E_fit_uniform_equation" x="136.700" y="145.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:start;fill:#000000"><tspan id="E_fit_uniform_equation_run1" style="font-weight:normal">κ = 0.024,  p = −1.00</tspan></text>
 <path id="E_fit_expression_swatch" d="M 133.000,146.600 h 2.9" style="fill:none;stroke:#009E73;stroke-width:0.5644"/>
