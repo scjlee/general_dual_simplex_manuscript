@@ -99,20 +99,40 @@ def rebuild_noise_table(root):
     table = find(root, "panelB-artwork")
     table.clear()
     table.set("id", "panelB-artwork")
+    relation = text(table, "noise-table-relation", 109, 2.8, "Variance relation: Var[V", 6)
+    for index, tail in enumerate(("] = f(V*", ")"), 1):
+        subscript = ET.SubElement(relation, tag("tspan"), {
+            "id": f"noise-table-relation-index-{index}",
+            "style": f"font-size:{5 * PT:.5f}px;baseline-shift:-26%",
+        })
+        subscript.text = "ij"
+        subscript.tail = tail
+
     source = ET.parse(SOURCE)
-    for col in range(4):
-        x = 104 + col * 18.5
+    table_left = 106.49
+    first_width = 10
+    model_width = (54.6 - first_width) / 4
+    column_widths = (first_width,) + (model_width,) * 4
+    x = table_left
+    for col, width in enumerate(column_widths):
         for row, field in enumerate(("name", "variance")):
             y = 4 + row * 3.5
-            ident = f"noise-table-{field}-{col + 1}"
-            value = find(source, ident).text
+            ident = f"noise-table-{field}-{col}"
+            value = ("model", "f type")[row] if col == 0 else find(source, ident).text
+            header = row == 0 or col == 0
             ET.SubElement(table, tag("rect"), {
                 "id": ident + "-cell", "x": str(x), "y": str(y),
-                "width": "18.5", "height": "3.5", "stroke": "#666666",
-                "stroke-width": "0.15", "fill": "#f2f2f2" if row == 0 else "white",
+                "width": str(width), "height": "3.5", "stroke": "#666666",
+                "stroke-width": "0.15", "fill": "#f2f2f2" if header else "white",
             })
-            text(table, ident, x + 9.25, y + 2.38, value, 5,
-                "bold" if row == 0 else "normal", "middle")
+            text(table, ident, x + width / 2, y + 2.38, value, 5,
+                "bold" if header else "normal", "middle")
+        x += width
+    text(table, "noise-table-signal-note", table_left, 13.8, "V* denotes the pure (noiseless) signal.", 5)
+    clipping_note = text(table, "noise-table-clipping-note", table_left, 16.3,
+        "‡ Normal variance is constant before clipping.", 5)
+    clipping_note.set("style", clipping_note.get("style").replace("fill:#000000", "fill:#404040"))
+
     label = find(root, "panel-label-B")
     label.set("x", "104")
     label.set("y", "2.8")

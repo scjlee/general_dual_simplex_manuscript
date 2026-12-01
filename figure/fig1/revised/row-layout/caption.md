@@ -1,7 +1,8 @@
 **Figure 1 | DualSimplex workflow and simulated noise comparisons.**
 **A** Workflow and linked simplex geometry. Matrix tiles, point clouds and
-trajectories are illustrative. **B** Variance properties of the simulated
-noise models. ‡ Normal noise is clipped to keep observations nonnegative.
+trajectories are illustrative. **B** Nominal variance functions conditional on V*, the pure (noiseless)
+signal. ‡ Normal variance is constant before clipping at zero and depends on
+the signal after clipping.
 **C, D** Deconvolution and oracle projection RMSE for profiles and proportions.
 **E** Normalized spectra for noiseless data and noise level 1/16, and
 singular-value ratios before and after scaling across noise levels.

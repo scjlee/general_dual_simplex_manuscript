@@ -4,7 +4,7 @@ The assembled master and its current exports are in [figure/fig1](../../).
 The files in this directory record the approved layout before promotion.
 
 The page is 180 × 178.1 mm. A sits beside B and C. B is a two-row table above
-C. B, C and D each span 74 mm. D and E share the second row, and F and G
+C. C and D each span 74 mm. The 54.6 mm B table aligns “model” with “Variance relation.” D and E share the second row, and F and G
 each have a 32.8 mm plot row. C and D each contain two 36 × 36 mm plots with a 2 mm gap.
 The W axis shows RMSE in units of 10⁻⁴.
 

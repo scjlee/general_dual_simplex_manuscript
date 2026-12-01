@@ -1417,3 +1417,55 @@ Evidence: fitted p −0.99924, −0.500000, −0.499998 (Uniform, Expression,
 Landa); `artifact/20261130_figure2_math_check.md`, "Fourth revision".
 
 Revisit if: the archives change or the user wants "up to a constant" back.
+
+## 2026-12-01 — Label the nominal variance relation in Figure 1B
+
+Context: the user requested a variance-relation heading, the row labels
+model and f type, and two notes styled like Figure 2E.
+
+Decision: close the variance bracket after the observed entry and retain
+the four existing variance classes. Define V* as the pure (noiseless)
+signal and place the pre-clipping Normal caveat below the table in gray.
+State the conditional interpretation and post-clipping dependence in the
+caption.
+
+Evidence: the main Figure 1 SVG, PDF and 600 dpi PNG. Inkscape measured
+the title, labels and notes inside the allocated area. An XML comparison
+with backup 007 verified the edit is confined to the B artwork. The
+Normal qualification follows artifact/20261029_normal_after_clipping.md,
+section “Two after-clipping targets”. Claude's review is recorded in
+artifact/handoff/20261201-1939_claude_fig1b_variance.md.
+
+Revisit if: the table is expanded to include the clipped variance function.
+
+## 2026-12-01 — Align the Figure 1B table with the variance operator
+
+Context: the user asked to narrow 1B, align the start of “model” with “Var”,
+and apply the same layout to the GM3 figure.
+
+Decision: narrow the table to 54.6 mm and keep it right-aligned to C. Align
+its notes to its left edge. Use the same table in the main figure and both
+copies in the archive comparison.
+
+Evidence: Inkscape measured the “m” and “V” within 0.02 mm of one another.
+The 600 dpi main crop and side-by-side preview were opened. XML checks
+match the B artwork across all three figures and verify the other artwork
+against the prior masters. Backup 008 holds the previous main SVG.
+
+Revisit if: model labels or column widths change.
+
+## 2026-12-01 — Align the model label with the start of the variance heading
+
+Context: the user clarified that “model” should align with the V in
+“Variance relation” and requested a commit.
+
+Decision: keep the table 54.6 mm wide and shift it and its notes left.
+Apply this placement to the main SVG, the GM3 figure and the matched
+current-archive copy.
+
+Evidence: the Inkscape glyph boxes for “model” and “Variance relation”
+agree horizontally within 0.02 mm in all three figures. Backup 009
+records the previous placement. The table wording and formula were
+reviewed in artifact/handoff/20261201-1939_claude_fig1b_variance.md.
+
+Revisit if: the heading or first-column typography changes.
