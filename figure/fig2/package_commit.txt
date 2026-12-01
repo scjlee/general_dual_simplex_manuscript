@@ -1,4 +1,5 @@
 This schematic uses no package code; values are illustrative.
-commit 18a2f2151b6d3601e033c3d10f96765259b34394
-version 0.44.0
+commit cff5b6d1effa5ac599df4807446446acbfd82474
+version 0.45.1
 git status --porcelain R src:
+Exception: the E empirical trend is computed from simulation archives; see panelE/package_commit.txt.

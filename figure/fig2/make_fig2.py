@@ -1,9 +1,10 @@
-"""Draw Figure 2 (concept schematic, no data) from the user's draft of 2026-11-30.
+"""Draw Figure 2 (concept schematic) from the user's drafts of 2026-11-30 and 2026-12-01.
 
 Run once from the repository root: python3 -B figure/fig2/make_fig2.py
 The SVG is opened with mode "x": after the first hand edit it is the master.
 
-All values are illustrative. B and C use the schematic.py matrices: W and H are the
+All values in A-D and the E table are illustrative. The E empirical trend is drawn from
+panelE/binned.csv and panelE/trend.csv, written by panelE/empirical_trend.R from simulation archives. B and C use the schematic.py matrices: W and H are the
 Figure 1b draws, V = WH, and V~ = D_r V D_c has prescribed Dirichlet(4) marginals (README notation).
 D reuses the dots and triangles of Figure 1A. The projections in D are linear (affine on
 the simplex plane), so each dot keeps its barycentric coordinates in the 3D and GSVD views.
@@ -13,6 +14,7 @@ import json
 from math import log
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -37,19 +39,19 @@ m, k, n = s.m, s.k, s.n
 
 # D reuses the Figure 1A dots and triangles (figure/fig1/figure1.svg, schematic coordinates).
 FIG1 = HERE.parent / "fig1" / "figure1.svg"
-FIG1_SVG = FIG1.read_text()
+FIG1_ELEMENTS = {el.get("id"): el for el in ET.parse(FIG1).iter() if el.get("id", "").startswith("schematicA-")}
 
 
 def fig1_numbers(element_id):
     """Coordinate pairs of an absolute path (M x,y x,y ... Z) in the Figure 1A schematic."""
-    d = re.search(rf'id="schematicA-{element_id}" d="([^"]+)"', FIG1_SVG)[1]
+    d = FIG1_ELEMENTS[f"schematicA-{element_id}"].get("d")
     numbers = [float(x) for x in re.findall(r"-?\d+\.?\d*", d)]
     return list(zip(numbers[::2], numbers[1::2]))
 
 
 def fig1_dots(kind):
-    return [(float(x), float(y)) for x, y in
-            re.findall(rf'<circle id="schematicA-{kind}_dot_\d+" cx="([^"]+)" cy="([^"]+)"', FIG1_SVG)]
+    dots = sorted((id_, el) for id_, el in FIG1_ELEMENTS.items() if re.fullmatch(rf"schematicA-{kind}_dot_\d+", id_))
+    return [(float(el.get("cx")), float(el.get("cy"))) for _, el in dots]
 
 
 def barycentric(point, triangle):
@@ -466,19 +468,96 @@ def panel_d(y0):
 
 
 # ---------------------------------------------------------------- panel E: the three marginal choices tested
-# (name, marginals a and b, exponent p). Uniform: package targets 1/m and 1/n. Expression: r = 1/T, c = 1,
-# so a = rho/T and b = gamma/T. Landa: a = l^2, b = h^2 for the leading singular vectors (l, h) of the
-# variance-balanced matrix (ScaleDSO, GeneralDualSimplex 0.44.0).
+# (name, marginals a and b, exponent p). Uniform: package targets 1/m and 1/n (a has m entries). Expression:
+# a = rho/sum(rho) and b = gamma/sum(gamma) (Liberation Sans has no proportional-to sign). Landa: a = l^2,
+# b = h^2 for the leading singular vectors (l, h) of the bi-whitened matrix (ScaleDSO, GeneralDualSimplex 0.44.0).
 SCALINGS = [("Uniform§", "a_{i} = 1/m,  b_{j} = 1/n", "−1"),
-            ("Expression‡", "a_{i} = ρ_{i}/T,  b_{j} = γ_{j}/T", "−1/2"),
+            ("Expression‡", "a_{i} = ρ_{i}/Σρ,  b_{j} = γ_{j}/Σγ", "−1/2"),
             ("Landa†", "a_{i} = l_{i}^{2},  b_{j} = h_{j}^{2}", "−1/2")]
+# Empirical trend: figure/fig2/panelE/empirical_trend.R (the user's 261201_figure2.Rmd) writes these files.
+TREND_DIR = HERE / "panelE"
+TREND_ORDER = [("uniform", "Uniform", "#D55E00", ""),        # Figure 1 colour for Sinkhorn (After)
+               ("expression", "Expression", "#009E73", ""),  # Figure 1 colour for expression (Before)
+               ("Landa", "Landa", "#0072B2", ";stroke-dasharray:0.9,0.6")]
+TREND_WIDTH = {"uniform": 0.6 * PT, "expression": 1.1 * PT, "Landa": 0.5 * PT}
+
+
+def read_csv(name):
+    import csv
+    with open(TREND_DIR / name) as handle:
+        return list(csv.DictReader(handle))
+
+
+def nice_ticks(low, high):
+    step = next(s for s in (0.1, 0.2, 0.25, 0.5, 1.0, 2.0) if (high - low) / s <= 5)
+    first = -(-low // step) * step
+    return [round(first + i * step, 6) for i in range(int((high - first) / step + 1e-9) + 1)]
+
+
+def tick_label(value):
+    return f"{value:g}".replace("-", "−")
+
+
+def trend_plot(x0, y0, w, h):
+    """log10(Z/V) against log10(1/(rho gamma)): binned means, 5-95% band and the OLS line per marginal."""
+    binned, trend = read_csv("binned.csv"), {row["MARGINAL"]: row for row in read_csv("trend.csv")}
+    lg = lambda v: log(float(v), 10)  # noqa: E731
+    xs = [lg(r["inv_rg"]) for r in binned]
+    ys = [lg(r[key]) for r in binned for key in ("lower_y", "upper_y")]
+    ys += [lg(t["kappa"]) + float(t["slope"]) * lg(t[end]) for t in trend.values() for end in ("min_x", "max_x")]
+    pad_x, pad_y = 0.03 * (max(xs) - min(xs)), 0.05 * (max(ys) - min(ys))
+    xlo, xhi, ylo, yhi = min(xs) - pad_x, max(xs) + pad_x, min(ys) - pad_y, max(ys) + pad_y
+    X = lambda v: x0 + (v - xlo) / (xhi - xlo) * w  # noqa: E731
+    Y = lambda v: y0 + h - (v - ylo) / (yhi - ylo) * h  # noqa: E731
+    items = [path("E_trend_axis_x", f"M {x0:.3f},{y0 + h:.3f} L {x0 + w:.3f},{y0 + h:.3f}", "#000000", LINE),
+             path("E_trend_axis_y", f"M {x0:.3f},{y0:.3f} L {x0:.3f},{y0 + h:.3f}", "#000000", LINE)]
+    for v in nice_ticks(xlo, xhi):
+        items += [path(f"E_trend_xtick_{tick_label(v)}", f"M {X(v):.3f},{y0 + h:.3f} v 0.6", "#000000", THIN),
+                  text(f"E_trend_xtick_label_{tick_label(v)}", X(v), y0 + h + 2.4, tick_label(v), T5)]
+    for v in nice_ticks(ylo, yhi):
+        items += [path(f"E_trend_ytick_{tick_label(v)}", f"M {x0:.3f},{Y(v):.3f} h -0.6", "#000000", THIN),
+                  text(f"E_trend_ytick_label_{tick_label(v)}", x0 - 0.9, Y(v) + 0.6, tick_label(v), T5, "end")]
+    items += [text("E_trend_x_label", x0 + w / 2, y0 + h + 5.0, "log_{10}(1/(ρ_{i}γ_{j}))", T55),
+              text("E_trend_y_label", x0 - 6.0, y0 + h / 2, "log_{10}(Z_{ij}/V_{ij})", T55, rotate=-90)]
+    layers = {"band": [], "means": [], "fit": []}
+    for key, name, colour, dash in TREND_ORDER:
+        rows = sorted((r for r in binned if r["MARGINAL"] == key), key=lambda r: float(r["inv_rg"]))
+        upper = [(X(lg(r["inv_rg"])), Y(lg(r["upper_y"]))) for r in rows]
+        lower = [(X(lg(r["inv_rg"])), Y(lg(r["lower_y"]))) for r in rows][::-1]
+        band = "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in upper + lower) + " Z"
+        layers["band"].append(path(f"E_trend_{key}_band", band, "none", 0, colour, ";fill-opacity:0.15"))
+        layers["means"].append(group(f"E_trend_{key}_means", [
+            f'<circle id="E_trend_{key}_mean_{i:03d}" cx="{X(lg(r["inv_rg"])):.3f}" cy="{Y(lg(r["mean_y"])):.3f}" '
+            f'r="0.15" style="fill:{colour};fill-opacity:0.5;stroke:none"/>' for i, r in enumerate(rows, 1)]))
+        t = trend[key]
+        ends = [(X(lg(t[e])), Y(float(t["intercept"]) + float(t["slope"]) * lg(t[e]))) for e in ("min_x", "max_x")]
+        layers["fit"].append(path(f"E_trend_{key}_fit", f"M {ends[0][0]:.3f},{ends[0][1]:.3f} L {ends[1][0]:.3f},{ends[1][1]:.3f}",
+                                  colour, TREND_WIDTH[key], extra=dash + ";stroke-linecap:butt"))
+    # Bands, then binned means, then fitted lines; Expression is wide and solid under the dashed Landa line.
+    items += [group(f"E_trend_{kind}s", layers[kind]) for kind in ("band", "means", "fit")]
+    # Inset (top left, empty): the fitted constants. Legend (bottom right, empty): marginal names.
+    ix, iy, iw, row = x0 + 1.0, y0 + 0.4, 23.5, 2.2
+    inset = [rect("E_fit_frame", ix, iy, iw, 1.3 + 4 * row, "#ffffff", BOX_STROKE, THIN, 0.4),
+             text("E_fit_title", ix + 1.0, iy + 2.2, "Fit: Z_{ij}/V_{ij} = κ(ρ_{i}γ_{j})^{p}", T5, "start", bold=True)]
+    legend = []
+    for number, (key, name, colour, dash) in enumerate(TREND_ORDER, 1):
+        t, yy = trend[key], iy + 2.2 + number * row
+        inset += [path(f"E_fit_{key}_swatch", f"M {ix + 1.0:.3f},{yy - 0.6:.3f} h 2.6", colour, TREND_WIDTH[key], extra=dash),
+                  text(f"E_fit_{key}_equation", ix + 4.4, yy,
+                       f"κ = {float(t['kappa']):.2g},  p = {float(t['p']):.2f}".replace("-", "−"), T5, "start")]
+        ly = y0 + h - 1.2 - (3 - number) * row
+        legend += [path(f"E_legend_{key}_swatch", f"M {x0 + w - 15.5:.3f},{ly - 0.6:.3f} h 2.6", colour,
+                        TREND_WIDTH[key], extra=dash),
+                   text(f"E_legend_{key}_name", x0 + w - 12.4, ly, name, T5, "start")]
+    items += [group("E_fit_inset", inset), group("E_trend_legend", legend)]
+    return items
 
 
 def panel_e(y0):
-    x, first_w, cw, rh = 8.0, 20.0, 31.0, 3.8
+    x, first_w, cw, rh = 8.0, 20.0, 29.0, 3.8
     y = y0 + 9.0
     items = [panel_letter("E", 2, y0 + 2.8),
-             text("E_relation", x, y0 + 6.6, "**Z**_{ij} ≈ κ C_{ij}^{p} **V**_{ij}", T7, "start")]
+             text("E_relation", x, y0 + 6.6, "Scaling:  Z_{ij}/V_{ij} ≈ κ(ρ_{i}γ_{j})^{p}", T7, "start", bold=True)]
     rows = [("Marginal", [name for name, _, _ in SCALINGS], True),
             ("Target a, b", [marginals for _, marginals, _ in SCALINGS], False),
             ("Exponent p", [p for _, _, p in SCALINGS], False)]
@@ -491,19 +570,20 @@ def panel_e(y0):
             size = T5 if header else T6
             items += [rect(f"E_table_r{r}_c{c}_cell", left, top, cw, rh, BOX_FILL if header else "#ffffff", "#666666", LINE),
                       text(f"E_table_r{r}_c{c}", left + cw / 2, middle(top + rh / 2, size), value, size, bold=header)]
-    notes = ["§ Ṽ reproduces the Sinkhorn scaling used in Figure 1.",
-             "‡ Ṽ = V/T, no Sinkhorn iterations. The SVD of Z is correspondence analysis of Ṽ with the trivial dimension kept.",
-             "† Z reproduces Landa's bi-whitening D_{u}^{1/2} V D_{v}^{1/2} up to a constant, where D_{u} V D_{v} has uniform "
-             "marginals; l, h: leading singular vectors of this bi-whitened matrix.",
-             "≈ is exact for Expression, and for all three when V has rank one."]
+    notes = ["ρ_{i}, γ_{j}: row and column means of V",
+             "κ: a positive constant",
+             "§ Z reproduces the Sinkhorn scaling used in Figure 1.",
+             "‡ The SVD of Z is correspondence analysis of Ṽ with the trivial dimension kept.",
+             "† Z reproduces Landa's bi-whitening of Poisson data; l, h: leading singular vectors of this bi-whitened matrix."]
     note_top = y + 3 * rh + 2.8
-    items += [text(f"E_note_{number}", x, note_top + (number - 1) * 2.5, line, T5, "start", colour="#404040")
+    items += [text(f"E_note_{number}", x, note_top + (number - 1) * 2.5, line, T5, "start",
+                   colour="#000000" if number <= 2 else "#404040")
               for number, line in enumerate(notes, 1)]
-    x_def = x + first_w + 3 * cw + 7.0
-    definitions = ["ρ_{i}, γ_{j}: row and column sums of V", "T: total of V", "C_{ij} = ρ_{i}γ_{j}", "κ: a positive constant"]
-    items += [text(f"E_definition_{number}", x_def, middle(y + (number - 0.5) * rh, T6), line, T6, "start")
-              for number, line in enumerate(definitions, 1)]
-    return layer("layer_panelE", "Panel E", items), note_top + (len(notes) - 1) * 2.5 + 1.5
+    px, pw, ph = 131.0, 47.0, 22.0
+    items += [box("E_trend_title", px - 7.0, y0 + 4.2, pw + 7.0, 3.6, ["Empirical trend"], T55)]
+    items += trend_plot(px, y0 + 9.5, pw, ph)
+    bottom = max(note_top + (len(notes) - 1) * 2.5 + 1.5, y0 + 9.5 + ph + 6.0)
+    return layer("layer_panelE", "Panel E", items), bottom
 
 
 # ---------------------------------------------------------------- assemble
@@ -538,6 +618,9 @@ def main():
         "D_triangles_feature_frame": TRIANGLES, "D_sample_shift": SAMPLE_SHIFT,
         "feature_barycentric": feature_bary, "sample_barycentric": sample_bary}, indent=1) + "\n")
     s.write_package_commit(HERE / "package_commit.txt")
+    with open(HERE / "package_commit.txt", "a") as handle:
+        handle.write("Exception: the E empirical trend is computed from simulation archives; "
+                     "see panelE/package_commit.txt.\n")
     mu = [s.M[j][j] for j in range(k)]
     print(f"page {WIDTH} x {height} mm; m={m} k={k} n={n}")
     s.print_properties()

@@ -1,0 +1,9 @@
+Loaded GeneralDualSimplex: 0.44.0 from /tmp/gdslib
+Archive package_version: 0.42.0, 0.44.0
+GDS_LIB copy of 0.44.0 built from commit 18a2f2151b6d3601e033c3d10f96765259b34394
+Package checkout HEAD at run time (reference only, not the loaded code): cff5b6d1effa5ac599df4807446446acbfd82474
+Inputs (supplied archives; generating commit unknown):
+  /data/k3_simulation_balanced-population_with-pure_both-marginals_coord-optimization.rds a92c71b7f17cd389ab2480a8f5ba1842
+  /data/k3_simulation_balanced-population_Landa_homoskedastic-marginals.rds ad45b2fb3eca764aba2ca7ab77398bf5
+Filter: NOISE == 'none', MARGINAL in uniform, expression, Landa
+Generator: figure/fig2/panelE/empirical_trend.R (from the user's 261201_figure2.Rmd)

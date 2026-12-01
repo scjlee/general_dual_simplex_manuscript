@@ -1396,3 +1396,24 @@ The fresh Claude review is recorded in
 artifact/handoff/20261201-1543_claude_fig1_gm3.md.
 
 Revisit if: the archive or the fixed-level example changes.
+
+## 2026-12-01 — Add an empirical trend to Figure 2E and adopt the user's E wording
+
+Context: the user sent a new E draft (title Z_ij/V_ij ≈ κ(ρ_iγ_j)^p, ρ and γ
+as row and column means, new footnotes) and asked for the right-hand trend
+plot from `261201_figure2.Rmd`, in Figure 2's style, with a fitted-equation
+inset.
+
+Options: draw with ggplot and import; or extract the data in R and draw in the
+Figure 2 generator. Chosen: R writes binned means, 5–95% bands and OLS fits
+(`figure/fig2/panelE/`); `make_fig2.py` draws them, so fonts and lines match.
+
+Decision: follow the draft wording. Kept two verified details that differ from
+the draft: Uniform targets a_i = 1/m, b_j = 1/n; Expression written a_i = ρ_i/Σρ
+(no ∝ glyph in Liberation Sans). The figure's § and † say "reproduces" without
+"up to a constant" as drawn by the user; the caption draft keeps the constant.
+
+Evidence: fitted p −0.99924, −0.500000, −0.499998 (Uniform, Expression,
+Landa); `artifact/20261130_figure2_math_check.md`, "Fourth revision".
+
+Revisit if: the archives change or the user wants "up to a constant" back.

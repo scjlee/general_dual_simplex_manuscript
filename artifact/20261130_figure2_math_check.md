@@ -223,3 +223,41 @@ GeneralDualSimplex 0.42.0 Uniform scaling with Sinkhorn converged, and saved
 scaled matrices match 0.44.0 Uniform Ṽ to relative error 2.3e-15 (factor 1).
 So Ṽ reproduces Figure 1's Sinkhorn scaling exactly; "up to a constant" was
 dropped. The exact package commit for that archive is not recorded.
+
+# Fourth revision (2026-12-01): E as in the user's draft, with an empirical trend
+
+Source: the user's 2026-12-01 draft image of E and `261201_figure2.Rmd`.
+
+Relation. The title is now Z_ij/V_ij ≈ κ(ρ_iγ_j)^p with ρ_i, γ_j the row and
+column means of V. Means are sums divided by n and m, so (ρ_iγ_j)^p differs from
+(R_iK_j)^p by the constant (mn)^(−p), absorbed in κ; p is unchanged.
+
+Table, target row. Expression: a = R/T; with ρ_i = R_i/n, Σρ = T/n, so
+a_i = ρ_i/Σρ (and b_j = γ_j/Σγ). The draft writes a_i ∝ ρ_i; Liberation Sans
+has no ∝ glyph (fc-query: U+221D absent), so the figure uses the ratio, which is
+the same statement with the normalization shown. Uniform: the draft again has
+a_i = 1/n, b_j = 1/m; the figure keeps a_i = 1/m, b_j = 1/n (a has m entries;
+see the table in "E, the a, b row" above).
+
+Footnotes (user's wording). § "Z reproduces the Sinkhorn scaling used in
+Figure 1": with a = 1/m, b = 1/n, Z = D_a^{-1/2} Ṽ D_b^{-1/2} = √(mn) Ṽ, and Ṽ
+matches Figure 1's scaled matrices with factor 1 (above), so Z reproduces it up
+to the factor √(mn). † "Z reproduces Landa's bi-whitening of Poisson data": under
+the Poisson model the entrywise variance equals the mean, and Landa, Zhang and
+Kluger (2022, eq. 13) estimate it by the observed count, so their bi-whitening
+scales V to uniform marginals and takes D_u^{1/2} V D_v^{1/2}; Z = Q/σ₁(Q) (above), equal
+up to a constant. The figure follows the draft and omits "up to a constant" in
+both; the caption draft keeps it. The "≈ is exact for Expression …" note and the
+T and C definitions are removed from the figure as in the draft; the caption
+keeps the exactness statement.
+
+Empirical trend (`figure/fig2/panelE/empirical_trend.R`; numbers in
+`figure/fig2/caption_notes.md`, "Empirical trend"). The script repeats the Rmd
+computation: rg = R_iK_j/(mn) from the Uniform run's active V, scaling = Z/V
+with Z = GetData(, "biwhitened"); 200 bins on log10(1/rg); OLS of log10 scaling
+on log10(1/rg) over all 21,659,060 entries per marginal. Fitted p: Uniform
+−0.99924 (R² 0.99951), Expression −0.500000 (residual sd 2.4e-16), Landa
+−0.499998 (R² 0.999996). Expression κ = 9.6093e-4 = 1/√(2153·503), as Z_ij/V_ij
+= 1/√(R_iK_j) = 1/(√(mn)√(ρ_iγ_j)) predicts. The noiseless simulations are
+rank 3, not rank 1, so Uniform and Landa being close to −1 and −1/2 is a
+measurement in these simulations, consistent with the table, not a proof.

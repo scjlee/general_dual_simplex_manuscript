@@ -1,6 +1,6 @@
 # Figure 2
 
-Concept figure (no data), drawn from the user's draft of 2026-11-30
+Concept figure, drawn from the user's draft of 2026-11-30
 (`figure2_outline_long.pdf`, page 2). The previous working draft (separate
 panels a and b, 2026-11-19) is kept on branch `backup/figure2-2026-11-30`.
 
@@ -11,11 +11,19 @@ panels a and b, 2026-11-19) is kept on branch `backup/figure2-2026-11-30`.
 | `make_fig2.py` | Generator; imports `schematic.py` |
 | `input_data.json`, `package_commit.txt` | Illustrative values and package state |
 | `caption_notes.md` | Draft caption and the origin of every illustrative value |
+| `panelE/` | E empirical trend: `empirical_trend.R` (from the user's 261201_figure2.Rmd), its outputs `binned.csv`, `trend.csv` and `package_commit.txt` |
 
 Run once from the repository root, before any hand edit:
 
 ```sh
 python3 -B figure/fig2/make_fig2.py
+```
+
+The E empirical trend needs the two simulation archives in `/data` and
+GeneralDualSimplex 0.44.0 (the archives' format); run it first if they change:
+
+```sh
+GDS_LIB=/tmp/gdslib Rscript figure/fig2/panelE/empirical_trend.R
 ```
 
 The generator opens the SVG with mode `x` and stops if it exists: after the
