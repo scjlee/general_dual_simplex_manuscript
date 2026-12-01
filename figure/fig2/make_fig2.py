@@ -478,8 +478,8 @@ SCALINGS = [("Uniform§", "a_{i} = 1/m,  b_{j} = 1/n", "−1"),
 TREND_DIR = HERE / "panelE"
 TREND_ORDER = [("uniform", "Uniform", "#D55E00", ""),        # Figure 1 colour for Sinkhorn (After)
                ("expression", "Expression", "#009E73", ""),  # Figure 1 colour for expression (Before)
-               ("Landa", "Landa", "#0072B2", ";stroke-dasharray:0.9,0.6")]
-TREND_WIDTH = {"uniform": 0.6 * PT, "expression": 1.1 * PT, "Landa": 0.5 * PT}
+               ("Landa", "Landa", "#0072B2", ";stroke-dasharray:1.1,0.7")]
+TREND_WIDTH = {"uniform": 0.6 * PT, "expression": 1.6 * PT, "Landa": 0.8 * PT}
 
 
 def read_csv(name):
@@ -541,13 +541,13 @@ def trend_plot(x0, y0, w, h):
     legend = []
     for number, (key, name, colour, dash) in enumerate(TREND_ORDER, 1):
         t, yy = trend[key], iy + 2.2 + (number - 1) * row
-        inset += [path(f"E_fit_{key}_swatch", f"M {ix + 1.0:.3f},{yy - 0.6:.3f} h 2.6", colour, TREND_WIDTH[key], extra=dash),
-                  text(f"E_fit_{key}_equation", ix + 4.4, yy,
+        inset += [path(f"E_fit_{key}_swatch", f"M {ix + 1.0:.3f},{yy - 0.6:.3f} h 2.9", colour, TREND_WIDTH[key], extra=dash),
+                  text(f"E_fit_{key}_equation", ix + 4.7, yy,
                        f"κ = {float(t['kappa']):.2g},  p = {float(t['p']):.2f}".replace("-", "−"), T5, "start")]
         ly = y0 + h - 1.2 - (3 - number) * row
-        legend += [path(f"E_legend_{key}_swatch", f"M {x0 + w - 15.5:.3f},{ly - 0.6:.3f} h 2.6", colour,
+        legend += [path(f"E_legend_{key}_swatch", f"M {x0 + w - 15.5:.3f},{ly - 0.6:.3f} h 2.9", colour,
                         TREND_WIDTH[key], extra=dash),
-                   text(f"E_legend_{key}_name", x0 + w - 12.4, ly, name, T5, "start")]
+                   text(f"E_legend_{key}_name", x0 + w - 11.9, ly, name, T5, "start")]
     items += [group("E_fit_inset", inset), group("E_trend_legend", legend)]
     return items
 
