@@ -23131,19 +23131,10 @@
      id="layer-panelF"
      inkscape:groupmode="layer"
      inkscape:label="Panel F">
-    <g
-       id="data-panelF-expression"
-       transform="translate(2,105.5) scale(0.35277777777777775)">
-      <g
-         id="panelF-expression-panelF-expression-content">
-        <g
-           class="svglite"
-           id="panelF-expression-g-0001">
-          <defs
-             id="panelF-expression-defs-0002">
-            <style
-               type="text/css"
-               id="panelF-expression-style-0003">
+    <g id="data-panelF-expression" transform="translate(2,105.5) scale(0.35277777777777775)">
+      <g id="panelF-expression-panelF-expression-content"><g class="svglite" id="panelF-expression-g-0001">
+<defs id="panelF-expression-defs-0002">
+  <style type="text/css" id="panelF-expression-style-0003">
     .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
       fill: none;
       stroke: #000000;
@@ -23159,998 +23150,162 @@
       stroke: none;
     }
   </style>
-          </defs>
-          <defs
-             id="panelF-expression-defs-0004">
-            <clipPath
-               id="panelF-expression-cpMC4wMHwxMjEuODl8MC4wMHw5Mi45OA==">
-              <rect
-                 x="0.00"
-                 y="0.00"
-                 width="121.89"
-                 height="92.98"
-                 id="panelF-expression-rect-0006" />
-            </clipPath>
-          </defs>
-          <g
-             clip-path="url(#panelF-expression-cpMC4wMHwxMjEuODl8MC4wMHw5Mi45OA==)"
-             id="panelF-expression-g-0007">
-            <rect
-               x="0.00"
-               y="0.000000000000014"
-               width="121.89"
-               height="92.98"
-               style="stroke-width: 0.53; stroke: #FFFFFF; fill: #FFFFFF;"
-               id="panelF-expression-rect-0008" />
-          </g>
-          <defs
-             id="panelF-expression-defs-0009">
-            <clipPath
-               id="panelF-expression-cpMTguNDR8MTIwLjg5fDguMzZ8NzguNDE=">
-              <rect
-                 x="18.44"
-                 y="8.36"
-                 width="102.45"
-                 height="70.05"
-                 id="panelF-expression-rect-0011" />
-            </clipPath>
-          </defs>
-          <g
-             clip-path="url(#panelF-expression-cpMTguNDR8MTIwLjg5fDguMzZ8NzguNDE=)"
-             id="panelF-expression-g-0012">
-            <rect
-               x="18.44"
-               y="8.36"
-               width="102.45"
-               height="70.05"
-               style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;"
-               id="panelF-expression-rect-0013" />
-            <rect
-               x="19.43"
-               y="19.99"
-               width="0.89"
-               height="58.42"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0014" />
-            <rect
-               x="20.32"
-               y="11.22"
-               width="0.89"
-               height="67.19"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0015" />
-            <rect
-               x="21.21"
-               y="11.05"
-               width="0.89"
-               height="67.36"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0016" />
-            <rect
-               x="22.10"
-               y="16.45"
-               width="0.89"
-               height="61.96"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0017" />
-            <rect
-               x="22.99"
-               y="20.07"
-               width="0.89"
-               height="58.34"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0018" />
-            <rect
-               x="23.87"
-               y="24.04"
-               width="0.89"
-               height="54.37"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0019" />
-            <rect
-               x="24.76"
-               y="26.14"
-               width="0.89"
-               height="52.27"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0020" />
-            <rect
-               x="25.65"
-               y="27.83"
-               width="0.89"
-               height="50.58"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0021" />
-            <rect
-               x="26.54"
-               y="29.01"
-               width="0.89"
-               height="49.40"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0022" />
-            <rect
-               x="27.43"
-               y="28.93"
-               width="0.89"
-               height="49.48"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0023" />
-            <rect
-               x="28.31"
-               y="33.06"
-               width="0.89"
-               height="45.35"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0024" />
-            <rect
-               x="29.20"
-               y="32.97"
-               width="0.89"
-               height="45.44"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0025" />
-            <rect
-               x="30.09"
-               y="31.79"
-               width="0.89"
-               height="46.62"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0026" />
-            <rect
-               x="30.98"
-               y="37.78"
-               width="0.89"
-               height="40.63"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0027" />
-            <rect
-               x="31.87"
-               y="36.60"
-               width="0.89"
-               height="41.81"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0028" />
-            <rect
-               x="32.76"
-               y="35.16"
-               width="0.89"
-               height="43.25"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0029" />
-            <rect
-               x="33.64"
-               y="35.33"
-               width="0.89"
-               height="43.08"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0030" />
-            <rect
-               x="34.53"
-               y="38.20"
-               width="0.89"
-               height="40.21"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0031" />
-            <rect
-               x="35.42"
-               y="37.95"
-               width="0.89"
-               height="40.46"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0032" />
-            <rect
-               x="36.31"
-               y="40.05"
-               width="0.89"
-               height="38.36"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0033" />
-            <rect
-               x="37.20"
-               y="39.38"
-               width="0.89"
-               height="39.03"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0034" />
-            <rect
-               x="38.08"
-               y="40.22"
-               width="0.89"
-               height="38.19"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0035" />
-            <rect
-               x="38.97"
-               y="37.44"
-               width="0.89"
-               height="40.97"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0036" />
-            <rect
-               x="39.86"
-               y="41.32"
-               width="0.89"
-               height="37.09"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0037" />
-            <rect
-               x="40.75"
-               y="41.66"
-               width="0.89"
-               height="36.76"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0038" />
-            <rect
-               x="41.64"
-               y="43.68"
-               width="0.60"
-               height="34.73"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;"
-               id="panelF-expression-rect-0039" />
-            <rect
-               x="42.24"
-               y="43.68"
-               width="0.29"
-               height="34.73"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0040" />
-            <rect
-               x="42.52"
-               y="41.07"
-               width="0.89"
-               height="37.35"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0041" />
-            <rect
-               x="43.41"
-               y="38.96"
-               width="0.89"
-               height="39.45"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0042" />
-            <rect
-               x="44.30"
-               y="40.73"
-               width="0.89"
-               height="37.68"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0043" />
-            <rect
-               x="45.19"
-               y="39.21"
-               width="0.89"
-               height="39.20"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0044" />
-            <rect
-               x="46.08"
-               y="41.40"
-               width="0.89"
-               height="37.01"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0045" />
-            <rect
-               x="46.97"
-               y="37.10"
-               width="0.89"
-               height="41.31"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0046" />
-            <rect
-               x="47.85"
-               y="40.64"
-               width="0.89"
-               height="37.77"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0047" />
-            <rect
-               x="48.74"
-               y="36.26"
-               width="0.89"
-               height="42.15"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0048" />
-            <rect
-               x="49.63"
-               y="39.29"
-               width="0.89"
-               height="39.12"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0049" />
-            <rect
-               x="50.52"
-               y="36.85"
-               width="0.89"
-               height="41.56"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0050" />
-            <rect
-               x="51.41"
-               y="36.85"
-               width="0.89"
-               height="41.56"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0051" />
-            <rect
-               x="52.29"
-               y="39.38"
-               width="0.89"
-               height="39.03"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0052" />
-            <rect
-               x="53.18"
-               y="33.39"
-               width="0.89"
-               height="45.02"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0053" />
-            <rect
-               x="54.07"
-               y="32.55"
-               width="0.89"
-               height="45.86"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0054" />
-            <rect
-               x="54.96"
-               y="30.53"
-               width="0.89"
-               height="47.88"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0055" />
-            <rect
-               x="55.85"
-               y="33.23"
-               width="0.89"
-               height="45.19"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0056" />
-            <rect
-               x="56.73"
-               y="36.85"
-               width="0.89"
-               height="41.56"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0057" />
-            <rect
-               x="57.62"
-               y="32.72"
-               width="0.89"
-               height="45.69"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0058" />
-            <rect
-               x="58.51"
-               y="35.84"
-               width="0.89"
-               height="42.57"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0059" />
-            <rect
-               x="59.40"
-               y="30.95"
-               width="0.89"
-               height="47.46"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0060" />
-            <rect
-               x="60.29"
-               y="33.14"
-               width="0.89"
-               height="45.27"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0061" />
-            <rect
-               x="61.18"
-               y="32.72"
-               width="0.89"
-               height="45.69"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0062" />
-            <rect
-               x="62.06"
-               y="28.08"
-               width="0.89"
-               height="50.33"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0063" />
-            <rect
-               x="62.95"
-               y="30.19"
-               width="0.89"
-               height="48.22"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0064" />
-            <rect
-               x="63.84"
-               y="29.26"
-               width="0.89"
-               height="49.15"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0065" />
-            <rect
-               x="64.73"
-               y="28.59"
-               width="0.89"
-               height="49.82"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0066" />
-            <rect
-               x="65.62"
-               y="28.50"
-               width="0.89"
-               height="49.91"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0067" />
-            <rect
-               x="66.50"
-               y="29.77"
-               width="0.47"
-               height="48.64"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;"
-               id="panelF-expression-rect-0068" />
-            <rect
-               x="66.98"
-               y="29.77"
-               width="0.41"
-               height="48.64"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0069" />
-            <rect
-               x="67.39"
-               y="33.06"
-               width="0.89"
-               height="45.35"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0070" />
-            <rect
-               x="68.28"
-               y="29.68"
-               width="0.89"
-               height="48.73"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0071" />
-            <rect
-               x="69.17"
-               y="31.45"
-               width="0.89"
-               height="46.96"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0072" />
-            <rect
-               x="70.06"
-               y="29.09"
-               width="0.89"
-               height="49.32"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0073" />
-            <rect
-               x="70.94"
-               y="29.52"
-               width="0.89"
-               height="48.89"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0074" />
-            <rect
-               x="71.83"
-               y="30.36"
-               width="0.89"
-               height="48.05"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0075" />
-            <rect
-               x="72.72"
-               y="36.09"
-               width="0.89"
-               height="42.32"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0076" />
-            <rect
-               x="73.61"
-               y="32.97"
-               width="0.89"
-               height="45.44"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0077" />
-            <rect
-               x="74.50"
-               y="32.13"
-               width="0.89"
-               height="46.28"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0078" />
-            <rect
-               x="75.39"
-               y="35.25"
-               width="0.89"
-               height="43.16"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0079" />
-            <rect
-               x="76.27"
-               y="34.83"
-               width="0.89"
-               height="43.58"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0080" />
-            <rect
-               x="77.16"
-               y="35.42"
-               width="0.89"
-               height="42.99"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0081" />
-            <rect
-               x="78.05"
-               y="38.62"
-               width="0.89"
-               height="39.79"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0082" />
-            <rect
-               x="78.94"
-               y="38.37"
-               width="0.89"
-               height="40.04"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0083" />
-            <rect
-               x="79.83"
-               y="40.73"
-               width="0.89"
-               height="37.68"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0084" />
-            <rect
-               x="80.71"
-               y="40.98"
-               width="0.89"
-               height="37.43"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0085" />
-            <rect
-               x="81.60"
-               y="43.51"
-               width="0.89"
-               height="34.90"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0086" />
-            <rect
-               x="82.49"
-               y="47.13"
-               width="0.89"
-               height="31.28"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0087" />
-            <rect
-               x="83.38"
-               y="49.33"
-               width="0.89"
-               height="29.08"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0088" />
-            <rect
-               x="84.27"
-               y="51.18"
-               width="0.89"
-               height="27.23"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0089" />
-            <rect
-               x="85.16"
-               y="51.94"
-               width="0.89"
-               height="26.47"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0090" />
-            <rect
-               x="86.04"
-               y="53.12"
-               width="0.89"
-               height="25.29"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0091" />
-            <rect
-               x="86.93"
-               y="53.54"
-               width="0.89"
-               height="24.87"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0092" />
-            <rect
-               x="87.82"
-               y="56.41"
-               width="0.89"
-               height="22.00"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0093" />
-            <rect
-               x="88.71"
-               y="54.89"
-               width="0.89"
-               height="23.52"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0094" />
-            <rect
-               x="89.60"
-               y="55.31"
-               width="0.89"
-               height="23.10"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0095" />
-            <rect
-               x="90.48"
-               y="56.32"
-               width="0.89"
-               height="22.09"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0096" />
-            <rect
-               x="91.37"
-               y="58.35"
-               width="0.89"
-               height="20.06"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0097" />
-            <rect
-               x="92.26"
-               y="59.70"
-               width="0.89"
-               height="18.71"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0098" />
-            <rect
-               x="93.15"
-               y="56.58"
-               width="0.89"
-               height="21.83"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0099" />
-            <rect
-               x="94.04"
-               y="60.88"
-               width="0.89"
-               height="17.53"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0100" />
-            <rect
-               x="94.92"
-               y="64.84"
-               width="0.89"
-               height="13.57"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0101" />
-            <rect
-               x="95.81"
-               y="64.08"
-               width="0.89"
-               height="14.33"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0102" />
-            <rect
-               x="96.70"
-               y="66.02"
-               width="0.89"
-               height="12.39"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0103" />
-            <rect
-               x="97.59"
-               y="67.87"
-               width="0.89"
-               height="10.54"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0104" />
-            <rect
-               x="98.48"
-               y="69.05"
-               width="0.89"
-               height="9.36"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0105" />
-            <rect
-               x="99.37"
-               y="69.90"
-               width="0.89"
-               height="8.51"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0106" />
-            <rect
-               x="100.25"
-               y="71.67"
-               width="0.89"
-               height="6.74"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0107" />
-            <rect
-               x="101.14"
-               y="70.91"
-               width="0.89"
-               height="7.50"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0108" />
-            <rect
-               x="102.03"
-               y="72.26"
-               width="0.89"
-               height="6.15"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0109" />
-            <rect
-               x="102.92"
-               y="74.20"
-               width="0.89"
-               height="4.22"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0110" />
-            <rect
-               x="103.81"
-               y="74.36"
-               width="0.89"
-               height="4.05"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0111" />
-            <rect
-               x="104.69"
-               y="74.28"
-               width="0.89"
-               height="4.13"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0112" />
-            <rect
-               x="105.58"
-               y="76.39"
-               width="0.89"
-               height="2.02"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0113" />
-            <rect
-               x="106.47"
-               y="76.05"
-               width="0.89"
-               height="2.36"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0114" />
-            <rect
-               x="107.36"
-               y="76.56"
-               width="0.89"
-               height="1.85"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0115" />
-            <rect
-               x="108.25"
-               y="76.89"
-               width="0.89"
-               height="1.52"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0116" />
-            <rect
-               x="109.13"
-               y="76.98"
-               width="0.89"
-               height="1.43"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0117" />
-            <rect
-               x="110.02"
-               y="77.99"
-               width="0.89"
-               height="0.42"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0118" />
-            <rect
-               x="110.91"
-               y="77.57"
-               width="0.89"
-               height="0.84"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0119" />
-            <rect
-               x="111.80"
-               y="77.90"
-               width="0.89"
-               height="0.51"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0120" />
-            <rect
-               x="112.69"
-               y="78.16"
-               width="0.89"
-               height="0.25"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0121" />
-            <rect
-               x="113.58"
-               y="78.07"
-               width="0.89"
-               height="0.34"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0122" />
-            <rect
-               x="114.46"
-               y="78.33"
-               width="0.89"
-               height="0.084"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0123" />
-            <rect
-               x="115.35"
-               y="78.33"
-               width="0.89"
-               height="0.084"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0124" />
-            <rect
-               x="116.24"
-               y="78.41"
-               width="0.89"
-               height="0.00"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0125" />
-            <rect
-               x="117.13"
-               y="78.41"
-               width="0.89"
-               height="0.00"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0126" />
-            <rect
-               x="118.02"
-               y="78.41"
-               width="0.89"
-               height="0.00"
-               style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;"
-               id="panelF-expression-rect-0127" />
-            <line
-               x1="42.24"
-               y1="78.41"
-               x2="42.24"
-               y2="8.36"
-               style="stroke-width: 0.4; stroke: #285A49; stroke-linecap: butt;"
-               id="panelF-expression-line-0128" />
-            <line
-               x1="66.98"
-               y1="78.41"
-               x2="66.98"
-               y2="8.36"
-               style="stroke-width: 0.4; stroke: #285A49; stroke-linecap: butt;"
-               id="panelF-expression-line-0129" />
-          </g>
-          <g
-             clip-path="url(#panelF-expression-cpMC4wMHwxMjEuODl8MC4wMHw5Mi45OA==)"
-             id="panelF-expression-g-0130">
-            <polyline
-               points="18.44,78.41 18.44,8.36 "
-               style="stroke-width: 0.4; stroke-linecap: square;"
-               id="panelF-expression-polyline-0131" />
-            <text
-               x="15.64"
-               y="80.13"
-               text-anchor="end"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="2.78px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0132">0</text>
-            <text
-               x="15.64"
-               y="63.27"
-               text-anchor="end"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="8.34px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0133">200</text>
-            <text
-               x="15.64"
-               y="46.41"
-               text-anchor="end"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="8.34px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0134">400</text>
-            <text
-               x="15.64"
-               y="29.55"
-               text-anchor="end"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="8.34px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0135">600</text>
-            <text
-               x="15.64"
-               y="12.69"
-               text-anchor="end"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="8.34px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0136">800</text>
-            <polyline
-               points="16.74,78.41 18.44,78.41 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0137" />
-            <polyline
-               points="16.74,61.55 18.44,61.55 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0138" />
-            <polyline
-               points="16.74,44.69 18.44,44.69 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0139" />
-            <polyline
-               points="16.74,27.83 18.44,27.83 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0140" />
-            <polyline
-               points="16.74,10.97 18.44,10.97 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0141" />
-            <polyline
-               points="18.44,78.41 120.89,78.41 "
-               style="stroke-width: 0.4; stroke-linecap: square;"
-               id="panelF-expression-polyline-0142" />
-            <polyline
-               points="19.43,80.11 19.43,78.41 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0143" />
-            <polyline
-               points="54.96,80.11 54.96,78.41 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0144" />
-            <polyline
-               points="90.48,80.11 90.48,78.41 "
-               style="stroke-width: 0.4; stroke-linecap: butt;"
-               id="panelF-expression-polyline-0145" />
-            <text
-               x="19.43"
-               y="84.64"
-               text-anchor="middle"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="2.78px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0146">0</text>
-            <text
-               x="54.96"
-               y="84.64"
-               text-anchor="middle"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="2.78px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0147">1</text>
-            <text
-               x="90.48"
-               y="84.64"
-               text-anchor="middle"
-               style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="2.78px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0148">2</text>
-            <text
-               x="69.67"
-               y="90.84"
-               text-anchor="middle"
-               style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="35.48px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0149">log expression</text>
-            <text
-               transform="translate(4.78,43.39) rotate(-90)"
-               text-anchor="middle"
-               style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;"
-               textLength="14.69px"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0150">Count</text>
-            <text
-               x="18.440001"
-               y="5.1199999"
-               style="font-size:6px;font-family:'Liberation Sans'"
-               textLength="77.120003"
-               lengthAdjust="spacingAndGlyphs"
-               id="panelF-expression-text-0151">Raw signal feature expression</text>
-          </g>
-        </g>
-      </g>
-    </g>
+</defs>
+<defs id="panelF-expression-defs-0004">
+  <clipPath id="panelF-expression-cpMC4wMHwxMjEuODl8MC4wMHw5Mi45OA==">
+    <rect x="0.00" y="0.00" width="121.89" height="92.98" id="panelF-expression-rect-0006" />
+  </clipPath>
+</defs>
+<g clip-path="url(#panelF-expression-cpMC4wMHwxMjEuODl8MC4wMHw5Mi45OA==)" id="panelF-expression-g-0007">
+<rect x="0.000000000000016" y="0.000000000000014" width="121.89" height="92.98" style="stroke-width: 0.53; stroke: #FFFFFF; fill: #FFFFFF;" id="panelF-expression-rect-0008" />
+</g>
+<defs id="panelF-expression-defs-0009">
+  <clipPath id="panelF-expression-cpMTcuMDV8MTIwLjg5fDguMzZ8NzguNDE=">
+    <rect x="17.05" y="8.36" width="103.85" height="70.05" id="panelF-expression-rect-0011" />
+  </clipPath>
+</defs>
+<g clip-path="url(#panelF-expression-cpMTcuMDV8MTIwLjg5fDguMzZ8NzguNDE=)" id="panelF-expression-g-0012">
+<rect x="17.05" y="8.36" width="103.85" height="70.05" style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;" id="panelF-expression-rect-0013" />
+<rect x="18.06" y="19.99" width="0.90" height="58.42" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0014" />
+<rect x="18.96" y="11.22" width="0.90" height="67.19" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0015" />
+<rect x="19.86" y="11.05" width="0.90" height="67.36" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0016" />
+<rect x="20.76" y="16.45" width="0.90" height="61.96" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0017" />
+<rect x="21.66" y="20.07" width="0.90" height="58.34" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0018" />
+<rect x="22.56" y="24.04" width="0.90" height="54.37" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0019" />
+<rect x="23.46" y="26.14" width="0.90" height="52.27" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0020" />
+<rect x="24.36" y="27.83" width="0.90" height="50.58" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0021" />
+<rect x="25.26" y="29.01" width="0.90" height="49.40" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0022" />
+<rect x="26.16" y="28.93" width="0.90" height="49.48" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0023" />
+<rect x="27.06" y="33.06" width="0.90" height="45.35" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0024" />
+<rect x="27.96" y="32.97" width="0.90" height="45.44" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0025" />
+<rect x="28.86" y="31.79" width="0.90" height="46.62" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0026" />
+<rect x="29.76" y="37.78" width="0.90" height="40.63" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0027" />
+<rect x="30.66" y="36.60" width="0.90" height="41.81" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0028" />
+<rect x="31.56" y="35.16" width="0.90" height="43.25" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0029" />
+<rect x="32.46" y="35.33" width="0.90" height="43.08" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0030" />
+<rect x="33.36" y="38.20" width="0.90" height="40.21" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0031" />
+<rect x="34.26" y="37.95" width="0.90" height="40.46" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0032" />
+<rect x="35.16" y="40.05" width="0.90" height="38.36" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0033" />
+<rect x="36.06" y="39.38" width="0.90" height="39.03" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0034" />
+<rect x="36.96" y="40.22" width="0.90" height="38.19" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0035" />
+<rect x="37.86" y="37.44" width="0.90" height="40.97" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0036" />
+<rect x="38.76" y="41.32" width="0.90" height="37.09" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0037" />
+<rect x="39.66" y="41.66" width="0.90" height="36.76" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0038" />
+<rect x="40.56" y="43.68" width="0.61" height="34.73" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #91FBCF;" id="panelF-expression-rect-0039" />
+<rect x="41.17" y="43.68" width="0.29" height="34.73" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0040" />
+<rect x="41.46" y="41.07" width="0.90" height="37.35" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0041" />
+<rect x="42.36" y="38.96" width="0.90" height="39.45" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0042" />
+<rect x="43.26" y="40.73" width="0.90" height="37.68" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0043" />
+<rect x="44.16" y="39.21" width="0.90" height="39.20" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0044" />
+<rect x="45.06" y="41.40" width="0.90" height="37.01" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0045" />
+<rect x="45.96" y="37.10" width="0.90" height="41.31" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0046" />
+<rect x="46.86" y="40.64" width="0.90" height="37.77" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0047" />
+<rect x="47.76" y="36.26" width="0.90" height="42.15" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0048" />
+<rect x="48.66" y="39.29" width="0.90" height="39.12" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0049" />
+<rect x="49.56" y="36.85" width="0.90" height="41.56" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0050" />
+<rect x="50.46" y="36.85" width="0.90" height="41.56" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0051" />
+<rect x="51.36" y="39.38" width="0.90" height="39.03" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0052" />
+<rect x="52.26" y="33.39" width="0.90" height="45.02" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0053" />
+<rect x="53.16" y="32.55" width="0.90" height="45.86" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0054" />
+<rect x="54.06" y="30.53" width="0.90" height="47.88" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0055" />
+<rect x="54.96" y="33.23" width="0.90" height="45.19" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0056" />
+<rect x="55.86" y="36.85" width="0.90" height="41.56" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0057" />
+<rect x="56.76" y="32.72" width="0.90" height="45.69" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0058" />
+<rect x="57.66" y="35.84" width="0.90" height="42.57" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0059" />
+<rect x="58.56" y="30.95" width="0.90" height="47.46" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0060" />
+<rect x="59.46" y="33.14" width="0.90" height="45.27" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0061" />
+<rect x="60.36" y="32.72" width="0.90" height="45.69" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0062" />
+<rect x="61.27" y="28.08" width="0.90" height="50.33" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0063" />
+<rect x="62.17" y="30.19" width="0.90" height="48.22" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0064" />
+<rect x="63.07" y="29.26" width="0.90" height="49.15" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0065" />
+<rect x="63.97" y="28.59" width="0.90" height="49.82" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0066" />
+<rect x="64.87" y="28.50" width="0.90" height="49.91" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0067" />
+<rect x="65.77" y="29.77" width="0.48" height="48.64" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #4CBB95;" id="panelF-expression-rect-0068" />
+<rect x="66.25" y="29.77" width="0.42" height="48.64" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0069" />
+<rect x="66.67" y="33.06" width="0.90" height="45.35" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0070" />
+<rect x="67.57" y="29.68" width="0.90" height="48.73" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0071" />
+<rect x="68.47" y="31.45" width="0.90" height="46.96" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0072" />
+<rect x="69.37" y="29.09" width="0.90" height="49.32" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0073" />
+<rect x="70.27" y="29.52" width="0.90" height="48.89" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0074" />
+<rect x="71.17" y="30.36" width="0.90" height="48.05" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0075" />
+<rect x="72.07" y="36.09" width="0.90" height="42.32" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0076" />
+<rect x="72.97" y="32.97" width="0.90" height="45.44" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0077" />
+<rect x="73.87" y="32.13" width="0.90" height="46.28" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0078" />
+<rect x="74.77" y="35.25" width="0.90" height="43.16" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0079" />
+<rect x="75.67" y="34.83" width="0.90" height="43.58" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0080" />
+<rect x="76.57" y="35.42" width="0.90" height="42.99" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0081" />
+<rect x="77.47" y="38.62" width="0.90" height="39.79" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0082" />
+<rect x="78.37" y="38.37" width="0.90" height="40.04" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0083" />
+<rect x="79.27" y="40.73" width="0.90" height="37.68" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0084" />
+<rect x="80.17" y="40.98" width="0.90" height="37.43" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0085" />
+<rect x="81.07" y="43.51" width="0.90" height="34.90" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0086" />
+<rect x="81.97" y="47.13" width="0.90" height="31.28" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0087" />
+<rect x="82.87" y="49.33" width="0.90" height="29.08" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0088" />
+<rect x="83.77" y="51.18" width="0.90" height="27.23" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0089" />
+<rect x="84.67" y="51.94" width="0.90" height="26.47" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0090" />
+<rect x="85.57" y="53.12" width="0.90" height="25.29" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0091" />
+<rect x="86.47" y="53.54" width="0.90" height="24.87" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0092" />
+<rect x="87.37" y="56.41" width="0.90" height="22.00" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0093" />
+<rect x="88.27" y="54.89" width="0.90" height="23.52" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0094" />
+<rect x="89.17" y="55.31" width="0.90" height="23.10" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0095" />
+<rect x="90.07" y="56.32" width="0.90" height="22.09" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0096" />
+<rect x="90.97" y="58.35" width="0.90" height="20.06" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0097" />
+<rect x="91.87" y="59.70" width="0.90" height="18.71" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0098" />
+<rect x="92.77" y="56.58" width="0.90" height="21.83" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0099" />
+<rect x="93.67" y="60.88" width="0.90" height="17.53" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0100" />
+<rect x="94.57" y="64.84" width="0.90" height="13.57" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0101" />
+<rect x="95.47" y="64.08" width="0.90" height="14.33" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0102" />
+<rect x="96.37" y="66.02" width="0.90" height="12.39" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0103" />
+<rect x="97.27" y="67.87" width="0.90" height="10.54" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0104" />
+<rect x="98.17" y="69.05" width="0.90" height="9.36" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0105" />
+<rect x="99.07" y="69.90" width="0.90" height="8.51" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0106" />
+<rect x="99.97" y="71.67" width="0.90" height="6.74" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0107" />
+<rect x="100.87" y="70.91" width="0.90" height="7.50" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0108" />
+<rect x="101.77" y="72.26" width="0.90" height="6.15" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0109" />
+<rect x="102.67" y="74.20" width="0.90" height="4.22" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0110" />
+<rect x="103.57" y="74.36" width="0.90" height="4.05" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0111" />
+<rect x="104.47" y="74.28" width="0.90" height="4.13" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0112" />
+<rect x="105.37" y="76.39" width="0.90" height="2.02" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0113" />
+<rect x="106.27" y="76.05" width="0.90" height="2.36" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0114" />
+<rect x="107.17" y="76.56" width="0.90" height="1.85" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0115" />
+<rect x="108.07" y="76.89" width="0.90" height="1.52" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0116" />
+<rect x="108.98" y="76.98" width="0.90" height="1.43" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0117" />
+<rect x="109.88" y="77.99" width="0.90" height="0.42" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0118" />
+<rect x="110.78" y="77.57" width="0.90" height="0.84" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0119" />
+<rect x="111.68" y="77.90" width="0.90" height="0.51" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0120" />
+<rect x="112.58" y="78.16" width="0.90" height="0.25" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0121" />
+<rect x="113.48" y="78.07" width="0.90" height="0.34" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0122" />
+<rect x="114.38" y="78.33" width="0.90" height="0.084" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0123" />
+<rect x="115.28" y="78.33" width="0.90" height="0.084" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0124" />
+<rect x="116.18" y="78.41" width="0.90" height="0.00" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0125" />
+<rect x="117.08" y="78.41" width="0.90" height="0.00" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0126" />
+<rect x="117.98" y="78.41" width="0.90" height="0.00" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #077D5B;" id="panelF-expression-rect-0127" />
+<line x1="41.17" y1="78.41" x2="41.17" y2="8.36" style="stroke-width: 0.4; stroke: #285A49; stroke-linecap: butt;" id="panelF-expression-line-0128" />
+<line x1="66.25" y1="78.41" x2="66.25" y2="8.36" style="stroke-width: 0.4; stroke: #285A49; stroke-linecap: butt;" id="panelF-expression-line-0129" />
+</g>
+<g clip-path="url(#panelF-expression-cpMC4wMHwxMjEuODl8MC4wMHw5Mi45OA==)" id="panelF-expression-g-0130">
+<polyline points="17.05,78.41 17.05,8.36 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelF-expression-polyline-0131" />
+<text x="14.25" y="80.13" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0132">0.0</text>
+<text x="14.25" y="61.98" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0133">0.5</text>
+<text x="14.25" y="43.83" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0134">1.0</text>
+<text x="14.25" y="25.68" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0135">1.5</text>
+<polyline points="15.35,78.41 17.05,78.41 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-expression-polyline-0136" />
+<polyline points="15.35,60.26 17.05,60.26 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-expression-polyline-0137" />
+<polyline points="15.35,42.11 17.05,42.11 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-expression-polyline-0138" />
+<polyline points="15.35,23.96 17.05,23.96 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-expression-polyline-0139" />
+<polyline points="17.05,78.41 120.89,78.41 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelF-expression-polyline-0140" />
+<polyline points="18.06,80.11 18.06,78.41 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-expression-polyline-0141" />
+<polyline points="54.06,80.11 54.06,78.41 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-expression-polyline-0142" />
+<polyline points="90.07,80.11 90.07,78.41 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-expression-polyline-0143" />
+<text x="18.06" y="84.64" text-anchor="middle" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0144">0</text>
+<text x="54.06" y="84.64" text-anchor="middle" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0145">1</text>
+<text x="90.07" y="84.64" text-anchor="middle" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0146">2</text>
+<text x="68.97" y="90.84" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="57.34px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0147">log(1 + raw expression)</text>
+<text transform="translate(4.78,43.39) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="18.97px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0148">Percent</text>
+<text x="17.05" y="5.12" style="font-size: 6.00px; font-family: &quot;Liberation Sans&quot;;" textLength="54.77px" lengthAdjust="spacingAndGlyphs" id="panelF-expression-text-0149">Features from signal</text>
+</g>
+</g>
+</g></g>
     <g
        id="data-panelF-rank"
        transform="translate(47,105.5) scale(0.35277777777777775)">

@@ -1375,3 +1375,24 @@ data. Box and point geometry match backup 005. Inkscape measured the text
 inside the panel, and the rendered crop was opened.
 
 Revisit if: the scaling palette changes.
+
+## 2026-12-01 — Use percentages in Figure 1F and compare the GM3 archive
+
+Context: the user requested new histogram labels and a second Figure 1
+using the supplied BK coordinate-optimization archive.
+
+Decision: report the percent of pooled noiseless features per histogram
+bin and keep the existing base-10 transform. Keep the main fixed-level
+example at 1/16. Use the shared level 1/4 for the comparison copies since
+the BK archive lacks 1/16. Each copy displays its own sweep and uses its
+complete variance-share pairs. Save both vector figures and a side-by-side
+PNG under figure/fig1/comparison.
+
+Evidence: figure/fig1/comparison/README-gm3.md lists checksums, sample
+coverage and limits of the comparison. The histogram percentages sum to
+100 before dividing the bars at the colour cutoffs. Opening the rendered
+previews and checking the Inkscape text bounds confirmed all three layouts.
+The fresh Claude review is recorded in
+artifact/handoff/20261201-1543_claude_fig1_gm3.md.
+
+Revisit if: the archive or the fixed-level example changes.

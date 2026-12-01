@@ -18,7 +18,8 @@ The matrix tiles, clouds and trajectories are illustrative.
 
 The row layout uses noise level 1/16 for the fixed-level comparisons in
 E-left, F and G. C, D and E-right show the full noise-level sweeps. The F
-histogram uses only noiseless data. F and G omit Normal seeds 2, 16, 19 and
+histogram reports each bin as a percent of the pooled noiseless features. Its
+x coordinate is log₁₀(1 + raw mean expression). F and G omit Normal seeds 2, 16, 19 and
 20 from both stages because their saved post-scaling variance shares are
 missing. The other noise models use all 20 seeds at 1/16. The saved plot
 inputs and per-panel provenance are beside the generated SVGs. See the

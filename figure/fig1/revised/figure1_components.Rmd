@@ -344,23 +344,24 @@ histogram <- hist(expression$log_expression,
   plot = FALSE)
 bars <- data.table(
   xmin = head(histogram$breaks, -1), xmax = tail(histogram$breaks, -1),
-  count = histogram$counts
+  count = histogram$counts,
+  percent = 100 * histogram$counts / length(expression$log_expression)
 )
-# Partition the fill at the cutoffs while keeping each histogram bar's count.
+# Partition the fill at the cutoffs while keeping each histogram bar's percent.
 edges <- c(min(histogram$breaks), cuts, max(histogram$breaks))
 coloured_bars <- rbindlist(lapply(seq_along(before_pal), function(i) {
   bars[xmax > edges[i] & xmin < edges[i + 1L],
     .(xmin = pmax(xmin, edges[i]), xmax = pmin(xmax, edges[i + 1L]),
-      count, bin = as.character(4L - i))]
+      count, percent, bin = as.character(4L - i))]
 }))
 
 p <- ggplot(coloured_bars) +
-  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = count, fill = bin)) +
+  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = percent, fill = bin)) +
   geom_vline(xintercept = cuts, colour = "#285A49", linewidth = 0.15) +
   scale_fill_manual(values = setNames(before_pal, as.character(1:3))) +
   scale_x_continuous(breaks = 0:2, expand = expansion(mult = c(0.01, 0.02))) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.04))) +
-  labs(title = "Noiseless feature\nexpression", x = "log expression", y = "Count") +
+  labs(title = "Features from signal", x = "log(1 + raw expression)", y = "Percent") +
   theme(legend.position = "none")
 save_plot(p, "F", "expression",
   list(expression = expression, cuts = cuts, bars = bars, coloured_bars = coloured_bars))
@@ -458,7 +459,7 @@ p <- ggplot(plot_data, aes(NOISE, var_share,
 save_plot(p, "F", "bins", plot_data)
 ```
 
-![Noiseless feature expression](panelF/generated/expression.svg)
+![Features from signal](panelF/generated/expression.svg)
 
 ![Variance share by rank](panelF/generated/rank.svg)
 

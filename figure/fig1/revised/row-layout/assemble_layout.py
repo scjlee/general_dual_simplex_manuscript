@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the alternate layout and refresh its named plot groups."""
+import argparse
 import csv
 from copy import deepcopy
 from pathlib import Path
@@ -144,16 +145,20 @@ def initial_layout():
         find(root, f"data-{key}").set("transform", f"translate({row['x']},{row['y']}) scale({PT})")
     return tree
 
-def assemble():
+def assemble(*, comparison=None, histogram_only=False):
+    plot_dir = MASTER.parent / "comparison" / comparison if comparison else HERE
+    target = plot_dir / f"figure1-{comparison}.svg" if comparison else MASTER
     tree = ET.parse(MASTER) if MASTER.exists() else initial_layout()
     root = tree.getroot()
     for row in slots():
         letter, name = row["panel"], row["plot"]
+        if histogram_only and (letter, name) != ("F", "expression"):
+            continue
         key = f"panel{letter}-{name}"
         group = find(root, f"data-{key}")
         for child in list(group):
             group.remove(child)
-        plot = import_art(HERE / f"panel{letter}/generated/{name}.svg", key)
+        plot = import_art(plot_dir / f"panel{letter}/generated/{name}.svg", key)
         # svglite coordinates are in points. Keep line-art strokes in the
         # house range while preserving point symbols and invisible strokes.
         primitives = {tag(t) for t in ("line", "polyline", "polygon", "path", "rect")}
@@ -168,7 +173,12 @@ def assemble():
                 width = max(0.4, min(0.6, float(match[1])))
                 element.set("style", style[:match.start(1)] + str(width) + style[match.end(1):])
         group.append(plot)
-    tree.write(MASTER, encoding="utf-8", xml_declaration=True)
+    tree.write(target, encoding="utf-8", xml_declaration=True)
 
 if __name__ == "__main__":
-    assemble()
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--comparison", choices=("gm3", "current-matched"))
+    modes.add_argument("--histogram-only", action="store_true")
+    args = parser.parse_args()
+    assemble(comparison=args.comparison, histogram_only=args.histogram_only)
