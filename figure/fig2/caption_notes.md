@@ -32,7 +32,7 @@ binned means of Z_ij/V_ij (dots), within-bin 5th and 95th percentiles
 (bands) and least-squares fits on log scales (lines; fitted κ and p in the
 inset); x axis log10(1/(ρ_iγ_j)).
 
-(About 290 words. At 180 × 172.4 mm the figure fits the guide's ~185 mm limit
+(About 290 words. At 180 × 174.4 mm the figure fits the guide's ~185 mm limit
 for captions under 300 words. The footnotes are in the figure; the exactness
 statement is in the caption. Matrix values in a–c and point positions in d are illustrative.)
 

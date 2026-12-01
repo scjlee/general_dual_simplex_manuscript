@@ -536,12 +536,11 @@ def trend_plot(x0, y0, w, h):
     # Bands, then binned means, then fitted lines; Expression is wide and solid under the dashed Landa line.
     items += [group(f"E_trend_{kind}s", layers[kind]) for kind in ("band", "means", "fit")]
     # Inset (top left, empty): the fitted constants. Legend (bottom right, empty): marginal names.
-    ix, iy, iw, row = x0 + 1.0, y0 + 0.4, 23.5, 2.2
-    inset = [rect("E_fit_frame", ix, iy, iw, 1.3 + 4 * row, "#ffffff", BOX_STROKE, THIN, 0.4),
-             text("E_fit_title", ix + 1.0, iy + 2.2, "Fit: Z_{ij}/V_{ij} = κ(ρ_{i}γ_{j})^{p}", T5, "start", bold=True)]
+    ix, iy, iw, row = x0 + 1.0, y0 + 0.4, 21.0, 2.2
+    inset = [rect("E_fit_frame", ix, iy, iw, 1.3 + 3 * row, "#ffffff", BOX_STROKE, THIN, 0.4)]
     legend = []
     for number, (key, name, colour, dash) in enumerate(TREND_ORDER, 1):
-        t, yy = trend[key], iy + 2.2 + number * row
+        t, yy = trend[key], iy + 2.2 + (number - 1) * row
         inset += [path(f"E_fit_{key}_swatch", f"M {ix + 1.0:.3f},{yy - 0.6:.3f} h 2.6", colour, TREND_WIDTH[key], extra=dash),
                   text(f"E_fit_{key}_equation", ix + 4.4, yy,
                        f"κ = {float(t['kappa']):.2g},  p = {float(t['p']):.2f}".replace("-", "−"), T5, "start")]
@@ -572,17 +571,17 @@ def panel_e(y0):
                       text(f"E_table_r{r}_c{c}", left + cw / 2, middle(top + rh / 2, size), value, size, bold=header)]
     notes = ["ρ_{i}, γ_{j}: row and column means of V",
              "κ: a positive constant",
-             "§ Z reproduces the Sinkhorn scaling used in Figure 1.",
+             "§ Z reproduces the Sinkhorn scaling used in Figure 1 up to a constant.",
              "‡ The SVD of Z is correspondence analysis of Ṽ with the trivial dimension kept.",
-             "† Z reproduces Landa's bi-whitening of Poisson data; l, h: leading singular vectors of this bi-whitened matrix."]
+             "† Z reproduces Landa's bi-whitening of Poisson data up to a constant; l, h: leading singular vectors of this bi-whitened matrix."]
     note_top = y + 3 * rh + 2.8
     items += [text(f"E_note_{number}", x, note_top + (number - 1) * 2.5, line, T5, "start",
                    colour="#000000" if number <= 2 else "#404040")
               for number, line in enumerate(notes, 1)]
-    px, pw, ph = 131.0, 47.0, 22.0
-    items += [box("E_trend_title", px - 7.0, y0 + 4.2, pw + 7.0, 3.6, ["Empirical trend"], T55)]
-    items += trend_plot(px, y0 + 9.5, pw, ph)
-    bottom = max(note_top + (len(notes) - 1) * 2.5 + 1.5, y0 + 9.5 + ph + 6.0)
+    px, pw, ph = 131.0, 47.0, 25.0
+    items += [text("E_trend_title", px + pw / 2, y0 + 6.6, "Empirical scaling", T7, bold=True)]
+    items += trend_plot(px, y0 + 8.5, pw, ph)
+    bottom = max(note_top + (len(notes) - 1) * 2.5 + 1.5, y0 + 8.5 + ph + 6.0)
     return layer("layer_panelE", "Panel E", items), bottom
 
 
