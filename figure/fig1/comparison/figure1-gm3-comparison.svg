@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="374mm" height="196mm" viewBox="0 0 374 196">
+  <rect id="page" width="374" height="196" fill="white"/>
+  <g id="current-archive" font-family="Liberation Sans">
+    <text id="current-heading" x="4" y="7.5" font-size="3.5" font-weight="bold">Current archive</text>
+    <text id="current-level" x="4" y="12.5" font-size="2.7">Fixed-level examples at noise level 1/4</text>
+    <image id="current-preview" x="4" y="15" width="180" height="178.1"
+           xlink:href="current-matched/figure1-current-matched.png"/>
+  </g>
+  <g id="gm3-archive" font-family="Liberation Sans">
+    <text id="gm3-heading" x="190" y="7.5" font-size="3.5" font-weight="bold">Earlier GM3 archive</text>
+    <text id="gm3-level" x="190" y="12.5" font-size="2.7">Fixed-level examples at noise level 1/4</text>
+    <image id="gm3-preview" x="190" y="15" width="180" height="178.1"
+           xlink:href="gm3/figure1-gm3.png"/>
+  </g>
+</svg>

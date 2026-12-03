@@ -1469,3 +1469,24 @@ records the previous placement. The table wording and formula were
 reviewed in artifact/handoff/20261201-1939_claude_fig1b_variance.md.
 
 Revisit if: the heading or first-column typography changes.
+
+## 2026-12-03 — Keep only the active Figure 1 versions in the working directory
+
+Context: the user asked to commit the pending Figure 1 files and remove
+superseded artwork while keeping the current archive comparison.
+
+Decision: checkpoint the two legacy generated plots and existing simplified
+layout deletions in `456a870`. Keep that commit on
+`backup/figure1-pre-cleanup-2026-12-03` and the simplified artwork in its
+parent. On main, keep the current 1/16 figure, the two 1/4 comparison
+copies, their plot sources and inputs, the caption, and the design references.
+Move the active rendering files to `figure/fig1/` and retain an editable
+template for the side-by-side preview.
+
+Evidence: all three SVG masters and plotted input files match the checkpoint.
+The relocated R runner produces the same plot code apart from file paths,
+and the old and new assemblers produce identical SVGs from the saved panels.
+Re-exported the main and GM3 PDFs after finding that they preceded the panel
+C adjustment, and rebuilt the side-by-side preview from the saved PNGs.
+
+Revisit if: an old layout needs to be restored or a new comparison is added.

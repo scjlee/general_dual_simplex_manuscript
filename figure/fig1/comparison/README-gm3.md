@@ -1,6 +1,7 @@
 # Figure 1 archive comparison
 
-The left copy uses the current coordinate-optimization archive. The right copy
+In the [side-by-side preview](figure1-gm3-comparison.png), the left copy uses
+the current coordinate-optimization archive. The right copy
 uses the supplied BK archive from the earlier GM3 simulation. Both use the main
 Figure 1 layout. Spectrum and variance-share examples use the shared perturbed
 level 1/4. The main Figure 1 uses 1/16 for its examples.
@@ -38,10 +39,13 @@ one Normal After run reaches 113.35% when signal and noise shares are summed
 Render from the repository root.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 Rscript figure/fig1/revised/row-layout/render_plots.R --gm3
-OPENBLAS_NUM_THREADS=1 Rscript figure/fig1/revised/row-layout/render_plots.R --matched-current
-python figure/fig1/revised/row-layout/assemble_layout.py --comparison gm3
-python figure/fig1/revised/row-layout/assemble_layout.py --comparison current-matched
+OPENBLAS_NUM_THREADS=1 Rscript figure/fig1/render_plots.R --gm3
+OPENBLAS_NUM_THREADS=1 Rscript figure/fig1/render_plots.R --matched-current
+python figure/fig1/assemble_layout.py --comparison gm3
+python figure/fig1/assemble_layout.py --comparison current-matched
 inkscape figure/fig1/comparison/gm3/figure1-gm3.svg --export-type=pdf
 inkscape figure/fig1/comparison/current-matched/figure1-current-matched.svg --export-type=pdf
+inkscape figure/fig1/comparison/gm3/figure1-gm3.svg --export-type=png --export-dpi=600
+inkscape figure/fig1/comparison/current-matched/figure1-current-matched.svg --export-type=png --export-dpi=600
+inkscape figure/fig1/comparison/figure1-gm3-comparison.svg --export-type=png --export-dpi=260
 ```
