@@ -1531,3 +1531,30 @@ edited labels matched the previous master. Claude reviewed the formulas
 and inputs in `artifact/handoff/20261207-1848_claude_figure2_notation_response.md`.
 
 Revisit if: the manuscript notation and Methods are updated to match Figure 2.
+
+## 2026-12-07 — Match Figure 3 to the PDF's noise-level slice
+
+Context. The user supplied a PDF outline, an Rmd and two simulation archives.
+The PDF and the Rmd select different noise levels for the variance plots and
+the spectra. The user also requested a layout with A and B on one row.
+
+Options. Use the 1/4 filters in the Rmd, use one level throughout, or match
+the levels in the PDF.
+
+Decision. Use 1/4 in A's scaled-matrix plot and 1/16 in A's standardized
+plot, B and the two spectra in C. Label the levels in the artwork and keep
+the noiseless control where the draft shows it. Retain the full series for
+the ratio and error plots. Keep two 180 mm SVG masters. Stack the subplots within each
+column in the one-row A/B layout, and use the Figure 2E colours for Uniform,
+Expression and Landa.
+
+Evidence. The reviewer independently recomputed A and B and compared the
+results with the bar heights in the PDF. The review identified the mixed
+levels in A. See `artifact/handoff/20261207-1925_claude_figure3_review_response.md`.
+The archived data and source build are identified in each panel's `package_commit.txt`. Uniform RMSE
+matches the Figure 1B and 1C input data at
+`380adacc9c631a9f33e447f6803c4bf78e59629e`. The Inkscape text bounds check
+and visual inspection of the 600 dpi renders passed for both layouts.
+
+Revisit if. The user selects a layout, changes the source archives, or asks
+to show a different noise level in A, B and the spectra in C.

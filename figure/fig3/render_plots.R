@@ -1,0 +1,152 @@
+# Plot code extracted from 261130_figure3_revisit.Rmd, sections A–D.
+# The Rmd layers and summaries are retained; devices use the final slot sizes.
+suppressPackageStartupMessages({
+  library(data.table)
+  library(ggplot2)
+  library(ggh4x)
+})
+out <- "figure/fig3"
+inputs <- setNames(lapply(LETTERS[1:4], function(letter) {
+  readRDS(file.path(out, paste0("panel", letter), "input_data.rds"))
+}), LETTERS[1:4])
+slots <- fread(file.path(out, "plot-slots.csv"))
+
+noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "Mul" = "Mul", "NB" = "NB")
+noise_colors <- c("none" = "#222222", "Normal" = "#CC79A7", "Poisson" = "#D55E00", "Mul" = "#0072B2", "NB" = "#009E73")
+source_colors <- c("Signal" = "#0072B2", "Noise" = "#CC79A7")
+scaling_colors <- c("Raw" = "#595959", "Uniform" = "#D55E00", "Expression" = "#009E73", "Landa" = "#0072B2")
+line_width <- 0.18
+theme_set(theme_classic(base_size = 6, base_family = "Liberation Sans") +
+  theme(
+    plot.title = element_text(size = 6.5, margin = margin(b = 1.4)),
+    plot.title.position = "panel",
+    axis.title = element_text(size = 5.8),
+    axis.title.x = element_text(margin = margin(t = 3)),
+    axis.title.y = element_text(margin = margin(r = 1.2)),
+    axis.text = element_text(size = 5, colour = "#161616"),
+    axis.line = element_line(linewidth = line_width),
+    axis.ticks = element_line(linewidth = line_width),
+    axis.ticks.length = unit(0.55, "mm"),
+    panel.spacing.x = unit(0.75, "mm"),
+    strip.background = element_rect(fill = "white", colour = "#595959", linewidth = 0.15),
+    strip.text = element_text(size = 5, margin = margin(0.75, 0.1, 0.75, 0.1)),
+    plot.margin = margin(1.6, 1.6, 0.5, 0.5),
+    legend.position = "none"
+  ))
+angled_noise <- theme(axis.text.x = element_text(angle = 63, hjust = 1, vjust = 1))
+angled_levels <- theme(axis.text.x = element_text(angle = 73, hjust = 1, vjust = 1))
+percent_axis <- scale_y_continuous(breaks = seq(0, 100, 25), expand = expansion(mult = c(0.012, 0.04)))
+
+# A: shade represents raw expression bin (high, middle, low), hue represents scaling.
+bin_colors <- unlist(lapply(c("Before" = "#595959", scaling_colors[-1]), function(color) {
+  colorRampPalette(c(colorspace::darken(color, 0.2), colorspace::lighten(color, 0.75)))(3)
+}), use.names = FALSE)
+keys <- as.vector(outer(1:3, c("Before", "Uniform", "Expression", "Landa"), paste, sep = "-"))
+share_plot <- function(dt, title) {
+  ggplot(dt, aes(NOISE, var_share, group = bin, fill = paste(bin, scaling, sep = "-"))) +
+    geom_col(width = 0.87) +
+    scale_fill_manual(values = setNames(bin_colors, keys)) +
+    scale_x_discrete(labels = noise_labels) +
+    percent_axis +
+    facet_grid(cols = vars(scaling)) +
+    labs(title = title, x = "Noise", y = "Mean variance share (%)") +
+    angled_noise
+}
+
+# B: means and individual seeds by expression bin, and totals across bins.
+b_bins <- ggplot(inputs$B$bins, aes(bin, var_share, fill = type)) +
+  stat_summary(fun = mean, geom = "col", position = position_dodge(width = 0.8),
+               width = 0.7, alpha = 0.8) +
+  geom_point(
+    position = position_jitterdodge(jitter.width = 0.15, jitter.height = 0, dodge.width = 0.8, seed = 1),
+    colour = "black", size = 0.38, stroke = 0, alpha = 0.55
+  ) +
+  scale_fill_manual(values = source_colors) +
+  scale_x_discrete(labels = c("1" = "h", "2" = "m", "3" = "l")) +
+  percent_axis +
+  facet_nested(cols = vars(NOISE, scaling), labeller = labeller(
+    NOISE = noise_labels, scaling = c("Before" = "Before", "Uniform" = "Unif.",
+                                       "Expression" = "Expr.", "Landa" = "Landa")
+  )) +
+  labs(title = "By expression bin", x = "Raw expression bin (high, middle, low)", y = "Variance share (%)") +
+  theme(panel.spacing.x = unit(0.58, "mm"), axis.ticks.x = element_blank())
+b_total <- ggplot(inputs$B$total, aes(NOISE, var_share, fill = type, group = type)) +
+  geom_col(width = 0.87) +
+  scale_fill_manual(values = source_colors) +
+  scale_x_discrete(labels = noise_labels) +
+  percent_axis +
+  facet_grid(cols = vars(scaling)) +
+  labs(title = "Across expression bins", x = "Noise", y = "Mean variance share (%)") +
+  angled_noise
+
+# C: the Rmd's mean and min–max ribbons for normalized singular values.
+spectrum_plot <- function(marginal) {
+  dt <- inputs$C$spectrum[MARGINAL == marginal]
+  level <- unique(as.character(dt[NOISE != "none", NOISE_LEVEL]))
+  ggplot(dt, aes(component, normalized_spectral, colour = NOISE, fill = NOISE, group = NOISE)) +
+    geom_vline(xintercept = 3, linetype = "dashed", colour = "#777777", linewidth = line_width) +
+    stat_summary(geom = "ribbon", fun.min = min, fun.max = max, alpha = 0.25, colour = NA) +
+    stat_summary(geom = "line", fun = mean, linewidth = line_width) +
+    stat_summary(geom = "point", fun = mean, size = 0.73, stroke = 0) +
+    scale_x_continuous(breaks = 2:10) +
+    scale_fill_manual(values = noise_colors) +
+    scale_color_manual(values = noise_colors) +
+    labs(title = paste0(if (marginal == "expression") "Expression" else "Landa",
+                       " (noise level ", level, ")"), x = "k", y = "Normalized singular value σₖ")
+}
+
+# C ratio and D error panels use the same boxplot and noise-model facets.
+boxplots <- function(p) {
+  p +
+    geom_boxplot(colour = "#222222", outlier.shape = NA, linewidth = line_width,
+                 median.linewidth = line_width, position = position_dodge2(preserve = "single")) +
+    geom_point(position = position_jitterdodge(dodge.width = 0.75, jitter.width = 0.15,
+                                               jitter.height = 0, seed = 1),
+               size = 0.37, stroke = 0, alpha = 0.82) +
+    scale_colour_manual(values = scaling_colors) +
+    scale_fill_manual(values = scales::alpha(scaling_colors, 0.27)) +
+    facet_grid(cols = vars(NOISE), space = "free_x", scales = "free_x",
+               labeller = labeller(NOISE = noise_labels)) +
+    labs(x = "Noise level") +
+    angled_levels
+}
+c_ratios <- boxplots(ggplot(inputs$C$ratios, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
+  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
+  labs(title = "Singular value ratio", y = "σ₄ / σ₃")
+
+# D: linear RMSE, with matched limits within each factor as in the PDF draft.
+error_plot <- function(factor_side, error_metric, title) {
+  dt <- inputs$D[side == factor_side]
+  y_max <- max(dt$value) * 1.025
+  w <- factor_side == "W"
+  boxplots(ggplot(dt[metric == error_metric], aes(NOISE_LEVEL, value, colour = MARGINAL, fill = MARGINAL))) +
+    scale_y_continuous(
+      limits = c(0, y_max),
+      labels = if (w) scales::label_number(scale = 1e4, accuracy = 0.1) else scales::label_number(accuracy = 0.1),
+      breaks = if (w) seq(0, 3e-4, 0.5e-4) else seq(0, 0.6, 0.1),
+      expand = expansion(mult = c(0.03, 0.015))
+    ) +
+    labs(title = title, y = if (w) "RMSE (×10⁻⁴)" else "RMSE")
+}
+
+plots <- list(
+  A = list(scaled = share_plot(inputs$A$scaled, "Scaled matrix (Ṽ), noise level 1/4"),
+           standardized = share_plot(inputs$A$standardized, "Standardized matrix (Z), noise level 1/16")),
+  B = list(bins = b_bins, total = b_total),
+  C = list(expression = spectrum_plot("expression"), landa = spectrum_plot("Landa"), ratios = c_ratios),
+  D = list(
+    `W-deconvolution` = error_plot("W", "rmse", "Deconvolution error"),
+    `W-projection` = error_plot("W", "oracle_rmse", "Projection error"),
+    `H-deconvolution` = error_plot("H", "rmse", "Deconvolution error"),
+    `H-projection` = error_plot("H", "oracle_rmse", "Projection error")
+  )
+)
+for (i in seq_len(nrow(slots))) {
+  slot <- slots[i]
+  dir <- file.path(out, paste0("panel", slot$panel), "generated")
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  ggsave(file.path(dir, paste0(slot$layout, "-", slot$plot, ".svg")),
+    plot = plots[[slot$panel]][[slot$plot]], device = svglite::svglite,
+    width = slot$width, height = slot$height, units = "mm", bg = "white")
+  cat(slot$layout, slot$panel, slot$plot, slot$width, "×", slot$height, "mm\n")
+}
