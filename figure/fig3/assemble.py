@@ -21,7 +21,7 @@ NOISE = (("∅", "#222222"), ("Normal", "#CC79A7"), ("Poisson", "#D55E00"),
          ("Mul", "#0072B2"), ("NB", "#009E73"))
 
 
-def legend(parent, name, x, y, entries, *, style="fill"):
+def legend(parent, name, x, y, entries, *, style="fill", row_step=0):
     group = add(parent, "g", name)
     for index, (value, color, width) in enumerate(entries):
         key = f"{name}-key-{index + 1}"
@@ -38,6 +38,15 @@ def legend(parent, name, x, y, entries, *, style="fill"):
                 r="0.26", fill=color)
         label(group, f"{name}-label-{index + 1}", x + 2.45, y, value, size=5)
         x += width
+        y += row_step
+
+
+def source_legend(panel, slot):
+    x, y, width, height = (float(slot[key]) for key in ("x", "y", "width", "height"))
+    label(panel, "source-noise-level", x + width / 2, y + height + 4,
+          "Noise level 1/16", size=5, center=True)
+    legend(panel, "source-key", x + width + 2, y + (height - 8) / 2,
+           (("Signal", "#0072B2", 0), ("Noise", "#CC79A7", 0)), row_step=3)
 
 
 def initialize(layout, slots):
@@ -77,10 +86,7 @@ def initialize(layout, slots):
             legend(panel, "expr-bin-key", lx + 14, ly,
                    (("High", "#424242", 9), ("Middle", "#838383", 11), ("Low", "#C8C8C8", 8)))
         if letter == "B":
-            lx, ly = (136, 93) if layout == "long" else (113, 76)
-            label(panel, "source-noise-level", lx - 17, ly, "Noise level 1/16", size=5)
-            legend(panel, "source-key", lx, ly,
-                   (("Signal", "#0072B2", 11), ("Noise", "#CC79A7", 11)))
+            source_legend(panel, panel_slots[-1])
         if letter == "C":
             legend(panel, "noise-key", 24, y + 35,
                    tuple((name, color, width) for (name, color), width

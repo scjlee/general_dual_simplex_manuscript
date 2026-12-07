@@ -1595,3 +1595,17 @@ match byte for byte. The 600 dpi proofs and Inkscape text bounds passed
 for both layouts.
 
 Revisit if. The factor order or the two-panel comparison changes.
+
+## 2026-12-07 — Simplify the Figure 3B and 3C labels
+
+Context. The user asked to remove both subplot titles in B and the ratio
+plot title in C, and to put B's legend beside the total variance plot.
+
+Decision. Keep the 1/16 annotation beneath B's total plot. Place the two
+colour keys to its right. Narrow the total plot in the long layout to
+make room for the legend.
+
+Evidence. Both 600 dpi renders and the Inkscape bounds passed. The plot
+inputs match the previous commit.
+
+Revisit if. The widths of the B plots change.

@@ -68,7 +68,7 @@ b_bins <- ggplot(inputs$B$bins, aes(bin, var_share, fill = type)) +
     NOISE = noise_labels, scaling = c("Before" = "Before", "Uniform" = "Unif.",
                                        "Expression" = "Expr.", "Landa" = "Landa")
   )) +
-  labs(title = "By expression bin", x = "Raw expression bin (high, middle, low)", y = "Variance share (%)") +
+  labs(x = "Raw expression bin (high, middle, low)", y = "Variance share (%)") +
   theme(panel.spacing.x = unit(0.58, "mm"), axis.ticks.x = element_blank())
 b_total <- ggplot(inputs$B$total, aes(NOISE, var_share, fill = type, group = type)) +
   geom_col(width = 0.87) +
@@ -76,8 +76,9 @@ b_total <- ggplot(inputs$B$total, aes(NOISE, var_share, fill = type, group = typ
   scale_x_discrete(labels = noise_labels) +
   percent_axis +
   facet_grid(cols = vars(scaling)) +
-  labs(title = "Across expression bins", x = "Noise", y = "Mean variance share (%)") +
-  angled_noise
+  labs(x = "Noise", y = "Mean variance share (%)") +
+  angled_noise +
+  theme(plot.margin = margin(3, 1.6, 0.5, 0.5))
 
 # C: the Rmd's mean and min–max ribbons for normalized singular values.
 spectrum_plot <- function(marginal) {
@@ -112,7 +113,7 @@ boxplots <- function(p) {
 }
 c_ratios <- boxplots(ggplot(inputs$C$ratios, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
   scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
-  labs(title = "Singular value ratio", y = "σ₄ / σ₃")
+  labs(y = "σ₄ / σ₃")
 
 # D/E: linear RMSE, with matched limits within each factor as in the PDF draft.
 error_plot <- function(factor_side, error_metric) {

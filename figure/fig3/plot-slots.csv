@@ -2,7 +2,7 @@ layout,panel,plot,x,y,width,height
 long,A,scaled,22,6,67,34
 long,A,standardized,91,6,67,34
 long,B,bins,2,52,116,37
-long,B,total,120,52,58,37
+long,B,total,120,52,43,37
 row,A,scaled,2,6,61,32
 row,A,standardized,2,40,61,32
 row,B,bins,66,6,112,34
