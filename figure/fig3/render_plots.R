@@ -95,7 +95,7 @@ spectrum_plot <- function(marginal) {
                        " (noise level ", level, ")"), x = "k", y = "Normalized singular value σₖ")
 }
 
-# C ratio and D error panels use the same boxplot and noise-model facets.
+# C ratio and D/E error panels use the same boxplot and noise-model facets.
 boxplots <- function(p) {
   p +
     geom_boxplot(colour = "#222222", outlier.shape = NA, linewidth = line_width,
@@ -114,8 +114,8 @@ c_ratios <- boxplots(ggplot(inputs$C$ratios, aes(NOISE_LEVEL, sigma_ratio, colou
   scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
   labs(title = "Singular value ratio", y = "σ₄ / σ₃")
 
-# D: linear RMSE, with matched limits within each factor as in the PDF draft.
-error_plot <- function(factor_side, error_metric, title) {
+# D/E: linear RMSE, with matched limits within each factor as in the PDF draft.
+error_plot <- function(factor_side, error_metric) {
   dt <- inputs$D[side == factor_side]
   y_max <- max(dt$value) * 1.025
   w <- factor_side == "W"
@@ -126,7 +126,7 @@ error_plot <- function(factor_side, error_metric, title) {
       breaks = if (w) seq(0, 3e-4, 0.5e-4) else seq(0, 0.6, 0.1),
       expand = expansion(mult = c(0.03, 0.015))
     ) +
-    labs(title = title, y = if (w) "RMSE (×10⁻⁴)" else "RMSE")
+    labs(title = if (w) "W (profiles)" else "H (proportions)", y = if (w) "RMSE (×10⁻⁴)" else "RMSE")
 }
 
 plots <- list(
@@ -135,10 +135,12 @@ plots <- list(
   B = list(bins = b_bins, total = b_total),
   C = list(expression = spectrum_plot("expression"), landa = spectrum_plot("Landa"), ratios = c_ratios),
   D = list(
-    `W-deconvolution` = error_plot("W", "rmse", "Deconvolution error"),
-    `W-projection` = error_plot("W", "oracle_rmse", "Projection error"),
-    `H-deconvolution` = error_plot("H", "rmse", "Deconvolution error"),
-    `H-projection` = error_plot("H", "oracle_rmse", "Projection error")
+    `H-projection` = error_plot("H", "oracle_rmse"),
+    `W-projection` = error_plot("W", "oracle_rmse")
+  ),
+  E = list(
+    `W-deconvolution` = error_plot("W", "rmse"),
+    `H-deconvolution` = error_plot("H", "rmse")
   )
 )
 for (i in seq_len(nrow(slots))) {

@@ -1410,7 +1410,7 @@
 <polyline points='15.03,18.65 16.59,18.65 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <text x='68.44' y='108.85' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='28.33px' lengthAdjust='spacingAndGlyphs'>Noise level</text>
 <text transform='translate(4.49,51.64) rotate(-90)' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='16.73px' lengthAdjust='spacingAndGlyphs'>RMSE</text>
-<text x='16.59' y='6.07' style='font-size: 6.50px; font-family: "Liberation Sans";' textLength='44.42px' lengthAdjust='spacingAndGlyphs'>Projection error</text>
+<text x='16.59' y='6.07' style='font-size: 6.50px; font-family: "Liberation Sans";' textLength='43.34px' lengthAdjust='spacingAndGlyphs'>H (proportions)</text>
 </g>
 </g>
 </svg>

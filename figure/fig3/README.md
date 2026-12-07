@@ -11,19 +11,24 @@ Uniform, Expression and Landa use the same orange, green and blue hues as Figure
 
 ## Data and plot code
 
-[extract_data.R](extract_data.R) and [render_plots.R](render_plots.R) extract the relevant plots from sections A–D of the [uploaded Rmd](reference/261130_figure3_revisit.Rmd). Each panel directory records the plot data and the package and archive provenance. Both SVGs use those same data.
+[extract_data.R](extract_data.R) and [render_plots.R](render_plots.R) extract the relevant plots from sections A–D of the [uploaded Rmd](reference/261130_figure3_revisit.Rmd). Panels D and E share the RMSE input data and provenance in `panelD/`.
+Both SVGs use the same plot data.
 
 Both A plots, B, and the two spectra in C use noise level 1/16.
 A and the spectra in C also include the noiseless control. The PDF draft
 used 1/4 for A's scaled-matrix plot. The corresponding Rmd filters use
 1/4 in both A plots, B, and the spectra in C. The ratio in C and the
-errors in D span all levels present in the archives. Each condition has
+errors in D and E span all levels present in the archives. Each condition has
 20 seeds.
 
 - **A** shows feature variance shares by raw expression bin for the scaled and standardized matrices. Before refers to the raw matrix. Bins use the pooled raw-expression ranks of the included runs, following the Rmd.
 - **B** shows signal and noise variance shares by bin and across bins. Before refers to the raw matrix. The points are individual seeds. The total variance includes the signal–noise covariance, so the stacks can differ from 100%.
 - **C** shows mean normalized singular values for Expression and Landa, with min–max ribbons and a line at the true rank. The normalization divides each singular value by ‖Z‖²_F − 1. The ratio plot spans the full set of simulation noise levels and uses the raw and standardized spectra.
-- **D** shows linear-scale RMSE for deconvolution and projection, with the same limits for both metrics within each factor. The W axes display RMSE in units of 10⁻⁴. Points in both C and D boxplots represent individual seeds.
+- **D** shows projection RMSE.
+- **E** shows deconvolution RMSE.
+
+D and E use the same linear limits within each factor. The W axes display
+RMSE in units of 10⁻⁴. Points in the C–E boxplots represent individual seeds.
 
 The supplied archives include runs with Uniform, Expression, Landa and homoskedastic marginals. The draft compares the first three. Each panel's `package_commit.txt` records the archive versions and checksums. The commits that generated the simulation archives are unknown.
 

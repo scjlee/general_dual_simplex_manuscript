@@ -11,9 +11,10 @@ sys.path.insert(0, str(HERE.parent / "fig1" / "revision"))
 from assemble import INK, PT_TO_MM, SOD, add, find, import_art, label, layer, tag
 
 LAYOUTS = {
-    "long": {"height": 196, "C": 101, "D": 150},
-    "row": {"height": 180, "C": 85, "D": 134},
+    "long": {"height": 196, "C": 101, "D": 150, "E": 150},
+    "row": {"height": 180, "C": 85, "D": 134, "E": 134},
 }
+ERROR_HEADINGS = {"D": "Projection error", "E": "Deconvolution error"}
 SCALING = (("Raw", "#595959"), ("Uniform", "#D55E00"),
            ("Expression", "#009E73"), ("Landa", "#0072B2"))
 NOISE = (("∅", "#222222"), ("Normal", "#CC79A7"), ("Poisson", "#D55E00"),
@@ -55,20 +56,17 @@ def initialize(layout, slots):
     })
     add(page, "rect", "page-white", x="0", y="0", width="180", height=str(height), fill="white")
 
-    for letter, heading in (
-        ("A", "Variance share by expression"),
-        ("B", "Signal and noise variance shares (noise level 1/16)"),
-        ("C", "Spectral separation"),
-        ("D", "Deconvolution and projection errors"),
-    ):
+    for letter in "ABCDE":
         panel = layer(root, letter)
         panel_slots = [slot for slot in slots if slot["panel"] == letter]
         first = panel_slots[0]
         offset = geometry.get(letter, 0)
         x, y = float(first["x"]), float(first["y"]) + offset
-        heading_y = y - (7 if letter == "D" else 2.5)
+        heading_y = y - 2.5
         label(panel, f"panel-label-{letter}", x, heading_y, letter, size=8, bold=True)
-        label(panel, f"panel-heading-{letter}", x + 5.5, heading_y, heading, size=7)
+        if letter in ERROR_HEADINGS:
+            label(panel, f"panel-heading-{letter}", x + 5.5, heading_y,
+                  ERROR_HEADINGS[letter], size=7)
         for slot in panel_slots:
             plot_y = float(slot["y"]) + offset
             add(panel, "g", f"data-panel{letter}-{slot['plot']}",
@@ -80,6 +78,7 @@ def initialize(layout, slots):
                    (("High", "#424242", 9), ("Middle", "#838383", 11), ("Low", "#C8C8C8", 8)))
         if letter == "B":
             lx, ly = (136, 93) if layout == "long" else (113, 76)
+            label(panel, "source-noise-level", lx - 17, ly, "Noise level 1/16", size=5)
             legend(panel, "source-key", lx, ly,
                    (("Signal", "#0072B2", 11), ("Noise", "#CC79A7", 11)))
         if letter == "C":
@@ -89,10 +88,8 @@ def initialize(layout, slots):
             legend(panel, "ratio-key", 115, y + 35,
                    tuple((name, color, width) for (name, color), width
                          in zip(SCALING, (8, 11, 13, 9))), style="box")
-        if letter == "D":
-            label(panel, "factor-W", 45.5, y - 2.5, "W (profiles)", size=6.5, bold=True, center=True)
-            label(panel, "factor-H", 134.5, y - 2.5, "H (proportions)", size=6.5, bold=True, center=True)
-            legend(panel, "error-key", 73, y + 42,
+        if letter in ERROR_HEADINGS:
+            legend(panel, f"error-key-{letter}", x + 26, y + 42,
                    tuple((name, color, width) for (name, color), width
                          in zip(SCALING[1:], (12, 14, 9))), style="box")
     return ET.ElementTree(root)

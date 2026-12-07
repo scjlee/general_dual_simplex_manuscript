@@ -1578,3 +1578,20 @@ See `artifact/handoff/20261207-1933_claude_figure3_noise_level_response.md`
 for the independent review.
 
 Revisit if. The user changes the noise level for the representation plots.
+
+## 2026-12-07 — Split the Figure 3 error panel by metric
+
+Context. The user asked to remove the A–C headings and to arrange the two
+error metrics as separate panels, following Figure 1.
+
+Decision. Keep the A–C letters and subplot labels. Put the noise level
+beside B's legend. In both layouts, put projection error in D with H
+followed by W, and deconvolution error in E with W followed by H. Keep the
+same RMSE scale for a given factor across the two panels.
+
+Evidence. The A–C plot groups match `61800d7`. The four error plot
+sources match after accounting for the factor titles. The input files
+match byte for byte. The 600 dpi proofs and Inkscape text bounds passed
+for both layouts.
+
+Revisit if. The factor order or the two-panel comparison changes.

@@ -1410,7 +1410,7 @@
 <polyline points='15.03,15.96 16.59,15.96 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <text x='68.44' y='108.85' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='28.33px' lengthAdjust='spacingAndGlyphs'>Noise level</text>
 <text transform='translate(4.49,51.64) rotate(-90)' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='37.59px' lengthAdjust='spacingAndGlyphs'>RMSE (×10⁻⁴)</text>
-<text x='16.59' y='6.07' style='font-size: 6.50px; font-family: "Liberation Sans";' textLength='56.69px' lengthAdjust='spacingAndGlyphs'>Deconvolution error</text>
+<text x='16.59' y='6.07' style='font-size: 6.50px; font-family: "Liberation Sans";' textLength='33.23px' lengthAdjust='spacingAndGlyphs'>W (profiles)</text>
 </g>
 </g>
 </svg>

@@ -10,7 +10,7 @@ row,B,total,86,42,72,30
 both,C,expression,2,0,46,33
 both,C,landa,49,0,46,33
 both,C,ratios,97,0,81,33
-both,D,W-deconvolution,2,0,43,39
+both,D,H-projection,2,0,43,39
 both,D,W-projection,46,0,43,39
-both,D,H-deconvolution,91,0,43,39
-both,D,H-projection,135,0,43,39
+both,E,W-deconvolution,91,0,43,39
+both,E,H-deconvolution,135,0,43,39
