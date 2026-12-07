@@ -64,9 +64,8 @@ b_bins <- ggplot(inputs$B$bins, aes(bin, var_share, fill = type)) +
   scale_fill_manual(values = source_colors) +
   scale_x_discrete(labels = c("1" = "h", "2" = "m", "3" = "l")) +
   percent_axis +
-  facet_nested(cols = vars(NOISE, scaling), labeller = labeller(
-    NOISE = noise_labels, scaling = c("Before" = "Before", "Uniform" = "Unif.",
-                                       "Expression" = "Expr.", "Landa" = "Landa")
+  facet_nested(cols = vars(scaling, NOISE), labeller = labeller(
+    NOISE = replace(noise_labels, names(noise_labels) == "Poisson", "Pois.")
   )) +
   labs(x = "Raw expression bin (high, middle, low)", y = "Variance share (%)") +
   theme(panel.spacing.x = unit(0.58, "mm"), axis.ticks.x = element_blank())

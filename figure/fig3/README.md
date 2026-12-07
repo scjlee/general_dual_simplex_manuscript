@@ -7,7 +7,7 @@ Both Inkscape masters are 180 mm wide. Each panel has its own layer, with editab
 | A and B on successive rows, as in the PDF outline | [SVG](figure3-long.svg) | [PDF](figure3-long.pdf) | [PNG](figure3-long.png) |
 | A and B on the same row, with each panel's plots stacked within its column | [SVG](figure3-row.svg) | [PDF](figure3-row.pdf) | [PNG](figure3-row.png) |
 
-Uniform, Expression and Landa use the same orange, green and blue hues as Figure 2E. A uses shade to distinguish expression bins within each scaling. In B, Unif. and Expr. abbreviate Uniform and Expression. The ∅ label denotes the noiseless control. Mul and NB denote multiplicative and negative binomial noise.
+Uniform, Expression and Landa use the same orange, green and blue hues as Figure 2E. A uses shade to distinguish expression bins within each scaling. The upper plot in B groups noise models within each scaling and abbreviates Poisson as Pois. The ∅ label denotes the noiseless control. Mul and NB denote multiplicative and negative binomial noise.
 
 ## Data and plot code
 
