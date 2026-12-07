@@ -1515,3 +1515,19 @@ Inkscape text bounds passed after the compact spectrum was adjusted. See
 
 Revisit if: one of the two layouts is selected for the manuscript or the
 simulation archive changes.
+
+## 2026-12-07 — Use r and c for target totals in Figure 2
+
+Context: the user assigned r and c to the target row and column totals and
+D_a and D_b to the scaling matrices found by Sinkhorn–Knopp.
+
+Decision: apply the notation to the active Figure 2 master, generator and
+caption. Use D_r and D_c for marginal standardization and the GSVD
+coordinates. Document the symbol mapping for the earlier derivations.
+
+Evidence: the generator reproduced all stored numerical inputs. The
+Inkscape bounds and 600 dpi render passed, and the pixels outside the
+edited labels matched the previous master. Claude reviewed the formulas
+and inputs in `artifact/handoff/20261207-1848_claude_figure2_notation_response.md`.
+
+Revisit if: the manuscript notation and Methods are updated to match Figure 2.

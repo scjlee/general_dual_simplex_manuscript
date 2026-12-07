@@ -2,23 +2,25 @@
 
 Figure 2 is a concept schematic. Panels a–d and the e table show no data.
 The e empirical trend (right) is computed from simulation archives; see
-"Empirical trend" below. The mathematics is checked in
-`artifact/20261130_figure2_math_check.md`.
+"Empirical trend" below. In `artifact/20261130_figure2_math_check.md`, the
+weights r, c correspond to a, b here, and the marginals a, b correspond to
+r, c here. The note's Landa singular vectors l, h correspond to f, g in E.
 
 ## Draft caption
 
 **Fig. 2 | Prescribed marginal scaling generalizes the DualSimplex method
 while preserving the linked dual-simplex structure.**
-**a**, Overview of the generalized DualSimplex method; the marginal choice
-(a, b) is an input. **b**, Dual simplex factorization of the scaled matrix
-Ṽ = D_rVD_c = W̃MH̃, with D_r and D_c found by Sinkhorn iterations for
-prescribed targets (a, b) = (Ṽ1, Ṽᵀ1): the columns of W̃ and the rows of H̃
-sum to 1, and the diagonal of M sums to 1.
-**c**, Marginal standardization and singular value decomposition of Z: (√a)ᵀ
-and (√b)ᵀ are leading singular vectors with σ₁ = 1 (unique when the support
-of V is connected), so the projection matrices Φ and Ψ (rows 1..k) have first
-rows 1ᵀ. Grey, components 2..k; light grey, components k+1..n, which are zero
-without noise. **d**, Projection to the generalized singular vector (GSVD)
+**a**, Generalized DualSimplex workflow with target row and column totals
+(r, c). **b**, Factorization of the scaled matrix Ṽ = D_a V D_b = W̃MH̃.
+Sinkhorn–Knopp finds the diagonal
+scaling matrices D_a and D_b so that (Ṽ1, Ṽᵀ1) = (r, c). The columns of W̃
+and the rows of H̃ sum to 1, and the diagonal of M sums to 1.
+**c**, Marginal standardization gives Z = D_r⁻¹⁄² Ṽ D_c⁻¹⁄². In its singular
+value decomposition, (√r)ᵀ and (√c)ᵀ are leading singular vectors with σ₁ = 1
+(unique when the support of V is connected), so the projection matrices Φ
+and Ψ (rows 1..k) have first rows 1ᵀ. Grey, components 2..k; light grey,
+components k+1..n (zero without noise).
+**d**, Projection to the generalized singular vector (GSVD)
 coordinates maps both simplices to (k − 1)-dimensional affine subspaces; ψᵢ
 and φᵢ denote the i-th rows of Ψ and Φ. **e**, The three marginal choices tested and their scaling of V:
 Z_ij/V_ij ≈ κ(ρ_iγ_j)^p, where ρ_i and γ_j are the row and column means of V
@@ -42,11 +44,12 @@ All from `figure/fig2/make_fig2.py` (Python standard library, no package
 code); stored in `input_data.json`.
 
 - a–c: W and H repeat the Figure 1b draws (`schematic.py`, seed 20261109;
-  m = 6, k = 3, n = 5). V = WH is noiseless. The prescribed marginals a and b
-  are drawn from Dirichlet(4), and Ṽ = D_rVD_c comes from Sinkhorn iterations
-  (maximum relative row-marginal error 4.3e-14). W̃, M and H̃ follow README.md.
-  The generator prints max |Ṽ − W̃MH̃| = 1.4e-17, max |a − W̃μ| = 2.8e-17 and
-  max |b − H̃ᵀμ| = 5.6e-17. The marginal bars in b are proportional to a and b.
+  m = 6, k = 3, n = 5). V = WH is noiseless. The prescribed marginals r and c
+  are drawn from Dirichlet(4), and Ṽ = D_a V D_b comes from Sinkhorn–Knopp
+  iterations (maximum relative row-marginal error 4.3e-14).
+  The generator prints max |Ṽ − W̃MH̃| = 1.4e-17. The maximum discrepancies
+  between the achieved marginals and W̃μ and H̃ᵀμ are 2.8e-17 and 5.6e-17,
+  respectively. The marginal bars in b are proportional to the achieved totals.
 - d: the 300 feature dots, 200 sample dots and both triangles are read from
   Figure 1A (`figure/fig1/figure1.svg`, commit
   `1ffd7d8a51c304563aa0628eb04618340164cfbc`), so the 3D views match Figure 1A.
@@ -58,7 +61,7 @@ code); stored in `input_data.json`.
   necessary (constant row and column sums also suffice). Away from these cases
   the derivation gives no error bound; one random rank-3 matrix gave residual
   sd of log(Z/V) 0.054 (Uniform) and 0.027 (Landa). Expression targets are
-  written a_i = ρ_i/Σρ because Liberation Sans has no ∝ sign.
+  written r_i = ρ_i/Σρ because Liberation Sans has no ∝ sign.
 - Cell colours: V and Ṽ are linear in log(value) between each matrix's own
   minimum and maximum on the Figure 1b blue–green–orange scale. Z uses the same
   log rule on a white-to-dark-grey scale (`Z_STOPS` in `make_fig2.py`), so it is not

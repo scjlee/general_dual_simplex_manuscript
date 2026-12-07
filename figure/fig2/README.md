@@ -34,8 +34,12 @@ them; they stay until the user decides to remove them.
 
 ## Style
 
-C draws Z = SᵀΣR as blocks. Pink marks the leading triplet (√a, σ₁ = 1,
-(√b)ᵀ) and the first rows 1ᵀ of Φ and Ψ, each drawn as one strip with a
+Figure 2 uses r and c for the target row and column totals. The diagonal
+matrices D_a and D_b are the row and column scalings found by Sinkhorn–Knopp.
+D_r and D_c contain the target totals on their diagonals.
+
+C draws Z = SᵀΣR as blocks. Pink marks the leading triplet (√r, σ₁ = 1,
+(√c)ᵀ) and the first rows 1ᵀ of Φ and Ψ, each drawn as one strip with a
 labelled line. Grey marks components 2..k and light grey components k+1..n
 (σ = 0 without noise). The S, Σ and R shades are schematic; Ṽ and Z use the
 `schematic.py` matrices.

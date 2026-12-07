@@ -3,8 +3,10 @@
 All values are illustrative. W and H repeat the draws of
 figure/fig1/panelB/make_fig1B_schematic.py (same seed, same order), so they match
 Figure 1b. V = WH is noiseless. The prescribed marginals are drawn after W and H.
-Notation follows README.md: Vtilde = D_r V D_c, Z = D_a^(-1/2) Vtilde D_b^(-1/2),
-Wtilde = D_r W D_w^(-1), Htilde = D_h^(-1) H D_c, M = D_w D_h.
+Here r and c are the target marginals and a and b are the Sinkhorn–Knopp
+weights: Vtilde = D_a V D_b, Wtilde = D_a W D_w^(-1),
+Htilde = D_h^(-1) H D_b, M = D_w D_h. Z uses the achieved row and column sums,
+which agree with r and c to the iteration tolerance.
 """
 import json
 import random
@@ -52,27 +54,27 @@ H = [[H_columns[j][i] for j in range(n)] for i in range(k)]
 V = matmul(W, H)
 
 MARGINAL_ALPHA = 4
-a_target = dirichlet(MARGINAL_ALPHA, m)
-b_target = dirichlet(MARGINAL_ALPHA, n)
+r = dirichlet(MARGINAL_ALPHA, m)
+c = dirichlet(MARGINAL_ALPHA, n)
 
 SINKHORN_TOLERANCE = 1e-13
-r, c = [1.0] * m, [1.0] * n
+a, b = [1.0] * m, [1.0] * n
 row_error = 1.0
 while row_error > SINKHORN_TOLERANCE:
-    r = [a_target[i] / sum(V[i][j] * c[j] for j in range(n)) for i in range(m)]
-    c = [b_target[j] / sum(V[i][j] * r[i] for i in range(m)) for j in range(n)]
-    row_error = max(abs(r[i] * sum(V[i][j] * c[j] for j in range(n)) - a_target[i]) / a_target[i]
+    a = [r[i] / sum(V[i][j] * b[j] for j in range(n)) for i in range(m)]
+    b = [c[j] / sum(V[i][j] * a[i] for i in range(m)) for j in range(n)]
+    row_error = max(abs(a[i] * sum(V[i][j] * b[j] for j in range(n)) - r[i]) / r[i]
                     for i in range(m))
 
-Vtilde = [[r[i] * V[i][j] * c[j] for j in range(n)] for i in range(m)]
-a = [sum(row) for row in Vtilde]
-b = [sum(Vtilde[i][j] for i in range(m)) for j in range(n)]
-Z = [[Vtilde[i][j] / (a[i] * b[j]) ** 0.5 for j in range(n)] for i in range(m)]
+Vtilde = [[a[i] * V[i][j] * b[j] for j in range(n)] for i in range(m)]
+row_sums = [sum(row) for row in Vtilde]
+col_sums = [sum(Vtilde[i][j] for i in range(m)) for j in range(n)]
+Z = [[Vtilde[i][j] / (row_sums[i] * col_sums[j]) ** 0.5 for j in range(n)] for i in range(m)]
 
-w = [sum(r[i] * W[i][j] for i in range(m)) for j in range(k)]
-h = [sum(H[j][s] * c[s] for s in range(n)) for j in range(k)]
-Wtilde = [[r[i] * W[i][j] / w[j] for j in range(k)] for i in range(m)]
-Htilde = [[H[j][s] * c[s] / h[j] for s in range(n)] for j in range(k)]
+w = [sum(a[i] * W[i][j] for i in range(m)) for j in range(k)]
+h = [sum(H[j][s] * b[s] for s in range(n)) for j in range(k)]
+Wtilde = [[a[i] * W[i][j] / w[j] for j in range(k)] for i in range(m)]
+Htilde = [[H[j][s] * b[s] / h[j] for s in range(n)] for j in range(k)]
 M = [[w[i] * h[j] if i == j else 0.0 for j in range(k)] for i in range(k)]
 
 
@@ -81,9 +83,11 @@ def entries(values):
 
 
 def write_input_data(path):
-    data = {name: globals()[name] for name in
-            ["SEED", "MARGINAL_ALPHA", "SINKHORN_TOLERANCE", "W", "H", "V", "a_target", "b_target",
-             "r", "c", "Vtilde", "a", "b", "Z", "w", "h", "Wtilde", "M", "Htilde"]}
+    """Keep the original notation in the input files for the superseded panels."""
+    data = {"SEED": SEED, "MARGINAL_ALPHA": MARGINAL_ALPHA, "SINKHORN_TOLERANCE": SINKHORN_TOLERANCE,
+            "W": W, "H": H, "V": V, "a_target": r, "b_target": c, "r": a, "c": b,
+            "Vtilde": Vtilde, "a": row_sums, "b": col_sums, "Z": Z,
+            "w": w, "h": h, "Wtilde": Wtilde, "M": M, "Htilde": Htilde}
     path.write_text(json.dumps(data, indent=1) + "\n")
 
 
@@ -103,11 +107,12 @@ def print_properties():
     product = matmul(matmul(Wtilde, M), Htilde)
     print(f"m={m} k={k} n={n} seed={SEED}; V = WH (noiseless); W and H repeat the Figure 1b draws")
     print(f"prescribed marginals drawn from Dirichlet({MARGINAL_ALPHA}): "
-          f"a={[round(x, 4) for x in a_target]} b={[round(x, 4) for x in b_target]}")
+          f"r={[round(x, 4) for x in r]} c={[round(x, 4) for x in c]}")
     print(f"Sinkhorn max relative row-marginal error {row_error:.2e}; "
-          f"max |a - target| {max(abs(x - y) for x, y in zip(a, a_target)):.2e}, "
-          f"max |b - target| {max(abs(x - y) for x, y in zip(b, b_target)):.2e}")
-    print(f"sum(Vtilde)={sum(entries(Vtilde)):.15f} sum(a)={sum(a):.15f} sum(b)={sum(b):.15f}")
+          f"max |row sums - r| {max(abs(x - y) for x, y in zip(row_sums, r)):.2e}, "
+          f"max |column sums - c| {max(abs(x - y) for x, y in zip(col_sums, c)):.2e}")
+    print(f"sum(Vtilde)={sum(entries(Vtilde)):.15f} "
+          f"sum(row sums)={sum(row_sums):.15f} sum(column sums)={sum(col_sums):.15f}")
     print(f"column sums of Wtilde: {[sum(Wtilde[i][j] for i in range(m)) for j in range(k)]}")
     print(f"row sums of Htilde: {[sum(row) for row in Htilde]}")
     print(f"diag(M)={[M[j][j] for j in range(k)]} sum={sum(M[j][j] for j in range(k)):.15f}")

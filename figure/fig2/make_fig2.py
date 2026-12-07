@@ -5,7 +5,7 @@ The SVG is opened with mode "x": after the first hand edit it is the master.
 
 All values in A-D and the E table are illustrative. The E empirical trend is drawn from
 panelE/binned.csv and panelE/trend.csv, written by panelE/empirical_trend.R from simulation archives. B and C use the schematic.py matrices: W and H are the
-Figure 1b draws, V = WH, and V~ = D_r V D_c has prescribed Dirichlet(4) marginals (README notation).
+Figure 1b draws, V = WH, and V~ = D_a V D_b has prescribed Dirichlet(4) marginals r and c.
 D reuses the dots and triangles of Figure 1A. The projections in D are linear (affine on
 the simplex plane), so each dot keeps its barycentric coordinates in the 3D and GSVD views.
 Style follows Figure 1 (figure/fig1/figure1.svg): Liberation Sans, 5-7 pt, grey boxes.
@@ -188,7 +188,7 @@ def panel_a():
              matrix("A_data_grid", s.log_colours(s.V), 4.0, top + 1.6, 1.1, THIN),
              text("A_plus", 12.6, middle(mid + 0.6, T6), "+", T6),
              text("A_marginal_label", 18.6, mid - 1.0, "Marginal choice", T5),
-             text("A_marginal_symbols", 18.6, middle(mid + 0.6, T6), "(**a**, **b**)", T6),
+             text("A_marginal_symbols", 18.6, middle(mid + 0.6, T6), "(**r**, **c**)", T6),
              arrow("A_arrow_in", [(24.4, mid), (xs[0] - 0.3, mid)])]
     steps = [("scale", ["Scale to", "prescribed", "marginals"]), ("standardize", ["Marginal", "standardization"]),
              ("subspace", ["Subspace", "estimation"]), ("solution", ["Find", "solution"]),
@@ -225,21 +225,21 @@ def panel_b(y0):
     centre = (arrow_x0 + arrow_x1) / 2
     items += [matrix("B_V", s.log_colours(s.V), x_v, top, cell),
               arrow("B_scaling_arrow", [(arrow_x0, top + height / 2), (arrow_x1, top + height / 2)]),
-              text("B_scaling_label_1", centre, top + height / 2 - 3.6, "Find scaling matrices D_{r}, D_{c}", T5),
-              text("B_scaling_label_2", centre, top + height / 2 - 1.4, "(Sinkhorn algorithm)", T5),
-              text("B_scaling_formula", centre, top + height / 2 + 3.4, "Ṽ = D_{r} V D_{c}", T6),
+              text("B_scaling_label_1", centre, top + height / 2 - 3.6, "Find scaling matrices D_{a}, D_{b}", T5),
+              text("B_scaling_label_2", centre, top + height / 2 - 1.4, "(Sinkhorn–Knopp algorithm)", T5),
+              text("B_scaling_formula", centre, top + height / 2 + 3.4, "Ṽ = D_{a} V D_{b}", T6),
               matrix("B_Vt", s.log_colours(s.Vtilde), x_vt, top, cell)]
-    # marginal bars: row sums a to the right of V~, column sums b below it
+    # Marginal bars show the achieved row and column sums of V~.
     bar_gap, bar_max, thick = 0.8, 3.0, cell * 0.7
-    a_max, b_max = max(s.a), max(s.b)
+    row_max, col_max = max(s.row_sums), max(s.col_sums)
     row_bars = [rect(f"B_row_sum_{i + 1}", x_vt + n * cell + bar_gap, top + i * cell + (cell - thick) / 2,
-                     bar_max * value / a_max, thick, BAR) for i, value in enumerate(s.a)]
+                     bar_max * value / row_max, thick, BAR) for i, value in enumerate(s.row_sums)]
     col_bars = [rect(f"B_col_sum_{j + 1}", x_vt + j * cell + (cell - thick) / 2, top + height + bar_gap,
-                     thick, bar_max * value / b_max, BAR) for j, value in enumerate(s.b)]
+                     thick, bar_max * value / col_max, BAR) for j, value in enumerate(s.col_sums)]
     items += [group("B_row_sums", row_bars), group("B_col_sums", col_bars),
-              text("B_row_sum_label", x_vt + n * cell + bar_gap, top - 1.3, "row sums: **a**", T5, "start"),
+              text("B_row_sum_label", x_vt + n * cell + bar_gap, top - 1.3, "row sums: **r**", T5, "start"),
               text("B_col_sum_label", x_vt + n * cell / 2, top + height + bar_gap + bar_max + 2.4,
-                   "column sums: **b**^{T}", T5),
+                   "column sums: **c**^{T}", T5),
               text("B_equals", x_vt + n * cell + bar_gap + bar_max + (x_w - x_vt - n * cell - bar_gap - bar_max) / 2,
                    middle(top + height / 2, T7), "=", T7),
               matrix("B_Wt", s.rank_colours(s.Wtilde, s.W_COLOUR), x_w, top, cell),
@@ -247,7 +247,7 @@ def panel_b(y0):
               matrix("B_Ht", s.rank_colours(s.Htilde, s.H_COLOUR), x_h, top, cell)]
     # key properties
     x_box, w_box, header_h, line_step = 130.0, 28.5, 3.6, 3.3
-    properties = ["**a** = Ṽ**1**_{n},  **b** = Ṽ^{T}**1**_{m}", "Columns of **W" + TILDE + "** sum to 1",
+    properties = ["**r** = Ṽ**1**_{n},  **c** = Ṽ^{T}**1**_{m}", "Columns of **W" + TILDE + "** sum to 1",
                   "Rows of **H" + TILDE + "** sum to 1", "Diagonal of **M** sums to 1"]
     y_box = top - header_h - 0.6
     body_h = len(properties) * line_step + 1.4
@@ -274,7 +274,7 @@ def z_colours(values):
 
 def strip_matrix(id_, rows, cols, x, y, cell, colour_of, strip, label, gap, size=T6):
     """Matrix whose first row ("row") or column ("column") is one accent strip:
-    a label on a line across the whole strip, as in "--- (sqrt b)^T ---".
+    a label on a line across the whole strip, as in "--- (sqrt c)^T ---".
     gap: half the label width plus padding, in mm."""
     cells = [rect(f"{id_}_r{i + 1}_c{j + 1}", x + j * cell, y + i * cell, cell, cell, colour_of(i, j), "#ffffff", THIN)
              for i in range(rows) for j in range(cols) if (i if strip == "row" else j) > 0]
@@ -321,19 +321,19 @@ def panel_c(y0):
         matrix("C_Vt", s.log_colours(s.Vtilde), x_vt, top, cell),
         arrow("C_standardize_arrow", [(arrow_x0, z_mid), (arrow_x1, z_mid)]),
         text("C_standardize_label", (arrow_x0 + arrow_x1) / 2, z_mid - 1.4, "Marginal standardization", T5),
-        text("C_standardize_formula", (arrow_x0 + arrow_x1) / 2, z_mid + 3.4, "Z = D_{a}^{−1/2} Ṽ D_{b}^{−1/2}", T6),
+        text("C_standardize_formula", (arrow_x0 + arrow_x1) / 2, z_mid + 3.4, "Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2}", T6),
         matrix("C_Z", z_colours(s.Z), x_z, top, cell),
         text("C_svd_word", (x_z + n * cell + x_st) / 2, z_mid - 2.2, "SVD", T5),
         text("C_svd_equals", (x_z + n * cell + x_st) / 2, middle(z_mid, T7), "=", T7),
-        strip_matrix("C_St", m, n, x_st, top, cell, lambda i, j: tier(j), "column", "√a", 1.7, T5),
+        strip_matrix("C_St", m, n, x_st, top, cell, lambda i, j: tier(j), "column", "√r", 1.7, T5),
         group("C_Sigma", sigma),
-        strip_matrix("C_R", n, n, x_r, top, cell, lambda i, j: tier(i), "row", "(√b)^{T}", 3.0),
+        strip_matrix("C_R", n, n, x_r, top, cell, lambda i, j: tier(i), "row", "(√c)^{T}", 3.0),
         arrow("C_keep_arrow", [(x_r + n * cell + 3.0, keep_y), (x_phi - 3.0, keep_y)]),
         text("C_keep_label", (x_r + n * cell + x_phi) / 2, keep_y - 1.4, "1..k components", T5),
         strip_matrix("C_Phi", k, m, x_phi, top_k, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
         strip_matrix("C_Psi", k, n, x_psi, top_k, cell, lambda i, j: tier(i), "row", "1^{T}", 2.0),
-        text("C_Phi_formula", x_phi + m * cell / 2, top_k + k * cell + 3.4, "Φ = S_{1..k,*} D_{a}^{−1/2}", T6),
-        text("C_Psi_formula", x_psi + n * cell / 2, top_k + k * cell + 3.4, "Ψ = R_{1..k,*} D_{b}^{−1/2}", T6),
+        text("C_Phi_formula", x_phi + m * cell / 2, top_k + k * cell + 3.4, "Φ = S_{1..k,*} D_{r}^{−1/2}", T6),
+        text("C_Psi_formula", x_psi + n * cell / 2, top_k + k * cell + 3.4, "Ψ = R_{1..k,*} D_{c}^{−1/2}", T6),
     ]
     legend_y = top + m * cell + 3.2
     swatches = [(ACCENT, "leading singular triplet"), (MID, "components 2..k"),
@@ -468,12 +468,12 @@ def panel_d(y0):
 
 
 # ---------------------------------------------------------------- panel E: the three marginal choices tested
-# (name, marginals a and b, exponent p). Uniform: package targets 1/m and 1/n (a has m entries). Expression:
-# a = rho/sum(rho) and b = gamma/sum(gamma) (Liberation Sans has no proportional-to sign). Landa: a = l^2,
-# b = h^2 for the leading singular vectors (l, h) of the bi-whitened matrix (ScaleDSO, GeneralDualSimplex 0.44.0).
-SCALINGS = [("Uniform§", "a_{i} = 1/m,  b_{j} = 1/n", "−1"),
-            ("Expression‡", "a_{i} = ρ_{i}/Σρ,  b_{j} = γ_{j}/Σγ", "−1/2"),
-            ("Landa†", "a_{i} = l_{i}^{2},  b_{j} = h_{j}^{2}", "−1/2")]
+# (name, targets r and c, exponent p). Uniform targets are 1/m and 1/n.
+# Expression uses normalized row and column means. Landa uses the squares of
+# the leading singular vectors (f, g) of the bi-whitened matrix (ScaleDSO, GeneralDualSimplex 0.44.0).
+SCALINGS = [("Uniform§", "r_{i} = 1/m,  c_{j} = 1/n", "−1"),
+            ("Expression‡", "r_{i} = ρ_{i}/Σρ,  c_{j} = γ_{j}/Σγ", "−1/2"),
+            ("Landa†", "r_{i} = f_{i}^{2},  c_{j} = g_{j}^{2}", "−1/2")]
 # Empirical trend: figure/fig2/panelE/empirical_trend.R (the user's 261201_figure2.Rmd) writes these files.
 TREND_DIR = HERE / "panelE"
 TREND_ORDER = [("uniform", "Uniform", "#D55E00", ""),        # Figure 1 colour for Sinkhorn (After)
@@ -558,7 +558,7 @@ def panel_e(y0):
     items = [panel_letter("E", 2, y0 + 2.8),
              text("E_relation", x, y0 + 6.6, "Scaling:  Z_{ij}/V_{ij} ≈ κ(ρ_{i}γ_{j})^{p}", T7, "start", bold=True)]
     rows = [("Marginal", [name for name, _, _ in SCALINGS], True),
-            ("Target a, b", [marginals for _, marginals, _ in SCALINGS], False),
+            ("Target r, c", [marginals for _, marginals, _ in SCALINGS], False),
             ("Exponent p", [p for _, _, p in SCALINGS], False)]
     for r, (head, values, header) in enumerate(rows):
         top = y + r * rh
@@ -573,7 +573,7 @@ def panel_e(y0):
              "κ: a positive constant",
              "§ Z reproduces the Sinkhorn scaling used in Figure 1 up to a constant.",
              "‡ The SVD of Z is correspondence analysis of Ṽ with the trivial dimension kept.",
-             "† Z reproduces Landa's bi-whitening of Poisson data up to a constant; l, h: leading singular vectors of this bi-whitened matrix."]
+             "† Z reproduces Landa's bi-whitening of Poisson data up to a constant; f, g: leading singular vectors of this bi-whitened matrix."]
     note_top = y + 3 * rh + 2.8
     items += [text(f"E_note_{number}", x, note_top + (number - 1) * 2.5, line, T5, "start",
                    colour="#000000" if number <= 2 else "#404040")
@@ -611,7 +611,8 @@ def main():
         handle.write(svg)
     (HERE / "input_data.json").write_text(json.dumps({
         "note": "Illustrative values only; no data. B and C use the schematic.py matrices (prescribed marginals).",
-        "W": s.W, "H": s.H, "V": s.V, "a": s.a, "b": s.b, "Vtilde": s.Vtilde, "Wtilde": s.Wtilde,
+        "W": s.W, "H": s.H, "V": s.V, "row_sums": s.row_sums, "col_sums": s.col_sums,
+        "Vtilde": s.Vtilde, "Wtilde": s.Wtilde,
         "M_diagonal": [s.M[j][j] for j in range(k)], "Htilde": s.Htilde, "Z": s.Z,
         "D_source": "figure/fig1/figure1.svg (Figure 1A schematic dots and true simplices)",
         "D_triangles_feature_frame": TRIANGLES, "D_sample_shift": SAMPLE_SHIFT,
@@ -623,8 +624,10 @@ def main():
     mu = [s.M[j][j] for j in range(k)]
     print(f"page {WIDTH} x {height} mm; m={m} k={k} n={n}")
     s.print_properties()
-    print(f"B: max |a - W~ mu| = {max(abs(s.a[i] - sum(s.Wtilde[i][j] * mu[j] for j in range(k))) for i in range(m)):.1e}, "
-          f"max |b - H~^T mu| = {max(abs(s.b[q] - sum(s.Htilde[j][q] * mu[j] for j in range(k))) for q in range(n)):.1e}")
+    print(f"B: max |row sums - W~ mu| = "
+          f"{max(abs(s.row_sums[i] - sum(s.Wtilde[i][j] * mu[j] for j in range(k))) for i in range(m)):.1e}, "
+          f"max |column sums - H~^T mu| = "
+          f"{max(abs(s.col_sums[q] - sum(s.Htilde[j][q] * mu[j] for j in range(k))) for q in range(n)):.1e}")
     outside = {kind: sum(min(b) < 0 for b in bary) for kind, bary in [("feature", feature_bary), ("sample", sample_bary)]}
     print(f"D: Figure 1A dots, {len(feature_bary)} features and {len(sample_bary)} samples; sample shift {SAMPLE_SHIFT}; "
           f"dots outside the triangle: {outside}; each dot keeps its barycentric coordinates in the 3D and GSVD views")

@@ -314,11 +314,11 @@
          id="A_marginal_symbols_run1"
          style="font-weight:normal">(</tspan><tspan
          id="A_marginal_symbols_run2"
-         style="font-weight:bold">a</tspan><tspan
+         style="font-weight:bold">r</tspan><tspan
          id="A_marginal_symbols_run3"
          style="font-weight:normal">, </tspan><tspan
          id="A_marginal_symbols_run4"
-         style="font-weight:bold">b</tspan><tspan
+         style="font-weight:bold">c</tspan><tspan
          id="A_marginal_symbols_run5"
          style="font-weight:normal">)</tspan></text>
     <g
@@ -1124,11 +1124,11 @@
          id="B_scaling_label_1_run1"
          style="font-weight:normal">Find scaling matrices D</tspan><tspan
          id="B_scaling_label_1_run2"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">r</tspan><tspan
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan
          id="B_scaling_label_1_run3"
          style="font-weight:normal">, D</tspan><tspan
          id="B_scaling_label_1_run4"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">c</tspan></text>
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan></text>
     <text
        id="B_scaling_label_2"
        x="39.250"
@@ -1136,7 +1136,7 @@
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#000000"><tspan
          id="B_scaling_label_2_run1"
-         style="font-weight:normal">(Sinkhorn algorithm)</tspan></text>
+         style="font-weight:normal">(Sinkhorn–Knopp algorithm)</tspan></text>
     <text
        id="B_scaling_formula"
        x="39.250"
@@ -1146,11 +1146,11 @@
          id="B_scaling_formula_run1"
          style="font-weight:normal">Ṽ = D</tspan><tspan
          id="B_scaling_formula_run2"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">r</tspan><tspan
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan
          id="B_scaling_formula_run3"
          style="font-weight:normal"> V D</tspan><tspan
          id="B_scaling_formula_run4"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">c</tspan></text>
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan></text>
     <g
        id="B_Vt">
       <g
@@ -1466,7 +1466,7 @@
          id="B_row_sum_label_run1"
          style="font-weight:normal">row sums: </tspan><tspan
          id="B_row_sum_label_run2"
-         style="font-weight:bold">a</tspan></text>
+         style="font-weight:bold">r</tspan></text>
     <text
        id="B_col_sum_label"
        x="64.250"
@@ -1476,7 +1476,7 @@
          id="B_col_sum_label_run1"
          style="font-weight:normal">column sums: </tspan><tspan
          id="B_col_sum_label_run2"
-         style="font-weight:bold">b</tspan><tspan
+         style="font-weight:bold">c</tspan><tspan
          id="B_col_sum_label_run3"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:super">T</tspan></text>
     <text
@@ -1861,7 +1861,7 @@
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#000000"><tspan
          id="B_key_1_run1"
-         style="font-weight:bold">a</tspan><tspan
+         style="font-weight:bold">r</tspan><tspan
          id="B_key_1_run2"
          style="font-weight:normal"> = Ṽ</tspan><tspan
          id="B_key_1_run3"
@@ -1871,7 +1871,7 @@
          id="B_key_1_run5"
          style="font-weight:normal">,  </tspan><tspan
          id="B_key_1_run6"
-         style="font-weight:bold">b</tspan><tspan
+         style="font-weight:bold">c</tspan><tspan
          id="B_key_1_run7"
          style="font-weight:normal"> = Ṽ</tspan><tspan
          id="B_key_1_run8"
@@ -2281,13 +2281,13 @@
          id="C_standardize_formula_run1"
          style="font-weight:normal">Z = D</tspan><tspan
          id="C_standardize_formula_run2"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">r</tspan><tspan
          id="C_standardize_formula_run3"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan><tspan
          id="C_standardize_formula_run4"
          style="font-weight:normal"> Ṽ D</tspan><tspan
          id="C_standardize_formula_run5"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan><tspan
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">c</tspan><tspan
          id="C_standardize_formula_run6"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
     <g
@@ -2720,7 +2720,7 @@
          xml:space="preserve"
          style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#000000"><tspan
            id="C_St_strip_label_run1"
-           style="font-weight:bold">√a</tspan></text>
+           style="font-weight:bold">√r</tspan></text>
       <rect
          id="C_St_frame"
          x="72.000"
@@ -3101,7 +3101,7 @@
          xml:space="preserve"
          style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan
            id="C_R_strip_label_run1"
-           style="font-weight:bold">(√b)</tspan><tspan
+           style="font-weight:bold">(√c)</tspan><tspan
            id="C_R_strip_label_run2"
            style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan></text>
       <rect
@@ -3366,7 +3366,7 @@
          id="C_Phi_formula_run3"
          style="font-weight:normal"> D</tspan><tspan
          id="C_Phi_formula_run4"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">r</tspan><tspan
          id="C_Phi_formula_run5"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
     <text
@@ -3382,7 +3382,7 @@
          id="C_Psi_formula_run3"
          style="font-weight:normal"> D</tspan><tspan
          id="C_Psi_formula_run4"
-         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan><tspan
+         style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">c</tspan><tspan
          id="C_Psi_formula_run5"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
     <rect
@@ -10345,7 +10345,7 @@
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#000000"><tspan
          id="E_table_r1_c0_run1"
-         style="font-weight:bold">Target a, b</tspan></text>
+         style="font-weight:bold">Target r, c</tspan></text>
     <rect
        id="E_table_r1_c1_cell"
        x="28.000"
@@ -10360,11 +10360,11 @@
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan
          id="E_table_r1_c1_run1"
-         style="font-weight:normal">a</tspan><tspan
+         style="font-weight:normal">r</tspan><tspan
          id="E_table_r1_c1_run2"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">i</tspan><tspan
          id="E_table_r1_c1_run3"
-         style="font-weight:normal"> = 1/m,  b</tspan><tspan
+         style="font-weight:normal"> = 1/m,  c</tspan><tspan
          id="E_table_r1_c1_run4"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">j</tspan><tspan
          id="E_table_r1_c1_run5"
@@ -10383,7 +10383,7 @@
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:middle;fill:#000000"><tspan
          id="E_table_r1_c2_run1"
-         style="font-weight:normal">a</tspan><tspan
+         style="font-weight:normal">r</tspan><tspan
          id="E_table_r1_c2_run2"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">i</tspan><tspan
          id="E_table_r1_c2_run3"
@@ -10391,7 +10391,7 @@
          id="E_table_r1_c2_run4"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">i</tspan><tspan
          id="E_table_r1_c2_run5"
-         style="font-weight:normal">/Σρ,  b</tspan><tspan
+         style="font-weight:normal">/Σρ,  c</tspan><tspan
          id="E_table_r1_c2_run6"
          style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">j</tspan><tspan
          id="E_table_r1_c2_run7"
@@ -10412,13 +10412,13 @@
        x="100.5"
        y="149.358"
        xml:space="preserve"
-       style="font-size:2.1167px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#000000">a<tspan
+       style="font-size:2.1167px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#000000">r<tspan
    id="E_table_r1_c3_run2"
    style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">i</tspan> = f<tspan
    id="E_table_r1_c3_run4"
    style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">i</tspan><tspan
    id="E_table_r1_c3_run5"
-   style="font-weight:normal;font-size:1.7639px;baseline-shift:super">2</tspan>,  b<tspan
+   style="font-weight:normal;font-size:1.7639px;baseline-shift:super">2</tspan>,  c<tspan
    id="E_table_r1_c3_run7"
    style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">j</tspan> = g<tspan
    id="E_table_r1_c3_run9"
