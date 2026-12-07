@@ -1558,3 +1558,23 @@ and visual inspection of the 600 dpi renders passed for both layouts.
 
 Revisit if. The user selects a layout, changes the source archives, or asks
 to show a different noise level in A, B and the spectra in C.
+
+## 2026-12-07 — Use noise level 1/16 throughout the Figure 3 representation plots
+
+Context. The two plots in A used different noise levels to match the
+PDF outline. The user asked for one level across the representation plots.
+
+Options. Keep the outline's mixed levels or use a common level.
+
+Decision. Use 1/16 in both plots in A, in B, and in the two spectra in C.
+Keep the noiseless controls where shown. The ratio in C and the RMSE
+plots in D retain the full noise-level series.
+
+Evidence. The rerun from the two archives gave identical Before bars in
+A's two plots and reproduced the previous noiseless values. Against
+`ab694f4`, only A's scaled-matrix artwork changed in either SVG and in
+the 600 dpi renders. The rendered text passed Inkscape bounds checks.
+See `artifact/handoff/20261207-1933_claude_figure3_noise_level_response.md`
+for the independent review.
+
+Revisit if. The user changes the noise level for the representation plots.

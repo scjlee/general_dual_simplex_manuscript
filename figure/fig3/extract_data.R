@@ -15,10 +15,7 @@ files <- file.path("/data", c(
 noise <- c("none", "Normal", "Poisson", "Mul", "NB")
 marginals <- c("uniform", "expression", "Landa")
 levels_shown <- c("0", "1/64", "1/16", "1/4", "1")
-# The PDF displays 1/4 for A's scaled matrix and 1/16 for A's standardized
-# matrix, B, and the spectra in C. The Rmd filters 1/4 in all four places.
-scaled_level <- "1/4"
-draft_level <- "1/16"
+representation_level <- "1/16"
 feature_rows <- evaluations <- spectra <- raw_ratios <- versions <- list()
 
 for (file in files) {
@@ -39,7 +36,7 @@ for (file in files) {
     evaluations[[length(evaluations) + 1L]] <- cbind(
       run, as.data.table(state$misc$evaluation)[metric %in% c("singular_value_ratio", "rmse", "oracle_rmse")]
     )
-    show_spectrum <- run$MARGINAL != "uniform" && run$NOISE_LEVEL %in% c("0", draft_level)
+    show_spectrum <- run$MARGINAL != "uniform" && run$NOISE_LEVEL %in% c("0", representation_level)
     if (show_spectrum || run$MARGINAL == "expression") {
       dso <- unpack_simulation_dso(packed)
       if (show_spectrum) {
@@ -102,15 +99,15 @@ variance_share <- function(scaled, level) {
     , .(var_share = sum(var_share) / n_seed), by = .(NOISE, scaling, bin)
   ]
 }
-a <- list(scaled = variance_share("scaled_var_share", scaled_level),
-          standardized = variance_share("biwhitened_var_share", draft_level))
+a <- list(scaled = variance_share("scaled_var_share", representation_level),
+          standardized = variance_share("biwhitened_var_share", representation_level))
 cat("Panel A scaled variance shares at 1/16 and 1/4 (draft comparison):\n")
-print(rbindlist(list(`1/16` = variance_share("scaled_var_share", draft_level), `1/4` = a$scaled),
+print(rbindlist(list(`1/16` = a$scaled, `1/4` = variance_share("scaled_var_share", "1/4")),
   idcol = "noise_level")[NOISE == "Normal" & scaling == "Before"])
 cat("Panel A standardized variance shares at 1/16 and 1/4 (draft comparison):\n")
 print(rbindlist(list(`1/16` = a$standardized, `1/4` = variance_share("biwhitened_var_share", "1/4")),
   idcol = "noise_level")[NOISE == "Normal" & scaling %in% c("Expression", "Landa")])
-b_sources <- melt(fdata[NOISE_LEVEL %in% c(draft_level, "1/4") & NOISE != "none"],
+b_sources <- melt(fdata[NOISE_LEVEL %in% c(representation_level, "1/4") & NOISE != "none"],
   id.vars = c("MARGINAL", "NOISE", "NOISE_LEVEL", "SEED", "bin"),
   measure.vars = c("signal_var_share", "noise_var_share",
                    "biwhitened_signal_var_share", "biwhitened_noise_var_share"),
@@ -120,7 +117,7 @@ b_sources[, type := factor(ifelse(grepl("signal", stage), "Signal", "Noise"), c(
 cat("Panel B mean signal shares at 1/16 and 1/4 (draft comparison):\n")
 print(b_sources[type == "Signal", .(var_share = sum(var_share) / n_seed),
   by = .(NOISE_LEVEL, NOISE, scaling)][order(NOISE_LEVEL, NOISE, scaling)])
-b_sources <- b_sources[NOISE_LEVEL == draft_level]
+b_sources <- b_sources[NOISE_LEVEL == representation_level]
 b <- list(
   bins = b_sources[, .(var_share = sum(var_share)), by = .(NOISE, scaling, bin, type, SEED)],
   total = b_sources[, .(var_share = sum(var_share) / n_seed), by = .(NOISE, scaling, type)]
@@ -129,7 +126,7 @@ cat("Seed count:", n_seed, "\n")
 cat("Panel A variance-share totals (%), by noise model and scaling:\n")
 print(rbindlist(lapply(a, function(x) x[, .(total = sum(var_share)), by = .(NOISE, scaling)]), idcol = "matrix"))
 cat("Panel B mean omitted covariance shares (%), before scaling or in Z:\n")
-print(fdata[NOISE_LEVEL == draft_level, .(before = sum(cov_share) / n_seed,
+print(fdata[NOISE_LEVEL == representation_level, .(before = sum(cov_share) / n_seed,
   standardized = sum(biwhitened_cov_share) / n_seed), by = .(NOISE, MARGINAL)])
 rm(feature_rows, fdata, b_sources)
 evaluation <- order_levels(rbindlist(evaluations))
@@ -142,7 +139,7 @@ ratios[, scaling := factor(scaling, c("Raw", scaling_levels[-1]))]
 spectrum <- order_levels(rbindlist(spectra))
 cat("Panel C spectrum means by noise level, noise model and component:\n")
 print(spectrum[component %in% 2:4, .(mean = mean(normalized_spectral)), by = .(NOISE_LEVEL, NOISE, MARGINAL, component)])
-c_inputs <- list(spectrum = spectrum[NOISE_LEVEL %in% c("0", draft_level)], ratios = ratios)
+c_inputs <- list(spectrum = spectrum[NOISE_LEVEL %in% c("0", representation_level)], ratios = ratios)
 d <- evaluation[metric %in% c("rmse", "oracle_rmse")]
 print(d[, .(max_rmse = max(value)), by = side])
 inputs <- list(A = a, B = b, C = c_inputs, D = d)
@@ -153,7 +150,7 @@ note <- c(
   paste("Loaded GeneralDualSimplex:", packageVersion("GeneralDualSimplex")),
   paste("Loaded library:", dirname(system.file(package = "GeneralDualSimplex"))),
   paste("Loaded package build commit:", Sys.getenv("GDS_BUILD_COMMIT", unset = "unrecorded")),
-  paste("Selected levels: A scaled", scaled_level, "| A standardized, B, C spectra", draft_level),
+  paste("Selected noise level (A, B, C spectra):", representation_level),
   "Supplied archives (generating commits unknown):",
   paste(files, vapply(versions, paste, "", collapse = ", "), system2("sha256sum", files, stdout = TRUE) |> sub(pattern = " .*", replacement = "")),
   "Generator: figure/fig3/extract_data.R, from 261130_figure3_revisit.Rmd"

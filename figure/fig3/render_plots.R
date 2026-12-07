@@ -130,7 +130,7 @@ error_plot <- function(factor_side, error_metric, title) {
 }
 
 plots <- list(
-  A = list(scaled = share_plot(inputs$A$scaled, "Scaled matrix (Ṽ), noise level 1/4"),
+  A = list(scaled = share_plot(inputs$A$scaled, "Scaled matrix (Ṽ), noise level 1/16"),
            standardized = share_plot(inputs$A$standardized, "Standardized matrix (Z), noise level 1/16")),
   B = list(bins = b_bins, total = b_total),
   C = list(expression = spectrum_plot("expression"), landa = spectrum_plot("Landa"), ratios = c_ratios),

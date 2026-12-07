@@ -13,12 +13,12 @@ Uniform, Expression and Landa use the same orange, green and blue hues as Figure
 
 [extract_data.R](extract_data.R) and [render_plots.R](render_plots.R) extract the relevant plots from sections A–D of the [uploaded Rmd](reference/261130_figure3_revisit.Rmd). Each panel directory records the plot data and the package and archive provenance. Both SVGs use those same data.
 
-The PDF uses noise level 1/4 for A's scaled-matrix plot and 1/16 for A's
-standardized-matrix plot, B, and the two spectra in C. The corresponding
-Rmd chunks (lines 171, 336, 512 and 678) filter 1/4. The extractor prints
-comparisons for the two variance-share slices. A and the spectra in C
-also include the noiseless control. The ratio in C and the errors in D
-span all levels present in the archives. Each condition has 20 seeds.
+Both A plots, B, and the two spectra in C use noise level 1/16.
+A and the spectra in C also include the noiseless control. The PDF draft
+used 1/4 for A's scaled-matrix plot. The corresponding Rmd filters use
+1/4 in both A plots, B, and the spectra in C. The ratio in C and the
+errors in D span all levels present in the archives. Each condition has
+20 seeds.
 
 - **A** shows feature variance shares by raw expression bin for the scaled and standardized matrices. Before refers to the raw matrix. Bins use the pooled raw-expression ranks of the included runs, following the Rmd.
 - **B** shows signal and noise variance shares by bin and across bins. Before refers to the raw matrix. The points are individual seeds. The total variance includes the signal–noise covariance, so the stacks can differ from 100%.
