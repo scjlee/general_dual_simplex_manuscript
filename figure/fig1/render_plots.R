@@ -2,8 +2,10 @@
 figure_dir <- "figure/fig1"
 args <- commandArgs(trailingOnly = TRUE)
 mode <- if (length(args)) args[[1L]] else "--main"
-comparison <- mode != "--main"
-plot_dir <- switch(mode, "--main" = figure_dir, "--gm3" = "figure/fig1/comparison/gm3",
+revision <- mode == "--revised"
+comparison <- mode %in% c("--gm3", "--matched-current")
+plot_dir <- switch(mode, "--main" = figure_dir, "--revised" = figure_dir,
+  "--gm3" = "figure/fig1/comparison/gm3",
   "--matched-current" = "figure/fig1/comparison/current-matched")
 script <- tempfile(fileext = ".R")
 invisible(knitr::purl(file.path(figure_dir, "figure1_components.Rmd"),
@@ -44,4 +46,8 @@ generator <- if (comparison) "../../render_plots.R" else "render_plots.R"
 code <- sub('write_provenance(simulation_archive, figure_dir)',
   sprintf('write_provenance(simulation_archive, figure_dir, generator = "%s")', generator),
   code, fixed = TRUE)
-eval(parse(text = code), envir = new.env())
+plot_environment <- new.env()
+if (revision) {
+  source(file.path(figure_dir, "revision", "export_revision.R"), local = plot_environment)
+}
+eval(parse(text = code), envir = plot_environment)

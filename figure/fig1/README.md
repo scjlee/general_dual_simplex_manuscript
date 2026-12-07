@@ -1,5 +1,8 @@
 # Figure 1
 
+The [December 7 revision](revision/README.md) has two layouts based on the
+new outline. The earlier layout and its comparison are documented below.
+
 The main figure uses the current simulation archive and noise level 1/16 for
 the fixed-level examples. The artwork is 180 × 178.1 mm.
 

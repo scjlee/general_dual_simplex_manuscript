@@ -57,6 +57,9 @@ figure_dir <- "figure/fig1"
 slots <- fread(file.path(figure_dir, "plot-slots.csv"))
 
 save_plot <- function(p, letter, name, data) {
+  if (exists("export_revision", inherits = FALSE, envir = environment(save_plot))) {
+    return(invisible(export_revision(p, paste0("panel", letter), name, data)))
+  }
   slot <- slots[panel == letter & plot == name]
   export_plot(p, paste0("panel", letter, "/", name),
     slot$width, slot$height, data, figure_dir)
@@ -577,7 +580,7 @@ save_plot(p, "G", "total", plot_data)
 for (panel in names(inputs)) {
   saveRDS(inputs[[panel]], file.path(figure_dir, panel, "input_data.rds"))
 }
-write_provenance(simulation_archive, figure_dir)
+if (length(inputs)) write_provenance(simulation_archive, figure_dir)
 cat("Retained simulations:", nrow(experiments), "\n")
 cat("Seeds:", n_seed, "\n")
 cat("Excluded paired variance-share runs:\n")

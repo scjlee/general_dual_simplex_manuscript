@@ -1490,3 +1490,28 @@ Re-exported the main and GM3 PDFs after finding that they preceded the panel
 C adjustment, and rebuilt the side-by-side preview from the saved PNGs.
 
 Revisit if: an old layout needs to be restored or a new comparison is added.
+
+## 2026-12-07 — Redraw Figure 1 in two layouts from the revised outline
+
+Context: the user supplied a six-panel outline and requested the current
+coord-optimization archive, a unified workflow, and a second arrangement
+with D and E together.
+
+Decision: checkpoint the complete earlier figure tree on
+`backup/figure1-pre-revision-2026-12-07` at
+`aa77b18bf00aeadec9a1335700362f6c72491e8b`. Build both revised masters in
+`figure/fig1/revision/`. Group the errors by metric and show the RMSE scale for
+each factor in both panels. Place the workflow across the full width and use
+hats on its estimated factors. Draw the compact plots at their final widths
+and use a shorter title and two-line spectrum legend for compact D. Keep the
+figure title and descriptive caption outside the artboard.
+
+Evidence: the uploaded outline in `figure/fig1/revision/reference/`, the
+archive checksum in that revision's README, and a column-by-column comparison
+against the plotted inputs at the backup commit. Every plotted column
+matched, including the factor labels and levels. The 600 dpi proofs and
+Inkscape text bounds passed after the compact spectrum was adjusted. See
+`artifact/handoff/20261207-1753_claude_figure1_revised_response.md`.
+
+Revisit if: one of the two layouts is selected for the manuscript or the
+simulation archive changes.

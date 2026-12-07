@@ -12,7 +12,7 @@ export_plot <- function(p, name, width_mm, height_mm, data, figure_dir = "figure
 }
 
 write_provenance <- function(simulation_archive, figure_dir = "figure/fig1",
-  generator = "figure1_components.Rmd") {
+  generator = "figure1_components.Rmd", table_panel = "panelB") {
   commit <- system2("git", c("-C", "../general_dual_simplex", "rev-parse", "HEAD"), stdout = TRUE)
   dirty <- system2("git", c("-C", "../general_dual_simplex", "status", "--porcelain", "R", "src"), stdout = TRUE)
   note <- c(paste("Package commit:", commit),
@@ -23,6 +23,6 @@ write_provenance <- function(simulation_archive, figure_dir = "figure/fig1",
     paste("Generator:", file.path(figure_dir, generator)))
   for (panel in names(inputs)) {
     writeLines(note, file.path(figure_dir, panel,
-      if (panel == "panelB") "results_package_commit.txt" else "package_commit.txt"))
+      if (identical(panel, table_panel)) "results_package_commit.txt" else "package_commit.txt"))
   }
 }
