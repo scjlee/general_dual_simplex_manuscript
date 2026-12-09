@@ -148,8 +148,9 @@ def workflow(parent):
     rectangle(parent, "factors-frame", 2, 8.6, 31.5, 15.8, rounded=True, dashed=True)
     rectangle(parent, "estimate-frame", 140, 8.6, 38, 15.8, rounded=True, dashed=True)
     rectangle(parent, "method-box", 103, 8.6, 25, 15.8, "#f1f1f1", rounded=True)
-    label(parent, "method-name", 115.5, 15.9, "DualSimplex", size=7, bold=True, center=True)
-    label(parent, "method-description", 115.5, 19, "method", center=True)
+    label(parent, "method-name", 115.5, 14.6, "DualSimplex", size=7, bold=True, center=True)
+    label(parent, "method-description", 115.5, 17.5, "method", center=True)
+    label(parent, "method-credit", 115.5, 20.5, "Kleverov and Aladyeva (2026)", size=5, center=True)
 
     matrix(parent, "W", "W (profiles)", 8.5, w, orange)
     matrix(parent, "H", "H (proportions)", 25, h, blue)
