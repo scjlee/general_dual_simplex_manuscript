@@ -47,7 +47,7 @@ update_geom_defaults("boxplot", list(linewidth = 0.15, size = 0.3))
 # Liberation Sans lacks ∅; use an installed glyph font for this symbol only.
 # Markdown keeps the symbol as editable text and measures its actual width.
 noise_strip_labels <- c(none = "<span style='font-family:DejaVu Sans'>∅</span>",
-  Normal = "Normal", Poisson = "Poisson", Gamma = "Gamma", NB = "NB")
+  Normal = "Normal", Poisson = "Poisson", NB = "NB", Gamma = "Gamma")
 inputs <- list()
 source("figure/fig1/simulation_helpers.R", local = TRUE)
 source("figure/fig1/export_helpers.R", local = TRUE)
@@ -149,8 +149,8 @@ for (which.side in c("W", "H")) {
 base_noise_colors <- c(
   "Normal" = "#CC79A7",
   "Poisson" = "#D55E00",
-  "Gamma" = "#0072B2",
-  "NB" = "#009E73"
+  "NB" = "#009E73",
+  "Gamma" = "#0072B2"
 )
 ```
 
