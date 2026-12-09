@@ -1,55 +1,62 @@
 # Figure 3
 
-Both Inkscape masters are 180 mm wide. Each panel has its own layer, with editable text and vector plot marks. The figure title and draft caption remain in the [PDF outline](reference/261207_figure3_outline_long.pdf).
-
-| Layout | Editable master | Vector PDF | 600 dpi PNG |
-| --- | --- | --- | --- |
-| A and B on successive rows, as in the PDF outline | [SVG](figure3-long.svg) | [PDF](figure3-long.pdf) | [PNG](figure3-long.png) |
-| A and B on the same row, with each panel's plots stacked within its column | [SVG](figure3-row.svg) | [PDF](figure3-row.pdf) | [PNG](figure3-row.png) |
-
-Uniform, Expression and Landa use the same orange, green and blue hues as Figure 2E. A uses shade to distinguish expression bins within each scaling. The upper plot in B groups noise models within each scaling and abbreviates Poisson as Pois. The ∅ label denotes the noiseless control. Mul and NB denote multiplicative and negative binomial noise.
+The 180 mm-wide row layout is the current figure. Its [Inkscape master](figure3.svg)
+has editable text, vector plot marks and one layer per panel. The current
+exports are the [vector PDF](figure3.pdf) and [600 dpi PNG](figure3.png).
+The [original PDF outline](reference/261207_figure3_outline_long.pdf)
+preserves the draft caption. Superseded artwork is in Git history.
 
 ## Data and plot code
 
-[extract_data.R](extract_data.R) and [render_plots.R](render_plots.R) extract the relevant plots from sections A–D of the [uploaded Rmd](reference/261130_figure3_revisit.Rmd). Panels D and E share the RMSE input data and provenance in `panelD/`.
-Both SVGs use the same plot data.
+[extract_data.R](extract_data.R) and [render_plots.R](render_plots.R) adapt the
+[uploaded Rmd](reference/261208_figure3_components.Rmd) to the figure's panel
+sizes and styling. All plotted values come from
+`/data/k3_simulation_balanced-population.rds`. Each panel's
+`package_commit.txt` records the archive checksum, recorded package version
+and reader build. Panels D and E share the inputs and provenance in
+`panelD/`. The simulation archive's generating commit is unknown.
 
-Both A plots, B, and the two spectra in C use noise level 1/16.
-A and the spectra in C also include the noiseless control. The PDF draft
-used 1/4 for A's scaled-matrix plot. The corresponding Rmd filters use
-1/4 in both A plots, B, and the spectra in C. The ratio in C and the
-errors in D and E span all levels present in the archives. Each condition has
-20 seeds.
+- **A** shows feature variance shares for the scaled and standardized matrices
+  at 10⁻¹ and in the noiseless control (∅). Before refers to the raw matrix.
+  Shades distinguish bins defined by pooled raw-expression ranks.
+- **B** shows signal and noise variance shares at 10⁻¹, by raw expression bin
+  and across bins. Points represent individual seeds. The total variance
+  includes the signal–noise covariance, so the stacks can differ from 100%.
+  The upper strips abbreviate Poisson and Gamma as Pois. and Gam.
+- **C** shows separate NB and Gamma scree plots at 10⁻¹ for Raw, Uniform,
+  Expression and Landa. Lines and ribbons show the seed mean and min–max,
+  respectively. The vertical guide marks rank 3. The Raw curve first divides
+  the singular values by the largest one, then divides components 2–10 by
+  the sum of squares of all first-normalized values except the first.
+  Standardized curves divide each singular value by ‖Z‖²_F − 1. The dashed
+  Landa curve nearly overlaps Expression in both scree plots. The ratio plot shows σ₄ / σ₃ for the same four series across the noise sweep.
+- **D** shows projection RMSE for Uniform, Expression and Landa.
+- **E** shows deconvolution RMSE for the same marginals as D.
 
-- **A** shows feature variance shares by raw expression bin for the scaled and standardized matrices. Before refers to the raw matrix. Bins use the pooled raw-expression ranks of the included runs, following the Rmd.
-- **B** shows signal and noise variance shares by bin and across bins. Before refers to the raw matrix. The points are individual seeds. The total variance includes the signal–noise covariance, so the stacks can differ from 100%.
-- **C** shows mean normalized singular values for Expression and Landa, with min–max ribbons and a line at the true rank. The normalization divides each singular value by ‖Z‖²_F − 1. The ratio plot spans the full set of simulation noise levels and uses the raw and standardized spectra.
-- **D** shows projection RMSE.
-- **E** shows deconvolution RMSE.
-
-D and E use the same linear limits within each factor. The W axes display
-RMSE in units of 10⁻⁴. Points in the C–E boxplots represent individual seeds.
-
-The supplied archives include runs with Uniform, Expression, Landa and homoskedastic marginals. The draft compares the first three. Each panel's `package_commit.txt` records the archive versions and checksums. The commits that generated the simulation archives are unknown.
+The sweep in C–E shows 0 and all five nominal perturbed levels, 10⁻⁴, 10⁻³,
+10⁻², 10⁻¹ and 10⁰. Each condition has 20 seeds. Points in the boxplots represent
+individual seeds. Panels D and E share linear limits within each factor.
+The W axes display RMSE in units of 10⁻⁴. NB denotes negative binomial noise.
+Uniform, Expression and Landa retain the Figure 2E palette.
 
 ## Regenerate
 
-Run from the repository root with the manuscript renv. Data extraction uses the same GeneralDualSimplex 0.44.0 build used for Figure 2E, available in `/tmp/gdslib` at render time. To reproduce the build, export
-the package commit listed below from the adjacent package repository into
-a temporary source directory and install it into a temporary R library
-with `R CMD INSTALL -l`. Use that library as `GDS_LIB`. Rendering from the
-saved panel inputs needs only the plotting packages.
+Run from the repository root with the manuscript renv. To reproduce the
+reader, export the package commit below from the adjacent package
+repository to a temporary source directory and use `R CMD INSTALL -l`
+to install it into a temporary R library. Set `GDS_LIB` to that library.
+Rendering from the saved panel inputs requires only the plotting packages.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 GDS_LIB=/tmp/gdslib \
-  GDS_BUILD_COMMIT=18a2f2151b6d3601e033c3d10f96765259b34394 \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 GDS_LIB=/tmp/gds-mul-review-library \
+  GDS_BUILD_COMMIT=337174d007a9205e0fc6368ead65c7e265eae340 \
   Rscript figure/fig3/extract_data.R
 Rscript figure/fig3/render_plots.R
 python3 -B figure/fig3/assemble.py
-for layout in long row; do
-  inkscape "figure/fig3/figure3-$layout.svg" --export-type=pdf
-  inkscape "figure/fig3/figure3-$layout.svg" --export-type=png --export-dpi=600
-done
+inkscape figure/fig3/figure3.svg --export-type=pdf
+inkscape figure/fig3/figure3.svg --export-type=png --export-dpi=600
 ```
 
-The assembler initializes each missing master. For an existing master it replaces the contents of the named plot groups and preserves their transforms, panel labels and legends. Save a numbered backup before refreshing a hand-edited master.
+The assembler replaces the contents of the row master's named plot groups
+and preserves their transforms, panel labels and legends. Save a numbered
+backup before refreshing a hand-edited master.

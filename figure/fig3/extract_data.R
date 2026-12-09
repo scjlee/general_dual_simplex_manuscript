@@ -1,5 +1,5 @@
-# Data preparation extracted from 261130_figure3_revisit.Rmd, sections A–D.
-# Read one archive at a time and unpack only the DSOs used for the spectra.
+# Data preparation extracted from 261208_figure3_components.Rmd, sections A–D.
+# Unpack only the DSOs needed for the scree plots and singular-value ratios.
 if (nzchar(Sys.getenv("GDS_LIB"))) .libPaths(c(Sys.getenv("GDS_LIB"), .libPaths()))
 suppressPackageStartupMessages({
   library(data.table)
@@ -8,54 +8,59 @@ suppressPackageStartupMessages({
 source("figure/fig1/simulation_helpers.R")
 
 out <- "figure/fig3"
-files <- file.path("/data", c(
-  "k3_simulation_balanced-population_with-pure_both-marginals_coord-optimization.rds",
-  "k3_simulation_balanced-population_Landa_homoskedastic-marginals.rds"
-))
-noise <- c("none", "Normal", "Poisson", "Mul", "NB")
+file <- "/data/k3_simulation_balanced-population.rds"
+noise <- c("none", "Normal", "Poisson", "Gamma", "NB")
+scree_noise <- c("NB", "Gamma")
 marginals <- c("uniform", "expression", "Landa")
-levels_shown <- c("0", "1/64", "1/16", "1/4", "1")
-representation_level <- "1/16"
-feature_rows <- evaluations <- spectra <- raw_ratios <- versions <- list()
+levels_shown <- c("0", "1/10000", "1/1000", "1/100", "1/10", "1")
+representation_level <- "1/10"
+feature_rows <- evaluations <- spectra <- raw_ratios <- list()
 
-for (file in files) {
-  message("Reading ", file)
-  saved <- readRDS(file)
-  versions[[file]] <- unique(vapply(saved$result, `[[`, "", "package_version"))
-  saved <- saved[MARGINAL %in% marginals]
-  for (i in seq_len(nrow(saved))) {
-    run <- saved[i, .(K, SEED, NOISE, NOISE_LEVEL, MARGINAL)]
-    packed <- saved$result[[i]]
-    state <- packed$state
-    feature_rows[[length(feature_rows) + 1L]] <- cbind(
-      run, as.data.table(state$metadata$row)[, .(
-        scaling, rank, var, scaled_var, biwhitened_var,
-        signal_var, noise_var, biwhitened_signal_var, biwhitened_noise_var, cov, biwhitened_cov
-      )]
-    )
-    evaluations[[length(evaluations) + 1L]] <- cbind(
-      run, as.data.table(state$misc$evaluation)[metric %in% c("singular_value_ratio", "rmse", "oracle_rmse")]
-    )
-    show_spectrum <- run$MARGINAL != "uniform" && run$NOISE_LEVEL %in% c("0", representation_level)
-    if (show_spectrum || run$MARGINAL == "expression") {
-      dso <- unpack_simulation_dso(packed)
+message("Reading ", file)
+saved <- readRDS(file)
+versions <- unique(vapply(saved$result, `[[`, "", "package_version"))
+saved <- saved[MARGINAL %in% marginals]
+print(saved[, .N, by = .(MARGINAL, NOISE, NOISE_LEVEL)])
+for (i in seq_len(nrow(saved))) {
+  run <- saved[i, .(K, SEED, NOISE, NOISE_LEVEL, MARGINAL)]
+  packed <- saved$result[[i]]
+  state <- packed$state
+  feature_rows[[i]] <- cbind(
+    run, as.data.table(state$metadata$row)[, .(
+      scaling, rank, var, scaled_var, biwhitened_var,
+      signal_var, noise_var, biwhitened_signal_var, biwhitened_noise_var, cov, biwhitened_cov
+    )]
+  )
+  evaluations[[i]] <- cbind(
+    run, as.data.table(state$misc$evaluation)[metric %in% c("singular_value_ratio", "rmse", "oracle_rmse")]
+  )
+  show_spectrum <- run$NOISE %in% scree_noise && run$NOISE_LEVEL == representation_level
+  raw <- run$MARGINAL == "expression"
+  if (show_spectrum || raw) {
+    dso <- unpack_simulation_dso(packed)
+    if (show_spectrum) {
+      inertia <- Matrix::norm(GetData(dso, "biwhitened"), type = "F")^2 - 1
+      spectral <- state$misc$spectral[paste0("dim", 2:10)]
+      spectra[[length(spectra) + 1L]] <- cbind(run, data.table(
+        component = 2:10, normalized_spectral = unname(spectral / inertia)
+      ))
+    }
+    if (raw) {
+      d <- svd(as.matrix(GetData(dso, "active")), nu = 0, nv = 0)$d
+      raw_ratios[[length(raw_ratios) + 1L]] <- cbind(run, sigma_ratio = d[run$K + 1L] / d[run$K])
       if (show_spectrum) {
-        inertia <- Matrix::norm(GetData(dso, "biwhitened"), type = "F")^2 - 1
-        spectral <- state$misc$spectral[2:10]
-        spectra[[length(spectra) + 1L]] <- cbind(run, data.table(
-          component = 2:10, normalized_spectral = unname(spectral / inertia)
-        ))
-      }
-      if (run$MARGINAL == "expression") {
-        d <- svd(as.matrix(GetData(dso, "active")), nu = 0, nv = 0)$d
-        raw_ratios[[length(raw_ratios) + 1L]] <- cbind(run, sigma_ratio = d[run$K + 1L] / d[run$K])
+        d <- d / d[1L]
+        spectra[[length(spectra) + 1L]] <- cbind(
+          run[, .(K, SEED, NOISE, NOISE_LEVEL, MARGINAL = "Raw")],
+          data.table(component = 2:10, normalized_spectral = d[2:10] / sum(d[-1L]^2))
+        )
       }
     }
   }
-  message("Reduced ", nrow(saved), " runs from ", basename(file))
-  rm(saved, dso, state, packed)
-  invisible(gc())
 }
+message("Reduced ", nrow(saved), " runs from ", basename(file))
+rm(saved, dso, state, packed)
+invisible(gc())
 
 order_levels <- function(x) {
   x[, `:=`(NOISE = factor(NOISE, noise), NOISE_LEVEL = factor(NOISE_LEVEL, levels_shown))]
@@ -101,23 +106,13 @@ variance_share <- function(scaled, level) {
 }
 a <- list(scaled = variance_share("scaled_var_share", representation_level),
           standardized = variance_share("biwhitened_var_share", representation_level))
-cat("Panel A scaled variance shares at 1/16 and 1/4 (draft comparison):\n")
-print(rbindlist(list(`1/16` = a$scaled, `1/4` = variance_share("scaled_var_share", "1/4")),
-  idcol = "noise_level")[NOISE == "Normal" & scaling == "Before"])
-cat("Panel A standardized variance shares at 1/16 and 1/4 (draft comparison):\n")
-print(rbindlist(list(`1/16` = a$standardized, `1/4` = variance_share("biwhitened_var_share", "1/4")),
-  idcol = "noise_level")[NOISE == "Normal" & scaling %in% c("Expression", "Landa")])
-b_sources <- melt(fdata[NOISE_LEVEL %in% c(representation_level, "1/4") & NOISE != "none"],
+b_sources <- melt(fdata[NOISE_LEVEL == representation_level & NOISE != "none"],
   id.vars = c("MARGINAL", "NOISE", "NOISE_LEVEL", "SEED", "bin"),
   measure.vars = c("signal_var_share", "noise_var_share",
                    "biwhitened_signal_var_share", "biwhitened_noise_var_share"),
   variable.name = "stage", value.name = "var_share", variable.factor = FALSE)
 b_sources <- label_scaling(b_sources, !startsWith(b_sources$stage, "biwhitened_"))
 b_sources[, type := factor(ifelse(grepl("signal", stage), "Signal", "Noise"), c("Noise", "Signal"))]
-cat("Panel B mean signal shares at 1/16 and 1/4 (draft comparison):\n")
-print(b_sources[type == "Signal", .(var_share = sum(var_share) / n_seed),
-  by = .(NOISE_LEVEL, NOISE, scaling)][order(NOISE_LEVEL, NOISE, scaling)])
-b_sources <- b_sources[NOISE_LEVEL == representation_level]
 b <- list(
   bins = b_sources[, .(var_share = sum(var_share)), by = .(NOISE, scaling, bin, type, SEED)],
   total = b_sources[, .(var_share = sum(var_share) / n_seed), by = .(NOISE, scaling, type)]
@@ -137,9 +132,10 @@ ratios <- rbind(
 )
 ratios[, scaling := factor(scaling, c("Raw", scaling_levels[-1]))]
 spectrum <- order_levels(rbindlist(spectra))
+spectrum[, scaling := factor(MARGINAL, c("Raw", marginals), levels(ratios$scaling))]
 cat("Panel C spectrum means by noise level, noise model and component:\n")
 print(spectrum[component %in% 2:4, .(mean = mean(normalized_spectral)), by = .(NOISE_LEVEL, NOISE, MARGINAL, component)])
-c_inputs <- list(spectrum = spectrum[NOISE_LEVEL %in% c("0", representation_level)], ratios = ratios)
+c_inputs <- list(spectrum = spectrum, ratios = ratios, representation_level = representation_level)
 d <- evaluation[metric %in% c("rmse", "oracle_rmse")]
 print(d[, .(max_rmse = max(value)), by = side])
 inputs <- list(A = a, B = b, C = c_inputs, D = d)
@@ -152,8 +148,8 @@ note <- c(
   paste("Loaded package build commit:", Sys.getenv("GDS_BUILD_COMMIT", unset = "unrecorded")),
   paste("Selected noise level (A, B, C spectra):", representation_level),
   "Supplied archives (generating commits unknown):",
-  paste(files, vapply(versions, paste, "", collapse = ", "), system2("sha256sum", files, stdout = TRUE) |> sub(pattern = " .*", replacement = "")),
-  "Generator: figure/fig3/extract_data.R, from 261130_figure3_revisit.Rmd"
+  paste(file, paste(versions, collapse = ", "), sub(" .*", "", system2("sha256sum", file, stdout = TRUE))),
+  "Generator: figure/fig3/extract_data.R, from 261208_figure3_components.Rmd"
 )
 for (panel in names(inputs)) {
   folder <- file.path(out, paste0("panel", panel))

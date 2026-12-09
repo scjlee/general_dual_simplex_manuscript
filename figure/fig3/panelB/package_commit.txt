@@ -1,10 +1,9 @@
 Package checkout at render time: 43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89
 git status --porcelain R src:
-Loaded GeneralDualSimplex: 0.44.0
-Loaded library: /tmp/gdslib
-Loaded package build commit: 18a2f2151b6d3601e033c3d10f96765259b34394
-Selected noise level (A, B, C spectra): 1/16
+Loaded GeneralDualSimplex: 0.47.0
+Loaded library: /tmp/gds-mul-review-library
+Loaded package build commit: 337174d007a9205e0fc6368ead65c7e265eae340
+Selected noise level (A, B, C spectra): 1/10
 Supplied archives (generating commits unknown):
-/data/k3_simulation_balanced-population_with-pure_both-marginals_coord-optimization.rds 0.42.0 0c840c222231000de9f2b5c3ae6c54376472178320fc71df6fdb274c7de909fb
-/data/k3_simulation_balanced-population_Landa_homoskedastic-marginals.rds 0.44.0 294abc2c1cb879a8d510dc5f33b987f38a3e2ffc2980f0fb5422f15dddcc53d0
-Generator: figure/fig3/extract_data.R, from 261130_figure3_revisit.Rmd
+/data/k3_simulation_balanced-population.rds 0.47.0 eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772
+Generator: figure/fig3/extract_data.R, from 261208_figure3_components.Rmd

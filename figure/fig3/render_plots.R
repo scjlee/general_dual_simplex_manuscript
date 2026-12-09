@@ -1,4 +1,4 @@
-# Plot code extracted from 261130_figure3_revisit.Rmd, sections A–D.
+# Plot code extracted from 261208_figure3_components.Rmd, sections A–D.
 # The Rmd layers and summaries are retained; devices use the final slot sizes.
 suppressPackageStartupMessages({
   library(data.table)
@@ -11,8 +11,10 @@ inputs <- setNames(lapply(LETTERS[1:4], function(letter) {
 }), LETTERS[1:4])
 slots <- fread(file.path(out, "plot-slots.csv"))
 
-noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "Mul" = "Mul", "NB" = "NB")
-noise_colors <- c("none" = "#222222", "Normal" = "#CC79A7", "Poisson" = "#D55E00", "Mul" = "#0072B2", "NB" = "#009E73")
+noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "Gamma" = "Gamma", "NB" = "NB")
+noise_level_labels <- c("0" = "0", "1/10000" = "10⁻⁴", "1/1000" = "10⁻³",
+                        "1/100" = "10⁻²", "1/10" = "10⁻¹", "1" = "10⁰")
+example_level <- noise_level_labels[[inputs$C$representation_level]]
 source_colors <- c("Signal" = "#0072B2", "Noise" = "#CC79A7")
 scaling_colors <- c("Raw" = "#595959", "Uniform" = "#D55E00", "Expression" = "#009E73", "Landa" = "#0072B2")
 line_width <- 0.18
@@ -34,7 +36,7 @@ theme_set(theme_classic(base_size = 6, base_family = "Liberation Sans") +
     legend.position = "none"
   ))
 angled_noise <- theme(axis.text.x = element_text(angle = 63, hjust = 1, vjust = 1))
-angled_levels <- theme(axis.text.x = element_text(angle = 73, hjust = 1, vjust = 1))
+angled_levels <- theme(axis.text.x = element_text(angle = 77, hjust = 1, vjust = 1))
 percent_axis <- scale_y_continuous(breaks = seq(0, 100, 25), expand = expansion(mult = c(0.012, 0.04)))
 
 # A: shade represents raw expression bin (high, middle, low), hue represents scaling.
@@ -65,7 +67,7 @@ b_bins <- ggplot(inputs$B$bins, aes(bin, var_share, fill = type)) +
   scale_x_discrete(labels = c("1" = "h", "2" = "m", "3" = "l")) +
   percent_axis +
   facet_nested(cols = vars(scaling, NOISE), labeller = labeller(
-    NOISE = replace(noise_labels, names(noise_labels) == "Poisson", "Pois.")
+    NOISE = c(Normal = "Normal", Poisson = "Pois.", Gamma = "Gam.", NB = "NB")
   )) +
   labs(x = "Raw expression bin (high, middle, low)", y = "Variance share (%)") +
   theme(panel.spacing.x = unit(0.58, "mm"), axis.ticks.x = element_blank())
@@ -80,19 +82,20 @@ b_total <- ggplot(inputs$B$total, aes(NOISE, var_share, fill = type, group = typ
   theme(plot.margin = margin(3, 1.6, 0.5, 0.5))
 
 # C: the Rmd's mean and min–max ribbons for normalized singular values.
-spectrum_plot <- function(marginal) {
-  dt <- inputs$C$spectrum[MARGINAL == marginal]
-  level <- unique(as.character(dt[NOISE != "none", NOISE_LEVEL]))
-  ggplot(dt, aes(component, normalized_spectral, colour = NOISE, fill = NOISE, group = NOISE)) +
+spectrum_plot <- function(noise) {
+  ggplot(inputs$C$spectrum[NOISE == noise],
+         aes(component, normalized_spectral, colour = scaling, fill = scaling, group = scaling)) +
     geom_vline(xintercept = 3, linetype = "dashed", colour = "#777777", linewidth = line_width) +
     stat_summary(geom = "ribbon", fun.min = min, fun.max = max, alpha = 0.25, colour = NA) +
-    stat_summary(geom = "line", fun = mean, linewidth = line_width) +
+    stat_summary(aes(linetype = scaling), geom = "line", fun = mean, linewidth = line_width) +
+    scale_linetype_manual(values = c(Raw = "solid", Uniform = "solid",
+                                        Expression = "solid", Landa = "dashed")) +
     stat_summary(geom = "point", fun = mean, size = 0.73, stroke = 0) +
     scale_x_continuous(breaks = 2:10) +
-    scale_fill_manual(values = noise_colors) +
-    scale_color_manual(values = noise_colors) +
-    labs(title = paste0(if (marginal == "expression") "Expression" else "Landa",
-                       " (noise level ", level, ")"), x = "k", y = "Normalized singular value σₖ")
+    scale_fill_manual(values = scaling_colors) +
+    scale_color_manual(values = scaling_colors) +
+    labs(title = paste0(noise, " noise (noise level ", example_level, ")"),
+         x = "k", y = "Normalized singular value σₖ")
 }
 
 # C ratio and D/E error panels use the same boxplot and noise-model facets.
@@ -107,12 +110,14 @@ boxplots <- function(p) {
     scale_fill_manual(values = scales::alpha(scaling_colors, 0.27)) +
     facet_grid(cols = vars(NOISE), space = "free_x", scales = "free_x",
                labeller = labeller(NOISE = noise_labels)) +
+    scale_x_discrete(labels = noise_level_labels) +
     labs(x = "Noise level") +
     angled_levels
 }
 c_ratios <- boxplots(ggplot(inputs$C$ratios, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
   scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
-  labs(y = "σ₄ / σ₃")
+  labs(y = "σ₄ / σ₃") +
+  theme(axis.text.x = element_text(angle = 60, hjust = 1, vjust = 1))
 
 # D/E: linear RMSE, with matched limits within each factor as in the PDF draft.
 error_plot <- function(factor_side, error_metric) {
@@ -130,10 +135,10 @@ error_plot <- function(factor_side, error_metric) {
 }
 
 plots <- list(
-  A = list(scaled = share_plot(inputs$A$scaled, "Scaled matrix (Ṽ), noise level 1/16"),
-           standardized = share_plot(inputs$A$standardized, "Standardized matrix (Z), noise level 1/16")),
+  A = list(scaled = share_plot(inputs$A$scaled, paste("Scaled matrix (Ṽ), noise level", example_level)),
+           standardized = share_plot(inputs$A$standardized, paste("Standardized matrix (Z), noise level", example_level))),
   B = list(bins = b_bins, total = b_total),
-  C = list(expression = spectrum_plot("expression"), landa = spectrum_plot("Landa"), ratios = c_ratios),
+  C = list(nb = spectrum_plot("NB"), gamma = spectrum_plot("Gamma"), ratios = c_ratios),
   D = list(
     `H-projection` = error_plot("H", "oracle_rmse"),
     `W-projection` = error_plot("W", "oracle_rmse")
@@ -147,8 +152,8 @@ for (i in seq_len(nrow(slots))) {
   slot <- slots[i]
   dir <- file.path(out, paste0("panel", slot$panel), "generated")
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  ggsave(file.path(dir, paste0(slot$layout, "-", slot$plot, ".svg")),
+  ggsave(file.path(dir, paste0(slot$plot, ".svg")),
     plot = plots[[slot$panel]][[slot$plot]], device = svglite::svglite,
     width = slot$width, height = slot$height, units = "mm", bg = "white")
-  cat(slot$layout, slot$panel, slot$plot, slot$width, "×", slot$height, "mm\n")
+  cat(slot$panel, slot$plot, slot$width, "×", slot$height, "mm\n")
 }
