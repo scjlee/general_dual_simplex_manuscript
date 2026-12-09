@@ -1273,7 +1273,7 @@
 <polyline points='13.96,47.09 15.66,47.09 ' style='stroke-width: 0.32; stroke-linecap: butt;' />
 <polyline points='13.96,30.06 15.66,30.06 ' style='stroke-width: 0.32; stroke-linecap: butt;' />
 <text x='160.40' y='94.24' text-anchor='middle' style='font-size: 5.50px; font-family: "Liberation Sans";' textLength='48.02px' lengthAdjust='spacingAndGlyphs'>Raw expression bin</text>
-<text transform='translate(4.78,47.87) rotate(-90)' text-anchor='middle' style='font-size: 5.50px; font-family: "Liberation Sans";' textLength='46.69px' lengthAdjust='spacingAndGlyphs'>Variance share (%)</text>
+<text transform='translate(4.78,47.87) rotate(-90)' text-anchor='middle' style='font-size: 5.50px; font-family: "Liberation Sans";'>% observed variance</text>
 </g>
 </g>
 </svg>

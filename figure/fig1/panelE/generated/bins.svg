@@ -122,7 +122,7 @@
 <polyline points='16.74,44.88 18.44,44.88 ' style='stroke-width: 0.32; stroke-linecap: butt;' />
 <polyline points='16.74,27.87 18.44,27.87 ' style='stroke-width: 0.32; stroke-linecap: butt;' />
 <polyline points='16.74,10.86 18.44,10.86 ' style='stroke-width: 0.32; stroke-linecap: butt;' />
-<text transform='translate(4.78,44.88) rotate(-90)' text-anchor='middle' style='font-size: 5.50px; font-family: "Liberation Sans";' textLength='61.47px' lengthAdjust='spacingAndGlyphs'>Mean variance share (%)</text>
+<text transform='translate(4.78,44.88) rotate(-90)' text-anchor='middle' style='font-size: 5.50px; font-family: "Liberation Sans";'>% observed variance</text>
 <rect x='112.78' y='25.21' width='19.45' height='39.34' style='stroke-width: 0.53; stroke: none; fill: #FFFFFF;' />
 <text x='112.78' y='29.17' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='19.45px' lengthAdjust='spacingAndGlyphs'>Expr. bin</text>
 <rect x='112.78' y='30.54' width='5.67' height='5.67' style='stroke-width: 0.53; stroke: none; fill: #FFFFFF;' />

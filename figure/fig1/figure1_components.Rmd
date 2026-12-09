@@ -370,7 +370,7 @@ p <- ggplot(
   ) +
   labs(
     x = "Raw expression rank (high to low)",
-    y = "Variance share (%)",
+    y = "% observed variance",
     color = "Scaling",
     fill = "Scaling"
   ) +
@@ -401,7 +401,7 @@ p <- ggplot(plot_data, aes(NOISE, var_share,
     breaks = fill_keys, labels = rep(bin_labels, 2)) +
   labs(
     x = NULL,
-    y = "Mean variance share (%)",
+    y = "% observed variance",
     fill = "Expr. bin"
   ) +
   facet_grid(cols = vars(scaling)) +
@@ -479,7 +479,7 @@ p <- ggplot(
   scale_y_continuous(expand = expansion(mult = c(0.01, 0.01))) +
   labs(
     x = "Raw expression bin",
-    y = "Variance share (%)",
+    y = "% observed variance",
     fill = "Source"
   ) +
   theme(
@@ -513,7 +513,7 @@ p <- ggplot(
   scale_fill_manual(values = c("Signal" = "#0072B2", "Noise" = '#CC79A7')) +
   labs(
     x = NULL,
-    y = "Mean variance share (%)",
+    y = "% observed variance",
     fill = "Source"
   ) +
   facet_grid(cols = vars(scaling)) +

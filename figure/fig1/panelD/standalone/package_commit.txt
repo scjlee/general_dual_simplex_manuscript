@@ -1,0 +1,13 @@
+Package checkout: 43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89
+git status --porcelain R src:
+Loaded reader version: 0.47.0
+Loaded reader location: /tmp/gds-mul-review-library/GeneralDualSimplex
+Loaded reader build commit: 337174d007a9205e0fc6368ead65c7e265eae340 (same library as recorded in figure/fig3/panelC/package_commit.txt)
+Simulation archive: /data/k3_simulation_balanced-population.rds (generating commit unknown)
+Archive SHA-256: eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772
+Archive package version: 0.47.0
+Selected perturbed level: 1/10
+Marginal: uniform
+Scaled input: figure/fig1/panelD/input_data.rds, spectrum
+See figure/fig1/panelD/package_commit.txt for the scaled input's provenance.
+Raw normalization: figure/fig3/extract_data.R, Figure 3C spectrum.

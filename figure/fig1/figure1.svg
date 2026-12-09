@@ -25899,7 +25899,7 @@
 <polyline points="15.35,35.16 17.05,35.16 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-rank-polyline-21653" />
 <polyline points="15.35,17.65 17.05,17.65 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-rank-polyline-21654" />
 <text x="74.64" y="92.82" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="82.88px" lengthAdjust="spacingAndGlyphs" id="panelE-rank-text-21655">Raw expression rank (high to low)</text>
-<text transform="translate(4.78,47.67) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="46.69px" lengthAdjust="spacingAndGlyphs" id="panelE-rank-text-21656">Variance share (%)</text>
+<text transform="translate(4.78,47.67) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" id="panelE-rank-text-21656">% observed variance</text>
 <rect x="55.05" y="95.38" width="39.19" height="5.67" style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;" id="panelE-rank-rect-21657" />
 <rect x="55.05" y="95.38" width="5.67" height="5.67" style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;" id="panelE-rank-rect-21658" />
 <rect x="55.40" y="95.74" width="4.96" height="4.96" style="stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #009E73; fill-opacity: 0.25;" id="panelE-rank-rect-21659" />
@@ -26032,7 +26032,7 @@
 <polyline points="16.74,44.88 18.44,44.88 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-bins-polyline-0085" />
 <polyline points="16.74,27.87 18.44,27.87 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-bins-polyline-0086" />
 <polyline points="16.74,10.86 18.44,10.86 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-bins-polyline-0087" />
-<text transform="translate(4.78,44.88) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="61.47px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0088">Mean variance share (%)</text>
+<text transform="translate(4.78,44.88) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" id="panelE-bins-text-0088">% observed variance</text>
 <rect x="112.78" y="25.21" width="19.45" height="39.34" style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;" id="panelE-bins-rect-0089" />
 <text x="112.78" y="29.17" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="19.45px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0090">Expr. bin</text>
 <rect x="112.78" y="30.54" width="5.67" height="5.67" style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;" id="panelE-bins-rect-0091" />
@@ -27327,7 +27327,7 @@
 <polyline points="13.96,47.09 15.66,47.09 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-by-bin-polyline-1172" />
 <polyline points="13.96,30.06 15.66,30.06 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-by-bin-polyline-1173" />
 <text x="160.40" y="94.24" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="48.02px" lengthAdjust="spacingAndGlyphs" id="panelF-by-bin-text-1174">Raw expression bin</text>
-<text transform="translate(4.78,47.87) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="46.69px" lengthAdjust="spacingAndGlyphs" id="panelF-by-bin-text-1175">Variance share (%)</text>
+<text transform="translate(4.78,47.87) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" id="panelF-by-bin-text-1175">% observed variance</text>
 </g>
 </g>
 </g></g><g id="data-panelF-total" transform="translate(121,115) scale(0.35277777777777775)"><g id="panelF-total-panelF-total-content"><g class="svglite" id="panelF-total-g-0001">
@@ -27435,7 +27435,7 @@
 <polyline points="16.74,42.11 18.44,42.11 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-total-polyline-0069" />
 <polyline points="16.74,26.41 18.44,26.41 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-total-polyline-0070" />
 <polyline points="16.74,10.72 18.44,10.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelF-total-polyline-0071" />
-<text transform="translate(4.78,42.05) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" textLength="61.47px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0072">Mean variance share (%)</text>
+<text transform="translate(4.78,42.05) rotate(-90)" text-anchor="middle" style="font-size: 5.50px; font-family: &quot;Liberation Sans&quot;;" id="panelF-total-text-0072">% observed variance</text>
 <rect x="114.66" y="33.72" width="20.41" height="16.66" style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;" id="panelF-total-rect-0073" />
 <text x="114.66" y="37.67" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="15.84px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0074">Source</text>
 <rect x="114.66" y="39.04" width="5.67" height="5.67" style="stroke-width: 0.53; stroke: none; fill: #FFFFFF;" id="panelF-total-rect-0075" />
