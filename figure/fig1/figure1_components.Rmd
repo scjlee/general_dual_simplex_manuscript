@@ -7,15 +7,13 @@ output:
 
 The plots use the supplied simulations with uniform marginals. From the
 repository root, run `Rscript figure/fig1/render_plots.R` to export the
-main plots, or use the options documented in [the README](README.md)
-for the archive comparison.
+main plots. See [the README](README.md) for the figure exports.
 
 ```{r setup}
 library(data.table)
 library(GeneralDualSimplex)
 library(ggplot2)
 library(ggtext)
-library(ggrastr)
 library(ggh4x)
 library(magrittr)
 f <- glue::glue
@@ -48,8 +46,8 @@ update_geom_defaults("polygon", list(linewidth = 0.15))
 update_geom_defaults("boxplot", list(linewidth = 0.15, size = 0.3))
 # Liberation Sans lacks ∅; use an installed glyph font for this symbol only.
 # Markdown keeps the symbol as editable text and measures its actual width.
-noise_strip_labels <- c(none = "<span style='font-family:DejaVu Sans'>∅</span>", Normal = "Normal", Poisson = "Poisson",
-  Mul = "Mul", NB = "NB")
+noise_strip_labels <- c(none = "<span style='font-family:DejaVu Sans'>∅</span>",
+  Normal = "Normal", Poisson = "Poisson", Gamma = "Gamma", NB = "NB")
 inputs <- list()
 source("figure/fig1/simulation_helpers.R", local = TRUE)
 source("figure/fig1/export_helpers.R", local = TRUE)
@@ -57,31 +55,36 @@ figure_dir <- "figure/fig1"
 slots <- fread(file.path(figure_dir, "plot-slots.csv"))
 
 save_plot <- function(p, letter, name, data) {
-  if (exists("export_revision", inherits = FALSE, envir = environment(save_plot))) {
-    return(invisible(export_revision(p, paste0("panel", letter), name, data)))
-  }
   slot <- slots[panel == letter & plot == name]
   export_plot(p, paste0("panel", letter, "/", name),
     slot$width, slot$height, data, figure_dir)
 }
 ```
 
-# A and B — Workflow and noise models
+# A — Workflow
 
-The editable schematic and noise-variance table are in the [master SVG](figure1.svg).
+The editable schematic is in the [master SVG](figure1.svg).
 
-# C and D — Errors of W and H
+# B and C — Errors of W and H
 
 ```{r load}
 K <- 3L
-simulation_archive <- f("/data/k{K}_simulation_balanced-population_with-pure_both-marginals_coord-optimization.rds")
-experiments <- readRDS(simulation_archive)[MARGINAL == "uniform" & NOISE_LEVEL != "1/3"]
+example_level <- "1/10"
+simulation_archive <- f("/data/k{K}_simulation_balanced-population.rds")
+experiments <- readRDS(simulation_archive)[MARGINAL == "uniform"]
+archive_versions <- unique(unlist(lapply(experiments$result, `[[`, "package_version"),
+  use.names = FALSE))
 experiments[["result"]] <- lapply(experiments[["result"]], unpack_simulation_dso)
-experiments[["NOISE"]] %<>% factor(levels = c("none", "Normal", "Poisson", "Mul", "NB"))
+noise_model_to_plot <- intersect(names(noise_strip_labels), as.character(experiments$NOISE))
+experiments[["NOISE"]] %<>% factor(levels = noise_model_to_plot)
 ```
 
 ```{r noise-levels}
-all_noise_levels <- unique(experiments$NOISE_LEVEL)
+all_noise_levels <- if (is.factor(experiments$NOISE_LEVEL)) {
+  levels(droplevels(experiments$NOISE_LEVEL))
+} else {
+  unique(experiments$NOISE_LEVEL)
+}
 
 experiments[["NOISE_LEVEL"]] %<>%
   as.character() %>%
@@ -97,11 +100,10 @@ evaluations <- pmap(experiments, function(..., result) {
   rbindlist()
 
 evaluations[["SEED"]] %<>% factor()
-evaluations[["NOISE"]] %<>% factor(levels = c("none", "Normal", "Poisson", "Mul", "NB"))
+evaluations[["NOISE"]] %<>% factor(levels = noise_model_to_plot)
 ```
 
 ```{r noise-models}
-noise_model_to_plot <- c("none", "Normal", "Poisson", "Mul", "NB")
 # Each factor uses the same RMSE range for deconvolution and projection.
 rmse_limits <- setNames(lapply(c("W", "H"), function(which.side) {
   range(c(0, evaluations[NOISE %in% noise_model_to_plot &
@@ -111,7 +113,6 @@ rmse_limits <- setNames(lapply(c("W", "H"), function(which.side) {
 
 ```{r rmse}
 for (which.side in c("W", "H")) {
-  letter <- c(W = "C", H = "D")[[which.side]]
   for (which.metric in c("rmse", "oracle_rmse")) {
     deconvolution <- which.metric == "rmse"
     plot_data <- evaluations[
@@ -122,37 +123,33 @@ for (which.side in c("W", "H")) {
       geom_point() +
       facet_grid(cols = vars(NOISE), space = "free", scales = "free_x",
         labeller = labeller(NOISE = noise_strip_labels)) +
-      scale_y_continuous(limits = rmse_limits[[which.side]]) +
-      labs(title = if (deconvolution) "Deconvolution error" else "Projection error",
-        x = "Noise level", y = if (deconvolution) "RMSE" else NULL) +
-      theme(axis.text.x = element_text(angle = 60, hjust = 1))
-    if (!deconvolution) {
-      p <- p + theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
-    }
-    save_plot(p, letter, if (deconvolution) "deconvolution" else "projection", plot_data)
+      scale_y_continuous(limits = rmse_limits[[which.side]],
+        labels = if (which.side == "W") scales::label_number(scale = 1e4) else waiver()) +
+      labs(title = which.side, x = "Noise level",
+        y = if (which.side == "W") "RMSE (×10⁻⁴)" else "RMSE") +
+      theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+        axis.text.y = element_text(size = 5), axis.ticks.y = element_line(linewidth = 0.15),
+        panel.spacing.x = grid::unit(0.3, "mm"))
+    save_plot(p, if (deconvolution) "B" else "C", which.side, plot_data)
   }
 }
 ```
 
-## C — Errors of W
+![W deconvolution error](panelB/generated/W.svg)
 
-![W deconvolution error](panelC/generated/deconvolution.svg)
+![H deconvolution error](panelB/generated/H.svg)
 
-![W projection error](panelC/generated/projection.svg)
+![W projection error](panelC/generated/W.svg)
 
-## D — Errors of H
+![H projection error](panelC/generated/H.svg)
 
-![H deconvolution error](panelD/generated/deconvolution.svg)
-
-![H projection error](panelD/generated/projection.svg)
-
-# E — Spectral separation
+# D — Spectral separation
 
 ```{r noise-colors}
 base_noise_colors <- c(
   "Normal" = "#CC79A7",
   "Poisson" = "#D55E00",
-  "Mul" = "#0072B2",
+  "Gamma" = "#0072B2",
   "NB" = "#009E73"
 )
 ```
@@ -191,7 +188,7 @@ spectrum_labels <- noise_strip_labels
 expanded_color <- c("none" = "black", base_noise_colors)
 
 p <- ggplot(
-  plot_dt[component %in% as.character(2:10) & NOISE_LEVEL %in% c("0", "1/4")],
+  plot_dt[component %in% as.character(2:10) & NOISE_LEVEL %in% c("0", example_level)],
   mapping = aes(
     x = component,
     y = normalized_spectral,
@@ -221,23 +218,24 @@ p <- ggplot(
   ) +
   scale_color_manual(values = expanded_color, labels = spectrum_labels) +
   labs(
-    title = "Rank 3 signal\n(noise level 1/4)",
+    title = paste0("Rank 3 signal (noise ", example_level, ")"),
     x = "k",
     y = "Normalized σ<sub><span style='font-size:5pt'>k</span></sub>",
     color = "Noise",
     fill = "Noise"
   ) +
-  guides(fill = guide_legend(nrow = 2), color = guide_legend(nrow = 2)) +
+  guides(fill = guide_legend(nrow = 1), color = guide_legend(nrow = 1)) +
   theme(
     legend.position = "bottom",
     legend.title = element_blank(),
-    legend.key.width = grid::unit(1.25, "mm"),
-    legend.key.spacing.x = grid::unit(0.15, "mm"),
+    legend.key.width = grid::unit(0.85, "mm"),
+    legend.key.spacing.x = grid::unit(0, "mm"),
+    legend.location = "plot",
     axis.title.y = element_markdown(size = 6.5)
   )
 
-save_plot(p, "E", "spectrum",
-  plot_dt[component %in% as.character(2:10) & NOISE_LEVEL %in% c("0", "1/4")])
+save_plot(p, "D", "spectrum",
+  plot_dt[component %in% as.character(2:10) & NOISE_LEVEL %in% c("0", example_level)])
 ```
 
 ```{r ratio}
@@ -262,17 +260,17 @@ p <- ggplot(ratio_data, aes(NOISE_LEVEL, value, group = interaction(NOISE_LEVEL,
   scale_fill_manual(values = c(Before = "white", After = "#F7D7BF")) +
   labs(x = "Noise level",
     y = "σ<sub><span style='font-size:5pt'>4</span></sub> / σ<sub><span style='font-size:5pt'>3</span></sub>") +
-  theme(axis.text.x = element_text(angle = 60, hjust = 1),
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
     axis.title.y = element_markdown(size = 6.5), legend.position = "bottom",
     legend.title = element_blank(), panel.spacing.x = grid::unit(0.4, "mm"))
-save_plot(p, "E", "ratio", ratio_data)
+save_plot(p, "D", "ratio", ratio_data)
 ```
 
-![Normalized spectrum](panelE/generated/spectrum.svg)
+![Normalized spectrum](panelD/generated/spectrum.svg)
 
-![Singular-value ratio before and after scaling](panelE/generated/ratio.svg)
+![Singular-value ratio before and after scaling](panelD/generated/ratio.svg)
 
-# F — Expression and variance share
+# E — Variance share by expression
 
 ```{r gradient}
 make_gradient <- function(color, n = 4, darken.by = 0.2, lighten.by = 0.8) {
@@ -291,7 +289,7 @@ fdata <- pmap(experiments, function(..., result) {
   )}) %>%
   rbindlist()
 
-fdata[, `:=`(SEED = factor(SEED), NOISE = factor(NOISE, levels = names(noise_strip_labels)))]
+fdata[, `:=`(SEED = factor(SEED), NOISE = factor(NOISE, levels = noise_model_to_plot))]
 
 fdata[, `:=`(var_sum = sum(var), scaled_var_sum = sum(scaled_var)),
   by = .(SEED, NOISE, NOISE_LEVEL)]
@@ -307,7 +305,7 @@ fdata[, `:=`(
 )]
 
 # Use the same seeds for Before and After. Some saved runs have no scaled shares.
-variance_data <- fdata[NOISE_LEVEL %in% c("0", "1/4")]
+variance_data <- fdata[NOISE_LEVEL %in% c("0", example_level)]
 variance_runs <- variance_data[, .(
   complete = all(is.finite(var_share) & is.finite(scaled_var_share) &
     is.finite(signal_var_share) & is.finite(noise_var_share) &
@@ -331,47 +329,12 @@ bin_labels <- c(
 )
 ```
 
-```{r expression}
-expression <- fdata[NOISE == "none", .(SEED, mean, rank)]
-expression[, log_expression := log10(1 + mean)]
-
-# Use pooled thirds for colour cutoffs in the pooled histogram. The variance-share
-# plots use the source Rmd's within-run ranks.
-cuts <- quantile(expression$log_expression, c(1/3, 2/3), names = FALSE)
-histogram <- hist(expression$log_expression,
-  breaks = seq(0, ceiling(max(expression$log_expression) * 10) / 10, by = 0.025),
-  plot = FALSE)
-bars <- data.table(
-  xmin = head(histogram$breaks, -1), xmax = tail(histogram$breaks, -1),
-  count = histogram$counts,
-  percent = 100 * histogram$counts / length(expression$log_expression)
-)
-# Partition the fill at the cutoffs while keeping each histogram bar's percent.
-edges <- c(min(histogram$breaks), cuts, max(histogram$breaks))
-coloured_bars <- rbindlist(lapply(seq_along(before_pal), function(i) {
-  bars[xmax > edges[i] & xmin < edges[i + 1L],
-    .(xmin = pmax(xmin, edges[i]), xmax = pmin(xmax, edges[i + 1L]),
-      count, percent, bin = as.character(4L - i))]
-}))
-
-p <- ggplot(coloured_bars) +
-  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = percent, fill = bin)) +
-  geom_vline(xintercept = cuts, colour = "#285A49", linewidth = 0.15) +
-  scale_fill_manual(values = setNames(before_pal, as.character(1:3))) +
-  scale_x_continuous(breaks = 0:2, expand = expansion(mult = c(0.01, 0.02))) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.04))) +
-  labs(title = "Features from signal", x = "log(1 + raw expression)", y = "Percent") +
-  theme(legend.position = "none")
-save_plot(p, "F", "expression",
-  list(expression = expression, cuts = cuts, bars = bars, coloured_bars = coloured_bars))
-```
-
 ```{r rank-data}
 plot_dt_long <- variance_data[
-  , .(NOISE, SEED, rank, bin, var_share, scaled_var_share)
+  , .(NOISE, NOISE_LEVEL, SEED, rank, bin, var_share, scaled_var_share)
 ] %>%
   melt(
-    id.vars = c("NOISE", "SEED", "rank", "bin"),
+    id.vars = c("NOISE", "NOISE_LEVEL", "SEED", "rank", "bin"),
     variable.name = "scaling",
     value.name = "var_share"
   )
@@ -397,14 +360,7 @@ p <- ggplot(
     color = NA
   ) +
   scale_fill_manual(values = c("Before" = "#009E73", "After" = '#D55E00')) +
-  rasterize(
-    stat_summary(
-      geom = "point",
-      fun = mean,
-      size = 0.05 / 3
-    ),
-    dpi = 1200
-  ) +
+  stat_summary(geom = "point", fun = mean, size = 0.05 / 3) +
   scale_color_manual(values = c("Before" = "#009E73", "After" = '#D55E00')) +
   facet_grid(cols = vars(NOISE), labeller = labeller(NOISE = noise_strip_labels)) +
   scale_y_continuous(expand = expansion(mult = c(0.01, 0))) +
@@ -427,13 +383,13 @@ p <- ggplot(
     panel.spacing.x = grid::unit(0.35, "mm")
   )
 
-save_plot(p, "F", "rank", plot_dt_long)
+save_plot(p, "E", "rank", plot_dt_long)
 ```
 
 ```{r bins}
 plot_data <- plot_dt_long[, .(var_share = sum(var_share)),
-  by = .(NOISE, scaling, bin, SEED)][
-    , .(var_share = mean(var_share)), by = .(NOISE, scaling, bin)
+  by = .(NOISE, NOISE_LEVEL, scaling, bin, SEED)][
+    , .(var_share = mean(var_share)), by = .(NOISE, NOISE_LEVEL, scaling, bin)
   ]
 
 
@@ -455,24 +411,22 @@ p <- ggplot(plot_data, aes(NOISE, var_share,
     axis.ticks.x = element_blank()
   )
 
-save_plot(p, "F", "bins", plot_data)
+save_plot(p, "E", "bins", plot_data)
 ```
 
-![Features from signal](panelF/generated/expression.svg)
+![Variance share by rank](panelE/generated/rank.svg)
 
-![Variance share by rank](panelF/generated/rank.svg)
+![Variance share by expression bin](panelE/generated/bins.svg)
 
-![Variance share by expression bin](panelF/generated/bins.svg)
-
-# G — Signal and noise variance shares
+# F — Signal and noise variance shares
 
 ```{r signal-noise-data}
 plot_dt_long <- variance_data[
-  NOISE_LEVEL == "1/4" & NOISE != "none",
-  .(NOISE, SEED, bin, signal_var_share, noise_var_share, scaled_signal_var_share, scaled_noise_var_share)
+  NOISE_LEVEL == example_level & NOISE != "none",
+  .(NOISE, NOISE_LEVEL, SEED, bin, signal_var_share, noise_var_share, scaled_signal_var_share, scaled_noise_var_share)
 ] %>%
   melt(
-    id.vars = c("NOISE", "SEED", "bin"),
+    id.vars = c("NOISE", "NOISE_LEVEL", "SEED", "bin"),
     measure.vars = measure(
       scaling = factor,
       type = factor,
@@ -491,7 +445,7 @@ n_inner <- 2
 gaps <- rep(c(rep(0.15, n_inner - 1), 0.3), length.out = (n_outer * n_inner) - 1)
 
 plot_data <- plot_dt_long[, .(var_share = sum(var_share)),
-  by = .(NOISE, scaling, bin, type, SEED)]
+  by = .(NOISE, NOISE_LEVEL, scaling, bin, type, SEED)]
 p <- ggplot(
   plot_data,
   mapping = aes(
@@ -534,13 +488,13 @@ p <- ggplot(
     legend.position = "none"
   )
 
-save_plot(p, "G", "by-bin", plot_data)
+save_plot(p, "F", "by-bin", plot_data)
 ```
 
 ```{r total}
 plot_data <- plot_dt_long[, .(var_share = sum(var_share)),
-  by = .(NOISE, scaling, type, SEED)][
-    , .(var_share = mean(var_share)), by = .(NOISE, scaling, type)
+  by = .(NOISE, NOISE_LEVEL, scaling, type, SEED)][
+    , .(var_share = mean(var_share)), by = .(NOISE, NOISE_LEVEL, scaling, type)
   ]
 p <- ggplot(
   plot_data,
@@ -569,22 +523,22 @@ p <- ggplot(
     axis.ticks.x = element_blank()
   )
 
-save_plot(p, "G", "total", plot_data)
+save_plot(p, "F", "total", plot_data)
 ```
 
-![Signal and noise variance share by expression bin](panelG/generated/by-bin.svg)
+![Signal and noise variance share by expression bin](panelF/generated/by-bin.svg)
 
-![Total signal and noise variance share](panelG/generated/total.svg)
+![Total signal and noise variance share](panelF/generated/total.svg)
 
 ```{r save-inputs}
 for (panel in names(inputs)) {
   saveRDS(inputs[[panel]], file.path(figure_dir, panel, "input_data.rds"))
 }
-if (length(inputs)) write_provenance(simulation_archive, figure_dir)
+write_provenance(simulation_archive, figure_dir, generator = "render_plots.R",
+  table_panel = NULL, archive_versions = archive_versions)
 cat("Retained simulations:", nrow(experiments), "\n")
 cat("Seeds:", n_seed, "\n")
 cat("Excluded paired variance-share runs:\n")
 print(variance_runs[complete == FALSE])
-cat("Pooled expression cutoffs (log10 scale):", format(cuts, digits = 10), "\n")
 ```
 

@@ -1,14 +1,26 @@
-**Figure 1 | DualSimplex workflow and simulated noise comparisons.**
-**A** Workflow and linked simplex geometry. Matrix tiles, point clouds and
-trajectories are illustrative. **B** Nominal variance functions conditional on V*, the pure (noiseless)
-signal. ‡ Normal variance is constant before clipping at zero and depends on
-the signal after clipping.
-**C, D** Deconvolution and oracle projection RMSE for profiles and proportions.
-**E** Normalized spectra for noiseless data and noise level 1/16, and
-singular-value ratios before and after scaling across noise levels.
-**F** Noiseless features per histogram bin (%) on a log₁₀(1 + raw mean expression)
-axis (bin width 0.025, pooled across 20 seeds), and variance shares by
-expression rank and bin.
-**G** Signal and noise variance shares, omitting covariance.
-F and G use noise level 1/16 for perturbed runs. Both stages exclude four
-Normal runs with missing post-scaling variance shares.
+**Figure 1 | Recovery errors and variance redistribution in rank-three noise simulations.**
+**A** Signal generation, perturbation and factor estimation. Matrix tiles are
+illustrative. **B** Deconvolution RMSE for W and H. **C** Oracle subspace
+projection RMSE for W and H. Each factor uses the same RMSE scale in B and C.
+**D** After scaling and bi-whitening, the left plot shows mean singular values
+normalized by the squared Frobenius norm of the bi-whitened matrix minus one.
+Bands span the replicate minima and maxima. The right plot shows the
+fourth-to-third singular-value ratio before and after scaling.
+In B–D, points in boxplots denote replicates. Boxes span the interquartile
+range, with a line at the median and whiskers extending to the most extreme
+points within 1.5 interquartile ranges of the box.
+**E** Feature variance share by raw expression rank (left) and mean total
+share in each expression rank bin (right). The left plot shows replicate means
+and ranges. The y-axis ends at the 99.9th percentile of noiseless shares
+(2.29%). After scaling, some low-expression means exceed that limit for
+Normal, Poisson and NB.
+**F** Signal and noise shares by expression bin, with bars showing replicate
+means and points showing individual runs (left). Labels h, m and l denote high,
+middle and low expression. Shares on the right are summed over bins and then
+averaged across runs. F omits covariance.
+
+∅ denotes noiseless data. Gamma denotes multiplicative Gamma noise and
+NB denotes negative binomial noise. The perturbed runs span nominal levels
+10⁻⁴, 10⁻³, 10⁻², 10⁻¹ and 10⁰. D left, E and F use level 10⁻¹ for the
+perturbed examples. Each condition uses 20 replicates, except Normal in E
+and F, where both stages use the same 16 complete runs.

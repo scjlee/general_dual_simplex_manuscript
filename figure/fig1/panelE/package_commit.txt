@@ -1,6 +1,7 @@
-Package commit: 4a580a0874a99dafd44ce7df832478d8120ddf65
+Package commit: 43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89
 Installed version: 0.38.0
 git status --porcelain R src:
-Input: /data/k3_simulation_balanced-population_with-pure_both-marginals_coord-optimization.rds (supplied archive; generating commit unknown)
+Input: /data/k3_simulation_balanced-population.rds (supplied archive; generating commit unknown)
+Version recorded in archive: 0.47.0
 Marginal: uniform
-Generator: figure/fig1/revised/row-layout/render_plots.R
+Generator: figure/fig1/render_plots.R

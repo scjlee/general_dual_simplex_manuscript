@@ -1609,3 +1609,67 @@ Evidence. Both 600 dpi renders and the Inkscape bounds passed. The plot
 inputs match the previous commit.
 
 Revisit if. The widths of the B plots change.
+
+## 2026-12-09 — Refresh Figure 1 from the five-level simulation archive
+
+Context. The user asked to render both Figure 1 layouts with
+`/data/k3_simulation_balanced-population.rds` and keep all five perturbed
+levels readable.
+
+Options. Keep the fractions or write them as powers of ten. For the
+fixed-level panels, keep a single comparable example or change the
+panel layout to show the sweep.
+
+Decision. Retain uniform marginals and show all five perturbed levels
+and the noiseless control in B, C and D-right. Set the fraction labels
+vertically at the existing type size. Keep Normal, Poisson, Gamma and NB
+in that order, and use 1/10 in D-left, E and F because it is the closest
+available level to the earlier 1/16 on a log scale. Record the level in
+the saved plot inputs. Keep W followed by H in C.
+
+Evidence. The archive checksum and package versions are in
+`figure/fig1/revision/README.md`. The B and C inputs match the archived
+evaluation values. The D ratios are complete, and the two layouts use
+identical inputs. Both 600 dpi proofs and the Inkscape text bounds
+passed, including the tick labels in all five sweep plots per layout.
+Claude passed the final artwork and inputs in
+`artifact/handoff/20261209-1208_claude_figure1_archive_response.md`.
+
+Revisit if. The simulation archive or the fixed-level comparison changes.
+
+## 2026-12-09 — Use the row layout and powers of ten for Figure 1
+
+Context. The user selected the row layout and asked for scientific notation
+on the noise levels.
+
+Options. Keep the fractions or label the perturbed levels as powers of ten.
+
+Decision. Use powers of ten in the row layout, including the example level
+in D-left. Keep 0 for the noiseless control and list levels in increasing
+order from left to right.
+
+Evidence. The labels correspond one-to-one to the sweep levels in the
+saved inputs. The row layout retains the plot positions and data from the
+five-level refresh.
+
+Revisit if. A new archive uses noise levels between powers of ten.
+
+## 2026-12-09 — Promote the row layout to the main Figure 1
+
+Context. The user selected the row layout with slanted scientific-notation
+ticks and asked to clean up the earlier versions.
+
+Options. Keep multiple versions in the active directory or archive the
+alternates and retain a single master.
+
+Decision. Use `figure/fig1/figure1.svg` as the master and place its caption,
+exports and panel inputs beside it. Preserve the superseded layouts and
+comparison on `backup/figure1-pre-promotion-2026-12-09` at
+`2430ea30948b98da90d8d2197e72ba126c3def9e`. Keep only the earlier schematic
+coordinates required by the Figure 2 renderer in a non-rendering definition
+group in the Figure 1 master.
+
+Evidence. The promoted artwork uses the selected row layout. Figure 2's
+existing generator produces the same SVG bytes with no Figure 2 edits.
+
+Revisit if. The earlier comparison or the long layout is requested again.

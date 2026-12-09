@@ -1,6 +1,0 @@
-Package commit: cff5b6d1effa5ac599df4807446446acbfd82474
-Installed version: 0.38.0
-git status --porcelain R src:
-Input: /data/BK_k3_simulation_balanced-population_with-pure_both-marginals_coord-optimization.rds (supplied archive; generating commit unknown)
-Marginal: uniform
-Generator: figure/fig1/comparison/gm3/../../revised/row-layout/render_plots.R
