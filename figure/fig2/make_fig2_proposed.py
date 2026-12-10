@@ -7,7 +7,7 @@ Incorporates the user's 2026-12-10 streamlined draft and constraints:
 - Panel B coordinate axes cross near the interior center of each simplex plane
   so they do not imply positive-only coordinates, with corrected GSVD/CA
   projection formulas matching README.md lines 108–114.
-- Panel C reuses the exact verified projections in figure/fig2/panelC/coordinates.csv.
+- Panel C reads the verified seed-1000 projections in figure/fig2/panelC_proposed/coordinates.csv.
 
 Run from the repository root:
     python3 -B figure/fig2/make_fig2_proposed.py
@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 import schematic as s  # noqa: E402
 
 PT = 25.4 / 72
-T5, T52, T55, T6, T65, T7 = (p * PT for p in (5.0, 5.2, 5.5, 6.0, 6.5, 7.0))
+T5, T52, T55, T58, T6, T62, T65, T7, T8 = (p * PT for p in (5.0, 5.2, 5.5, 5.8, 6.0, 6.2, 6.5, 7.0, 8.0))
 LINE = 0.45 * PT
 THIN = 0.40 * PT
 FONT = "font-family:'Liberation Sans',Arial,sans-serif"
@@ -38,7 +38,7 @@ FEATURE_TEXT, SAMPLE_TEXT = "#9a6300", "#1b6ca8"
 
 TILDE = "\u0303"
 WIDTH = 180.0
-HEIGHT = 173.0
+HEIGHT = 181.0
 
 # ---------------------------------------------------------------- schematic geometry from Fig 1A
 FIG1 = HERE.parent / "fig1" / "figure1.svg"
@@ -278,11 +278,11 @@ def projection_plot(prefix, x0, y0, w, h, fill, stroke, opacity, plane_text_colo
         # Dashed triangle fill sits below centered coordinate axes and dots
         path(f"{prefix}_triangle_fill", "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in vertices) + " Z",
              "none", LINE, fill, f";fill-opacity:{opacity}"),
-        # Centered crossing axes (implying both negative and positive coordinates around origin)
+        # Centered crossing axes (extended coordinate 3 so ψ3/φ3 sit cleanly above the plane border)
         arrow(f"{prefix}_axis_x", [(x0 - 0.4, cy), (x0 + w + 1.2, cy)], "#404040", THIN, 0.85),
-        arrow(f"{prefix}_axis_y", [(cx, y0 + h + 0.4), (cx, y0 - 1.3)], "#404040", THIN, 0.85),
+        arrow(f"{prefix}_axis_y", [(cx, y0 + h + 0.4), (cx, y0 - 4.0)], "#404040", THIN, 0.85),
         text(f"{prefix}_axis_x_label", x0 + w + 1.9, middle(cy, T55), f"{axis}_{{2}}", T55, "start"),
-        text(f"{prefix}_axis_y_label", cx - 1.2, y0 - 0.1, f"{axis}_{{3}}", T55, "end"),
+        text(f"{prefix}_axis_y_label", cx - 1.3, y0 - 1.9, f"{axis}_{{3}}", T55, "end"),
         path(f"{prefix}_triangle_outline", "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in vertices) + " Z",
              "#1a1a1a", LINE, "none", extra=";stroke-dasharray:1.0,0.6"),
     ]
@@ -303,24 +303,24 @@ def projection_plot(prefix, x0, y0, w, h, fill, stroke, opacity, plane_text_colo
 def panel_a(y0=0.0):
     items = [
         panel_letter("A", 2.0, y0 + 4.4),
-        box("A_title_feature", 8.0, y0 + 2.4, 34.0, 6.2,
+        box("A_title_feature", 7.5, y0 + 2.4, 33.5, 6.2,
             ["**Feature simplex**", "each dot is a feature"], T55, bold=False,
             colours=["#1a1a1a", MUTED]),
-        box("A_title_sample", 138.0, y0 + 2.4, 34.0, 6.2,
+        box("A_title_sample", 139.0, y0 + 2.4, 33.5, 6.2,
             ["**Sample simplex**", "each dot is a sample"], T55, bold=False,
             colours=["#1a1a1a", MUTED]),
-        # Streamlined center box
-        rect("A_factorization_box", 46.5, y0 + 3.4, 87.0, 15.8, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
-        text("A_fact_l1", 90.0, y0 + 7.4,
-             "**Noiseless nonnegative rank-k signal V = WH under positive row and column scaling**", T5),
-        text("A_fact_l2", 90.0, y0 + 12.2, f"Ṽ = D_{{a}} V D_{{b}} = W{TILDE} M H{TILDE}", T7),
-        text("A_fact_l3", 90.0, y0 + 16.7,
-             "∑_{ij} Ṽ_{ij} = 1;  row sums **r**;  column sums **c**", T55, colour="#333333"),
+        # Center box matches Panel B header box width (93.0 mm) with larger fonts
+        rect("A_factorization_box", 43.5, y0 + 2.6, 93.0, 18.4, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
+        text("A_fact_l1", 90.0, y0 + 6.8,
+             "**Noiseless nonnegative rank-k signal V = WH under positive row and column scaling**", T58),
+        text("A_fact_l2", 90.0, y0 + 12.6, f"Ṽ = D_{{a}} V D_{{b}} = W{TILDE} M H{TILDE}", T8),
+        text("A_fact_l3", 90.0, y0 + 17.8,
+             "∑_{ij} Ṽ_{ij} = 1;  row sums **r**;  column sums **c**", T65, colour="#333333"),
         # Normalization arrows
-        arrow("A_normalize_rows", [(86.0, y0 + 19.6), (86.0, y0 + 25.0), (47.5, y0 + 25.0)]),
-        arrow("A_normalize_columns", [(94.0, y0 + 19.6), (94.0, y0 + 25.0), (132.5, y0 + 25.0)]),
-        text("A_row_normalization", 66.5, y0 + 28.2, "Normalize features (rows sum to 1)", T55),
-        text("A_col_normalization", 113.5, y0 + 28.2, "Normalize samples (columns sum to 1)", T55),
+        arrow("A_normalize_rows", [(86.0, y0 + 21.5), (86.0, y0 + 26.8), (47.5, y0 + 26.8)]),
+        arrow("A_normalize_columns", [(94.0, y0 + 21.5), (94.0, y0 + 26.8), (132.5, y0 + 26.8)]),
+        text("A_row_normalization", 66.5, y0 + 30.2, "Normalize features (rows sum to 1)", T58),
+        text("A_col_normalization", 113.5, y0 + 30.2, "Normalize samples (columns sum to 1)", T58),
         # Concise under-plot descriptions
         text("A_feature_points", 2.5, y0 + 38.4, "Dots: normalized features", T52, "start", colour="#1a1a1a"),
         text("A_feature_vertices", 2.5, y0 + 41.2, f"Corners: rows of H{TILDE}", T52, "start", colour=MUTED),
@@ -339,7 +339,7 @@ def panel_a(y0=0.0):
 
 # ---------------------------------------------------------------- Panel B
 def panel_b(y0):
-    top = y0 + 15.8
+    top = y0 + 21.8
     # Left plot at x0=5.2 (w=37.5 -> right=42.7, axis label ends ~47.5);
     # Right plot at x0=135.5 (w=37.5 -> right=173.0, axis label ends ~177.8).
     x_inset = ones_matrix("B_X", "X", 30.3, top + 21.4, 2.85, "column", "x")
@@ -349,38 +349,37 @@ def panel_b(y0):
     sample = projection_plot("B_sample", 135.5, top, 37.5, 32.0, SAMPLE_FILL, SAMPLE_STROKE,
                              SAMPLE_OPACITY, SAMPLE_TEXT, "φ", "ω", sample_bary, omega_inset)
 
-    # Center the link box vertically below ψ2/φ2 (cy = top + 15.6) so horizontal arrows
-    # emerge from the exact vertical midpoint of the frame with clean clearance below ψ2.
-    link_top = top + 11.8
-    arrow_y = link_top + 7.8
+    # Larger center link box positioned so midpoint arrows clear ψ2/φ2 cleanly
+    link_top = top + 11.2
+    arrow_y = link_top + 9.1
     link_box = group("B_link_block", [
-        rect("B_link_frame", 54.0, link_top, 72.0, 15.6, "#ffffff", "#8c8c8c", LINE, rx=0.8),
-        text("B_link_title", 90.0, link_top + 3.7, "**Linked dual-simplex equation**", T6),
-        text("B_link_equation", 90.0, link_top + 8.7, "Ω M X = Φ Ṽ Ψ^{T} = Σ_{k}", T7),
-        text("B_link_gloss", 90.0, link_top + 13.0,
+        rect("B_link_frame", 51.5, link_top, 77.0, 18.2, "#ffffff", "#8c8c8c", LINE, rx=0.8),
+        text("B_link_title", 90.0, link_top + 4.4, "**Linked dual-simplex equation**", T7),
+        text("B_link_equation", 90.0, link_top + 10.3, "Ω M X = Φ Ṽ Ψ^{T} = Σ_{k}", T8),
+        text("B_link_gloss", 90.0, link_top + 15.4,
              f"Ω = ΦW{TILDE};  X = H{TILDE}Ψ^{{T}};  Σ_{{k}}: diag. top-k singular values",
-             T52, colour=MUTED),
-        arrow("B_link_feature", [(53.5, arrow_y), (45.2, arrow_y)]),
-        arrow("B_link_sample", [(126.5, arrow_y), (134.8, arrow_y)]),
+             T58, colour=MUTED),
+        arrow("B_link_feature", [(51.0, arrow_y), (44.6, arrow_y)]),
+        arrow("B_link_sample", [(129.0, arrow_y), (134.8, arrow_y)]),
     ])
 
     items = [
         panel_letter("B", 2.0, y0 + 2.8),
-        # Corrected decomposition box matching README.md lines 108-111
-        rect("B_header_box", 43.0, y0 + 0.6, 94.0, 13.4, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
-        text("B_hdr_l1", 90.0, y0 + 4.2, "**One decomposition of Ṽ estimates both simplex planes**", T6),
-        text("B_hdr_l2", 90.0, y0 + 8.3,
-             "Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2} = S^{T} Σ R  (SVD of marginal-weighted matrix)", T52),
-        text("B_hdr_l3", 90.0, y0 + 12.1,
+        # Header box matches Panel A center box width (93.0 mm) with larger fonts
+        rect("B_header_box", 43.5, y0 + 0.6, 93.0, 16.0, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
+        text("B_hdr_l1", 90.0, y0 + 4.9, "**One decomposition of Ṽ estimates both simplex planes**", T7),
+        text("B_hdr_l2", 90.0, y0 + 9.8,
+             "Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2} = S^{T} Σ R  (SVD of marginal-weighted matrix)", T62),
+        text("B_hdr_l3", 90.0, y0 + 14.3,
              "Φ = S_{1..k,*} D_{r}^{−1/2};  Ψ = R_{1..k,*} D_{c}^{−1/2}  (projection matrices)",
-             T52, colour="#333333"),
-        # Vertical map arrows cleared of centered ψ3/φ3 axis tips (at x=19.2 and x=149.5)
-        text("B_map_feature", 23.8, y0 + 7.2, "Map to plane", T55, "end"),
-        text("B_map_feature_sub", 23.8, y0 + 10.0, "(axes ψ_{2}, ψ_{3})", T5, "end", colour=MUTED),
-        arrow("B_map_feature_arrow", [(26.2, y0 + 1.8), (26.2, y0 + 13.8)]),
-        text("B_map_sample", 157.8, y0 + 7.2, "Map to plane", T55, "start"),
-        text("B_map_sample_sub", 157.8, y0 + 10.0, "(axes φ_{2}, φ_{3})", T5, "start", colour=MUTED),
-        arrow("B_map_sample_arrow", [(155.4, y0 + 1.8), (155.4, y0 + 13.8)]),
+             T62, colour="#333333"),
+        # Vertical map arrows cleared of extended ψ3/φ3 axis tips (at x=19.2 and x=149.5)
+        text("B_map_feature", 23.8, y0 + 8.0, "Map to plane", T55, "end"),
+        text("B_map_feature_sub", 23.8, y0 + 10.8, "(axes ψ_{2}, ψ_{3})", T5, "end", colour=MUTED),
+        arrow("B_map_feature_arrow", [(26.2, y0 + 1.8), (26.2, y0 + 15.6)]),
+        text("B_map_sample", 157.8, y0 + 8.0, "Map to plane", T55, "start"),
+        text("B_map_sample_sub", 157.8, y0 + 10.8, "(axes φ_{2}, φ_{3})", T5, "start", colour=MUTED),
+        arrow("B_map_sample_arrow", [(155.4, y0 + 1.8), (155.4, y0 + 15.6)]),
         group("B_feature_projection", feature),
         group("B_sample_projection", sample),
         link_box,
@@ -388,9 +387,9 @@ def panel_b(y0):
     return layer("layer_panelB", "Panel B", items)
 
 
-# ---------------------------------------------------------------- Panel C (saved verified CSV)
+# ---------------------------------------------------------------- Panel C (seed-1000 verified CSV)
 def read_projections():
-    with (HERE / "panelC" / "coordinates.csv").open() as handle:
+    with (HERE / "panelC_proposed" / "coordinates.csv").open() as handle:
         rows = list(csv.DictReader(handle))
     return [(row["marginal"], row["simplex"], row["type"], row["id"],
              float(row["dim2"]), float(row["dim3"]))
@@ -495,21 +494,22 @@ def panel_c(y0, rows):
     return layer("layer_panelC", "Panel C", items)
 
 
-# ---------------------------------------------------------------- Panel D (compact workflow)
+# ---------------------------------------------------------------- Panel D (bigger matrices, compact Estimate box)
 def panel_d(y0):
-    top, h = y0 + 4.6, 8.6
-    xs = [28.0, 53.5, 83.5, 110.5]
-    widths = [21.5, 26.0, 23.0, 17.0]
+    top, h = y0 + 5.6, 10.0
+    xs = [33.0, 62.0, 97.5, 128.5]
+    widths = [24.5, 31.0, 26.5, 18.0]
     mid = top + h / 2
+    cell = 1.55
     items = [
         panel_letter("D", 2.0, y0 + 2.8),
         text("D_heading", 7.2, y0 + 2.8, "**Generalized DualSimplex workflow**", T6, "start"),
-        text("D_data_label", 6.75, top + 0.7, "V (data)", T5, bold=True),
-        matrix("D_data_grid", s.log_colours(s.V), 4.0, top + 1.4, 1.05, THIN),
-        text("D_plus", 12.2, middle(mid + 0.5, T6), "+", T6),
-        text("D_marginal_label", 18.4, mid - 0.9, "Target totals", T5),
-        text("D_marginal_symbols", 18.4, middle(mid + 0.8, T55), "(**r**, **c**)", T55),
-        arrow("D_arrow_in", [(24.6, mid), (xs[0] - 0.3, mid)]),
+        text("D_data_label", 3.2 + 2.5 * cell, top - 0.1, "V (data)", T55, bold=True),
+        matrix("D_data_grid", s.log_colours(s.V), 3.2, top + 0.6, cell, THIN),
+        text("D_plus", 13.8, middle(mid + 0.2, T65), "+", T65),
+        text("D_marginal_label", 21.0, mid - 1.0, "Target totals", T55),
+        text("D_marginal_symbols", 21.0, middle(mid + 1.0, T6), "(**r**, **c**)", T6),
+        arrow("D_arrow_in", [(28.5, mid), (xs[0] - 0.3, mid)]),
     ]
     steps = [
         ("scale", ["**Scale to target**", "**totals** (**r**, **c**)"]),
@@ -517,23 +517,20 @@ def panel_d(y0):
         ("corners", ["**Fit linked corners**", "(Ω, X)"]),
         ("reverse", ["**Undo**", "**scaling**"]),
     ]
-    items += [box(f"D_step_{name}", x, top, w, h, lines, size=T52, bold=False)
+    items += [box(f"D_step_{name}", x, top, w, h, lines, size=T58, bold=False)
               for x, w, (name, lines) in zip(xs, widths, steps)]
     items += [arrow(f"D_arrow_{i}", [(xs[i - 1] + widths[i - 1] + 0.4, mid), (xs[i] - 0.3, mid)])
               for i in range(1, len(xs))]
     last_edge = xs[-1] + widths[-1]
-    ex, eh = last_edge + 4.2, 10.2
-    ew = WIDTH - 2.0 - ex
+    ex, ew, eh = last_edge + 5.5, 25.5, 12.0
     ey = mid - eh / 2
     items += [
         arrow("D_arrow_out", [(last_edge + 0.4, mid), (ex - 0.3, mid)]),
-        text("D_estimate_title", ex + ew / 2, ey - 0.8, "Estimate", T52, bold=True),
+        text("D_estimate_title", ex + ew / 2, ey - 1.0, "Estimate", T58, bold=True),
         rect("D_estimate_frame", ex, ey, ew, eh, "none", "#666666", LINE, extra=";stroke-dasharray:0.65,0.45"),
-        text("D_estimate_W_label", ex + ew * 0.25, ey + 2.7, "Ŵ (profiles)", T5),
-        text("D_estimate_H_label", ex + ew * 0.72, ey + 2.7, "Ĥ (coefficients)", T5),
-        matrix("D_estimate_W", s.rank_colours(s.W, s.W_COLOUR), ex + ew * 0.25 - 1.5, ey + 3.4, 0.95, THIN),
-        text("D_estimate_times", ex + ew * 0.48, middle(ey + 6.3, T6), "×", T6),
-        matrix("D_estimate_H", s.rank_colours(s.H, s.H_COLOUR), ex + ew * 0.72 - 2.4, ey + 4.8, 0.95, THIN),
+        matrix("D_estimate_W", s.rank_colours(s.W, s.W_COLOUR), ex + 3.2, mid - 3.0 * cell, cell, THIN),
+        text("D_estimate_times", ex + 11.0, middle(mid, T7), "×", T7),
+        matrix("D_estimate_H", s.rank_colours(s.H, s.H_COLOUR), ex + 14.3, mid - 1.5 * cell, cell, THIN),
     ]
     return layer("layer_panelD", "Panel D", items)
 
@@ -542,9 +539,9 @@ def document(rows):
     body = "\n".join([
         layer("layer_page", "Page", [rect("page_white", 0, 0, WIDTH, HEIGHT, "#ffffff")]),
         panel_a(0.0),
-        panel_b(45.2),
-        panel_c(97.7, rows),
-        panel_d(156.8),
+        panel_b(44.5),
+        panel_c(103.5, rows),
+        panel_d(162.5),
     ])
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
