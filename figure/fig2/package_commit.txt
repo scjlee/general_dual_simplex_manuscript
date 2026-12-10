@@ -1,5 +1,4 @@
-This schematic uses no package code; values are illustrative.
-commit cff5b6d1effa5ac599df4807446446acbfd82474
-version 0.45.1
-git status --porcelain R src:
-Exception: the E empirical trend is computed from simulation archives; see panelE/package_commit.txt.
+Panels A, B and D use illustrative inputs and no GeneralDualSimplex code.
+Figure 1A geometry source: figure/fig1/figure1.svg at manuscript commit
+da16c76fbb667d6393fb069df6d2061dd5eaa376.
+See panelC/package_commit.txt for the archive and GeneralDualSimplex provenance.

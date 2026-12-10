@@ -1673,3 +1673,33 @@ Evidence. The promoted artwork uses the selected row layout. Figure 2's
 existing generator produces the same SVG bytes with no Figure 2 edits.
 
 Revisit if. The earlier comparison or the long layout is requested again.
+
+## 2026-12-10 — Redraw Figure 2 around the linked simplices and prescribed marginals
+
+Context. The user supplied an A–D draft and asked for plotted noiseless
+examples in C, the manuscript marginal notation throughout, and a merged
+standardization and subspace-estimation step in D.
+
+Options. Preserve the earlier formulation on the active figure or keep it
+on a backup branch and use the supplied A–D layout.
+
+Decision. Use the supplied layout. Preserve the previous figure on
+`backup/figure2-pre-redesign-2026-12-10` at
+`da16c76fbb667d6393fb069df6d2061dd5eaa376`. In C, use the same noiseless
+seed-1 run for all three marginal choices. Use independent CA projections,
+shared plot limits within each simplex type, and axis signs oriented to the
+expression solution. Draw and separately normalize r then c from one
+`set.seed(1)` stream of uniform draws on [0.1, 1.1]. Keep the caption separate.
+
+Evidence. The simulation source, archive checksum and scaling build are
+recorded in `figure/fig2/panelC/package_commit.txt`. The generator
+`figure/fig2/panelC/project.R` reports the marginal sums and linked equation
+residual and compares the expression vertices to the stored ground truth.
+Claude independently reproduced the projections and checked the formulas
+and plotted data in `artifact/handoff/20261210-1733_claude_figure2_redesign_response.md`.
+The final A heading states the noiseless factorization assumed by the draft
+caption and retains the sum-to-one formula. The C heading retains (r, c).
+The final 600 dpi render, Inkscape text bounds and plotted coordinates were
+checked.
+
+Revisit if. The single noiseless example or the scaling choices in C change.

@@ -1,0 +1,10 @@
+Package checkout: 43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89
+git status --porcelain R src:
+Loaded GeneralDualSimplex: 0.47.0
+Loaded archive-reader and sinkhorn_prescribed build commit: 337174d007a9205e0fc6368ead65c7e265eae340
+Archive package version: 0.47.0
+Supplied archive (generating commit unknown), SHA-256:
+eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772  /data/k3_simulation_balanced-population.rds
+Archive selection: K=3, SEED=1, NOISE=none, NOISE_LEVEL=0, MARGINAL=expression
+R version: 4.5.3
+R RNG: Mersenne-Twister, Inversion, Rejection

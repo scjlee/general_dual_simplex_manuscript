@@ -1,99 +1,38 @@
-# Figure 2 caption notes (draft)
+# Figure 2 caption notes
 
-Figure 2 is a concept schematic. Panels a–d and the e table show no data.
-The e empirical trend (right) is computed from simulation archives; see
-"Empirical trend" below. In `artifact/20261130_figure2_math_check.md`, the
-weights r, c correspond to a, b here, and the marginals a, b correspond to
-r, c here. The note's Landa singular vectors l, h correspond to f, g in E.
+**Fig. 2 | Positive row and column scaling preserves linked dual simplices.**
+**A**, For the noiseless factorization, row and column normalization of Ṽ
+give points in the feature simplex (in sample space) and the sample
+simplex (in feature space), respectively. **B**,
+Correspondence analysis estimates the simplex subspaces by decomposing the
+marginal-weighted matrix Z. The first coordinate in each projection is 1.
+The two vertex matrices satisfy ΩMX = Σₖ, where Σₖ is diagonal with the
+leading k singular values of Z. A and B use illustrative points and vertices.
+**C**, Sinkhorn–Knopp finds diagonal scaling matrices D_a and D_b for the
+prescribed row and column marginals r and c. The plots illustrate the three
+choices using the same noiseless simulation. The random marginals use seed 1
+with Uniform(0.1, 1.1) draws for rows then columns, and each vector sums to one. Orange and blue
+circles mark projected pure cases at the feature and sample simplex vertices.
+Axes share limits within each simplex type, and signs are oriented to match
+the expression projection. **D**, The workflow scales the data to the
+prescribed marginals, estimates the subspaces after marginal standardization,
+finds a solution and reverses the scaling. Matrix colours are illustrative.
+Dₓ denotes the diagonal matrix with diagonal x.
 
-## Draft caption
+## Panel C evidence
 
-**Fig. 2 | Prescribed marginal scaling generalizes the DualSimplex method
-while preserving the linked dual-simplex structure.**
-**a**, Generalized DualSimplex workflow with target row and column totals
-(r, c). **b**, Factorization of the scaled matrix Ṽ = D_a V D_b = W̃MH̃.
-Sinkhorn–Knopp finds the diagonal
-scaling matrices D_a and D_b so that (Ṽ1, Ṽᵀ1) = (r, c). The columns of W̃
-and the rows of H̃ sum to 1, and the diagonal of M sums to 1.
-**c**, Marginal standardization gives Z = D_r⁻¹⁄² Ṽ D_c⁻¹⁄². In its singular
-value decomposition, (√r)ᵀ and (√c)ᵀ are leading singular vectors with σ₁ = 1
-(unique when the support of V is connected), so the projection matrices Φ
-and Ψ (rows 1..k) have first rows 1ᵀ. Grey, components 2..k; light grey,
-components k+1..n (zero without noise).
-**d**, Projection to the generalized singular vector (GSVD)
-coordinates maps both simplices to (k − 1)-dimensional affine subspaces; ψᵢ
-and φᵢ denote the i-th rows of Ψ and Φ. **e**, The three marginal choices tested and their scaling of V:
-Z_ij/V_ij ≈ κ(ρ_iγ_j)^p, where ρ_i and γ_j are the row and column means of V
-and κ is a positive constant. The relation is exact for Expression; for Uniform
-and Landa it is exact when V has rank one. Up to a constant factor, Z
-reproduces the Sinkhorn scaling of Fig. 1 (Uniform) and Landa's bi-whitening of
-Poisson data (Landa); with the Expression marginal, the SVD of Z is
-correspondence analysis of Ṽ with the trivial dimension kept. Right, empirical
-trend in 20 noiseless simulations (k = 3; 2,153 features × 503 samples):
-binned means of Z_ij/V_ij (dots), within-bin 5th and 95th percentiles
-(bands) and least-squares fits on log scales (lines; fitted κ and p in the
-inset); x axis log10(1/(ρ_iγ_j)).
+Source: `/data/k3_simulation_balanced-population.rds`, the noiseless K=3,
+SEED=1 expression-marginal archive record at level 0. The archive does not
+record its generating commit. Its SHA-256 is
+`eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772`.
+The reader and Sinkhorn–Knopp build
+(GeneralDualSimplex 0.47.0, commit
+`337174d007a9205e0fc6368ead65c7e265eae340`) is recorded in
+`figure/fig2/panelC/package_commit.txt`.
 
-(About 290 words. At 180 × 174.4 mm the figure fits the guide's ~185 mm limit
-for captions under 300 words. The footnotes are in the figure; the exactness
-statement is in the caption. Matrix values in a–c and point positions in d are illustrative.)
-
-## Illustrative values
-
-All from `figure/fig2/make_fig2.py` (Python standard library, no package
-code); stored in `input_data.json`.
-
-- a–c: W and H repeat the Figure 1b draws (`schematic.py`, seed 20261109;
-  m = 6, k = 3, n = 5). V = WH is noiseless. The prescribed marginals r and c
-  are drawn from Dirichlet(4), and Ṽ = D_a V D_b comes from Sinkhorn–Knopp
-  iterations (maximum relative row-marginal error 4.3e-14).
-  The generator prints max |Ṽ − W̃MH̃| = 1.4e-17. The maximum discrepancies
-  between the achieved marginals and W̃μ and H̃ᵀμ are 2.8e-17 and 5.6e-17,
-  respectively. The marginal bars in b are proportional to the achieved totals.
-- d: the 300 feature dots, 200 sample dots and both triangles are read from
-  Figure 1A (`figure/fig1/figure1.svg`, commit
-  `1ffd7d8a51c304563aa0628eb04618340164cfbc`), so the 3D views match Figure 1A.
-  The GSVD views place each dot at the same barycentric coordinates in its
-  triangle; this matches V_ss Ψᵀ = B_ss X and Φ V_fs = Ω B_fs. All dots lie
-  inside their triangles.
-- e, table: the exponents follow the derivation in the math note. The relation is exact
-  for Expression. For Uniform and Landa, rank one is sufficient but not
-  necessary (constant row and column sums also suffice). Away from these cases
-  the derivation gives no error bound; one random rank-3 matrix gave residual
-  sd of log(Z/V) 0.054 (Uniform) and 0.027 (Landa). Expression targets are
-  written r_i = ρ_i/Σρ because Liberation Sans has no ∝ sign.
-- Cell colours: V and Ṽ are linear in log(value) between each matrix's own
-  minimum and maximum on the Figure 1b blue–green–orange scale. Z uses the same
-  log rule on a white-to-dark-grey scale (`Z_STOPS` in `make_fig2.py`), so it is not
-  mistaken for Ṽ. Colours are not comparable across matrices.
-
-## Empirical trend (e, right)
-
-Data, not illustrative. Generator `figure/fig2/panelE/empirical_trend.R`,
-extracted from the user's `261201_figure2.Rmd` (2026-12-01); it writes
-`panelE/binned.csv`, `panelE/trend.csv` and `panelE/package_commit.txt`
-(archive md5 sums, GeneralDualSimplex 0.44.0 loaded; archives packed by 0.42.0
-for Uniform and Expression and 0.44.0 for Landa; generating commits unknown).
-
-- Inputs: `/data/k3_simulation_balanced-population_with-pure_both-marginals_coord-optimization.rds`
-  (Uniform, Expression) and `/data/k3_simulation_balanced-population_Landa_homoskedastic-marginals.rds`
-  (Landa); NOISE = none, homoskedastic excluded: 20 seeds per marginal, each
-  2,153 × 503 active entries. ρ_i, γ_j: row and column sums of the Uniform
-  run's active V divided by n and m; the active V is identical across the
-  three marginals (maximum relative difference 0). 360 entries with V = 0
-  (Z/V undefined) are removed, leaving 21,659,060 per marginal.
-- Dots: mean of Z_ij/V_ij in 200 equal bins of log10(1/(ρ_iγ_j)) (537 non-empty
-  bin-marginal pairs), plotted at the bin median of 1/ρ_iγ_j; bands: 5% and
-  95% quantiles.
-- Lines and inset: ordinary least squares of log10(Z_ij/V_ij) on
-  log10(1/(ρ_iγ_j)) over all entries; p = −slope, κ = 10^intercept.
-
-| Marginal | p | κ | R² | residual sd (log10) |
-|---|---|---|---|---|
-| Uniform | −0.99924 | 0.024183 | 0.99951 | 0.019 |
-| Expression | −0.500000 | 0.00096093 | 1.000000 | 2.4e-16 |
-| Landa | −0.499998 | 0.00096092 | 0.999996 | 0.00090 |
-
-Expression is exact by construction: κ = 1/√(mn) = 1/√(2153 · 503) =
-0.00096093. Landa and Expression lines coincide in the plot; Expression is
-drawn wide and solid, Landa dashed on top.
+`figure/fig2/panelC/project.R` computes the C projections and plots the
+archived pure features and samples as vertices. The random targets are
+generated with one R `set.seed(1)` call, row draws followed by column draws
+from `runif(min = 0.1, max = 1.1)`, and each vector is divided by its sum.
+Uniform and random targets use Sinkhorn–Knopp. Expression targets follow
+from dividing V by its grand total.
