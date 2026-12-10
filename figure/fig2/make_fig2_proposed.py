@@ -1,17 +1,13 @@
-"""Draw a separate proposed revision of Figure 2 (does not modify figure2.svg).
+"""Draw the streamlined proposed revision of Figure 2 (does not modify figure2.svg).
 
-Incorporates the review and committee consensus:
-- Panel A introduces general positive scaling Ṽ = D_a V D_b = W̃ M H̃ upfront,
-  with plain-English simplex geometry and consistent component markers.
-- Panel B visually separates observed dots -> data-estimated flat 2D plane ->
-  dashed unknown model triangle overlay, keeping Ω M X = Σ_k as the hero
-  equation and linking plane vs corner recovery to projection vs deconvolution
-  error in Figures 1 and 3.
-- Panel C reuses the verified saved projections in figure/fig2/panelC/coordinates.csv
-  with consistent component vertex markers and tracked example feature/sample
-  observations under one shared link bracket.
-- Panel D compresses the workflow to one clean strip aligned with README.md
-  notation and ends with the bridge question to Figure 3.
+Incorporates the user's 2026-12-10 streamlined draft and constraints:
+- Lean, non-wordy text across Panels A–D while preserving noiseless rank-k
+  precision and README.md notation.
+- Monochrome vertices (no distracting vertex colors) and no tracked dot.
+- Panel B coordinate axes cross near the interior center of each simplex plane
+  so they do not imply positive-only coordinates, with corrected GSVD/CA
+  projection formulas matching README.md lines 108–114.
+- Panel C reuses the exact verified projections in figure/fig2/panelC/coordinates.csv.
 
 Run from the repository root:
     python3 -B figure/fig2/make_fig2_proposed.py
@@ -28,34 +24,21 @@ sys.path.insert(0, str(HERE))
 import schematic as s  # noqa: E402
 
 PT = 25.4 / 72
-T5, T52, T55, T6, T65, T7, T8 = (p * PT for p in (5.0, 5.2, 5.5, 6.0, 6.5, 7.0, 8.0))
+T5, T52, T55, T6, T65, T7 = (p * PT for p in (5.0, 5.2, 5.5, 6.0, 6.5, 7.0))
 LINE = 0.45 * PT
 THIN = 0.40 * PT
-MED = 0.55 * PT
 FONT = "font-family:'Liberation Sans',Arial,sans-serif"
 
 BOX_FILL, BOX_STROKE, ARROW = "#f4f4f4", "#595959", "#262626"
-CALLOUT_FILL, CALLOUT_STROKE = "#fafafa", "#b3b3b3"
 GREY = "#4d4d4d"
 MUTED = "#555555"
 FEATURE_FILL, FEATURE_STROKE, FEATURE_OPACITY = "#e69f00", "#d98f00", 0.14
 SAMPLE_FILL, SAMPLE_STROKE, SAMPLE_OPACITY = "#56b4e9", "#3b9ed4", 0.16
 FEATURE_TEXT, SAMPLE_TEXT = "#9a6300", "#1b6ca8"
 
-# Colorblind-safe component accents (high contrast on pale amber, pale blue, and grey).
-COMP_COLOURS = ["#d55e00", "#009e73", "#8e44ad"]
-COMP_SHAPES = ["circle", "square", "diamond"]
-
 TILDE = "\u0303"
 WIDTH = 180.0
-HEIGHT = 184.0
-
-# Tracked schematic observations (indices from Figure 1A schematic dots) and
-# tracked real noiseless observations from figure/fig2/panelC/coordinates.csv.
-TRACK_SCHEMATIC_FEATURE_IDX = 98
-TRACK_SCHEMATIC_SAMPLE_IDX = 51
-TRACK_DATA_FEATURE_ID = "marker1.34"
-TRACK_DATA_SAMPLE_ID = "sample117"
+HEIGHT = 173.0
 
 # ---------------------------------------------------------------- schematic geometry from Fig 1A
 FIG1 = HERE.parent / "fig1" / "figure1.svg"
@@ -191,32 +174,6 @@ def box(id_, x, y, w, h, lines, size=T55, bold=True, rx=0.7, fill=BOX_FILL,
     return group(id_, items)
 
 
-def comp_marker(id_, x, y, comp_idx, r=0.58, stroke="#ffffff", stroke_width=THIN):
-    """Distinct color + shape marker for component 1 (circle), 2 (square), 3 (diamond)."""
-    colour = COMP_COLOURS[comp_idx]
-    shape = COMP_SHAPES[comp_idx]
-    if shape == "circle":
-        return (f'<circle id="{id_}" cx="{x:.3f}" cy="{y:.3f}" r="{r:.3f}" '
-                f'style="fill:{colour};stroke:{stroke};stroke-width:{stroke_width:.4f}"/>')
-    if shape == "square":
-        side = r * 1.72
-        return rect(id_, x - side / 2, y - side / 2, side, side, colour, stroke, stroke_width)
-    # diamond
-    d_r = r * 1.28
-    d = f"M {x:.3f},{y - d_r:.3f} L {x + d_r:.3f},{y:.3f} L {x:.3f},{y + d_r:.3f} L {x - d_r:.3f},{y:.3f} Z"
-    return path(id_, d, stroke, stroke_width, colour)
-
-
-def tracked_dot(id_, x, y, r=0.55):
-    """High-contrast tracked observation marker (dark fill with crisp white outer ring)."""
-    return group(id_, [
-        f'<circle id="{id_}_halo" cx="{x:.3f}" cy="{y:.3f}" r="{r + 0.28:.3f}" '
-        f'style="fill:#ffffff;stroke:#1a1a1a;stroke-width:{THIN:.4f}"/>',
-        f'<circle id="{id_}_core" cx="{x:.3f}" cy="{y:.3f}" r="{r * 0.68:.3f}" '
-        f'style="fill:#1a1a1a;stroke:none"/>'
-    ])
-
-
 def matrix(id_, colours, x, y, cell, frame=LINE):
     cells = [rect(f"{id_}_r{i}_c{j}", x + (j - 1) * cell, y + (i - 1) * cell,
                   cell, cell, fill, "#ffffff", THIN)
@@ -234,7 +191,7 @@ AXIS_LEFT, AXIS_RIGHT = (2.83, 60.44), (53.18, 63.907)
 
 
 def simplex_3d(prefix, x0, y0, scale, fill, stroke, opacity, plane_text_colour,
-               vertex_char, axis_word, triangle, bary, track_idx):
+               vertex_char, axis_word, triangle, bary):
     def p(point):
         return (x0 + (point[0] - 1.5) * scale, y0 + (point[1] - 27.95) * scale)
 
@@ -263,17 +220,12 @@ def simplex_3d(prefix, x0, y0, scale, fill, stroke, opacity, plane_text_colour,
     edges = " ".join(f"M {a[0]:.3f},{a[1]:.3f} L {b[0]:.3f},{b[1]:.3f}"
                      for a, b in zip(vertices, vertices[1:] + vertices[:1]))
     items.append(path(f"{prefix}_edges", edges, "#1a1a1a", LINE, extra=";stroke-dasharray:1.0,0.6"))
-    # Component-colored markers on the 3 unknown model corners
-    items += [comp_marker(f"{prefix}_vertex_marker_{i}", x, y, i - 1, r=0.58)
-              for i, (x, y) in enumerate(vertices, 1)]
-    # Tracked example observation dot
-    tx, ty = coords[track_idx]
-    items.append(tracked_dot(f"{prefix}_tracked_dot", tx, ty, r=0.52))
-    # Vertex labels outside triangle, inside plane
-    left_off = (-1.9, 1.0, "end") if prefix == "A_feature" else (-0.4, -1.7, "middle")
-    offsets = [(-0.2, 3.0, "middle"), left_off, (1.5, 1.3, "start")]
+    # Corner labels: bold column vectors (w̃_i), regular weight for row labels (h̃_i) per README.md
+    left_off = (-1.6, 0.9, "end") if prefix == "A_feature" else (-0.3, -1.5, "middle")
+    offsets = [(-0.2, 2.9, "middle"), left_off, (1.3, 1.3, "start")]
+    v_bold = (vertex_char == "w")
     items += [text(f"{prefix}_vertex_{i}", x + dx, y + dy,
-                   f"**{vertex_char}{TILDE}**_{{{i}}}", T6, anchor, colour=COMP_COLOURS[i - 1])
+                   f"{vertex_char}{TILDE}_{{{i}}}", T6, anchor, bold=v_bold, colour="#1a1a1a")
               for i, ((x, y), (dx, dy, anchor)) in enumerate(zip(vertices, offsets), 1)]
     (lx, ly), (rx, ry) = p(AXIS_LEFT), p(AXIS_RIGHT)
     items += [text(f"{prefix}_axis_left_label", lx + 0.5, ly + 2.1, f"{axis_word}_{{1}}", T5, "start",
@@ -283,9 +235,9 @@ def simplex_3d(prefix, x0, y0, scale, fill, stroke, opacity, plane_text_colour,
     return items
 
 
-# ---------------------------------------------------------------- Panel B 2D plane plot
+# ---------------------------------------------------------------- Panel B 2D plane plot (centered axes)
 def ones_matrix(prefix, name, x, y, cell, first, labels):
-    """k x k vertex matrix with greyed-out constant-1 column (X) or row (Omega)."""
+    """k x k vertex matrix with greyed-out constant-1 column (X) or row (Omega), monochrome labels."""
     items = []
     for i in range(3):
         for j in range(3):
@@ -300,176 +252,138 @@ def ones_matrix(prefix, name, x, y, cell, first, labels):
         if first == "column":
             items.append(text(f"{prefix}_row_label_{i + 1}", x + 3 * cell + 0.9,
                               middle(y + (i + 0.5) * cell, T55),
-                              f"**{labels}**_{{{i + 1}}}", T55, "start", colour=COMP_COLOURS[i]))
+                              f"{labels}_{{{i + 1}}}", T55, "start", colour="#1a1a1a"))
         else:
             items.append(text(f"{prefix}_col_label_{i + 1}", x + (i + 0.5) * cell, y - 0.9,
-                              f"**{labels}**_{{{i + 1}}}", T52, colour=COMP_COLOURS[i]))
-    # Matrix name (unbolded uppercase per README.md)
+                              f"**{labels}**_{{{i + 1}}}", T52, colour="#1a1a1a"))
     items.append(text(f"{prefix}_name", x - 1.1, middle(y + 1.5 * cell, T55), f"{name} =", T55, "end"))
     return group(prefix, items)
 
 
 def projection_plot(prefix, x0, y0, w, h, fill, stroke, opacity, plane_text_colour,
-                    axis, vertex_char, bary, track_idx, inset):
-    """2D data-estimated plane (subtle tinted sheet) + observed dots + dashed model triangle overlay."""
-    vertices = [(x0 + w - 5.4, y0 + 0.43 * h), (x0 + 4.4, y0 + h - 3.6), (x0 + 3.2, y0 + 2.4)]
-    # Subtle rectangular sheet showing the estimated 2D plane enclosing the dots
-    plane_pad_x, plane_pad_y = 0.8, 0.4
+                    axis, vertex_char, bary, inset):
+    """2D simplex plane with axes crossing near the interior center (no positive-only implication)."""
+    # Vertices sit inside the tinted plane; vertex 1 sits cleanly above the horizontal axis.
+    vertices = [(x0 + w - 5.4, y0 + 0.36 * h), (x0 + 4.4, y0 + h - 3.6), (x0 + 3.6, y0 + 2.8)]
+    # Crossing origin near the triangle centroid (1/3 sum of vertices ~ x0+13.4, y0+14.3),
+    # placed at (x0+14.0, y0+15.6) so horizontal axis clears vertex 1 above and inset matrix below.
+    cx, cy = x0 + 14.0, y0 + 15.6
+    plane_pad_x, plane_pad_y = 0.6, 0.4
     items = [
         rect(f"{prefix}_estimated_plane", x0 + plane_pad_x, y0 + plane_pad_y,
-             w - plane_pad_x - 0.4, h - plane_pad_y - 0.8,
+             w - plane_pad_x - 0.4, h - plane_pad_y - 0.6,
              fill, stroke, THIN, rx=0.6, extra=";fill-opacity:0.06;stroke-opacity:0.45"),
         text(f"{prefix}_plane_badge", x0 + w - 1.2, y0 + 3.0, "simplex plane from data",
              T5, "end", colour=plane_text_colour, italic=True),
-        arrow(f"{prefix}_axis_x", [(x0, y0 + h), (x0 + w + 0.5, y0 + h)], "#1a1a1a", LINE, 0.85),
-        arrow(f"{prefix}_axis_y", [(x0, y0 + h), (x0, y0 - 1.0)], "#1a1a1a", LINE, 0.85),
-        text(f"{prefix}_axis_x_label", x0 + w + 1.1, y0 + h + 0.6, f"{axis}_{{2}}", T55, "start"),
-        text(f"{prefix}_axis_y_label", x0 - 0.9, y0 + 0.5, f"{axis}_{{3}}", T55, "end"),
-        # Dashed unknown model triangle overlay
-        path(f"{prefix}_triangle", "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in vertices) + " Z",
-             "#1a1a1a", LINE, fill, f";fill-opacity:{opacity};stroke-dasharray:1.0,0.6"),
+        # Dashed triangle fill sits below centered coordinate axes and dots
+        path(f"{prefix}_triangle_fill", "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in vertices) + " Z",
+             "none", LINE, fill, f";fill-opacity:{opacity}"),
+        # Centered crossing axes (implying both negative and positive coordinates around origin)
+        arrow(f"{prefix}_axis_x", [(x0 - 0.4, cy), (x0 + w + 1.2, cy)], "#404040", THIN, 0.85),
+        arrow(f"{prefix}_axis_y", [(cx, y0 + h + 0.4), (cx, y0 - 1.3)], "#404040", THIN, 0.85),
+        text(f"{prefix}_axis_x_label", x0 + w + 1.9, middle(cy, T55), f"{axis}_{{2}}", T55, "start"),
+        text(f"{prefix}_axis_y_label", cx - 1.2, y0 - 0.1, f"{axis}_{{3}}", T55, "end"),
+        path(f"{prefix}_triangle_outline", "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in vertices) + " Z",
+             "#1a1a1a", LINE, "none", extra=";stroke-dasharray:1.0,0.6"),
     ]
     coords = [combine(b, vertices) for b in bary]
     items.append(group(f"{prefix}_dots", [
         f'<circle id="{prefix}_dot_{i:03d}" cx="{x:.3f}" cy="{y:.3f}" r="0.17" style="fill:{GREY};stroke:none"/>'
         for i, (x, y) in enumerate(coords, 1)]))
-    items += [comp_marker(f"{prefix}_vertex_marker_{i}", x, y, i - 1, r=0.62)
-              for i, (x, y) in enumerate(vertices, 1)]
-    tx, ty = coords[track_idx]
-    items.append(tracked_dot(f"{prefix}_tracked_dot", tx, ty, r=0.55))
-    offsets = [(1.4, 0.7, "start"), (1.5, 0.8, "start"), (1.4, -0.5, "start")]
+    offsets = [(1.2, 0.7, "start"), (1.3, 0.8, "start"), (1.2, -0.5, "start")]
+    v_bold = (vertex_char == "ω")
     items += [text(f"{prefix}_vertex_{i}", x + dx, y + dy,
-                   f"**{vertex_char}**_{{{i}}}", T6, anchor, colour=COMP_COLOURS[i - 1])
+                   f"{vertex_char}_{{{i}}}", T6, anchor, bold=v_bold, colour="#1a1a1a")
               for i, ((x, y), (dx, dy, anchor)) in enumerate(zip(vertices, offsets), 1)]
     items.append(inset)
     return items
 
 
 # ---------------------------------------------------------------- Panel A
-def panel_a():
-    # Legend strip centered symmetrically below the normalization arrows
-    leg_y = 48.8
-    dx = 1.1
-    legend = group("A_visual_key", [
-        rect("A_key_box", 46.5, leg_y - 2.3, 87.0, 4.4, CALLOUT_FILL, "#d0d0d0", THIN, rx=0.6),
-        comp_marker("A_key_c1", 49.0 + dx, leg_y - 0.1, 0, r=0.62),
-        text("A_key_c1_lbl", 50.6 + dx, middle(leg_y - 0.1, T5), "Comp. 1", T5, "start", colour=COMP_COLOURS[0]),
-        comp_marker("A_key_c2", 63.2 + dx, leg_y - 0.1, 1, r=0.62),
-        text("A_key_c2_lbl", 64.8 + dx, middle(leg_y - 0.1, T5), "Comp. 2", T5, "start", colour=COMP_COLOURS[1]),
-        comp_marker("A_key_c3", 77.4 + dx, leg_y - 0.1, 2, r=0.62),
-        text("A_key_c3_lbl", 79.0 + dx, middle(leg_y - 0.1, T5), "Comp. 3", T5, "start", colour=COMP_COLOURS[2]),
-        path("A_key_sep1", f"M {90.2 + dx:.3f},{leg_y - 1.4:.3f} v 2.6", "#cccccc", THIN),
-        tracked_dot("A_key_track", 93.0 + dx, leg_y - 0.1, r=0.48),
-        text("A_key_track_lbl", 94.8 + dx, middle(leg_y - 0.1, T5), "Tracked dot", T5, "start"),
-        path("A_key_sep2", f"M {111.0 + dx:.3f},{leg_y - 1.4:.3f} v 2.6", "#cccccc", THIN),
-        path("A_key_dash", f"M {112.8 + dx:.3f},{leg_y - 0.1:.3f} h 4.2", "#1a1a1a", LINE, extra=";stroke-dasharray:0.9,0.5"),
-        text("A_key_dash_lbl", 118.0 + dx, middle(leg_y - 0.1, T5), "Model triangle", T5, "start"),
-    ])
-
+def panel_a(y0=0.0):
     items = [
-        panel_letter("A", 2.0, 9.2),
-        box("A_title_feature", 8.0, 7.2, 34.0, 6.2,
+        panel_letter("A", 2.0, y0 + 4.4),
+        box("A_title_feature", 8.0, y0 + 2.4, 34.0, 6.2,
             ["**Feature simplex**", "each dot is a feature"], T55, bold=False,
             colours=["#1a1a1a", MUTED]),
-        box("A_title_sample", 138.0, 7.2, 34.0, 6.2,
+        box("A_title_sample", 138.0, y0 + 2.4, 34.0, 6.2,
             ["**Sample simplex**", "each dot is a sample"], T55, bold=False,
             colours=["#1a1a1a", MUTED]),
-        # Center box: general positive scaling + hinge sentence
-        rect("A_factorization_box", 46.5, 7.2, 87.0, 20.4, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
-        text("A_fact_l1", 90.0, 10.7, "**Noiseless rank-k mixture (V = WH) under any positive row & column scaling**", T52),
-        text("A_fact_l2", 90.0, 15.4, f"Ṽ = D_{{a}} V D_{{b}} = W{TILDE} M H{TILDE}", T7),
-        text("A_fact_l3", 90.0, 19.3,
-             "entries sum to 1  ·  M: component shares of total scaled signal", T52, colour=MUTED),
-        text("A_fact_l4", 90.0, 22.8,
-             "Positive scaling sets totals (**r**, **c**); for fixed V, feasible totals fix Ṽ.",
-             T52, colour="#333333"),
-        text("A_fact_l5", 90.0, 25.9,
-             "Each normalized profile is a weighted average of the k component corners.",
-             T52, colour=MUTED, italic=True),
-        # Normalization arrows (plain English)
-        arrow("A_normalize_rows", [(86.0, 28.0), (86.0, 32.8), (47.5, 32.8)]),
-        arrow("A_normalize_columns", [(94.0, 28.0), (94.0, 32.8), (132.5, 32.8)]),
-        text("A_row_normalization", 66.5, 36.0, "Normalize features (rows sum to 1)", T55),
-        text("A_col_normalization", 113.5, 36.0, "Normalize samples (columns sum to 1)", T55),
-        # Subtle under-plot descriptions
-        text("A_feature_points", 2.5, 44.2, "Dots: normalized features", T52, "start", colour="#1a1a1a"),
-        text("A_feature_vertices", 2.5, 47.0, f"Model corners: component patterns (rows of H{TILDE})", T52, "start", colour=MUTED),
-        text("A_sample_points", 177.5, 44.2, "Dots: normalized samples", T52, "end", colour="#1a1a1a"),
-        text("A_sample_vertices", 177.5, 47.0, f"Model corners: component profiles (columns of W{TILDE})", T52, "end", colour=MUTED),
-        legend,
+        # Streamlined center box
+        rect("A_factorization_box", 46.5, y0 + 3.4, 87.0, 15.8, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
+        text("A_fact_l1", 90.0, y0 + 7.4,
+             "**Noiseless nonnegative rank-k signal V = WH under positive row and column scaling**", T5),
+        text("A_fact_l2", 90.0, y0 + 12.2, f"Ṽ = D_{{a}} V D_{{b}} = W{TILDE} M H{TILDE}", T7),
+        text("A_fact_l3", 90.0, y0 + 16.7,
+             "∑_{ij} Ṽ_{ij} = 1;  row sums **r**;  column sums **c**", T55, colour="#333333"),
+        # Normalization arrows
+        arrow("A_normalize_rows", [(86.0, y0 + 19.6), (86.0, y0 + 25.0), (47.5, y0 + 25.0)]),
+        arrow("A_normalize_columns", [(94.0, y0 + 19.6), (94.0, y0 + 25.0), (132.5, y0 + 25.0)]),
+        text("A_row_normalization", 66.5, y0 + 28.2, "Normalize features (rows sum to 1)", T55),
+        text("A_col_normalization", 113.5, y0 + 28.2, "Normalize samples (columns sum to 1)", T55),
+        # Concise under-plot descriptions
+        text("A_feature_points", 2.5, y0 + 38.4, "Dots: normalized features", T52, "start", colour="#1a1a1a"),
+        text("A_feature_vertices", 2.5, y0 + 41.2, f"Corners: rows of H{TILDE}", T52, "start", colour=MUTED),
+        text("A_sample_points", 177.5, y0 + 38.4, "Dots: normalized samples", T52, "end", colour="#1a1a1a"),
+        text("A_sample_vertices", 177.5, y0 + 41.2, f"Corners: columns of W{TILDE}", T52, "end", colour=MUTED),
     ]
-    feature = simplex_3d("A_feature", 2.0, 14.3, 0.67, FEATURE_FILL, FEATURE_STROKE,
+    feature = simplex_3d("A_feature", 2.0, y0 + 9.5, 0.67, FEATURE_FILL, FEATURE_STROKE,
                          FEATURE_OPACITY, FEATURE_TEXT, "h", "sample",
-                         TRIANGLES["feature"], feature_bary, TRACK_SCHEMATIC_FEATURE_IDX)
-    sample = simplex_3d("A_sample", 137.5, 14.3, 0.67, SAMPLE_FILL, SAMPLE_STROKE,
+                         TRIANGLES["feature"], feature_bary)
+    sample = simplex_3d("A_sample", 137.5, y0 + 9.5, 0.67, SAMPLE_FILL, SAMPLE_STROKE,
                         SAMPLE_OPACITY, SAMPLE_TEXT, "w", "feature",
-                        TRIANGLES["sample"], sample_bary, TRACK_SCHEMATIC_SAMPLE_IDX)
+                        TRIANGLES["sample"], sample_bary)
     items += [group("A_feature_simplex", feature), group("A_sample_simplex", sample)]
     return layer("layer_panelA", "Panel A", items)
 
 
 # ---------------------------------------------------------------- Panel B
 def panel_b(y0):
-    top = y0 + 15.2
-    x_inset = ones_matrix("B_X", "X", 31.3, top + 21.4, 2.85, "column", "x")
-    omega_inset = ones_matrix("B_Omega", "Ω", 162.3, top + 21.2, 3.05, "row", "ω")
-    feature = projection_plot("B_feature", 6.2, top, 37.5, 32.0, FEATURE_FILL, FEATURE_STROKE,
-                              FEATURE_OPACITY, FEATURE_TEXT, "ψ", "x",
-                              feature_bary, TRACK_SCHEMATIC_FEATURE_IDX, x_inset)
-    sample = projection_plot("B_sample", 136.5, top, 37.5, 32.0, SAMPLE_FILL, SAMPLE_STROKE,
-                             SAMPLE_OPACITY, SAMPLE_TEXT, "φ", "ω",
-                             sample_bary, TRACK_SCHEMATIC_SAMPLE_IDX, omega_inset)
+    top = y0 + 15.8
+    # Left plot at x0=5.2 (w=37.5 -> right=42.7, axis label ends ~47.5);
+    # Right plot at x0=135.5 (w=37.5 -> right=173.0, axis label ends ~177.8).
+    x_inset = ones_matrix("B_X", "X", 30.3, top + 21.4, 2.85, "column", "x")
+    omega_inset = ones_matrix("B_Omega", "Ω", 161.3, top + 21.2, 3.05, "row", "ω")
+    feature = projection_plot("B_feature", 5.2, top, 37.5, 32.0, FEATURE_FILL, FEATURE_STROKE,
+                              FEATURE_OPACITY, FEATURE_TEXT, "ψ", "x", feature_bary, x_inset)
+    sample = projection_plot("B_sample", 135.5, top, 37.5, 32.0, SAMPLE_FILL, SAMPLE_STROKE,
+                             SAMPLE_OPACITY, SAMPLE_TEXT, "φ", "ω", sample_bary, omega_inset)
 
-    # Center explanation cards using the generous center space cleanly (aligned 72 mm stack)
-    step_box = group("B_two_steps", [
-        rect("B_steps_frame", 54.0, top + 0.8, 72.0, 12.6, CALLOUT_FILL, "#c8c8c8", THIN, rx=0.7),
-        text("B_step1_head", 56.8, top + 4.2, "**1. Observed dots → simplex plane**", T55, "start"),
-        text("B_step1_sub", 59.0, top + 6.7, "Learned from data alone (projection error in Figs. 1, 3)",
-             T5, "start", colour=MUTED),
-        text("B_step2_head", 56.8, top + 9.6, "**2. Unknown corners inside both planes**", T55, "start"),
-        text("B_step2_sub", 59.0, top + 12.1, "Joint fit via link (end-to-end deconvolution error in Figs. 1, 3)",
-             T5, "start", colour=MUTED),
-    ])
-
+    # Center the link box vertically below ψ2/φ2 (cy = top + 15.6) so horizontal arrows
+    # emerge from the exact vertical midpoint of the frame with clean clearance below ψ2.
+    link_top = top + 11.8
+    arrow_y = link_top + 7.8
     link_box = group("B_link_block", [
-        rect("B_link_frame", 54.0, top + 15.4, 72.0, 16.2, "#ffffff", "#8c8c8c", LINE, rx=0.8),
-        text("B_link_title", 90.0, top + 18.8, "**Linked dual-simplex equation**", T6),
-        text("B_link_equation", 90.0, top + 23.8, "Ω M X = Σ_{k}", T8),
-        text("B_link_gloss", 90.0, top + 27.5,
-             "Ω: sample corners · M: shares · X: feature corners · Σ_{k}: diag. top-k singular values",
-             T5, colour=MUTED),
-        text("B_link_meaning", 90.0, top + 30.2,
-             "In fixed coordinates, one valid vertex matrix fixes the other (noiseless rank k).",
-             T5, colour="#333333", italic=True),
-        arrow("B_link_feature", [(53.5, top + 23.5), (46.2, top + 23.5)]),
-        arrow("B_link_sample", [(126.5, top + 23.5), (133.8, top + 23.5)]),
+        rect("B_link_frame", 54.0, link_top, 72.0, 15.6, "#ffffff", "#8c8c8c", LINE, rx=0.8),
+        text("B_link_title", 90.0, link_top + 3.7, "**Linked dual-simplex equation**", T6),
+        text("B_link_equation", 90.0, link_top + 8.7, "Ω M X = Φ Ṽ Ψ^{T} = Σ_{k}", T7),
+        text("B_link_gloss", 90.0, link_top + 13.0,
+             f"Ω = ΦW{TILDE};  X = H{TILDE}Ψ^{{T}};  Σ_{{k}}: diag. top-k singular values",
+             T52, colour=MUTED),
+        arrow("B_link_feature", [(53.5, arrow_y), (45.2, arrow_y)]),
+        arrow("B_link_sample", [(126.5, arrow_y), (134.8, arrow_y)]),
     ])
 
     items = [
         panel_letter("B", 2.0, y0 + 2.8),
-        # Header box: plain English first, CA in sub-line
-        rect("B_header_box", 45.0, y0 + 0.6, 90.0, 12.8, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
-        text("B_hdr_l1", 90.0, y0 + 4.3, "**One decomposition of Ṽ estimates both simplex planes**", T6),
-        text("B_hdr_l2", 90.0, y0 + 8.0,
-             "With 3 components, mixtures have 2 free proportions → observed dots trace a simplex plane.", T52),
-        text("B_hdr_l3", 90.0, y0 + 11.4,
-             "First coordinate is always 1 (grey cells); axes 2–3 locate points on the plane (CA of Ṽ).",
-             T52, colour=MUTED),
-        # Vertical arrows from Panel A
-        text("B_map_feature", 23.5, y0 + 7.2, "Map to plane", T55, "end"),
-        text("B_map_feature_sub", 23.5, y0 + 10.0, "(axes ψ_{2}, ψ_{3})", T5, "end", colour=MUTED),
-        arrow("B_map_feature_arrow", [(25.8, y0 + 1.8), (25.8, y0 + 13.6)]),
-        text("B_map_sample", 156.5, y0 + 7.2, "Map to plane", T55, "start"),
-        text("B_map_sample_sub", 156.5, y0 + 10.0, "(axes φ_{2}, φ_{3})", T5, "start", colour=MUTED),
-        arrow("B_map_sample_arrow", [(154.2, y0 + 1.8), (154.2, y0 + 13.6)]),
+        # Corrected decomposition box matching README.md lines 108-111
+        rect("B_header_box", 43.0, y0 + 0.6, 94.0, 13.4, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
+        text("B_hdr_l1", 90.0, y0 + 4.2, "**One decomposition of Ṽ estimates both simplex planes**", T6),
+        text("B_hdr_l2", 90.0, y0 + 8.3,
+             "Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2} = S^{T} Σ R  (SVD of marginal-weighted matrix)", T52),
+        text("B_hdr_l3", 90.0, y0 + 12.1,
+             "Φ = S_{1..k,*} D_{r}^{−1/2};  Ψ = R_{1..k,*} D_{c}^{−1/2}  (projection matrices)",
+             T52, colour="#333333"),
+        # Vertical map arrows cleared of centered ψ3/φ3 axis tips (at x=19.2 and x=149.5)
+        text("B_map_feature", 23.8, y0 + 7.2, "Map to plane", T55, "end"),
+        text("B_map_feature_sub", 23.8, y0 + 10.0, "(axes ψ_{2}, ψ_{3})", T5, "end", colour=MUTED),
+        arrow("B_map_feature_arrow", [(26.2, y0 + 1.8), (26.2, y0 + 13.8)]),
+        text("B_map_sample", 157.8, y0 + 7.2, "Map to plane", T55, "start"),
+        text("B_map_sample_sub", 157.8, y0 + 10.0, "(axes φ_{2}, φ_{3})", T5, "start", colour=MUTED),
+        arrow("B_map_sample_arrow", [(155.4, y0 + 1.8), (155.4, y0 + 13.8)]),
         group("B_feature_projection", feature),
         group("B_sample_projection", sample),
-        step_box,
         link_box,
-        text("B_feature_note", 2.5, top + 35.8, "Observed features span plane; corners X unknown",
-             T52, "start", colour=MUTED),
-        text("B_sample_note", 177.5, top + 35.8, "Observed samples span plane; corners Ω unknown",
-             T52, "end", colour=MUTED),
     ]
     return layer("layer_panelB", "Panel B", items)
 
@@ -483,15 +397,14 @@ def read_projections():
             for row in rows]
 
 
-def data_plot(prefix, x, y, rows, limit, tick, fill, stroke, opacity, axis, track_id):
-    """Plot verified Panel C coordinates with component-coded vertices and one tracked dot."""
+def data_plot(prefix, x, y, rows, limit, tick, fill, opacity, axis):
+    """Plot verified Panel C coordinates with monochrome neutral pure-case vertices (no tracked dot)."""
     size = 20.6
 
     def project(u, v):
         return (x + size * (0.5 + u / (2 * limit)), y + size * (0.5 - v / (2 * limit)))
 
     vert_rows = [(rid, u, v) for kind, rid, u, v in rows if kind == "vertex"]
-    # Keep deterministic component order 1, 2, 3 from pure_feature1..3 / pure_sample1..3
     vert_rows.sort(key=lambda item: int(re.search(r"(\d+)$", item[0]).group(1)))
     vertices = [project(u, v) for _, u, v in vert_rows]
     triangle = "M " + " L ".join(f"{u:.4f},{v:.4f}" for u, v in vertices) + " Z"
@@ -515,7 +428,6 @@ def data_plot(prefix, x, y, rows, limit, tick, fill, stroke, opacity, axis, trac
             text(f"{prefix}_y_tick_label_{i}", x - 1.0, middle(ty, T5), label, T5, "end"),
         ]
 
-    tracked_xy = None
     dot_elements = []
     pt_idx = 0
     for kind, rid, u, v in rows:
@@ -523,8 +435,6 @@ def data_plot(prefix, x, y, rows, limit, tick, fill, stroke, opacity, axis, trac
             continue
         pt_idx += 1
         px, py = project(u, v)
-        if rid == track_id:
-            tracked_xy = (px, py)
         dot_elements.append(
             f'<circle id="{prefix}_point_{pt_idx}" cx="{px:.4f}" cy="{py:.4f}" r="0.12" '
             f'style="fill:{GREY};fill-opacity:0.58"/>'
@@ -532,23 +442,19 @@ def data_plot(prefix, x, y, rows, limit, tick, fill, stroke, opacity, axis, trac
     items.append(group(f"{prefix}_dots", dot_elements))
     items.append(path(f"{prefix}_triangle_outline", triangle, "#262626", LINE,
                       extra=";stroke-dasharray:0.85,0.55"))
-    # Component-coded pure-vertex markers matching Panels A & B
-    items += [comp_marker(f"{prefix}_vertex_{i}", vx, vy, i - 1, r=0.48)
-              for i, (vx, vy) in enumerate(vertices, 1)]
-    if tracked_xy is not None:
-        items.append(tracked_dot(f"{prefix}_tracked", tracked_xy[0], tracked_xy[1], r=0.42))
     return group(prefix, items)
 
 
 def panel_c(y0, rows):
     items = [
         panel_letter("C", 2.0, y0 + 2.8),
-        text("C_heading", 7.2, y0 + 2.8,
-             "**Same noiseless mixture under three scalings: both linked simplices survive**",
-             T6, "start"),
-        text("C_subtitle", 7.2, y0 + 6.0,
-             "Each scaling defines its own simplex-plane axes and corner positions; every pair satisfies the same link equation.",
-             T52, "start", colour=MUTED),
+        # Sinkhorn-Knopp hook restored and symmetrically centered at top of Panel C
+        text("C_scaling_input", 34.4, y0 + 7.4, "V + feasible (**r**, **c**)", T65),
+        arrow("C_scaling_arrow", [(52.0, y0 + 6.6), (94.0, y0 + 6.6)]),
+        text("C_scaling_method", 73.0, y0 + 4.9, "Sinkhorn–Knopp algorithm", T55),
+        text("C_scaling_find", 73.0, y0 + 9.9, "Find D_{a} and D_{b}", T52, colour="#333333"),
+        text("C_scaling_output", 127.6, y0 + 7.4,
+             "D_{a} V D_{b} = Ṽ with row sums **r** and column sums **c**", T65),
     ]
     headings = [
         ("Uniform", ["**Uniform marginals** (used in Fig. 1)", "equal totals: r_{i} = 1/m, c_{j} = 1/n"]),
@@ -556,8 +462,8 @@ def panel_c(y0, rows):
         ("Random", ["**Random feasible marginals**", "positive random totals (**r**, **c**)"]),
     ]
     spaces = [
-        ("feature", "Feature simplex", FEATURE_FILL, FEATURE_STROKE, FEATURE_OPACITY, "ψ", 0.5, TRACK_DATA_FEATURE_ID),
-        ("sample", "Sample simplex", SAMPLE_FILL, SAMPLE_STROKE, SAMPLE_OPACITY, "φ", 0.2, TRACK_DATA_SAMPLE_ID),
+        ("feature", "Feature simplex", FEATURE_FILL, FEATURE_OPACITY, "ψ", 0.5),
+        ("sample", "Sample simplex", SAMPLE_FILL, SAMPLE_OPACITY, "φ", 0.2),
     ]
     limits = {
         space: 1.15 * max(max(abs(u), abs(v)) for _, simplex, _, _, u, v in rows if simplex == space)
@@ -566,32 +472,32 @@ def panel_c(y0, rows):
     for i, (marginal, heading_lines) in enumerate(headings):
         x = 2.0 + i * 60.0
         prefix = f"C_{marginal.lower()}"
-        items.append(box(f"{prefix}_heading", x, y0 + 8.0, 56.0, 6.4, heading_lines,
+        items.append(box(f"{prefix}_heading", x, y0 + 13.0, 56.0, 6.4, heading_lines,
                          size=T52, bold=False, colours=["#1a1a1a", MUTED]))
-        for j, (space, label, colour, stroke, opacity, axis, tick, track_id) in enumerate(spaces):
+        for j, (space, label, colour, opacity, axis, tick) in enumerate(spaces):
             plot_x = x + 5.3 + j * 28.5
             pts = [(kind, rid, u, v) for choice, sp, kind, rid, u, v in rows
                    if choice == marginal and sp == space]
             items += [
-                text(f"{prefix}_{space}_title", plot_x + 10.3, y0 + 17.6, label, T52, bold=True),
-                data_plot(f"{prefix}_{space}", plot_x, y0 + 19.3, pts, limits[space], tick,
-                          colour, stroke, opacity, axis, track_id),
+                text(f"{prefix}_{space}_title", plot_x + 10.3, y0 + 22.6, label, T52, bold=True),
+                data_plot(f"{prefix}_{space}", plot_x, y0 + 24.3, pts, limits[space], tick,
+                          colour, opacity, axis),
             ]
-    # Shared bracket spanning all 3 scalings
-    by = y0 + 46.8
+    # Concise shared bracket
+    by = y0 + 51.8
     items += [
         path("C_shared_bracket", f"M 6,{by - 1.2:.3f} L 6,{by:.3f} L 174,{by:.3f} L 174,{by - 1.2:.3f}",
              "#595959", THIN),
         text("C_shared_note", 90.0, by + 3.2,
-             "**Same link** (Ω M X = Σ_{k}) **holds for every positive scaling**  —  corner positions, component shares M, and Σ_{k} change together.",
+             "**Same link** (Ω M X = Σ_{k}) **holds for every positive scaling**",
              T52, colour="#1a1a1a"),
     ]
     return layer("layer_panelC", "Panel C", items)
 
 
-# ---------------------------------------------------------------- Panel D (compact workflow + Fig. 3 bridge)
+# ---------------------------------------------------------------- Panel D (compact workflow)
 def panel_d(y0):
-    top, h = y0 + 4.4, 8.6
+    top, h = y0 + 4.6, 8.6
     xs = [28.0, 53.5, 83.5, 110.5]
     widths = [21.5, 26.0, 23.0, 17.0]
     mid = top + h / 2
@@ -628,11 +534,6 @@ def panel_d(y0):
         matrix("D_estimate_W", s.rank_colours(s.W, s.W_COLOUR), ex + ew * 0.25 - 1.5, ey + 3.4, 0.95, THIN),
         text("D_estimate_times", ex + ew * 0.48, middle(ey + 6.3, T6), "×", T6),
         matrix("D_estimate_H", s.rank_colours(s.H, s.H_COLOUR), ex + ew * 0.72 - 2.4, ey + 4.8, 0.95, THIN),
-        # Bridge question to Figure 3
-        rect("D_bridge_box", 18.0, top + h + 2.6, 144.0, 5.2, "#f7f7f7", "#d0d0d0", THIN, rx=0.7),
-        text("D_bridge_text", 90.0, top + h + 5.9,
-             "Noiseless: all positive scalings preserve both simplex planes.  **Under noise, which scaling gives better planes and estimates? → Fig. 3**",
-             T52, colour="#1a1a1a"),
     ]
     return layer("layer_panelD", "Panel D", items)
 
@@ -640,14 +541,10 @@ def panel_d(y0):
 def document(rows):
     body = "\n".join([
         layer("layer_page", "Page", [rect("page_white", 0, 0, WIDTH, HEIGHT, "#ffffff")]),
-        layer("layer_title", "Title", [
-            text("figure_heading", 2.0, 4.3,
-                 "For a noiseless rank-k mixture, positive row and column scaling preserves the dual-simplex link and data-estimable planes",
-                 T65, "start", bold=True, colour="#000000")]),
-        panel_a(),
-        panel_b(53.0),
-        panel_c(109.0, rows),
-        panel_d(161.5),
+        panel_a(0.0),
+        panel_b(45.2),
+        panel_c(97.7, rows),
+        panel_d(156.8),
     ])
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
@@ -662,9 +559,8 @@ def main():
     artwork = document(rows)
     output.write_text(artwork, encoding="utf-8")
     print(f"Wrote {output} ({WIDTH:.0f} x {HEIGHT:.0f} mm)")
-    print(f"Panel A/B schematic points: {len(feature_bary)} features (tracked #{TRACK_SCHEMATIC_FEATURE_IDX + 1}), "
-          f"{len(sample_bary)} samples (tracked #{TRACK_SCHEMATIC_SAMPLE_IDX + 1})")
-    print(f"Panel C coordinate rows: {len(rows)} (tracked {TRACK_DATA_FEATURE_ID}, {TRACK_DATA_SAMPLE_ID})")
+    print(f"Panel A/B schematic points: {len(feature_bary)} features, {len(sample_bary)} samples")
+    print(f"Panel C coordinate rows: {len(rows)}")
 
 
 if __name__ == "__main__":
