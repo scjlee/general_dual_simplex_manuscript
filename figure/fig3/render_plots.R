@@ -51,7 +51,7 @@ share_plot <- function(dt, title) {
     scale_x_discrete(labels = noise_labels) +
     percent_axis +
     facet_grid(cols = vars(scaling)) +
-    labs(title = title, x = "Noise", y = "Mean variance share (%)") +
+    labs(title = title, x = "Noise", y = "% observed variance") +
     angled_noise
 }
 
@@ -69,7 +69,7 @@ b_bins <- ggplot(inputs$B$bins, aes(bin, var_share, fill = type)) +
   facet_nested(cols = vars(scaling, NOISE), labeller = labeller(
     NOISE = c(Normal = "Normal", Poisson = "Pois.", Gamma = "Gam.", NB = "NB")
   )) +
-  labs(x = "Raw expression bin (high, middle, low)", y = "Variance share (%)") +
+  labs(x = "Raw expression bin (high, middle, low)", y = "% observed variance") +
   theme(panel.spacing.x = unit(0.58, "mm"), axis.ticks.x = element_blank())
 b_total <- ggplot(inputs$B$total, aes(NOISE, var_share, fill = type, group = type)) +
   geom_col(width = 0.87) +
@@ -77,7 +77,7 @@ b_total <- ggplot(inputs$B$total, aes(NOISE, var_share, fill = type, group = typ
   scale_x_discrete(labels = noise_labels) +
   percent_axis +
   facet_grid(cols = vars(scaling)) +
-  labs(x = "Noise", y = "Mean variance share (%)") +
+  labs(x = "Noise", y = "% observed variance") +
   angled_noise +
   theme(plot.margin = margin(3, 1.6, 0.5, 0.5))
 

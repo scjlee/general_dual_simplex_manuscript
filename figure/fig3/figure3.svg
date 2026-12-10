@@ -225,7 +225,7 @@
 <polyline points="16.42,27.62 17.98,27.62 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelA-scaled-polyline-0174" />
 <polyline points="16.42,16.54 17.98,16.54 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelA-scaled-polyline-0175" />
 <text x="94.65" y="89.01" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="14.81px" lengthAdjust="spacingAndGlyphs" id="panelA-scaled-text-0176">Noise</text>
-<text transform="translate(4.49,38.08) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="64.75px" lengthAdjust="spacingAndGlyphs" id="panelA-scaled-text-0177">Mean variance share (%)</text>
+<text transform="translate(4.49,38.08) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelA-scaled-text-0177">% observed variance</text>
 <text x="17.98" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="98.78px" lengthAdjust="spacingAndGlyphs" id="panelA-scaled-text-0178">Scaled matrix (Ṽ), noise level 10⁻¹</text>
 </g>
 </g>
@@ -455,7 +455,7 @@
 <polyline points="16.42,27.62 17.98,27.62 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelA-standardized-polyline-0174" />
 <polyline points="16.42,16.54 17.98,16.54 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelA-standardized-polyline-0175" />
 <text x="94.65" y="89.01" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="14.81px" lengthAdjust="spacingAndGlyphs" id="panelA-standardized-text-0176">Noise</text>
-<text transform="translate(4.49,38.08) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="64.75px" lengthAdjust="spacingAndGlyphs" id="panelA-standardized-text-0177">Mean variance share (%)</text>
+<text transform="translate(4.49,38.08) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelA-standardized-text-0177">% observed variance</text>
 <text x="17.98" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="116.84px" lengthAdjust="spacingAndGlyphs" id="panelA-standardized-text-0178">Standardized matrix (Z), noise level 10⁻¹</text>
 </g>
 </g>
@@ -2957,7 +2957,7 @@
 <polyline points="16.42,31.27 17.98,31.27 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-bins-polyline-2334" />
 <polyline points="16.42,14.61 17.98,14.61 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-bins-polyline-2335" />
 <text x="166.93" y="94.68" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="99.16px" lengthAdjust="spacingAndGlyphs" id="panelB-bins-text-2336">Raw expression bin (high, middle, low)</text>
-<text transform="translate(4.49,47.78) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="49.17px" lengthAdjust="spacingAndGlyphs" id="panelB-bins-text-2337">Variance share (%)</text>
+<text transform="translate(4.49,47.78) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelB-bins-text-2337">% observed variance</text>
 </g>
 </g>
 </g></g><g id="data-panelB-total" transform="translate(86,42.0) scale(0.35277777777777775)"><g id="panelB-total-panelB-total-content"><g class="svglite" id="panelB-total-g-0001">
@@ -3150,7 +3150,7 @@
 <polyline points="16.42,21.91 17.98,21.91 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0138" />
 <polyline points="16.42,10.81 17.98,10.81 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0139" />
 <text x="110.24" y="83.34" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="14.81px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0140">Noise</text>
-<text transform="translate(4.49,32.34) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="64.75px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0141">Mean variance share (%)</text>
+<text transform="translate(4.49,32.34) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelB-total-text-0141">% observed variance</text>
 </g>
 </g>
 </g></g><text id="source-noise-level" x="122.0" y="76.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="middle">Noise level 10⁻¹</text><g id="source-key"><rect id="source-key-key-1" x="160.0" y="51.55" width="1.95" height="1.7" fill="#0072B2" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-1" x="162.45" y="53.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Signal</text><rect id="source-key-key-2" x="160.0" y="54.55" width="1.95" height="1.7" fill="#CC79A7" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-2" x="162.45" y="56.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Noise</text></g></g><g id="layer-panelC" inkscape:groupmode="layer" inkscape:label="Panel C"><text id="panel-label-C" x="2.0" y="82.5" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="2.822222222222222" font-weight="bold" text-anchor="start">C</text><g id="data-panelC-nb" transform="translate(2,85.0) scale(0.35277777777777775)"><g id="panelC-nb-panelC-nb-content"><g class="svglite" id="panelC-nb-g-0001">

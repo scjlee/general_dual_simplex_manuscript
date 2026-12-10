@@ -191,7 +191,7 @@
 <polyline points='16.42,21.91 17.98,21.91 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='16.42,10.81 17.98,10.81 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <text x='110.24' y='83.34' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='14.81px' lengthAdjust='spacingAndGlyphs'>Noise</text>
-<text transform='translate(4.49,32.34) rotate(-90)' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='64.75px' lengthAdjust='spacingAndGlyphs'>Mean variance share (%)</text>
+<text transform='translate(4.49,32.34) rotate(-90)' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";'>% observed variance</text>
 </g>
 </g>
 </svg>
