@@ -38,7 +38,7 @@ FEATURE_TEXT, SAMPLE_TEXT = "#9a6300", "#1b6ca8"
 
 TILDE = "\u0303"
 WIDTH = 180.0
-HEIGHT = 181.0
+HEIGHT = 182.0
 
 # ---------------------------------------------------------------- schematic geometry from Fig 1A
 FIG1 = HERE.parent / "fig1" / "figure1.svg"
@@ -236,8 +236,9 @@ def simplex_3d(prefix, x0, y0, scale, fill, stroke, opacity, plane_text_colour,
 
 
 # ---------------------------------------------------------------- Panel B 2D plane plot (centered axes)
-def ones_matrix(prefix, name, x, y, cell, first, labels):
-    """k x k vertex matrix with greyed-out constant-1 column (X) or row (Omega), monochrome labels."""
+def ones_matrix(prefix, name, x, y, cell, first, labels, coord_symbol):
+    """k x k vertex matrix with greyed-out constant-1 column (X) or row (Omega),
+    plus coordinate labels (ψ1..ψ3 on X columns; φ1..φ3 on Omega rows)."""
     items = []
     for i in range(3):
         for j in range(3):
@@ -250,12 +251,19 @@ def ones_matrix(prefix, name, x, y, cell, first, labels):
         items.append(text(f"{prefix}_one_{i + 1}", x + (col + 0.5) * cell,
                           middle(y + (row + 0.5) * cell, T55), "1", T55, bold=True))
         if first == "column":
-            items.append(text(f"{prefix}_row_label_{i + 1}", x + 3 * cell + 0.9,
-                              middle(y + (i + 0.5) * cell, T55),
-                              f"{labels}_{{{i + 1}}}", T55, "start", colour="#1a1a1a"))
+            # Row labels: feature corners x1..x3; Column labels: coordinates ψ1..ψ3
+            items.append(text(f"{prefix}_row_label_{i + 1}", x + 3 * cell + 0.85,
+                              middle(y + (i + 0.5) * cell, T52),
+                              f"{labels}_{{{i + 1}}}", T52, "start", colour="#1a1a1a"))
+            items.append(text(f"{prefix}_col_label_{i + 1}", x + (i + 0.5) * cell, y - 0.9,
+                              f"{coord_symbol}_{{{i + 1}}}", T5, colour=MUTED))
         else:
+            # Column labels: sample corners ω1..ω3 (bold column vectors); Row labels: coordinates φ1..φ3
             items.append(text(f"{prefix}_col_label_{i + 1}", x + (i + 0.5) * cell, y - 0.9,
                               f"**{labels}**_{{{i + 1}}}", T52, colour="#1a1a1a"))
+            items.append(text(f"{prefix}_row_label_{i + 1}", x + 3 * cell + 0.85,
+                              middle(y + (i + 0.5) * cell, T5),
+                              f"{coord_symbol}_{{{i + 1}}}", T5, "start", colour=MUTED))
     items.append(text(f"{prefix}_name", x - 1.1, middle(y + 1.5 * cell, T55), f"{name} =", T55, "end"))
     return group(prefix, items)
 
@@ -342,8 +350,8 @@ def panel_b(y0):
     top = y0 + 21.8
     # Left plot at x0=5.2 (w=37.5 -> right=42.7, axis label ends ~47.5);
     # Right plot at x0=135.5 (w=37.5 -> right=173.0, axis label ends ~177.8).
-    x_inset = ones_matrix("B_X", "X", 30.3, top + 21.4, 2.85, "column", "x")
-    omega_inset = ones_matrix("B_Omega", "Ω", 161.3, top + 21.2, 3.05, "row", "ω")
+    x_inset = ones_matrix("B_X", "X", 29.4, top + 21.4, 3.05, "column", "x", "ψ")
+    omega_inset = ones_matrix("B_Omega", "Ω", 159.0, top + 21.4, 3.05, "row", "ω", "φ")
     feature = projection_plot("B_feature", 5.2, top, 37.5, 32.0, FEATURE_FILL, FEATURE_STROKE,
                               FEATURE_OPACITY, FEATURE_TEXT, "ψ", "x", feature_bary, x_inset)
     sample = projection_plot("B_sample", 135.5, top, 37.5, 32.0, SAMPLE_FILL, SAMPLE_STROKE,
@@ -522,15 +530,20 @@ def panel_d(y0):
     items += [arrow(f"D_arrow_{i}", [(xs[i - 1] + widths[i - 1] + 0.4, mid), (xs[i] - 0.3, mid)])
               for i in range(1, len(xs))]
     last_edge = xs[-1] + widths[-1]
-    ex, ew, eh = last_edge + 5.5, 25.5, 12.0
-    ey = mid - eh / 2
+    ex, ew, eh = last_edge + 5.5, 25.5, 13.6
+    ey = mid - 6.3
+    w_x, h_x = ex + 3.2, ex + 14.3
+    w_top = ey + 3.4
+    h_top = w_top + 1.5 * cell
     items += [
         arrow("D_arrow_out", [(last_edge + 0.4, mid), (ex - 0.3, mid)]),
         text("D_estimate_title", ex + ew / 2, ey - 1.0, "Estimate", T58, bold=True),
         rect("D_estimate_frame", ex, ey, ew, eh, "none", "#666666", LINE, extra=";stroke-dasharray:0.65,0.45"),
-        matrix("D_estimate_W", s.rank_colours(s.W, s.W_COLOUR), ex + 3.2, mid - 3.0 * cell, cell, THIN),
-        text("D_estimate_times", ex + 11.0, middle(mid, T7), "×", T7),
-        matrix("D_estimate_H", s.rank_colours(s.H, s.H_COLOUR), ex + 14.3, mid - 1.5 * cell, cell, THIN),
+        text("D_estimate_W_label", w_x + 1.5 * cell, ey + 2.5, "Ŵ", T58, bold=False),
+        text("D_estimate_H_label", h_x + 2.5 * cell, ey + 2.5, "Ĥ", T58, bold=False),
+        matrix("D_estimate_W", s.rank_colours(s.W, s.W_COLOUR), w_x, w_top, cell, THIN),
+        text("D_estimate_times", ex + 11.0, middle(w_top + 3.0 * cell, T7), "×", T7),
+        matrix("D_estimate_H", s.rank_colours(s.H, s.H_COLOUR), h_x, h_top, cell, THIN),
     ]
     return layer("layer_panelD", "Panel D", items)
 
