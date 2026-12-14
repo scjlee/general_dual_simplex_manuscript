@@ -15,9 +15,11 @@ PANEL_OFFSETS = {"C": 85, "D": 134, "E": 134}
 ERROR_HEADINGS = {"D": "Projection error", "E": "Deconvolution error"}
 SCALING = (("Raw", "#595959"), ("Uniform", "#D55E00"),
            ("Expression", "#009E73"), ("Landa", "#0072B2"))
+SUPPLEMENT_SCALING = (("Raw", "#595959"), ("Expression", "#009E73"),
+                      ("Homoskedastic", "#AA3377"), ("QVF", "#997700"))
 
 
-def legend(parent, name, x, y, entries, *, style="fill", row_step=0):
+def legend(parent, name, x, y, entries, *, style="fill", row_step=0, dashed=None):
     group = add(parent, "g", name)
     for index, (value, color, width) in enumerate(entries):
         key = f"{name}-key-{index + 1}"
@@ -27,12 +29,15 @@ def legend(parent, name, x, y, entries, *, style="fill", row_step=0):
             **{"fill-opacity": "1" if style == "fill" else "0.27",
                "stroke": "#222222" if box else "none", "stroke-width": str(0.45 * PT_TO_MM)})
         if style in ("line", "box"):
+            dash = {"QVF": "0.18,0.36", dashed: "0.65,0.35"}.get(value) if style == "line" else None
             add(group, "line", f"{key}-line", x1=str(x), x2=str(x + 1.95),
                 y1=str(y - 0.6), y2=str(y - 0.6), stroke="#222222" if box else color,
                 **{"stroke-width": str(0.5 * PT_TO_MM),
-                   **({"stroke-dasharray": "0.65,0.35"} if style == "line" and value == "Landa" else {})})
+                   **({"stroke-dasharray": dash} if dash else {})})
+            open_point = style == "line" and value in ("Raw", "QVF") and dash
             add(group, "circle", f"{key}-point", cx=str(x + 0.98), cy=str(y - 0.6),
-                r="0.26", fill=color)
+                r="0.26", fill="none" if open_point else color,
+                stroke=color if open_point else "none", **{"stroke-width": str(0.45 * PT_TO_MM)})
         label(group, f"{name}-label-{index + 1}", x + 2.45, y, value, size=5)
         x += width
         y += row_step
@@ -40,27 +45,32 @@ def legend(parent, name, x, y, entries, *, style="fill", row_step=0):
 
 def source_legend(panel, slot):
     x, y, width, height = (float(slot[key]) for key in ("x", "y", "width", "height"))
-    label(panel, "source-noise-level", x + width / 2, y + height + 4,
-          "SNR 10¹", size=5, center=True)
     legend(panel, "source-key", x + width + 2, y + (height - 8) / 2,
            (("Signal", "#0072B2", 0), ("Noise", "#CC79A7", 0)), row_step=3)
 
 
-def initialize(slots):
+def initialize(slots, figure):
     height = HEIGHT
+    supplement = figure == "figure2S"
     root = ET.Element(tag("svg"), {
-        "id": "figure3", "width": "180mm", "height": f"{height}mm",
+        "id": figure, "width": "180mm", "height": f"{height}mm",
         "viewBox": f"0 0 180 {height}",
     })
-    add(root, "title", "figure3-title").text = "Figure 3 — marginal scaling in rank-3 simulations"
+    number = "2S" if supplement else "3"
+    add(root, "title", f"{figure}-title").text = (
+        f"Figure {number} — marginal scaling in rank-3 simulations"
+    )
     ET.SubElement(root, f"{{{SOD}}}namedview", {
-        "id": "figure3-view", f"{INK}document-units": "mm",
+        "id": f"{figure}-view", f"{INK}document-units": "mm",
     })
     page = add(root, "g", "layer-background", **{
         f"{INK}groupmode": "layer", f"{INK}label": "Page", f"{{{SOD}}}insensitive": "true",
     })
     add(page, "rect", "page-white", x="0", y="0", width="180", height=str(height), fill="white")
 
+    scaling = SUPPLEMENT_SCALING if supplement else SCALING
+    scree_widths = (8, 13, 17, 7) if supplement else (8, 11, 13, 9)
+    error_widths = (13, 17, 7) if supplement else (12, 14, 9)
     for letter in "ABCDE":
         panel = layer(root, letter)
         panel_slots = [slot for slot in slots if slot["panel"] == letter]
@@ -86,26 +96,26 @@ def initialize(slots):
         if letter == "C":
             legend(panel, "scree-key", 28, y + 35,
                    tuple((name, color, width) for (name, color), width
-                         in zip(SCALING, (8, 11, 13, 9))), style="line")
+                         in zip(scaling, scree_widths)), style="line",
+                   dashed="Raw" if supplement else "Landa")
             legend(panel, "ratio-key", 115, y + 35,
                    tuple((name, color, width) for (name, color), width
-                         in zip(SCALING, (8, 11, 13, 9))), style="box")
+                         in zip(scaling, scree_widths)), style="box")
         if letter in ERROR_HEADINGS:
             legend(panel, f"error-key-{letter}", x + 26, y + 42,
                    tuple((name, color, width) for (name, color), width
-                         in zip(SCALING[1:], (12, 14, 9))), style="box")
+                         in zip(scaling[1:], error_widths)), style="box")
     return ET.ElementTree(root)
 
 
-def assemble(slots):
-    target = HERE / "figure3.svg"
-    tree = ET.parse(target) if target.exists() else initialize(slots)
+def assemble(slots, target):
+    tree = ET.parse(target) if target.exists() else initialize(slots, target.stem)
     root = tree.getroot()
     primitives = {tag(t) for t in ("line", "polyline", "polygon", "path", "rect")}
     for slot in slots:
         panel = f"panel{slot['panel']}"
         key = f"{panel}-{slot['plot']}"
-        path = HERE / panel / "generated" / f"{slot['plot']}.svg"
+        path = target.parent / panel / "generated" / f"{slot['plot']}.svg"
         plot = import_art(path, key)
         for element in plot.iter():
             style = element.get("style", "")
@@ -118,6 +128,8 @@ def assemble(slots):
 
 
 if __name__ == "__main__":
-    with (HERE / "plot-slots.csv").open() as stream:
+    target = (HERE.parent / "fig2S" / "figure2S.svg" if "--supplement" in sys.argv[1:]
+              else HERE / "figure3.svg")
+    with target.with_name("plot-slots.csv").open() as stream:
         all_slots = list(csv.DictReader(stream))
-    assemble(all_slots)
+    assemble(all_slots, target)

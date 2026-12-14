@@ -1703,3 +1703,52 @@ The final 600 dpi render, Inkscape text bounds and plotted coordinates were
 checked.
 
 Revisit if. The single noiseless example or the scaling choices in C change.
+
+## 2026-12-14 — Add Homoskedastic and QVF comparisons in Figure 2S
+
+Context. The user supplied the Homoskedastic and QVF balanced-population
+archive and asked for a supplement in the Figure 3 layout, with NB and
+Normal in panel C.
+
+Options. Use the archived marginal schemes in the same five-panel layout,
+or add the earlier Figure 3 marginal schemes to the supplemental plots.
+
+Decision. Figure 2S uses both schemes in the supplied archive, with Raw or
+Before where the corresponding Figure 3 panel uses it. The scree plots show
+NB and Normal, and the ratio plot includes those models and the noiseless
+control. Panels A, B and the scree plots use the same perturbed SNR as
+Figure 3. Remove the standalone bottom SNR label from both B panels.
+
+Evidence. The source archive, version, checksum and reader build are in
+`figure/fig2S/panelC/package_commit.txt`. Raw ratios agree with the
+corresponding saved Figure 3 ratios within plotting precision. Both 600 dpi
+exports were opened and their editable text passed the Inkscape bounds
+checks. Removing the bottom label was the sole change to the Figure 3 SVG
+relative to the start of this task. Claude approved the data selection and
+panel mapping and verified the archived QVF fits in
+`artifact/handoff/20261214-0434_claude_figure2S_review_response.md`.
+
+Revisit if. The set of marginal schemes or noise models changes.
+
+## 2026-12-14 — Add Expression as the reference in Figure 2S
+
+Context. The user requested Expression as the reference scaling and taller
+lower B plots in Figures 3 and 2S with their lower edges aligned to A.
+
+Options. Add the matched Expression runs from the Figure 3 archive, or
+rerun the simulation for the reference.
+
+Decision. Use the archived Expression runs and retain the Figure 3
+Expression colour. Keep the NB and Normal comparisons in 2S-C. Use open
+points and a dotted line for QVF so the nearby Expression curve remains
+visible. Extend the lower B plots upward by 2 mm while retaining the common
+lower axis position.
+
+Evidence. The run grid and raw feature statistics agree between archives.
+The Expression ratios and RMSE match the corresponding Figure 3 inputs.
+Both archives are identified by checksum in
+`figure/fig2S/panelC/package_commit.txt`. Claude verified the reference and
+documented how the existing pooled bins can split tied boundary ranks in
+`artifact/handoff/20261214-0445_claude_figure2S_expression_review_response.md`.
+
+Revisit if. The reference archive or the panel layout changes.

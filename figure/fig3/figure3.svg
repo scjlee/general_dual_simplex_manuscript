@@ -2960,7 +2960,7 @@
 <text transform="translate(4.49,47.78) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelB-bins-text-2337">% observed variance</text>
 </g>
 </g>
-</g></g><g id="data-panelB-total" transform="translate(86,42.0) scale(0.35277777777777775)"><g id="panelB-total-panelB-total-content"><g class="svglite" id="panelB-total-g-0001">
+</g></g><g id="data-panelB-total" transform="translate(86,40.0) scale(0.35277777777777775)"><g id="panelB-total-panelB-total-content"><g class="svglite" id="panelB-total-g-0001">
 <defs id="panelB-total-defs-0002">
   <style type="text/css" id="panelB-total-style-0003">
     .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
@@ -2980,84 +2980,84 @@
   </style>
 </defs>
 <defs id="panelB-total-defs-0004">
-  <clipPath id="panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==">
-    <rect x="0.00" y="0.00" width="204.09" height="85.04" id="panelB-total-rect-0006" style="" />
+  <clipPath id="panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==">
+    <rect x="0.00" y="0.00" width="204.09" height="90.71" id="panelB-total-rect-0006" style="" />
   </clipPath>
 </defs>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0007">
-<rect x="0.000000000000016" y="0.000000000000014" width="204.09" height="85.04" style="stroke-width: 0.58; stroke: #FFFFFF; fill: #FFFFFF;" id="panelB-total-rect-0008" />
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0007">
+<rect x="0.000000000000016" y="0.000000000000028" width="204.09" height="90.71" style="stroke-width: 0.58; stroke: #FFFFFF; fill: #FFFFFF;" id="panelB-total-rect-0008" />
 </g>
 <defs id="panelB-total-defs-0009">
-  <clipPath id="panelB-total-cpMTcuOTh8NjIuNTJ8OC45NXw1NS43Mg==">
-    <rect x="17.98" y="8.95" width="44.53" height="46.77" id="panelB-total-rect-0011" style="" />
+  <clipPath id="panelB-total-cpMTcuOTh8NjIuNTJ8OC45NXw2MS4zOQ==">
+    <rect x="17.98" y="8.95" width="44.53" height="52.43" id="panelB-total-rect-0011" style="" />
   </clipPath>
 </defs>
-<g clip-path="url(#panelB-total-cpMTcuOTh8NjIuNTJ8OC45NXw1NS43Mg==)" id="panelB-total-g-0012">
-<rect x="17.98" y="8.95" width="44.53" height="46.77" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0013" />
-<rect x="30.34" y="14.91" width="9.23" height="40.28" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0014" />
-<rect x="51.54" y="14.86" width="9.23" height="40.32" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0015" />
-<rect x="19.73" y="14.92" width="9.23" height="40.27" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0016" />
-<rect x="40.94" y="14.89" width="9.23" height="40.30" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0017" />
-<rect x="30.34" y="10.83" width="9.23" height="4.08" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0018" />
-<rect x="51.54" y="10.79" width="9.23" height="4.07" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0019" />
-<rect x="19.73" y="10.82" width="9.23" height="4.10" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0020" />
-<rect x="40.94" y="10.83" width="9.23" height="4.05" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0021" />
+<g clip-path="url(#panelB-total-cpMTcuOTh8NjIuNTJ8OC45NXw2MS4zOQ==)" id="panelB-total-g-0012">
+<rect x="17.98" y="8.95" width="44.53" height="52.43" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0013" />
+<rect x="30.34" y="15.63" width="9.23" height="45.16" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0014" />
+<rect x="51.54" y="15.58" width="9.23" height="45.21" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0015" />
+<rect x="19.73" y="15.64" width="9.23" height="45.15" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0016" />
+<rect x="40.94" y="15.61" width="9.23" height="45.18" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0017" />
+<rect x="30.34" y="11.05" width="9.23" height="4.58" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0018" />
+<rect x="51.54" y="11.01" width="9.23" height="4.57" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0019" />
+<rect x="19.73" y="11.04" width="9.23" height="4.60" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0020" />
+<rect x="40.94" y="11.06" width="9.23" height="4.54" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0021" />
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0022">
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0022">
 </g>
 <defs id="panelB-total-defs-0023">
-  <clipPath id="panelB-total-cpNjQuNjR8MTA5LjE4fDguOTV8NTUuNzI=">
-    <rect x="64.64" y="8.95" width="44.53" height="46.77" id="panelB-total-rect-0025" style="" />
+  <clipPath id="panelB-total-cpNjQuNjR8MTA5LjE4fDguOTV8NjEuMzk=">
+    <rect x="64.64" y="8.95" width="44.53" height="52.43" id="panelB-total-rect-0025" style="" />
   </clipPath>
 </defs>
-<g clip-path="url(#panelB-total-cpNjQuNjR8MTA5LjE4fDguOTV8NTUuNzI=)" id="panelB-total-g-0026">
-<rect x="64.64" y="8.95" width="44.53" height="46.77" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0027" />
-<rect x="77.00" y="50.42" width="9.23" height="4.77" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0028" />
-<rect x="98.20" y="46.63" width="9.23" height="8.55" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0029" />
-<rect x="66.39" y="54.59" width="9.23" height="0.60" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0030" />
-<rect x="87.60" y="13.23" width="9.23" height="41.96" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0031" />
-<rect x="77.00" y="10.74" width="9.23" height="39.68" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0032" />
-<rect x="98.20" y="10.77" width="9.23" height="35.86" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0033" />
-<rect x="66.39" y="10.73" width="9.23" height="43.85" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0034" />
-<rect x="87.60" y="10.80" width="9.23" height="2.42" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0035" />
+<g clip-path="url(#panelB-total-cpNjQuNjR8MTA5LjE4fDguOTV8NjEuMzk=)" id="panelB-total-g-0026">
+<rect x="64.64" y="8.95" width="44.53" height="52.43" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0027" />
+<rect x="77.00" y="55.45" width="9.23" height="5.34" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0028" />
+<rect x="98.20" y="51.20" width="9.23" height="9.59" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0029" />
+<rect x="66.39" y="60.12" width="9.23" height="0.67" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0030" />
+<rect x="87.60" y="13.74" width="9.23" height="47.05" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0031" />
+<rect x="77.00" y="10.95" width="9.23" height="44.49" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0032" />
+<rect x="98.20" y="10.99" width="9.23" height="40.21" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0033" />
+<rect x="66.39" y="10.95" width="9.23" height="49.17" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0034" />
+<rect x="87.60" y="11.03" width="9.23" height="2.72" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0035" />
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0036">
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0036">
 </g>
 <defs id="panelB-total-defs-0037">
-  <clipPath id="panelB-total-cpMTExLjMwfDE1NS44NHw4Ljk1fDU1Ljcy">
-    <rect x="111.30" y="8.95" width="44.53" height="46.77" id="panelB-total-rect-0039" style="" />
+  <clipPath id="panelB-total-cpMTExLjMwfDE1NS44NHw4Ljk1fDYxLjM5">
+    <rect x="111.30" y="8.95" width="44.53" height="52.43" id="panelB-total-rect-0039" style="" />
   </clipPath>
 </defs>
-<g clip-path="url(#panelB-total-cpMTExLjMwfDE1NS44NHw4Ljk1fDU1Ljcy)" id="panelB-total-g-0040">
-<rect x="111.30" y="8.95" width="44.53" height="46.77" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0041" />
-<rect x="123.66" y="21.20" width="9.23" height="33.98" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0042" />
-<rect x="144.86" y="17.97" width="9.23" height="37.22" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0043" />
-<rect x="113.05" y="38.11" width="9.23" height="17.07" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0044" />
-<rect x="134.26" y="14.09" width="9.23" height="41.10" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0045" />
-<rect x="123.66" y="10.81" width="9.23" height="10.40" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0046" />
-<rect x="144.86" y="10.79" width="9.23" height="7.18" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0047" />
-<rect x="113.05" y="10.82" width="9.23" height="27.30" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0048" />
-<rect x="134.26" y="10.81" width="9.23" height="3.27" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0049" />
+<g clip-path="url(#panelB-total-cpMTExLjMwfDE1NS44NHw4Ljk1fDYxLjM5)" id="panelB-total-g-0040">
+<rect x="111.30" y="8.95" width="44.53" height="52.43" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0041" />
+<rect x="123.66" y="22.69" width="9.23" height="38.10" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0042" />
+<rect x="144.86" y="19.06" width="9.23" height="41.73" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0043" />
+<rect x="113.05" y="41.65" width="9.23" height="19.14" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0044" />
+<rect x="134.26" y="14.71" width="9.23" height="46.08" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0045" />
+<rect x="123.66" y="11.03" width="9.23" height="11.66" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0046" />
+<rect x="144.86" y="11.01" width="9.23" height="8.05" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0047" />
+<rect x="113.05" y="11.04" width="9.23" height="30.61" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0048" />
+<rect x="134.26" y="11.04" width="9.23" height="3.67" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0049" />
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0050">
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0050">
 </g>
 <defs id="panelB-total-defs-0051">
-  <clipPath id="panelB-total-cpMTU3Ljk3fDIwMi41MHw4Ljk1fDU1Ljcy">
-    <rect x="157.97" y="8.95" width="44.53" height="46.77" id="panelB-total-rect-0053" style="" />
+  <clipPath id="panelB-total-cpMTU3Ljk3fDIwMi41MHw4Ljk1fDYxLjM5">
+    <rect x="157.97" y="8.95" width="44.53" height="52.43" id="panelB-total-rect-0053" style="" />
   </clipPath>
 </defs>
-<g clip-path="url(#panelB-total-cpMTU3Ljk3fDIwMi41MHw4Ljk1fDU1Ljcy)" id="panelB-total-g-0054">
-<rect x="157.97" y="8.95" width="44.53" height="46.77" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0055" />
-<rect x="170.32" y="21.19" width="9.23" height="34.00" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0056" />
-<rect x="191.53" y="17.96" width="9.23" height="37.23" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0057" />
-<rect x="159.72" y="37.96" width="9.23" height="17.23" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0058" />
-<rect x="180.92" y="14.09" width="9.23" height="41.10" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0059" />
-<rect x="170.32" y="10.81" width="9.23" height="10.38" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0060" />
-<rect x="191.53" y="10.79" width="9.23" height="7.17" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0061" />
-<rect x="159.72" y="10.80" width="9.23" height="27.15" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0062" />
-<rect x="180.92" y="10.82" width="9.23" height="3.27" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0063" />
+<g clip-path="url(#panelB-total-cpMTU3Ljk3fDIwMi41MHw4Ljk1fDYxLjM5)" id="panelB-total-g-0054">
+<rect x="157.97" y="8.95" width="44.53" height="52.43" style="stroke-width: 0.58; stroke: none; fill: #FFFFFF;" id="panelB-total-rect-0055" />
+<rect x="170.32" y="22.67" width="9.23" height="38.12" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0056" />
+<rect x="191.53" y="19.05" width="9.23" height="41.74" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0057" />
+<rect x="159.72" y="41.48" width="9.23" height="19.32" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0058" />
+<rect x="180.92" y="14.71" width="9.23" height="46.08" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #0072B2;" id="panelB-total-rect-0059" />
+<rect x="170.32" y="11.03" width="9.23" height="11.64" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0060" />
+<rect x="191.53" y="11.01" width="9.23" height="8.04" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0061" />
+<rect x="159.72" y="11.03" width="9.23" height="30.45" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0062" />
+<rect x="180.92" y="11.05" width="9.23" height="3.67" style="stroke-width: 0.58; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #CC79A7;" id="panelB-total-rect-0063" />
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0064">
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0064">
 </g>
 <defs id="panelB-total-defs-0065">
   <clipPath id="panelB-total-cpMTcuOTh8NjIuNTJ8Mi45OXw4Ljk1">
@@ -3068,7 +3068,7 @@
 <rect x="17.98" y="2.99" width="44.53" height="5.97" style="stroke-width: 0.4; stroke: #595959; fill: #FFFFFF;" id="panelB-total-rect-0069" />
 <text x="40.25" y="7.69" text-anchor="middle" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="14.73px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0070">Before</text>
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0071">
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0071">
 </g>
 <defs id="panelB-total-defs-0072">
   <clipPath id="panelB-total-cpNjQuNjR8MTA5LjE4fDIuOTl8OC45NQ==">
@@ -3079,7 +3079,7 @@
 <rect x="64.64" y="2.99" width="44.53" height="5.97" style="stroke-width: 0.4; stroke: #595959; fill: #FFFFFF;" id="panelB-total-rect-0076" />
 <text x="86.91" y="7.69" text-anchor="middle" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.52px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0077">Uniform</text>
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0078">
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0078">
 </g>
 <defs id="panelB-total-defs-0079">
   <clipPath id="panelB-total-cpMTExLjMwfDE1NS44NHwyLjk5fDguOTU=">
@@ -3090,7 +3090,7 @@
 <rect x="111.30" y="2.99" width="44.53" height="5.97" style="stroke-width: 0.4; stroke: #595959; fill: #FFFFFF;" id="panelB-total-rect-0083" />
 <text x="133.57" y="7.69" text-anchor="middle" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="24.73px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0084">Expression</text>
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0085">
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0085">
 </g>
 <defs id="panelB-total-defs-0086">
   <clipPath id="panelB-total-cpMTU3Ljk3fDIwMi41MHwyLjk5fDguOTU=">
@@ -3101,59 +3101,59 @@
 <rect x="157.97" y="2.99" width="44.53" height="5.97" style="stroke-width: 0.4; stroke: #595959; fill: #FFFFFF;" id="panelB-total-rect-0090" />
 <text x="180.23" y="7.69" text-anchor="middle" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="13.91px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0091">Landa</text>
 </g>
-<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw4NS4wNA==)" id="panelB-total-g-0092">
-<polyline points="17.98,55.72 62.52,55.72 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0093" />
-<polyline points="24.35,57.28 24.35,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0094" />
-<polyline points="34.95,57.28 34.95,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0095" />
-<polyline points="45.55,57.28 45.55,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0096" />
-<polyline points="56.16,57.28 56.16,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0097" />
-<text transform="translate(27.41,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0098">Normal</text>
-<text transform="translate(38.01,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0099">Poisson</text>
-<text transform="translate(48.61,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0100">Gamma</text>
-<text transform="translate(59.22,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0101">NB</text>
-<polyline points="64.64,55.72 109.18,55.72 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0102" />
-<polyline points="71.01,57.28 71.01,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0103" />
-<polyline points="81.61,57.28 81.61,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0104" />
-<polyline points="92.21,57.28 92.21,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0105" />
-<polyline points="102.82,57.28 102.82,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0106" />
-<text transform="translate(74.07,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0107">Normal</text>
-<text transform="translate(84.67,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0108">Poisson</text>
-<text transform="translate(95.27,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0109">Gamma</text>
-<text transform="translate(105.88,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0110">NB</text>
-<polyline points="111.30,55.72 155.84,55.72 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0111" />
-<polyline points="117.67,57.28 117.67,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0112" />
-<polyline points="128.27,57.28 128.27,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0113" />
-<polyline points="138.87,57.28 138.87,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0114" />
-<polyline points="149.48,57.28 149.48,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0115" />
-<text transform="translate(120.73,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0116">Normal</text>
-<text transform="translate(131.33,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0117">Poisson</text>
-<text transform="translate(141.93,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0118">Gamma</text>
-<text transform="translate(152.54,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0119">NB</text>
-<polyline points="157.97,55.72 202.50,55.72 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0120" />
-<polyline points="164.33,57.28 164.33,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0121" />
-<polyline points="174.93,57.28 174.93,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0122" />
-<polyline points="185.53,57.28 185.53,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0123" />
-<polyline points="196.14,57.28 196.14,55.72 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0124" />
-<text transform="translate(167.39,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0125">Normal</text>
-<text transform="translate(177.99,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0126">Poisson</text>
-<text transform="translate(188.59,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0127">Gamma</text>
-<text transform="translate(199.20,60.03) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0128">NB</text>
-<polyline points="17.98,55.72 17.98,8.95 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0129" />
-<text x="15.23" y="56.90" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0130">0</text>
-<text x="15.23" y="45.81" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0131">25</text>
-<text x="15.23" y="34.72" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0132">50</text>
-<text x="15.23" y="23.62" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0133">75</text>
-<text x="15.23" y="12.53" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="8.34px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0134">100</text>
-<polyline points="16.42,55.19 17.98,55.19 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0135" />
-<polyline points="16.42,44.09 17.98,44.09 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0136" />
-<polyline points="16.42,33.00 17.98,33.00 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0137" />
-<polyline points="16.42,21.91 17.98,21.91 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0138" />
-<polyline points="16.42,10.81 17.98,10.81 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0139" />
-<text x="110.24" y="83.34" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="14.81px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0140">Noise</text>
-<text transform="translate(4.49,32.34) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelB-total-text-0141">% observed variance</text>
+<g clip-path="url(#panelB-total-cpMC4wMHwyMDQuMDl8MC4wMHw5MC43MQ==)" id="panelB-total-g-0092">
+<polyline points="17.98,61.39 62.52,61.39 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0093" />
+<polyline points="24.35,62.95 24.35,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0094" />
+<polyline points="34.95,62.95 34.95,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0095" />
+<polyline points="45.55,62.95 45.55,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0096" />
+<polyline points="56.16,62.95 56.16,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0097" />
+<text transform="translate(27.41,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0098">Normal</text>
+<text transform="translate(38.01,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0099">Poisson</text>
+<text transform="translate(48.61,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0100">Gamma</text>
+<text transform="translate(59.22,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0101">NB</text>
+<polyline points="64.64,61.39 109.18,61.39 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0102" />
+<polyline points="71.01,62.95 71.01,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0103" />
+<polyline points="81.61,62.95 81.61,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0104" />
+<polyline points="92.21,62.95 92.21,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0105" />
+<polyline points="102.82,62.95 102.82,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0106" />
+<text transform="translate(74.07,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0107">Normal</text>
+<text transform="translate(84.67,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0108">Poisson</text>
+<text transform="translate(95.27,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0109">Gamma</text>
+<text transform="translate(105.88,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0110">NB</text>
+<polyline points="111.30,61.39 155.84,61.39 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0111" />
+<polyline points="117.67,62.95 117.67,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0112" />
+<polyline points="128.27,62.95 128.27,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0113" />
+<polyline points="138.87,62.95 138.87,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0114" />
+<polyline points="149.48,62.95 149.48,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0115" />
+<text transform="translate(120.73,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0116">Normal</text>
+<text transform="translate(131.33,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0117">Poisson</text>
+<text transform="translate(141.93,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0118">Gamma</text>
+<text transform="translate(152.54,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0119">NB</text>
+<polyline points="157.97,61.39 202.50,61.39 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0120" />
+<polyline points="164.33,62.95 164.33,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0121" />
+<polyline points="174.93,62.95 174.93,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0122" />
+<polyline points="185.53,62.95 185.53,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0123" />
+<polyline points="196.14,62.95 196.14,61.39 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0124" />
+<text transform="translate(167.39,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0125">Normal</text>
+<text transform="translate(177.99,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0126">Poisson</text>
+<text transform="translate(188.59,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0127">Gamma</text>
+<text transform="translate(199.20,65.70) rotate(-63)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0128">NB</text>
+<polyline points="17.98,61.39 17.98,8.95 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-total-polyline-0129" />
+<text x="15.23" y="62.51" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0130">0</text>
+<text x="15.23" y="50.07" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0131">25</text>
+<text x="15.23" y="37.63" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0132">50</text>
+<text x="15.23" y="25.19" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0133">75</text>
+<text x="15.23" y="12.76" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="8.34px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0134">100</text>
+<polyline points="16.42,60.79 17.98,60.79 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0135" />
+<polyline points="16.42,48.35 17.98,48.35 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0136" />
+<polyline points="16.42,35.91 17.98,35.91 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0137" />
+<polyline points="16.42,23.48 17.98,23.48 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0138" />
+<polyline points="16.42,11.04 17.98,11.04 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelB-total-polyline-0139" />
+<text x="110.24" y="89.01" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="14.81px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0140">Noise</text>
+<text transform="translate(4.49,35.17) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="54.12px" lengthAdjust="spacingAndGlyphs" id="panelB-total-text-0141">% observed variance</text>
 </g>
 </g>
-</g></g><g id="source-key"><rect id="source-key-key-1" x="160.0" y="51.55" width="1.95" height="1.7" fill="#0072B2" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-1" x="162.45" y="53.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Signal</text><rect id="source-key-key-2" x="160.0" y="54.55" width="1.95" height="1.7" fill="#CC79A7" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-2" x="162.45" y="56.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Noise</text></g></g><g id="layer-panelC" inkscape:groupmode="layer" inkscape:label="Panel C"><text id="panel-label-C" x="2.0" y="82.5" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="2.822222222222222" font-weight="bold" text-anchor="start">C</text><g id="data-panelC-nb" transform="translate(2,85.0) scale(0.35277777777777775)"><g id="panelC-nb-panelC-nb-content"><g class="svglite" id="panelC-nb-g-0001">
+</g></g><g id="source-key"><rect id="source-key-key-1" x="160.0" y="50.55" width="1.95" height="1.7" fill="#0072B2" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-1" x="162.45" y="52.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Signal</text><rect id="source-key-key-2" x="160.0" y="53.55" width="1.95" height="1.7" fill="#CC79A7" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-2" x="162.45" y="55.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Noise</text></g></g><g id="layer-panelC" inkscape:groupmode="layer" inkscape:label="Panel C"><text id="panel-label-C" x="2.0" y="82.5" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="2.822222222222222" font-weight="bold" text-anchor="start">C</text><g id="data-panelC-nb" transform="translate(2,85.0) scale(0.35277777777777775)"><g id="panelC-nb-panelC-nb-content"><g class="svglite" id="panelC-nb-g-0001">
 <defs id="panelC-nb-defs-0002">
   <style type="text/css" id="panelC-nb-style-0003">
     .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {

@@ -5,7 +5,8 @@ suppressPackageStartupMessages({
   library(ggplot2)
   library(ggh4x)
 })
-out <- "figure/fig3"
+supplement <- "--supplement" %in% commandArgs(trailingOnly = TRUE)
+out <- if (supplement) "figure/fig2S" else "figure/fig3"
 inputs <- setNames(lapply(LETTERS[1:4], function(letter) {
   readRDS(file.path(out, paste0("panel", letter), "input_data.rds"))
 }), LETTERS[1:4])
@@ -16,7 +17,15 @@ snr_labels <- c("0" = "∞", "1/10000" = "10⁴", "1/1000" = "10³",
                 "1/100" = "10²", "1/10" = "10¹", "1" = "10⁰")
 example_snr <- snr_labels[[inputs$C$representation_level]]
 source_colors <- c("Signal" = "#0072B2", "Noise" = "#CC79A7")
-scaling_colors <- c("Raw" = "#595959", "Uniform" = "#D55E00", "Expression" = "#009E73", "Landa" = "#0072B2")
+scaling_colors <- if (supplement) {
+  c(Raw = "#595959", Expression = "#009E73", Homoskedastic = "#AA3377", QVF = "#997700")
+} else {
+  c(Raw = "#595959", Uniform = "#D55E00", Expression = "#009E73", Landa = "#0072B2")
+}
+scree_linetypes <- setNames(rep("solid", length(scaling_colors)), names(scaling_colors))
+dashed_scree <- if (supplement) "Raw" else "Landa"
+scree_linetypes[dashed_scree] <- "dashed"
+if (supplement) scree_linetypes["QVF"] <- "dotted"
 line_width <- 0.18
 theme_set(theme_classic(base_size = 6, base_family = "Liberation Sans") +
   theme(
@@ -43,7 +52,7 @@ percent_axis <- scale_y_continuous(breaks = seq(0, 100, 25), expand = expansion(
 bin_colors <- unlist(lapply(c("Before" = "#595959", scaling_colors[-1]), function(color) {
   colorRampPalette(c(colorspace::darken(color, 0.2), colorspace::lighten(color, 0.75)))(3)
 }), use.names = FALSE)
-keys <- as.vector(outer(1:3, c("Before", "Uniform", "Expression", "Landa"), paste, sep = "-"))
+keys <- as.vector(outer(1:3, c("Before", names(scaling_colors)[-1]), paste, sep = "-"))
 share_plot <- function(dt, title) {
   ggplot(dt, aes(NOISE, var_share, group = bin, fill = paste(bin, scaling, sep = "-"))) +
     geom_col(width = 0.87) +
@@ -83,14 +92,23 @@ b_total <- ggplot(inputs$B$total, aes(NOISE, var_share, fill = type, group = typ
 
 # C: the Rmd's mean and min–max ribbons for normalized singular values.
 spectrum_plot <- function(noise) {
-  ggplot(inputs$C$spectrum[NOISE == noise],
-         aes(component, normalized_spectral, colour = scaling, fill = scaling, group = scaling)) +
+  dt <- copy(inputs$C$spectrum[NOISE == noise])
+  # Draw the dashed curve last so it remains visible where curves overlap.
+  dt[, draw_order := factor(scaling, levels = c(setdiff(levels(scaling), dashed_scree), dashed_scree))]
+  p <- ggplot(dt, aes(component, normalized_spectral, colour = scaling, fill = scaling, group = draw_order)) +
     geom_vline(xintercept = 3, linetype = "dashed", colour = "#777777", linewidth = line_width) +
     stat_summary(geom = "ribbon", fun.min = min, fun.max = max, alpha = 0.25, colour = NA) +
     stat_summary(aes(linetype = scaling), geom = "line", fun = mean, linewidth = line_width) +
-    scale_linetype_manual(values = c(Raw = "solid", Uniform = "solid",
-                                        Expression = "solid", Landa = "dashed")) +
-    stat_summary(geom = "point", fun = mean, size = 0.73, stroke = 0) +
+    scale_linetype_manual(values = scree_linetypes)
+  if (supplement) {
+    p <- p +
+      stat_summary(data = dt[!scaling %in% c("Raw", "QVF")], geom = "point", fun = mean, size = 0.73, stroke = 0) +
+      stat_summary(data = dt[scaling %in% c("Raw", "QVF")], geom = "point", fun = mean,
+                   shape = 1, size = 1.02, stroke = 0.22)
+  } else {
+    p <- p + stat_summary(geom = "point", fun = mean, size = 0.73, stroke = 0)
+  }
+  p +
     scale_x_continuous(breaks = 2:10) +
     scale_fill_manual(values = scaling_colors) +
     scale_color_manual(values = scaling_colors) +
@@ -114,7 +132,11 @@ boxplots <- function(p) {
     labs(x = "SNR") +
     angled_levels
 }
-c_ratios <- boxplots(ggplot(inputs$C$ratios, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
+ratio_data <- inputs$C$ratios
+if (supplement) {
+  ratio_data[, NOISE := factor(NOISE, levels = c("none", "NB", "Normal"))]
+}
+c_ratios <- boxplots(ggplot(ratio_data, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
   scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
   labs(y = "σ₄ / σ₃") +
   theme(axis.text.x = element_text(angle = 60, hjust = 1, vjust = 1))
@@ -124,11 +146,14 @@ error_plot <- function(factor_side, error_metric) {
   dt <- inputs$D[side == factor_side]
   y_max <- max(dt$value) * 1.025
   w <- factor_side == "W"
+  breaks <- if (supplement) scales::breaks_extended(n = 4) else
+    if (w) seq(0, 3e-4, 0.5e-4) else seq(0, 0.6, 0.1)
   boxplots(ggplot(dt[metric == error_metric], aes(NOISE_LEVEL, value, colour = MARGINAL, fill = MARGINAL))) +
     scale_y_continuous(
       limits = c(0, y_max),
-      labels = if (w) scales::label_number(scale = 1e4, accuracy = 0.1) else scales::label_number(accuracy = 0.1),
-      breaks = if (w) seq(0, 3e-4, 0.5e-4) else seq(0, 0.6, 0.1),
+      labels = if (w) scales::label_number(scale = 1e4, accuracy = 0.1) else
+        scales::label_number(accuracy = if (supplement) 0.01 else 0.1),
+      breaks = breaks,
       expand = expansion(mult = c(0.03, 0.015))
     ) +
     labs(title = if (w) "W (profiles)" else "H (proportions)", y = if (w) "RMSE (×10⁻⁴)" else "RMSE")
@@ -138,7 +163,7 @@ plots <- list(
   A = list(scaled = share_plot(inputs$A$scaled, paste("Scaled matrix (Ṽ), SNR", example_snr)),
            standardized = share_plot(inputs$A$standardized, paste("Standardized matrix (Z), SNR", example_snr))),
   B = list(bins = b_bins, total = b_total),
-  C = list(nb = spectrum_plot("NB"), gamma = spectrum_plot("Gamma"), ratios = c_ratios),
+  C = list(nb = spectrum_plot("NB"), ratios = c_ratios),
   D = list(
     `H-projection` = error_plot("H", "oracle_rmse"),
     `W-projection` = error_plot("W", "oracle_rmse")
@@ -148,6 +173,11 @@ plots <- list(
     `H-deconvolution` = error_plot("H", "rmse")
   )
 )
+if (supplement) {
+  plots$C$normal <- spectrum_plot("Normal")
+} else {
+  plots$C$gamma <- spectrum_plot("Gamma")
+}
 for (i in seq_len(nrow(slots))) {
   slot <- slots[i]
   dir <- file.path(out, paste0("panel", slot$panel), "generated")
