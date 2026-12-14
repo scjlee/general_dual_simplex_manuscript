@@ -12,9 +12,9 @@ inputs <- setNames(lapply(LETTERS[1:4], function(letter) {
 slots <- fread(file.path(out, "plot-slots.csv"))
 
 noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "Gamma" = "Gamma", "NB" = "NB")
-noise_level_labels <- c("0" = "0", "1/10000" = "10⁻⁴", "1/1000" = "10⁻³",
-                        "1/100" = "10⁻²", "1/10" = "10⁻¹", "1" = "10⁰")
-example_level <- noise_level_labels[[inputs$C$representation_level]]
+snr_labels <- c("0" = "∞", "1/10000" = "10⁴", "1/1000" = "10³",
+                "1/100" = "10²", "1/10" = "10¹", "1" = "10⁰")
+example_snr <- snr_labels[[inputs$C$representation_level]]
 source_colors <- c("Signal" = "#0072B2", "Noise" = "#CC79A7")
 scaling_colors <- c("Raw" = "#595959", "Uniform" = "#D55E00", "Expression" = "#009E73", "Landa" = "#0072B2")
 line_width <- 0.18
@@ -94,7 +94,7 @@ spectrum_plot <- function(noise) {
     scale_x_continuous(breaks = 2:10) +
     scale_fill_manual(values = scaling_colors) +
     scale_color_manual(values = scaling_colors) +
-    labs(title = paste0(noise, " noise (noise level ", example_level, ")"),
+    labs(title = paste0(noise, " noise (SNR ", example_snr, ")"),
          x = "k", y = "Normalized singular value σₖ")
 }
 
@@ -110,8 +110,8 @@ boxplots <- function(p) {
     scale_fill_manual(values = scales::alpha(scaling_colors, 0.27)) +
     facet_grid(cols = vars(NOISE), space = "free_x", scales = "free_x",
                labeller = labeller(NOISE = noise_labels)) +
-    scale_x_discrete(labels = noise_level_labels) +
-    labs(x = "Noise level") +
+    scale_x_discrete(labels = snr_labels) +
+    labs(x = "SNR") +
     angled_levels
 }
 c_ratios <- boxplots(ggplot(inputs$C$ratios, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
@@ -135,8 +135,8 @@ error_plot <- function(factor_side, error_metric) {
 }
 
 plots <- list(
-  A = list(scaled = share_plot(inputs$A$scaled, paste("Scaled matrix (Ṽ), noise level", example_level)),
-           standardized = share_plot(inputs$A$standardized, paste("Standardized matrix (Z), noise level", example_level))),
+  A = list(scaled = share_plot(inputs$A$scaled, paste("Scaled matrix (Ṽ), SNR", example_snr)),
+           standardized = share_plot(inputs$A$standardized, paste("Standardized matrix (Z), SNR", example_snr))),
   B = list(bins = b_bins, total = b_total),
   C = list(nb = spectrum_plot("NB"), gamma = spectrum_plot("Gamma"), ratios = c_ratios),
   D = list(

@@ -69,13 +69,6 @@ HEADINGS = {
     "B": "Deconvolution error",
     "C": "Subspace projection error",
 }
-NOISE_POWERS = {
-    "1/10000": "10⁻⁴",
-    "1/1000": "10⁻³",
-    "1/100": "10⁻²",
-    "1/10": "10⁻¹",
-    "1": "10⁰",
-}
 
 
 def add(parent, kind, name, **attrs):
@@ -148,9 +141,10 @@ def workflow(parent):
     rectangle(parent, "factors-frame", 2, 8.6, 31.5, 15.8, rounded=True, dashed=True)
     rectangle(parent, "estimate-frame", 140, 8.6, 38, 15.8, rounded=True, dashed=True)
     rectangle(parent, "method-box", 103, 8.6, 25, 15.8, "#f1f1f1", rounded=True)
-    label(parent, "method-name", 115.5, 14.6, "DualSimplex", size=7, bold=True, center=True)
-    label(parent, "method-description", 115.5, 17.5, "method", center=True)
-    label(parent, "method-credit", 115.5, 20.5, "Kleverov and Aladyeva (2026)", size=5, center=True)
+    label(parent, "method-name", 115.5, 13.1, "DualSimplex", size=7, bold=True, center=True)
+    label(parent, "method-description", 115.5, 16.0, "method", center=True)
+    label(parent, "method-marginals", 115.5, 19.0, "uniform row & column sums", size=5, center=True)
+    label(parent, "method-credit", 115.5, 22.0, "Kleverov and Aladyeva (2026)", size=5, center=True)
 
     matrix(parent, "W", "W (profiles)", 8.5, w, orange)
     matrix(parent, "H", "H (proportions)", 25, h, blue)
@@ -212,32 +206,6 @@ def initialize(slots):
     return ET.ElementTree(root)
 
 
-def format_noise_labels(plot, panel, name):
-    sweep = panel in "BC" or name == "ratio"
-    # Match the original angles. Lower the 60° labels to clear the tick marks.
-    tick_rotation = "translate(0,1.2) rotate(-60)" if name == "ratio" else "rotate(-77)"
-    for element in plot.iter(tag("text")):
-        value = element.text or ""
-        if sweep:
-            if value == "Noise level":
-                element.set("y", f'{float(element.get("y")) - 8:.2f}')
-            transform = element.get("transform", "")
-            if value in ("0", *NOISE_POWERS) and "rotate(-90)" in transform:
-                element.set("transform", transform.replace("rotate(-90)", tick_rotation))
-                replacement = NOISE_POWERS.get(value)
-            else:
-                replacement = None
-        else:
-            title = re.fullmatch(r"(Rank 3 signal \(noise )([^()]+)\)", value)
-            power = NOISE_POWERS.get(title[2]) if title else None
-            replacement = f"{title[1]}{power})" if power else None
-        if replacement:
-            element.text = replacement
-            # Let the renderer measure the new glyphs at the original font size.
-            element.attrib.pop("textLength", None)
-            element.attrib.pop("lengthAdjust", None)
-
-
 def assemble():
     with SLOTS.open() as stream:
         slots = list(csv.DictReader(stream))
@@ -248,8 +216,6 @@ def assemble():
         key = f"panel{slot['panel']}-{slot['plot']}"
         path = HERE / f"panel{slot['panel']}/generated/{slot['plot']}.svg"
         plot = import_art(path, key)
-        if slot["panel"] in "BCD":
-            format_noise_labels(plot, slot["panel"], slot["plot"])
         # svglite uses point coordinates. Keep line art within the house range.
         for element in plot.iter():
             style = element.get("style", "")

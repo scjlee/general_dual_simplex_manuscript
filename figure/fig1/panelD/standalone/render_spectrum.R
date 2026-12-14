@@ -33,7 +33,7 @@ render <- function(models, name, colour_legend_position = "bottom", in_figure = 
     scale_linetype_manual(values = c(Raw = "dashed", Scaled = "solid")) +
     scale_x_continuous(breaks = 2:10) +
     scale_y_continuous(limits = extent, expand = expansion(mult = c(0.04, 0.04))) +
-    labs(title = "Rank 3 signal (noise level 10⁻¹)", x = "k",
+    labs(title = "Rank 3 signal (SNR 10¹)", x = "k",
       y = "Normalized singular value σₖ", colour = "Noise model", linetype = NULL) +
     guides(
       colour = guide_legend(order = 1, position = colour_legend_position,
@@ -64,8 +64,7 @@ render <- function(models, name, colour_legend_position = "bottom", in_figure = 
     dimensions <- c(slot$width, slot$height)
     output_dir <- "figure/fig1"
     p <- p +
-      labs(title = "Rank 3 signal (noise 10⁻¹)",
-        y = "Normalized σ<sub><span style='font-size:5pt'>k</span></sub>", colour = NULL) +
+      labs(y = "Normalized σ<sub><span style='font-size:5pt'>k</span></sub>", colour = NULL) +
       guides(colour = guide_legend(position = "inside", ncol = 1,
         override.aes = list(linetype = "solid"),
         theme = theme(legend.key.width = grid::unit(2, "mm")))) +

@@ -163,7 +163,7 @@
 <text x='34.55' y='99.42' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Poisson</text>
 <text x='55.59' y='99.42' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='6.94px' lengthAdjust='spacingAndGlyphs'>NB</text>
 <text x='65.79' y='99.42' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
-<text x='15.23' y='5.12' style='font-size: 6.00px; font-family: "Liberation Sans";' textLength='69.80px' lengthAdjust='spacingAndGlyphs'>Rank 3 signal (noise 1/10)</text>
+<text x='15.23' y='5.12' style='font-size: 6.00px; font-family: "Liberation Sans";'>Rank 3 signal (SNR 10¹)</text>
 </g>
 </g>
 </svg>

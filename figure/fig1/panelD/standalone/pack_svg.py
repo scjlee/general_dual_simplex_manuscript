@@ -23,7 +23,7 @@ if __name__ == "__main__":
     })
     add(root, "title", "plot-title").text = "Figure 1D — Raw and scaled spectra"
     add(root, "desc", "plot-description").text = (
-        "Curves show seed means for rank 3. Perturbed runs use noise level 10⁻¹. "
+        "Curves show seed means for rank 3. Perturbed runs use nominal SNR 10¹. "
         "Raw curves are dashed. Scaled curves use uniform marginals, "
         "with solid lines, markers and min–max ribbons."
     )

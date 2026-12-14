@@ -25,7 +25,8 @@ middle and low expression. Shares on the right are summed over bins and then
 averaged across runs. F omits covariance.
 
 ∅ denotes noiseless data. Gamma denotes multiplicative Gamma noise and
-NB denotes negative binomial noise. The perturbed runs span nominal levels
-10⁻⁴, 10⁻³, 10⁻², 10⁻¹ and 10⁰. D left, E and F use level 10⁻¹ for the
+NB denotes negative binomial noise. Nominal SNR is the ratio of signal variance
+to target noise variance. The perturbed runs span SNR 10⁴, 10³, 10², 10¹ and
+10⁰. The noiseless control has SNR ∞. D left, E and F use SNR 10¹ for the
 perturbed examples. Each condition uses 20 replicates, except Normal in E
 and F, where both stages use the same 16 complete runs.

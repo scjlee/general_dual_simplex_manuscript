@@ -1,7 +1,7 @@
 # Figure 1
 
 The main figure is 180 × 151 mm. Panels D and E share one row. The
-perturbed noise levels appear as powers of ten, with 0 for the noiseless
+nominal SNR values appear as powers of ten, with ∞ for the noiseless
 control. Panel A's matrix tiles are illustrative.
 
 - [Editable SVG](figure1.svg)
@@ -23,11 +23,14 @@ was `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89` (0.47.0). Rendering used
 the installed version 0.38.0, whose source commit is unavailable in its metadata.
 
 B, C and D-right show all five perturbed levels and the noiseless control.
-D-left, E and F use 10⁻¹ for the perturbed examples, the archived level
-closest to the former 1/16 on a log scale.
+D-left, E and F use SNR 10¹ for the perturbed examples. This is the reciprocal
+of the archived noise level 10⁻¹, which is closest to the former 1/16 on a log scale.
+Nominal SNR divides signal variance by target noise variance. The archive
+records the reciprocal, as defined under `FindGridPoint` in package
+`R/simulation.R` (0.47.0, `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89`).
 
 The rank-plot cutoff and means above it were checked against
-`panelE/input_data.rds` (entry `rank`). At level 10⁻¹, the paired
+`panelE/input_data.rds` (entry `rank`). At SNR 10¹, the paired
 variance-share filter excludes Normal seeds 2, 16, 19 and 20 from E and F
 because their post-scaling shares are missing. See the `rank` entry and
 `panelF/input_data.rds` (entry `by-bin`) for the plotted replicates.

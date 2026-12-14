@@ -2150,17 +2150,17 @@
 <g clip-path='url(#cpMC4wMHwyMjkuNjF8MC4wMHw5My41NA==)'>
 <polyline points='19.37,70.90 30.29,70.90 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='24.83,72.46 24.83,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
-<text transform='translate(27.81,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='2.78px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text transform='translate(27.81,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>∞</text>
 <polyline points='32.42,70.90 79.72,70.90 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='37.87,72.46 37.87,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='46.97,72.46 46.97,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='56.07,72.46 56.07,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='65.17,72.46 65.17,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='74.26,72.46 74.26,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
-<text transform='translate(40.85,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='10.36px' lengthAdjust='spacingAndGlyphs'>10⁻⁴</text>
-<text transform='translate(49.95,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻³</text>
-<text transform='translate(59.04,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻²</text>
-<text transform='translate(68.14,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻¹</text>
+<text transform='translate(40.85,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10⁴</text>
+<text transform='translate(49.95,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10³</text>
+<text transform='translate(59.04,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10²</text>
+<text transform='translate(68.14,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10¹</text>
 <text transform='translate(77.24,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='7.56px' lengthAdjust='spacingAndGlyphs'>10⁰</text>
 <polyline points='81.85,70.90 129.15,70.90 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='87.30,72.46 87.30,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
@@ -2168,10 +2168,10 @@
 <polyline points='105.50,72.46 105.50,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='114.60,72.46 114.60,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='123.69,72.46 123.69,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
-<text transform='translate(90.28,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='10.36px' lengthAdjust='spacingAndGlyphs'>10⁻⁴</text>
-<text transform='translate(99.38,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻³</text>
-<text transform='translate(108.47,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻²</text>
-<text transform='translate(117.57,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻¹</text>
+<text transform='translate(90.28,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10⁴</text>
+<text transform='translate(99.38,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10³</text>
+<text transform='translate(108.47,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10²</text>
+<text transform='translate(117.57,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10¹</text>
 <text transform='translate(126.67,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='7.56px' lengthAdjust='spacingAndGlyphs'>10⁰</text>
 <polyline points='131.28,70.90 178.58,70.90 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='136.74,72.46 136.74,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
@@ -2179,10 +2179,10 @@
 <polyline points='154.93,72.46 154.93,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='164.03,72.46 164.03,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='173.12,72.46 173.12,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
-<text transform='translate(139.71,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='10.36px' lengthAdjust='spacingAndGlyphs'>10⁻⁴</text>
-<text transform='translate(148.81,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻³</text>
-<text transform='translate(157.90,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻²</text>
-<text transform='translate(167.00,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻¹</text>
+<text transform='translate(139.71,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10⁴</text>
+<text transform='translate(148.81,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10³</text>
+<text transform='translate(157.90,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10²</text>
+<text transform='translate(167.00,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10¹</text>
 <text transform='translate(176.10,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='7.56px' lengthAdjust='spacingAndGlyphs'>10⁰</text>
 <polyline points='180.71,70.90 228.01,70.90 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='186.17,72.46 186.17,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
@@ -2190,10 +2190,10 @@
 <polyline points='204.36,72.46 204.36,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='213.46,72.46 213.46,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='222.55,72.46 222.55,70.90 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
-<text transform='translate(189.14,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='10.36px' lengthAdjust='spacingAndGlyphs'>10⁻⁴</text>
-<text transform='translate(198.24,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻³</text>
-<text transform='translate(207.33,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻²</text>
-<text transform='translate(216.43,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>10⁻¹</text>
+<text transform='translate(189.14,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10⁴</text>
+<text transform='translate(198.24,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10³</text>
+<text transform='translate(207.33,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10²</text>
+<text transform='translate(216.43,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>10¹</text>
 <text transform='translate(225.53,75.38) rotate(-60)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='7.56px' lengthAdjust='spacingAndGlyphs'>10⁰</text>
 <polyline points='19.37,70.90 19.37,7.56 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <text x='16.62' y='69.74' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='9.73px' lengthAdjust='spacingAndGlyphs'>0.00</text>
@@ -2206,7 +2206,7 @@
 <polyline points='17.81,39.23 19.37,39.23 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='17.81,24.84 19.37,24.84 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <polyline points='17.81,10.44 19.37,10.44 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
-<text x='123.69' y='91.84' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='28.33px' lengthAdjust='spacingAndGlyphs'>Noise level</text>
+<text x='123.69' y='91.84' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";'>SNR</text>
 <text transform='translate(4.49,39.23) rotate(-90)' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='16.70px' lengthAdjust='spacingAndGlyphs'>σ₄ / σ₃</text>
 </g>
 </g>

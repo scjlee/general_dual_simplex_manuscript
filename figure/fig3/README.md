@@ -17,13 +17,13 @@ and reader build. Panels D and E share the inputs and provenance in
 `panelD/`. The simulation archive's generating commit is unknown.
 
 - **A** shows feature variance shares for the scaled and standardized matrices
-  at 10⁻¹ and in the noiseless control (∅). Before refers to the raw matrix.
+  at SNR 10¹ and in the noiseless control (∅). Before refers to the raw matrix.
   Shades distinguish bins defined by pooled raw-expression ranks.
-- **B** shows signal and noise variance shares at 10⁻¹, by raw expression bin
+- **B** shows signal and noise variance shares at SNR 10¹, by raw expression bin
   and across bins. Points represent individual seeds. The total variance
   includes the signal–noise covariance, so the stacks can differ from 100%.
   The upper strips abbreviate Poisson and Gamma as Pois. and Gam.
-- **C** shows separate NB and Gamma scree plots at 10⁻¹ for Raw, Uniform,
+- **C** shows separate NB and Gamma scree plots at SNR 10¹ for Raw, Uniform,
   Expression and Landa. Lines and ribbons show the seed mean and min–max,
   respectively. The vertical guide marks rank 3. The Raw curve first divides
   the singular values by the largest one, then divides components 2–10 by
@@ -33,9 +33,13 @@ and reader build. Panels D and E share the inputs and provenance in
 - **D** shows projection RMSE for Uniform, Expression and Landa.
 - **E** shows deconvolution RMSE for the same marginals as D.
 
-The sweep in C–E shows 0 and all five nominal perturbed levels, 10⁻⁴, 10⁻³,
-10⁻², 10⁻¹ and 10⁰. Each condition has 20 seeds. Points in the boxplots represent
-individual seeds. Panels D and E share linear limits within each factor.
+The sweep in C–E shows nominal SNR ∞ for the noiseless control and 10⁴, 10³,
+10², 10¹ and 10⁰ for the perturbed conditions. Nominal SNR divides signal
+variance by target noise variance. The archive records the reciprocal, as
+defined under `FindGridPoint` in package `R/simulation.R` (0.47.0,
+`337174d007a9205e0fc6368ead65c7e265eae340`). Each condition has 20 seeds.
+Points in the boxplots represent individual seeds. Panels D and E share linear
+limits within each factor.
 The W axes display RMSE in units of 10⁻⁴. NB denotes negative binomial noise.
 Uniform, Expression and Landa retain the Figure 2E palette.
 

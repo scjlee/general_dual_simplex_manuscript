@@ -226,7 +226,7 @@
 <polyline points="16.42,16.54 17.98,16.54 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelA-scaled-polyline-0175" />
 <text x="94.65" y="89.01" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="14.81px" lengthAdjust="spacingAndGlyphs" id="panelA-scaled-text-0176">Noise</text>
 <text transform="translate(4.49,38.08) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelA-scaled-text-0177">% observed variance</text>
-<text x="17.98" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="98.78px" lengthAdjust="spacingAndGlyphs" id="panelA-scaled-text-0178">Scaled matrix (Ṽ), noise level 10⁻¹</text>
+<text x="17.98" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" id="panelA-scaled-text-0178">Scaled matrix (Ṽ), SNR 10¹</text>
 </g>
 </g>
 </g></g><g id="data-panelA-standardized" transform="translate(2,40.0) scale(0.35277777777777775)"><g id="panelA-standardized-panelA-standardized-content"><g class="svglite" id="panelA-standardized-g-0001">
@@ -456,7 +456,7 @@
 <polyline points="16.42,16.54 17.98,16.54 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelA-standardized-polyline-0175" />
 <text x="94.65" y="89.01" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="14.81px" lengthAdjust="spacingAndGlyphs" id="panelA-standardized-text-0176">Noise</text>
 <text transform="translate(4.49,38.08) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelA-standardized-text-0177">% observed variance</text>
-<text x="17.98" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="116.84px" lengthAdjust="spacingAndGlyphs" id="panelA-standardized-text-0178">Standardized matrix (Z), noise level 10⁻¹</text>
+<text x="17.98" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" id="panelA-standardized-text-0178">Standardized matrix (Z), SNR 10¹</text>
 </g>
 </g>
 </g></g><text id="expr-bin-key-title" x="10" y="76" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Expression bin</text><g id="expr-bin-key"><rect id="expr-bin-key-key-1" x="24" y="74.55" width="1.95" height="1.7" fill="#424242" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="expr-bin-key-label-1" x="26.45" y="76" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">High</text><rect id="expr-bin-key-key-2" x="33" y="74.55" width="1.95" height="1.7" fill="#838383" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="expr-bin-key-label-2" x="35.45" y="76" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Middle</text><rect id="expr-bin-key-key-3" x="44" y="74.55" width="1.95" height="1.7" fill="#C8C8C8" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="expr-bin-key-label-3" x="46.45" y="76" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Low</text></g></g><g id="layer-panelB" inkscape:groupmode="layer" inkscape:label="Panel B"><text id="panel-label-B" x="66.0" y="3.5" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="2.822222222222222" font-weight="bold" text-anchor="start">B</text><g id="data-panelB-bins" transform="translate(66,6.0) scale(0.35277777777777775)"><g id="panelB-bins-panelB-bins-content"><g class="svglite" id="panelB-bins-g-0001">
@@ -3153,7 +3153,7 @@
 <text transform="translate(4.49,32.34) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelB-total-text-0141">% observed variance</text>
 </g>
 </g>
-</g></g><text id="source-noise-level" x="122.0" y="76.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="middle">Noise level 10⁻¹</text><g id="source-key"><rect id="source-key-key-1" x="160.0" y="51.55" width="1.95" height="1.7" fill="#0072B2" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-1" x="162.45" y="53.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Signal</text><rect id="source-key-key-2" x="160.0" y="54.55" width="1.95" height="1.7" fill="#CC79A7" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-2" x="162.45" y="56.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Noise</text></g></g><g id="layer-panelC" inkscape:groupmode="layer" inkscape:label="Panel C"><text id="panel-label-C" x="2.0" y="82.5" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="2.822222222222222" font-weight="bold" text-anchor="start">C</text><g id="data-panelC-nb" transform="translate(2,85.0) scale(0.35277777777777775)"><g id="panelC-nb-panelC-nb-content"><g class="svglite" id="panelC-nb-g-0001">
+</g></g><g id="source-key"><rect id="source-key-key-1" x="160.0" y="51.55" width="1.95" height="1.7" fill="#0072B2" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-1" x="162.45" y="53.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Signal</text><rect id="source-key-key-2" x="160.0" y="54.55" width="1.95" height="1.7" fill="#CC79A7" fill-opacity="1" stroke="none" stroke-width="0.15875" /><text id="source-key-label-2" x="162.45" y="56.0" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="1.7638888888888888" font-weight="normal" text-anchor="start">Noise</text></g></g><g id="layer-panelC" inkscape:groupmode="layer" inkscape:label="Panel C"><text id="panel-label-C" x="2.0" y="82.5" fill="#161616" font-family="Liberation Sans,Arial,sans-serif" font-size="2.822222222222222" font-weight="bold" text-anchor="start">C</text><g id="data-panelC-nb" transform="translate(2,85.0) scale(0.35277777777777775)"><g id="panelC-nb-panelC-nb-content"><g class="svglite" id="panelC-nb-g-0001">
 <defs id="panelC-nb-defs-0002">
   <style type="text/css" id="panelC-nb-style-0003">
     .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
@@ -3272,7 +3272,7 @@
 <text x="123.51" y="83.83" text-anchor="middle" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelC-nb-text-0095">10</text>
 <text x="70.61" y="91.84" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="2.91px" lengthAdjust="spacingAndGlyphs" id="panelC-nb-text-0096">k</text>
 <text transform="translate(4.49,43.22) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="74.30px" lengthAdjust="spacingAndGlyphs" id="panelC-nb-text-0097">Normalized singular value σₖ</text>
-<text x="12.42" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="77.81px" lengthAdjust="spacingAndGlyphs" id="panelC-nb-text-0098">NB noise (noise level 10⁻¹)</text>
+<text x="12.42" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" id="panelC-nb-text-0098">NB noise (SNR 10¹)</text>
 </g>
 </g>
 </g></g><g id="data-panelC-gamma" transform="translate(49,85.0) scale(0.35277777777777775)"><g id="panelC-gamma-panelC-gamma-content"><g class="svglite" id="panelC-gamma-g-0001">
@@ -3394,7 +3394,7 @@
 <text x="123.51" y="83.83" text-anchor="middle" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelC-gamma-text-0095">10</text>
 <text x="70.61" y="91.84" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="2.91px" lengthAdjust="spacingAndGlyphs" id="panelC-gamma-text-0096">k</text>
 <text transform="translate(4.49,43.22) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="74.30px" lengthAdjust="spacingAndGlyphs" id="panelC-gamma-text-0097">Normalized singular value σₖ</text>
-<text x="12.42" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="91.92px" lengthAdjust="spacingAndGlyphs" id="panelC-gamma-text-0098">Gamma noise (noise level 10⁻¹)</text>
+<text x="12.42" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" id="panelC-gamma-text-0098">Gamma noise (SNR 10¹)</text>
 </g>
 </g>
 </g></g><g id="data-panelC-ratios" transform="translate(97,85.0) scale(0.35277777777777775)"><g id="panelC-ratios-panelC-ratios-content"><g class="svglite" id="panelC-ratios-g-0001">
@@ -5546,17 +5546,17 @@
 <g clip-path="url(#panelC-ratios-cpMC4wMHwyMjkuNjF8MC4wMHw5My41NA==)" id="panelC-ratios-g-2089">
 <polyline points="19.37,70.90 30.29,70.90 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-ratios-polyline-2090" />
 <polyline points="24.83,72.46 24.83,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2091" />
-<text transform="translate(27.81,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2092">0</text>
+<text transform="translate(27.81,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2092">∞</text>
 <polyline points="32.42,70.90 79.72,70.90 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-ratios-polyline-2093" />
 <polyline points="37.87,72.46 37.87,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2094" />
 <polyline points="46.97,72.46 46.97,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2095" />
 <polyline points="56.07,72.46 56.07,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2096" />
 <polyline points="65.17,72.46 65.17,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2097" />
 <polyline points="74.26,72.46 74.26,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2098" />
-<text transform="translate(40.85,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2099">10⁻⁴</text>
-<text transform="translate(49.95,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2100">10⁻³</text>
-<text transform="translate(59.04,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2101">10⁻²</text>
-<text transform="translate(68.14,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2102">10⁻¹</text>
+<text transform="translate(40.85,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2099">10⁴</text>
+<text transform="translate(49.95,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2100">10³</text>
+<text transform="translate(59.04,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2101">10²</text>
+<text transform="translate(68.14,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2102">10¹</text>
 <text transform="translate(77.24,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2103">10⁰</text>
 <polyline points="81.85,70.90 129.15,70.90 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-ratios-polyline-2104" />
 <polyline points="87.30,72.46 87.30,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2105" />
@@ -5564,10 +5564,10 @@
 <polyline points="105.50,72.46 105.50,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2107" />
 <polyline points="114.60,72.46 114.60,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2108" />
 <polyline points="123.69,72.46 123.69,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2109" />
-<text transform="translate(90.28,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2110">10⁻⁴</text>
-<text transform="translate(99.38,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2111">10⁻³</text>
-<text transform="translate(108.47,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2112">10⁻²</text>
-<text transform="translate(117.57,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2113">10⁻¹</text>
+<text transform="translate(90.28,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2110">10⁴</text>
+<text transform="translate(99.38,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2111">10³</text>
+<text transform="translate(108.47,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2112">10²</text>
+<text transform="translate(117.57,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2113">10¹</text>
 <text transform="translate(126.67,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2114">10⁰</text>
 <polyline points="131.28,70.90 178.58,70.90 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-ratios-polyline-2115" />
 <polyline points="136.74,72.46 136.74,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2116" />
@@ -5575,10 +5575,10 @@
 <polyline points="154.93,72.46 154.93,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2118" />
 <polyline points="164.03,72.46 164.03,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2119" />
 <polyline points="173.12,72.46 173.12,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2120" />
-<text transform="translate(139.71,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2121">10⁻⁴</text>
-<text transform="translate(148.81,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2122">10⁻³</text>
-<text transform="translate(157.90,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2123">10⁻²</text>
-<text transform="translate(167.00,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2124">10⁻¹</text>
+<text transform="translate(139.71,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2121">10⁴</text>
+<text transform="translate(148.81,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2122">10³</text>
+<text transform="translate(157.90,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2123">10²</text>
+<text transform="translate(167.00,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2124">10¹</text>
 <text transform="translate(176.10,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2125">10⁰</text>
 <polyline points="180.71,70.90 228.01,70.90 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-ratios-polyline-2126" />
 <polyline points="186.17,72.46 186.17,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2127" />
@@ -5586,10 +5586,10 @@
 <polyline points="204.36,72.46 204.36,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2129" />
 <polyline points="213.46,72.46 213.46,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2130" />
 <polyline points="222.55,72.46 222.55,70.90 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2131" />
-<text transform="translate(189.14,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2132">10⁻⁴</text>
-<text transform="translate(198.24,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2133">10⁻³</text>
-<text transform="translate(207.33,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2134">10⁻²</text>
-<text transform="translate(216.43,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2135">10⁻¹</text>
+<text transform="translate(189.14,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2132">10⁴</text>
+<text transform="translate(198.24,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2133">10³</text>
+<text transform="translate(207.33,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2134">10²</text>
+<text transform="translate(216.43,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2135">10¹</text>
 <text transform="translate(225.53,75.38) rotate(-60)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2136">10⁰</text>
 <polyline points="19.37,70.90 19.37,7.56 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-ratios-polyline-2137" />
 <text x="16.62" y="69.74" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.73px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2138">0.00</text>
@@ -5602,7 +5602,7 @@
 <polyline points="17.81,39.23 19.37,39.23 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2145" />
 <polyline points="17.81,24.84 19.37,24.84 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2146" />
 <polyline points="17.81,10.44 19.37,10.44 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelC-ratios-polyline-2147" />
-<text x="123.69" y="91.84" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="28.33px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2148">Noise level</text>
+<text x="123.69" y="91.84" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelC-ratios-text-2148">SNR</text>
 <text transform="translate(4.49,39.23) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="16.70px" lengthAdjust="spacingAndGlyphs" id="panelC-ratios-text-2149">σ₄ / σ₃</text>
 </g>
 </g>
@@ -7251,17 +7251,17 @@
 <g clip-path="url(#panelD-H-projection-cpMC4wMHwxMjEuODl8MC4wMHwxMTAuNTU=)" id="panelD-H-projection-g-1585">
 <polyline points="16.59,88.02 21.79,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-H-projection-polyline-1586" />
 <polyline points="19.19,89.58 19.19,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1587" />
-<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1588">0</text>
+<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1588">∞</text>
 <polyline points="23.91,88.02 46.41,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-H-projection-polyline-1589" />
 <polyline points="26.51,89.58 26.51,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1590" />
 <polyline points="30.83,89.58 30.83,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1591" />
 <polyline points="35.16,89.58 35.16,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1592" />
 <polyline points="39.49,89.58 39.49,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1593" />
 <polyline points="43.82,89.58 43.82,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1594" />
-<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1595">10⁻⁴</text>
-<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1596">10⁻³</text>
-<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1597">10⁻²</text>
-<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1598">10⁻¹</text>
+<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1595">10⁴</text>
+<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1596">10³</text>
+<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1597">10²</text>
+<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1598">10¹</text>
 <text transform="translate(47.16,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1599">10⁰</text>
 <polyline points="48.54,88.02 71.04,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-H-projection-polyline-1600" />
 <polyline points="51.14,89.58 51.14,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1601" />
@@ -7269,10 +7269,10 @@
 <polyline points="59.79,89.58 59.79,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1603" />
 <polyline points="64.12,89.58 64.12,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1604" />
 <polyline points="68.44,89.58 68.44,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1605" />
-<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1606">10⁻⁴</text>
-<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1607">10⁻³</text>
-<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1608">10⁻²</text>
-<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1609">10⁻¹</text>
+<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1606">10⁴</text>
+<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1607">10³</text>
+<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1608">10²</text>
+<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1609">10¹</text>
 <text transform="translate(71.79,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1610">10⁰</text>
 <polyline points="73.17,88.02 95.67,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-H-projection-polyline-1611" />
 <polyline points="75.76,89.58 75.76,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1612" />
@@ -7280,10 +7280,10 @@
 <polyline points="84.42,89.58 84.42,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1614" />
 <polyline points="88.74,89.58 88.74,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1615" />
 <polyline points="93.07,89.58 93.07,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1616" />
-<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1617">10⁻⁴</text>
-<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1618">10⁻³</text>
-<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1619">10⁻²</text>
-<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1620">10⁻¹</text>
+<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1617">10⁴</text>
+<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1618">10³</text>
+<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1619">10²</text>
+<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1620">10¹</text>
 <text transform="translate(96.42,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1621">10⁰</text>
 <polyline points="97.79,88.02 120.30,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-H-projection-polyline-1622" />
 <polyline points="100.39,89.58 100.39,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1623" />
@@ -7291,10 +7291,10 @@
 <polyline points="109.04,89.58 109.04,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1625" />
 <polyline points="113.37,89.58 113.37,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1626" />
 <polyline points="117.70,89.58 117.70,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1627" />
-<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1628">10⁻⁴</text>
-<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1629">10⁻³</text>
-<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1630">10⁻²</text>
-<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1631">10⁻¹</text>
+<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1628">10⁴</text>
+<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1629">10³</text>
+<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1630">10²</text>
+<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1631">10¹</text>
 <text transform="translate(121.05,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1632">10⁰</text>
 <polyline points="16.59,88.02 16.59,14.77 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-H-projection-polyline-1633" />
 <text x="13.84" y="87.63" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1634">0.0</text>
@@ -7309,7 +7309,7 @@
 <polyline points="15.03,45.55 16.59,45.55 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1643" />
 <polyline points="15.03,32.10 16.59,32.10 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1644" />
 <polyline points="15.03,18.64 16.59,18.64 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-H-projection-polyline-1645" />
-<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="28.33px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1646">Noise level</text>
+<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelD-H-projection-text-1646">SNR</text>
 <text transform="translate(4.49,51.40) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="16.73px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1647">RMSE</text>
 <text x="16.59" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="43.34px" lengthAdjust="spacingAndGlyphs" id="panelD-H-projection-text-1648">H (proportions)</text>
 </g>
@@ -8959,17 +8959,17 @@
 <g clip-path="url(#panelD-W-projection-cpMC4wMHwxMjEuODl8MC4wMHwxMTAuNTU=)" id="panelD-W-projection-g-1585">
 <polyline points="16.59,88.02 21.79,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-W-projection-polyline-1586" />
 <polyline points="19.19,89.58 19.19,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1587" />
-<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1588">0</text>
+<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1588">∞</text>
 <polyline points="23.91,88.02 46.41,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-W-projection-polyline-1589" />
 <polyline points="26.51,89.58 26.51,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1590" />
 <polyline points="30.83,89.58 30.83,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1591" />
 <polyline points="35.16,89.58 35.16,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1592" />
 <polyline points="39.49,89.58 39.49,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1593" />
 <polyline points="43.82,89.58 43.82,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1594" />
-<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1595">10⁻⁴</text>
-<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1596">10⁻³</text>
-<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1597">10⁻²</text>
-<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1598">10⁻¹</text>
+<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1595">10⁴</text>
+<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1596">10³</text>
+<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1597">10²</text>
+<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1598">10¹</text>
 <text transform="translate(47.16,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1599">10⁰</text>
 <polyline points="48.54,88.02 71.04,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-W-projection-polyline-1600" />
 <polyline points="51.14,89.58 51.14,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1601" />
@@ -8977,10 +8977,10 @@
 <polyline points="59.79,89.58 59.79,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1603" />
 <polyline points="64.12,89.58 64.12,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1604" />
 <polyline points="68.44,89.58 68.44,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1605" />
-<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1606">10⁻⁴</text>
-<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1607">10⁻³</text>
-<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1608">10⁻²</text>
-<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1609">10⁻¹</text>
+<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1606">10⁴</text>
+<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1607">10³</text>
+<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1608">10²</text>
+<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1609">10¹</text>
 <text transform="translate(71.79,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1610">10⁰</text>
 <polyline points="73.17,88.02 95.67,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-W-projection-polyline-1611" />
 <polyline points="75.76,89.58 75.76,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1612" />
@@ -8988,10 +8988,10 @@
 <polyline points="84.42,89.58 84.42,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1614" />
 <polyline points="88.74,89.58 88.74,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1615" />
 <polyline points="93.07,89.58 93.07,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1616" />
-<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1617">10⁻⁴</text>
-<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1618">10⁻³</text>
-<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1619">10⁻²</text>
-<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1620">10⁻¹</text>
+<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1617">10⁴</text>
+<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1618">10³</text>
+<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1619">10²</text>
+<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1620">10¹</text>
 <text transform="translate(96.42,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1621">10⁰</text>
 <polyline points="97.79,88.02 120.30,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-W-projection-polyline-1622" />
 <polyline points="100.39,89.58 100.39,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1623" />
@@ -8999,10 +8999,10 @@
 <polyline points="109.04,89.58 109.04,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1625" />
 <polyline points="113.37,89.58 113.37,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1626" />
 <polyline points="117.70,89.58 117.70,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1627" />
-<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1628">10⁻⁴</text>
-<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1629">10⁻³</text>
-<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1630">10⁻²</text>
-<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1631">10⁻¹</text>
+<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1628">10⁴</text>
+<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1629">10³</text>
+<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1630">10²</text>
+<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1631">10¹</text>
 <text transform="translate(121.05,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1632">10⁰</text>
 <polyline points="16.59,88.02 16.59,14.77 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-W-projection-polyline-1633" />
 <text x="13.84" y="87.63" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1634">0.0</text>
@@ -9017,7 +9017,7 @@
 <polyline points="15.03,44.97 16.59,44.97 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1643" />
 <polyline points="15.03,31.32 16.59,31.32 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1644" />
 <polyline points="15.03,17.67 16.59,17.67 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelD-W-projection-polyline-1645" />
-<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="28.33px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1646">Noise level</text>
+<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelD-W-projection-text-1646">SNR</text>
 <text transform="translate(4.49,51.40) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="37.59px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1647">RMSE (×10⁻⁴)</text>
 <text x="16.59" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="33.23px" lengthAdjust="spacingAndGlyphs" id="panelD-W-projection-text-1648">W (profiles)</text>
 </g>
@@ -10667,17 +10667,17 @@
 <g clip-path="url(#panelE-W-deconvolution-cpMC4wMHwxMjEuODl8MC4wMHwxMTAuNTU=)" id="panelE-W-deconvolution-g-1585">
 <polyline points="16.59,88.02 21.79,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-W-deconvolution-polyline-1586" />
 <polyline points="19.19,89.58 19.19,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1587" />
-<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1588">0</text>
+<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1588">∞</text>
 <polyline points="23.91,88.02 46.41,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-W-deconvolution-polyline-1589" />
 <polyline points="26.51,89.58 26.51,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1590" />
 <polyline points="30.83,89.58 30.83,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1591" />
 <polyline points="35.16,89.58 35.16,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1592" />
 <polyline points="39.49,89.58 39.49,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1593" />
 <polyline points="43.82,89.58 43.82,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1594" />
-<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1595">10⁻⁴</text>
-<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1596">10⁻³</text>
-<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1597">10⁻²</text>
-<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1598">10⁻¹</text>
+<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1595">10⁴</text>
+<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1596">10³</text>
+<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1597">10²</text>
+<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1598">10¹</text>
 <text transform="translate(47.16,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1599">10⁰</text>
 <polyline points="48.54,88.02 71.04,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-W-deconvolution-polyline-1600" />
 <polyline points="51.14,89.58 51.14,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1601" />
@@ -10685,10 +10685,10 @@
 <polyline points="59.79,89.58 59.79,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1603" />
 <polyline points="64.12,89.58 64.12,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1604" />
 <polyline points="68.44,89.58 68.44,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1605" />
-<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1606">10⁻⁴</text>
-<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1607">10⁻³</text>
-<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1608">10⁻²</text>
-<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1609">10⁻¹</text>
+<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1606">10⁴</text>
+<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1607">10³</text>
+<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1608">10²</text>
+<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1609">10¹</text>
 <text transform="translate(71.79,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1610">10⁰</text>
 <polyline points="73.17,88.02 95.67,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-W-deconvolution-polyline-1611" />
 <polyline points="75.76,89.58 75.76,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1612" />
@@ -10696,10 +10696,10 @@
 <polyline points="84.42,89.58 84.42,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1614" />
 <polyline points="88.74,89.58 88.74,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1615" />
 <polyline points="93.07,89.58 93.07,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1616" />
-<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1617">10⁻⁴</text>
-<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1618">10⁻³</text>
-<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1619">10⁻²</text>
-<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1620">10⁻¹</text>
+<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1617">10⁴</text>
+<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1618">10³</text>
+<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1619">10²</text>
+<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1620">10¹</text>
 <text transform="translate(96.42,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1621">10⁰</text>
 <polyline points="97.79,88.02 120.30,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-W-deconvolution-polyline-1622" />
 <polyline points="100.39,89.58 100.39,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1623" />
@@ -10707,10 +10707,10 @@
 <polyline points="109.04,89.58 109.04,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1625" />
 <polyline points="113.37,89.58 113.37,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1626" />
 <polyline points="117.70,89.58 117.70,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1627" />
-<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1628">10⁻⁴</text>
-<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1629">10⁻³</text>
-<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1630">10⁻²</text>
-<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1631">10⁻¹</text>
+<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1628">10⁴</text>
+<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1629">10³</text>
+<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1630">10²</text>
+<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1631">10¹</text>
 <text transform="translate(121.05,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1632">10⁰</text>
 <polyline points="16.59,88.02 16.59,14.77 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-W-deconvolution-polyline-1633" />
 <text x="13.84" y="87.63" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1634">0.0</text>
@@ -10725,7 +10725,7 @@
 <polyline points="15.03,44.97 16.59,44.97 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1643" />
 <polyline points="15.03,31.32 16.59,31.32 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1644" />
 <polyline points="15.03,17.67 16.59,17.67 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-W-deconvolution-polyline-1645" />
-<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="28.33px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1646">Noise level</text>
+<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelE-W-deconvolution-text-1646">SNR</text>
 <text transform="translate(4.49,51.40) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="37.59px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1647">RMSE (×10⁻⁴)</text>
 <text x="16.59" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="33.23px" lengthAdjust="spacingAndGlyphs" id="panelE-W-deconvolution-text-1648">W (profiles)</text>
 </g>
@@ -12375,17 +12375,17 @@
 <g clip-path="url(#panelE-H-deconvolution-cpMC4wMHwxMjEuODl8MC4wMHwxMTAuNTU=)" id="panelE-H-deconvolution-g-1585">
 <polyline points="16.59,88.02 21.79,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-H-deconvolution-polyline-1586" />
 <polyline points="19.19,89.58 19.19,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1587" />
-<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1588">0</text>
+<text transform="translate(22.54,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1588">∞</text>
 <polyline points="23.91,88.02 46.41,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-H-deconvolution-polyline-1589" />
 <polyline points="26.51,89.58 26.51,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1590" />
 <polyline points="30.83,89.58 30.83,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1591" />
 <polyline points="35.16,89.58 35.16,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1592" />
 <polyline points="39.49,89.58 39.49,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1593" />
 <polyline points="43.82,89.58 43.82,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1594" />
-<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1595">10⁻⁴</text>
-<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1596">10⁻³</text>
-<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1597">10⁻²</text>
-<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1598">10⁻¹</text>
+<text transform="translate(29.85,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1595">10⁴</text>
+<text transform="translate(34.18,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1596">10³</text>
+<text transform="translate(38.51,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1597">10²</text>
+<text transform="translate(42.84,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1598">10¹</text>
 <text transform="translate(47.16,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1599">10⁰</text>
 <polyline points="48.54,88.02 71.04,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-H-deconvolution-polyline-1600" />
 <polyline points="51.14,89.58 51.14,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1601" />
@@ -12393,10 +12393,10 @@
 <polyline points="59.79,89.58 59.79,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1603" />
 <polyline points="64.12,89.58 64.12,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1604" />
 <polyline points="68.44,89.58 68.44,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1605" />
-<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1606">10⁻⁴</text>
-<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1607">10⁻³</text>
-<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1608">10⁻²</text>
-<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1609">10⁻¹</text>
+<text transform="translate(54.48,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1606">10⁴</text>
+<text transform="translate(58.81,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1607">10³</text>
+<text transform="translate(63.14,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1608">10²</text>
+<text transform="translate(67.46,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1609">10¹</text>
 <text transform="translate(71.79,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1610">10⁰</text>
 <polyline points="73.17,88.02 95.67,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-H-deconvolution-polyline-1611" />
 <polyline points="75.76,89.58 75.76,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1612" />
@@ -12404,10 +12404,10 @@
 <polyline points="84.42,89.58 84.42,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1614" />
 <polyline points="88.74,89.58 88.74,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1615" />
 <polyline points="93.07,89.58 93.07,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1616" />
-<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1617">10⁻⁴</text>
-<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1618">10⁻³</text>
-<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1619">10⁻²</text>
-<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1620">10⁻¹</text>
+<text transform="translate(79.11,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1617">10⁴</text>
+<text transform="translate(83.44,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1618">10³</text>
+<text transform="translate(87.76,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1619">10²</text>
+<text transform="translate(92.09,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1620">10¹</text>
 <text transform="translate(96.42,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1621">10⁰</text>
 <polyline points="97.79,88.02 120.30,88.02 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-H-deconvolution-polyline-1622" />
 <polyline points="100.39,89.58 100.39,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1623" />
@@ -12415,10 +12415,10 @@
 <polyline points="109.04,89.58 109.04,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1625" />
 <polyline points="113.37,89.58 113.37,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1626" />
 <polyline points="117.70,89.58 117.70,88.02 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1627" />
-<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="10.36px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1628">10⁻⁴</text>
-<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1629">10⁻³</text>
-<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1630">10⁻²</text>
-<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="9.88px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1631">10⁻¹</text>
+<text transform="translate(103.74,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1628">10⁴</text>
+<text transform="translate(108.06,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1629">10³</text>
+<text transform="translate(112.39,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1630">10²</text>
+<text transform="translate(116.72,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1631">10¹</text>
 <text transform="translate(121.05,91.55) rotate(-77)" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="7.56px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1632">10⁰</text>
 <polyline points="16.59,88.02 16.59,14.77 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-H-deconvolution-polyline-1633" />
 <text x="13.84" y="87.63" text-anchor="end" style="font-size: 5.00px;fill: #161616; font-family: &quot;Liberation Sans&quot;;" textLength="6.95px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1634">0.0</text>
@@ -12433,7 +12433,7 @@
 <polyline points="15.03,45.55 16.59,45.55 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1643" />
 <polyline points="15.03,32.10 16.59,32.10 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1644" />
 <polyline points="15.03,18.64 16.59,18.64 " style="stroke-width: 0.4; stroke-linecap: butt;" id="panelE-H-deconvolution-polyline-1645" />
-<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="28.33px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1646">Noise level</text>
+<text x="68.44" y="108.85" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" id="panelE-H-deconvolution-text-1646">SNR</text>
 <text transform="translate(4.49,51.40) rotate(-90)" text-anchor="middle" style="font-size: 5.80px; font-family: &quot;Liberation Sans&quot;;" textLength="16.73px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1647">RMSE</text>
 <text x="16.59" y="6.07" style="font-size: 6.50px; font-family: &quot;Liberation Sans&quot;;" textLength="43.34px" lengthAdjust="spacingAndGlyphs" id="panelE-H-deconvolution-text-1648">H (proportions)</text>
 </g>

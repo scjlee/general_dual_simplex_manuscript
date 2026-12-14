@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "fig1"))
-from assemble_layout import INK, NOISE_POWERS, PT_TO_MM, SOD, add, find, import_art, label, layer, tag
+from assemble_layout import INK, PT_TO_MM, SOD, add, find, import_art, label, layer, tag
 
 HEIGHT = 180
 PANEL_OFFSETS = {"C": 85, "D": 134, "E": 134}
@@ -41,7 +41,7 @@ def legend(parent, name, x, y, entries, *, style="fill", row_step=0):
 def source_legend(panel, slot):
     x, y, width, height = (float(slot[key]) for key in ("x", "y", "width", "height"))
     label(panel, "source-noise-level", x + width / 2, y + height + 4,
-          f"Noise level {NOISE_POWERS['1/10']}", size=5, center=True)
+          "SNR 10¹", size=5, center=True)
     legend(panel, "source-key", x + width + 2, y + (height - 8) / 2,
            (("Signal", "#0072B2", 0), ("Noise", "#CC79A7", 0)), row_step=3)
 
