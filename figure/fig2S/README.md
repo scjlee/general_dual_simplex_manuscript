@@ -20,7 +20,8 @@ reference. The panels follow Figure 3.
   Homoskedastic and Before shares coincide in the standardized plot in A
   and in both plots in B.
 - **C** shows NB and Normal scree plots at nominal SNR 10¹, and the ratio
-  σ₄ / σ₃ over the SNR sweep for those noise models and the noiseless control.
+  σ₄ / σ₃ over the SNR sweep for Normal, Poisson, Mul and NB, with the
+  noiseless control.
   The scree curves show seed means with min–max ribbons and a vertical guide
   at rank 3. The dashed Raw curve with open points marks the overlap with
   Homoskedastic. The dotted QVF curve with open points distinguishes it

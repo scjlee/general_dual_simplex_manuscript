@@ -52,8 +52,7 @@ for (file in names(archive_marginals)) {
       run, as.data.table(state$misc$evaluation)[metric %in% c("singular_value_ratio", "rmse", "oracle_rmse")]
     )
     show_spectrum <- run$NOISE %in% scree_noise && run$NOISE_LEVEL == representation_level
-    raw <- run$MARGINAL == raw_marginal &&
-      (!supplement || run$NOISE %in% c("none", scree_noise))
+    raw <- run$MARGINAL == raw_marginal
     if (show_spectrum || raw) {
       dso <- unpack_simulation_dso(packed)
       if (show_spectrum) {
@@ -160,7 +159,6 @@ ratios <- rbind(
   evaluation[metric == "singular_value_ratio", .(SEED, NOISE, NOISE_LEVEL, scaling = as.character(MARGINAL), sigma_ratio = value)]
 )
 ratios[, scaling := factor(scaling, c("Raw", scaling_levels[-1]))]
-if (supplement) ratios <- ratios[NOISE %in% c("none", scree_noise)]
 spectrum <- order_levels(rbindlist(spectra))
 spectrum[, scaling := factor(MARGINAL, c("Raw", marginals), levels(ratios$scaling))]
 cat("Panel C spectrum means by noise level, noise model and component:\n")

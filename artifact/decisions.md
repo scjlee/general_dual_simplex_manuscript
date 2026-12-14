@@ -1752,3 +1752,22 @@ documented how the existing pooled bins can split tied boundary ranks in
 `artifact/handoff/20261214-0445_claude_figure2S_expression_review_response.md`.
 
 Revisit if. The reference archive or the panel layout changes.
+
+## 2026-12-14 — Show every noise model in the Figure 2S ratio plot
+
+Context. The user clarified that the rightmost plot in 2S-C should cover
+every noise model in the archive.
+
+Options. Apply the scree-plot model selection to all of C, or use the full
+sweep for the ratio plot.
+
+Decision. Show the noiseless control, Normal, Poisson, Mul and NB in the
+ratio plot. Keep NB and Normal in the scree plots and let the ratio plot
+use its data range.
+
+Evidence. The archived runs and the two source checksums are recorded in
+`figure/fig2S/panelC/package_commit.txt`. Claude checked the expanded ratio
+inputs and verified the previously plotted values in
+`artifact/handoff/20261214-1808_claude_figure2S_all_noise_review_response.md`.
+
+Revisit if. The archived noise models or the sweep change.

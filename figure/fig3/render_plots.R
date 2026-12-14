@@ -133,11 +133,7 @@ boxplots <- function(p) {
     labs(x = "SNR") +
     angled_levels
 }
-ratio_data <- inputs$C$ratios
-if (supplement) {
-  ratio_data[, NOISE := factor(NOISE, levels = c("none", "NB", "Normal"))]
-}
-c_ratios <- boxplots(ggplot(ratio_data, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
+c_ratios <- boxplots(ggplot(inputs$C$ratios, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
   labs(y = "σ₄ / σ₃") +
   theme(axis.text.x = element_text(angle = 60, hjust = 1, vjust = 1))
 if (!supplement) {
