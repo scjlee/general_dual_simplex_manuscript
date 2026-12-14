@@ -23,8 +23,9 @@ was `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89` (0.47.0). Rendering used
 the installed version 0.38.0, whose source commit is unavailable in its metadata.
 
 B, C and D-right show all five perturbed levels and the noiseless control.
-D-left, E and F use SNR 10¹ for the perturbed examples. This is the reciprocal
-of the archived noise level 10⁻¹, which is closest to the former 1/16 on a log scale.
+D-left, E and F use SNR 10¹ for the perturbed examples. SNR 10¹ is the reciprocal of the archived noise level
+10⁻¹, which is closest to the former 1/16 on a log scale. D-left overlays the
+raw and scaled spectra.
 Nominal SNR divides signal variance by target noise variance. The archive
 records the reciprocal, as defined under `FindGridPoint` in package
 `R/simulation.R` (0.47.0, `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89`).
@@ -44,11 +45,15 @@ inkscape figure/fig1/figure1.svg --export-type=pdf
 inkscape figure/fig1/figure1.svg --export-type=png --export-dpi=600
 ```
 
-[The R Markdown source](figure1_components.Rmd) defines the plots. The
-assembler refreshes only the named plot groups in the editable master.
+[The R Markdown source](figure1_components.Rmd) defines the plots and renders
+D-left from [the saved raw and scaled spectra](panelD/standalone/spectra.rds).
+The assembler refreshes only the named plot groups in the editable master.
 Save a numbered backup before refreshing a hand-edited SVG.
 
 ## Previous versions
+
+Commit `8361332` contains both versions from before the scree overlay became
+the main figure.
 
 The long layout, earlier Figure 1 and its archive comparison are available
 on `backup/figure1-pre-promotion-2026-12-09` at

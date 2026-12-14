@@ -62,7 +62,7 @@ render <- function(models, name, colour_legend_position = "bottom", in_figure = 
   if (in_figure) {
     slot <- fread("figure/fig1/plot-slots.csv")[panel == "D" & plot == "spectrum"]
     dimensions <- c(slot$width, slot$height)
-    output_dir <- "figure/fig1"
+    output_dir <- "figure/fig1/panelD/generated"
     p <- p +
       labs(y = "Normalized σ<sub><span style='font-size:5pt'>k</span></sub>", colour = NULL) +
       guides(colour = guide_legend(position = "inside", ncol = 1,
@@ -82,13 +82,14 @@ render <- function(models, name, colour_legend_position = "bottom", in_figure = 
         plot.margin = margin(1, 1, 1, 1)
       )
   }
-  svg <- tempfile(fileext = ".svg")
+  path <- file.path(output_dir, paste0(name, ".svg"))
+  svg <- if (in_figure) path else tempfile(fileext = ".svg")
   ggsave(svg, p, device = svglite::svglite, width = dimensions[1], height = dimensions[2],
     units = "mm", bg = "white")
-  path <- file.path(output_dir, paste0(name, ".svg"))
-  stopifnot(system2("python3", c(file.path(folder, "pack_svg.py"),
-    svg, path, dimensions, if (in_figure) "--figure1")) == 0)
-  unlink(svg)
+  if (!in_figure) {
+    stopifnot(system2("python3", c(file.path(folder, "pack_svg.py"), svg, path, dimensions)) == 0)
+    unlink(svg)
+  }
 }
 
 perturbed <- setdiff(names(noise_colors), "none")
@@ -96,12 +97,12 @@ variants <- list(
   "fig1d-all-models" = names(noise_colors),
   "fig1d-selected-models" = c("none", "Normal", "Gamma"),
   "fig1d-perturbed-models" = perturbed,
-  "figure1-scree-overlay" = perturbed
+  spectrum = perturbed
 )
 requested <- commandArgs(trailingOnly = TRUE)
 if (length(requested) == 0L) requested <- names(variants)
 for (name in match.arg(requested, names(variants), several.ok = TRUE)) {
   inside <- identical(variants[[name]], perturbed)
   render(variants[[name]], name, if (inside) "inside" else "bottom",
-    in_figure = name == "figure1-scree-overlay")
+    in_figure = name == "spectrum")
 }

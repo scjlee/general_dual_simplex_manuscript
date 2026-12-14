@@ -2,10 +2,15 @@
 **A** Signal generation, perturbation and factor estimation. Matrix tiles are
 illustrative. **B** Deconvolution RMSE for W and H. **C** Oracle subspace
 projection RMSE for W and H. Each factor uses the same RMSE scale in B and C.
-**D** After scaling and bi-whitening, the left plot shows mean singular values
-normalized by the squared Frobenius norm of the bi-whitened matrix minus one.
-Bands span the replicate minima and maxima. The right plot shows the
-fourth-to-third singular-value ratio before and after scaling.
+**D** The left plot shows mean normalized singular values for the four
+perturbed models. Raw curves (dashed) show each singular value before scaling
+divided by the largest one, then by the sum of squares of those ratios from
+component 2 onward. The raw curves nearly coincide at components 2 and 3.
+Scaled curves (solid) show singular values after uniform scaling and
+bi-whitening divided by the squared Frobenius norm of the bi-whitened matrix
+minus one. Bands span the replicate minima and maxima for the scaled curves.
+The vertical guide marks rank 3. The right plot shows the fourth-to-third
+singular-value ratio before and after scaling.
 In B–D, points in boxplots denote replicates. Boxes span the interquartile
 range, with a line at the median and whiskers extending to the most extreme
 points within 1.5 interquartile ranges of the box.

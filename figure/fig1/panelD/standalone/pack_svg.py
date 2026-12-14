@@ -1,21 +1,14 @@
-"""Wrap svglite artwork in a millimetre canvas or insert it into Figure 1."""
+"""Wrap standalone svglite artwork in a millimetre canvas."""
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from assemble_layout import INK, MASTER, PT_TO_MM, add, find, import_art, tag
+from assemble_layout import INK, PT_TO_MM, add, import_art, tag
 
 
 if __name__ == "__main__":
-    source, output, width, height, *flags = sys.argv[1:]
-    if flags == ["--figure1"]:
-        master = Path(output)
-        tree = ET.parse(master if master.exists() else MASTER)
-        slot = find(tree.getroot(), "data-panelD-spectrum")
-        slot[:] = [import_art(source, "panelD-spectrum")]
-        tree.write(output, encoding="utf-8", xml_declaration=True)
-        sys.exit()
+    source, output, width, height = sys.argv[1:]
     stem = Path(output).stem
     root = ET.Element(tag("svg"), {
         "id": stem, "width": f"{width}mm", "height": f"{height}mm",

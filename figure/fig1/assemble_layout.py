@@ -75,8 +75,8 @@ def add(parent, kind, name, **attrs):
     return ET.SubElement(parent, tag(kind), {"id": name, **attrs})
 
 
-def label(parent, name, x, y, value, *, size=6, bold=False, center=False):
-    node = add(parent, "text", name, x=str(x), y=str(y), fill="#161616", **{
+def label(parent, name, x, y, value, *, size=6, bold=False, center=False, color="#161616"):
+    node = add(parent, "text", name, x=str(x), y=str(y), fill=color, **{
         "font-family": FONT, "font-size": str(size * PT_TO_MM),
         "font-weight": "bold" if bold else "normal",
         "text-anchor": "middle" if center else "start",
@@ -144,7 +144,8 @@ def workflow(parent):
     label(parent, "method-name", 115.5, 13.1, "DualSimplex", size=7, bold=True, center=True)
     label(parent, "method-description", 115.5, 16.0, "method", center=True)
     label(parent, "method-marginals", 115.5, 19.0, "uniform row & column sums", size=5, center=True)
-    label(parent, "method-credit", 115.5, 22.0, "Kleverov and Aladyeva (2026)", size=5, center=True)
+    label(parent, "method-credit", 115.5, 22.0, "Kleverov and Aladyeva (2026)",
+          size=5, center=True, color="#666666")
 
     matrix(parent, "W", "W (profiles)", 8.5, w, orange)
     matrix(parent, "H", "H (proportions)", 25, h, blue)
@@ -216,6 +217,11 @@ def assemble():
         key = f"panel{slot['panel']}-{slot['plot']}"
         path = HERE / f"panel{slot['panel']}/generated/{slot['plot']}.svg"
         plot = import_art(path, key)
+        group = find(root, f"data-{key}")
+        group[:] = [plot]
+        # Preserve the spectrum line styles as rendered for its in-panel legend.
+        if key == "panelD-spectrum":
+            continue
         # svglite uses point coordinates. Keep line art within the house range.
         for element in plot.iter():
             style = element.get("style", "")
@@ -223,8 +229,6 @@ def assemble():
                 element.set("style", re.sub(r"stroke-width: ([0-9.]+)",
                     lambda match: f"stroke-width: {min(0.6, max(0.4, float(match[1])))}",
                     style))
-        group = find(root, f"data-{key}")
-        group[:] = [plot]
     tree.write(MASTER, encoding="utf-8", xml_declaration=True)
 
 
