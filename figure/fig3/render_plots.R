@@ -137,9 +137,11 @@ if (supplement) {
   ratio_data[, NOISE := factor(NOISE, levels = c("none", "NB", "Normal"))]
 }
 c_ratios <- boxplots(ggplot(ratio_data, aes(NOISE_LEVEL, sigma_ratio, colour = scaling, fill = scaling))) +
-  scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
   labs(y = "σ₄ / σ₃") +
   theme(axis.text.x = element_text(angle = 60, hjust = 1, vjust = 1))
+if (!supplement) {
+  c_ratios <- c_ratios + scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25))
+}
 
 # D/E: linear RMSE, with matched limits within each factor as in the PDF draft.
 error_plot <- function(factor_side, error_metric) {
