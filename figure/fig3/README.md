@@ -22,10 +22,10 @@ and reader build. Panels D and E share the inputs and provenance in
 - **B** shows signal and noise variance shares at SNR 10¹, by raw expression bin
   and across bins. Points represent individual seeds. The total variance
   includes the signal–noise covariance, so the stacks can differ from 100%.
-  The upper strips abbreviate Poisson and Gamma as Pois. and Gam.
-- **C** shows separate NB and Gamma scree plots at SNR 10¹ for Raw, Uniform,
-  Expression and Landa. Lines and ribbons show the seed mean and min–max,
-  respectively. The vertical guide marks rank 3. The Raw curve first divides
+  The upper strips abbreviate Poisson as Pois. and multiplicative noise as Mul.
+- **C** shows separate scree plots for NB and multiplicative noise at SNR 10¹
+  for Raw, Uniform, Expression and Landa. Lines and ribbons show the seed mean
+  and min–max, respectively. The vertical guide marks rank 3. The Raw curve first divides
   the singular values by the largest one, then divides components 2–10 by
   the sum of squares of all first-normalized values except the first.
   Standardized curves divide each singular value by ‖Z‖²_F − 1. The dashed

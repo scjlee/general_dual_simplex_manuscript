@@ -33,8 +33,8 @@ reference. The panels follow Figure 3.
 
 Nominal SNR is the reciprocal of the archived target noise-to-signal variance
 ratio. The sweep uses ∞, 10⁴, 10³, 10², 10¹ and 10⁰. NB denotes negative
-binomial noise. Each archived condition contains 20 seeds. Boxplot points
-represent individual seeds. The noiseless QVF runs used the package's
+binomial noise and Mul denotes multiplicative noise. Each archived condition
+contains 20 seeds. Boxplot points represent individual seeds. The noiseless QVF runs used the package's
 fallback to expression marginals.
 
 ## Data and regeneration

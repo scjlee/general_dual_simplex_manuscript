@@ -631,7 +631,7 @@
 </defs>
 <g clip-path="url(#panelB-W-cpOTQuOTl8MTE4LjA2fDguMzZ8MTUuMDM=)" id="panelB-W-g-0574">
 <rect x="94.99" y="8.36" width="23.07" height="6.67" style="stroke-width: 0.4; fill: #FFFFFF;" id="panelB-W-rect-0575" />
-<text x="97.62" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-W-text-0576">Gamma</text>
+<text x="97.62" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" id="panelB-W-text-0576">Mul</text>
 </g>
 <g clip-path="url(#panelB-W-cpMC4wMHwxMTkuMDZ8MC4wMHw5OS4yMQ==)" id="panelB-W-g-0577">
 <polyline points="17.05,71.04 22.37,71.04 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-W-polyline-0578" />
@@ -1331,7 +1331,7 @@
 </defs>
 <g clip-path="url(#panelB-H-cpOTQuOTl8MTE4LjA2fDguMzZ8MTUuMDM=)" id="panelB-H-g-0574">
 <rect x="94.99" y="8.36" width="23.07" height="6.67" style="stroke-width: 0.4; fill: #FFFFFF;" id="panelB-H-rect-0575" />
-<text x="97.62" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelB-H-text-0576">Gamma</text>
+<text x="97.62" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" id="panelB-H-text-0576">Mul</text>
 </g>
 <g clip-path="url(#panelB-H-cpMC4wMHwxMTkuMDZ8MC4wMHw5OS4yMQ==)" id="panelB-H-g-0577">
 <polyline points="17.05,71.04 22.37,71.04 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelB-H-polyline-0578" />
@@ -2031,7 +2031,7 @@
 </defs>
 <g clip-path="url(#panelC-W-cpOTcuMTV8MTIwLjg5fDguMzZ8MTUuMDM=)" id="panelC-W-g-0574">
 <rect x="97.15" y="8.36" width="23.74" height="6.67" style="stroke-width: 0.4; fill: #FFFFFF;" id="panelC-W-rect-0575" />
-<text x="100.12" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelC-W-text-0576">Gamma</text>
+<text x="100.12" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" id="panelC-W-text-0576">Mul</text>
 </g>
 <g clip-path="url(#panelC-W-cpMC4wMHwxMjEuODl8MC4wMHw5OS4yMQ==)" id="panelC-W-g-0577">
 <polyline points="17.05,71.04 22.53,71.04 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-W-polyline-0578" />
@@ -2731,7 +2731,7 @@
 </defs>
 <g clip-path="url(#panelC-H-cpOTQuOTl8MTE4LjA2fDguMzZ8MTUuMDM=)" id="panelC-H-g-0574">
 <rect x="94.99" y="8.36" width="23.07" height="6.67" style="stroke-width: 0.4; fill: #FFFFFF;" id="panelC-H-rect-0575" />
-<text x="97.62" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelC-H-text-0576">Gamma</text>
+<text x="97.62" y="12.90" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" id="panelC-H-text-0576">Mul</text>
 </g>
 <g clip-path="url(#panelC-H-cpMC4wMHwxMTkuMDZ8MC4wMHw5OS4yMQ==)" id="panelC-H-g-0577">
 <polyline points="17.05,71.04 22.37,71.04 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelC-H-polyline-0578" />
@@ -2941,7 +2941,7 @@
 <text x="64.17" y="17.96" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelD-spectrum-text-0118">Normal</text>
 <text x="64.17" y="24.19" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelD-spectrum-text-0119">Poisson</text>
 <text x="64.17" y="30.43" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelD-spectrum-text-0120">NB</text>
-<text x="64.17" y="36.67" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelD-spectrum-text-0121">Gamma</text>
+<text x="64.17" y="36.67" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" id="panelD-spectrum-text-0121">Mul</text>
 <text x="15.91" y="5.12" style="font-size: 6.00px; font-family: &quot;Liberation Sans&quot;;" id="panelD-spectrum-text-0122">Rank 3 signal (SNR 10¹)</text>
 </g>
 </g>
@@ -4081,7 +4081,7 @@
 </defs>
 <g clip-path="url(#panelD-ratio-cpMTA1LjEzfDEyOS40MHwxLjAwfDcuNjc=)" id="panelD-ratio-g-1078">
 <rect x="105.13" y="1.00" width="24.27" height="6.67" style="stroke-width: 0.4; fill: #FFFFFF;" id="panelD-ratio-rect-1079" />
-<text x="108.36" y="5.53" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelD-ratio-text-1080">Gamma</text>
+<text x="108.36" y="5.53" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" id="panelD-ratio-text-1080">Mul</text>
 </g>
 <g clip-path="url(#panelD-ratio-cpMC4wMHwxMzAuMzl8MC4wMHwxMDIuMDU=)" id="panelD-ratio-g-1081">
 <polyline points="22.19,66.79 27.79,66.79 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelD-ratio-polyline-1082" />
@@ -25860,7 +25860,7 @@
 </defs>
 <g clip-path="url(#panelE-rank-cpMTA5Ljk5fDEzMi4yM3wxLjAwfDcuNjc=)" id="panelE-rank-g-21635">
 <rect x="109.99" y="1.00" width="22.24" height="6.67" style="stroke-width: 0.4; fill: #FFFFFF;" id="panelE-rank-rect-21636" />
-<text x="112.21" y="5.53" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelE-rank-text-21637">Gamma</text>
+<text x="112.21" y="5.53" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" id="panelE-rank-text-21637">Mul</text>
 </g>
 <g clip-path="url(#panelE-rank-cpMC4wMHwxMzMuMjN8MC4wMHwxMDIuMDU=)" id="panelE-rank-g-21638">
 <polyline points="17.05,87.66 39.29,87.66 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-rank-polyline-21639" />
@@ -25995,13 +25995,13 @@
 <text transform="translate(27.38,99.08) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0067">Normal</text>
 <text transform="translate(35.33,100.52) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0068">Poisson</text>
 <text transform="translate(49.52,91.13) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0069">NB</text>
-<text transform="translate(52.86,100.53) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0070">Gamma</text>
+<text transform="translate(52.86,100.53) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" id="panelE-bins-text-0070">Mul</text>
 <polyline points="65.75,82.31 111.36,82.31 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-bins-polyline-0071" />
 <text transform="translate(71.99,89.00) rotate(-60)" style="font-size: 5.00px; font-family: &quot;DejaVu Sans&quot;;" textLength="4.36px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0072">∅</text>
 <text transform="translate(74.70,99.08) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0073">Normal</text>
 <text transform="translate(82.64,100.52) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0074">Poisson</text>
 <text transform="translate(96.83,91.13) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0075">NB</text>
-<text transform="translate(100.17,100.53) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0076">Gamma</text>
+<text transform="translate(100.17,100.53) rotate(-60)" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" id="panelE-bins-text-0076">Mul</text>
 <polyline points="18.44,82.31 18.44,7.46 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelE-bins-polyline-0077" />
 <text x="15.64" y="80.62" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0078">0</text>
 <text x="15.64" y="63.61" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelE-bins-text-0079">25</text>
@@ -27151,7 +27151,7 @@
 </defs>
 <g clip-path="url(#panelF-by-bin-cpMjM2LjAxfDMwNS4xNXwxLjAwfDEzLjky)" id="panelF-by-bin-g-1049">
 <rect x="236.01" y="1.00" width="69.13" height="6.46" style="stroke-width: 0.4; fill: #FFFFFF;" id="panelF-by-bin-rect-1050" />
-<text x="261.68" y="5.43" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelF-by-bin-text-1051">Gamma</text>
+<text x="261.68" y="5.43" style="font-size: 5.00px;fill: #1A1A1A; font-family: &quot;Liberation Sans&quot;;" id="panelF-by-bin-text-1051">Mul</text>
 </g>
 <g clip-path="url(#panelF-by-bin-cpMC4wMHwzMDYuMTR8MC4wMHw5Ni4zOA==)" id="panelF-by-bin-g-1052">
 </g>
@@ -27399,12 +27399,12 @@
 <text transform="translate(28.06,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0052">Normal</text>
 <text transform="translate(39.15,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0053">Poisson</text>
 <text transform="translate(50.23,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0054">NB</text>
-<text transform="translate(61.31,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0055">Gamma</text>
+<text transform="translate(61.31,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" id="panelF-total-text-0055">Mul</text>
 <polyline points="66.69,76.64 113.24,76.64 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelF-total-polyline-0056" />
 <text transform="translate(76.31,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="16.12px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0057">Normal</text>
 <text transform="translate(87.40,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.78px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0058">Poisson</text>
 <text transform="translate(98.48,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="6.94px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0059">NB</text>
-<text transform="translate(109.56,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="17.80px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0060">Gamma</text>
+<text transform="translate(109.56,79.45) rotate(-60)" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" id="panelF-total-text-0060">Mul</text>
 <polyline points="18.44,76.64 18.44,7.46 " style="stroke-width: 0.4; stroke-linecap: square;" id="panelF-total-polyline-0061" />
 <text x="15.64" y="75.21" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="2.78px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0062">0</text>
 <text x="15.64" y="59.52" text-anchor="end" style="font-size: 5.00px; font-family: &quot;Liberation Sans&quot;;" textLength="5.56px" lengthAdjust="spacingAndGlyphs" id="panelF-total-text-0063">25</text>

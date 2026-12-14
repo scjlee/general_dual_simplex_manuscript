@@ -89,12 +89,12 @@
 <text transform='translate(28.06,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='16.12px' lengthAdjust='spacingAndGlyphs'>Normal</text>
 <text transform='translate(39.15,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Poisson</text>
 <text transform='translate(50.23,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='6.94px' lengthAdjust='spacingAndGlyphs'>NB</text>
-<text transform='translate(61.31,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
+<text transform='translate(61.31,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";'>Mul</text>
 <polyline points='66.69,76.64 113.24,76.64 ' style='stroke-width: 0.32; stroke-linecap: square;' />
 <text transform='translate(76.31,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='16.12px' lengthAdjust='spacingAndGlyphs'>Normal</text>
 <text transform='translate(87.40,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Poisson</text>
 <text transform='translate(98.48,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='6.94px' lengthAdjust='spacingAndGlyphs'>NB</text>
-<text transform='translate(109.56,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
+<text transform='translate(109.56,79.45) rotate(-60)' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";'>Mul</text>
 <polyline points='18.44,76.64 18.44,7.46 ' style='stroke-width: 0.32; stroke-linecap: square;' />
 <text x='15.64' y='75.21' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='2.78px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='15.64' y='59.52' text-anchor='end' style='font-size: 5.00px; font-family: "Liberation Sans";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>25</text>

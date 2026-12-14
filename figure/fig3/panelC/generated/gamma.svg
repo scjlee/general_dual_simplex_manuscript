@@ -120,7 +120,7 @@
 <text x='123.51' y='83.83' text-anchor='middle' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='5.56px' lengthAdjust='spacingAndGlyphs'>10</text>
 <text x='70.61' y='91.84' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='2.91px' lengthAdjust='spacingAndGlyphs'>k</text>
 <text transform='translate(4.49,43.22) rotate(-90)' text-anchor='middle' style='font-size: 5.80px; font-family: "Liberation Sans";' textLength='74.30px' lengthAdjust='spacingAndGlyphs'>Normalized singular value σₖ</text>
-<text x='12.42' y='6.07' style='font-size: 6.50px; font-family: "Liberation Sans";'>Gamma noise (SNR 10¹)</text>
+<text x='12.42' y='6.07' style='font-size: 6.50px; font-family: "Liberation Sans";'>Multiplicative noise (SNR 10¹)</text>
 </g>
 </g>
 </svg>

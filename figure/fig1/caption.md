@@ -24,7 +24,7 @@ means and points showing individual runs (left). Labels h, m and l denote high,
 middle and low expression. Shares on the right are summed over bins and then
 averaged across runs. F omits covariance.
 
-∅ denotes noiseless data. Gamma denotes multiplicative Gamma noise and
+∅ denotes noiseless data. Mul denotes multiplicative noise and
 NB denotes negative binomial noise. Nominal SNR is the ratio of signal variance
 to target noise variance. The perturbed runs span SNR 10⁴, 10³, 10², 10¹ and
 10⁰. The noiseless control has SNR ∞. D left, E and F use SNR 10¹ for the

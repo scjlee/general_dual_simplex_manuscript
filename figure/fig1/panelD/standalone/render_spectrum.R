@@ -9,7 +9,7 @@ spectra <- readRDS(file.path(folder, "spectra.rds"))
 noise_colors <- c(none = "#000000", Normal = "#CC79A7", Poisson = "#D55E00",
   NB = "#009E73", Gamma = "#0072B2")
 noise_labels <- c(none = "No noise", Normal = "Normal", Poisson = "Poisson",
-  NB = "NB", Gamma = "Gamma")
+  NB = "NB", Gamma = "Mul")
 summaries <- spectra[, .(mean = mean(value), low = min(value), high = max(value)),
   by = .(NOISE, data, component)]
 scaled <- summaries[data == "Scaled"]

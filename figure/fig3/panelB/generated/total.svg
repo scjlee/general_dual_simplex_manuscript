@@ -150,7 +150,7 @@
 <polyline points='56.16,68.05 56.16,66.49 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <text transform='translate(27.41,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='16.12px' lengthAdjust='spacingAndGlyphs'>Normal</text>
 <text transform='translate(38.01,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Poisson</text>
-<text transform='translate(48.61,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
+<text transform='translate(48.61,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>Mul</text>
 <text transform='translate(59.22,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='6.94px' lengthAdjust='spacingAndGlyphs'>NB</text>
 <polyline points='64.64,66.49 109.18,66.49 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='71.01,68.05 71.01,66.49 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
@@ -159,7 +159,7 @@
 <polyline points='102.82,68.05 102.82,66.49 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <text transform='translate(74.07,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='16.12px' lengthAdjust='spacingAndGlyphs'>Normal</text>
 <text transform='translate(84.67,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Poisson</text>
-<text transform='translate(95.27,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
+<text transform='translate(95.27,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>Mul</text>
 <text transform='translate(105.88,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='6.94px' lengthAdjust='spacingAndGlyphs'>NB</text>
 <polyline points='111.30,66.49 155.84,66.49 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='117.67,68.05 117.67,66.49 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
@@ -168,7 +168,7 @@
 <polyline points='149.48,68.05 149.48,66.49 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <text transform='translate(120.73,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='16.12px' lengthAdjust='spacingAndGlyphs'>Normal</text>
 <text transform='translate(131.33,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Poisson</text>
-<text transform='translate(141.93,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
+<text transform='translate(141.93,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>Mul</text>
 <text transform='translate(152.54,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='6.94px' lengthAdjust='spacingAndGlyphs'>NB</text>
 <polyline points='157.97,66.49 202.50,66.49 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <polyline points='164.33,68.05 164.33,66.49 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
@@ -177,7 +177,7 @@
 <polyline points='196.14,68.05 196.14,66.49 ' style='stroke-width: 0.38; stroke-linecap: butt;' />
 <text transform='translate(167.39,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='16.12px' lengthAdjust='spacingAndGlyphs'>Normal</text>
 <text transform='translate(177.99,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Poisson</text>
-<text transform='translate(188.59,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
+<text transform='translate(188.59,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";'>Mul</text>
 <text transform='translate(199.20,70.81) rotate(-63)' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='6.94px' lengthAdjust='spacingAndGlyphs'>NB</text>
 <polyline points='17.98,66.49 17.98,8.95 ' style='stroke-width: 0.38; stroke-linecap: square;' />
 <text x='15.23' y='67.55' text-anchor='end' style='font-size: 5.00px;fill: #161616; font-family: "Liberation Sans";' textLength='2.78px' lengthAdjust='spacingAndGlyphs'>0</text>

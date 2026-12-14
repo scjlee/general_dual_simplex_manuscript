@@ -1137,7 +1137,7 @@
 </defs>
 <g clip-path='url(#cpMTA1LjEzfDEyOS40MHwxLjAwfDcuNjc=)'>
 <rect x='105.13' y='1.00' width='24.27' height='6.67' style='stroke-width: 0.32; fill: #FFFFFF;' />
-<text x='108.36' y='5.53' style='font-size: 5.00px;fill: #1A1A1A; font-family: "Liberation Sans";' textLength='17.80px' lengthAdjust='spacingAndGlyphs'>Gamma</text>
+<text x='108.36' y='5.53' style='font-size: 5.00px;fill: #1A1A1A; font-family: "Liberation Sans";'>Mul</text>
 </g>
 <g clip-path='url(#cpMC4wMHwxMzAuMzl8MC4wMHwxMDIuMDU=)'>
 <polyline points='22.19,66.79 27.79,66.79 ' style='stroke-width: 0.32; stroke-linecap: square;' />

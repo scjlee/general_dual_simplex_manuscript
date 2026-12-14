@@ -12,7 +12,7 @@ inputs <- setNames(lapply(LETTERS[1:4], function(letter) {
 }), LETTERS[1:4])
 slots <- fread(file.path(out, "plot-slots.csv"))
 
-noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "Gamma" = "Gamma", "NB" = "NB")
+noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "Gamma" = "Mul", "NB" = "NB")
 snr_labels <- c("0" = "∞", "1/10000" = "10⁴", "1/1000" = "10³",
                 "1/100" = "10²", "1/10" = "10¹", "1" = "10⁰")
 example_snr <- snr_labels[[inputs$C$representation_level]]
@@ -76,7 +76,7 @@ b_bins <- ggplot(inputs$B$bins, aes(bin, var_share, fill = type)) +
   scale_x_discrete(labels = c("1" = "h", "2" = "m", "3" = "l")) +
   percent_axis +
   facet_nested(cols = vars(scaling, NOISE), labeller = labeller(
-    NOISE = c(Normal = "Normal", Poisson = "Pois.", Gamma = "Gam.", NB = "NB")
+    NOISE = c(Normal = "Normal", Poisson = "Pois.", Gamma = "Mul", NB = "NB")
   )) +
   labs(x = "Raw expression bin (high, middle, low)", y = "% observed variance") +
   theme(panel.spacing.x = unit(0.58, "mm"), axis.ticks.x = element_blank())
@@ -108,11 +108,12 @@ spectrum_plot <- function(noise) {
   } else {
     p <- p + stat_summary(geom = "point", fun = mean, size = 0.73, stroke = 0)
   }
+  noise_title <- if (noise == "Gamma") "Multiplicative" else noise
   p +
     scale_x_continuous(breaks = 2:10) +
     scale_fill_manual(values = scaling_colors) +
     scale_color_manual(values = scaling_colors) +
-    labs(title = paste0(noise, " noise (SNR ", example_snr, ")"),
+    labs(title = paste0(noise_title, " noise (SNR ", example_snr, ")"),
          x = "k", y = "Normalized singular value σₖ")
 }
 
