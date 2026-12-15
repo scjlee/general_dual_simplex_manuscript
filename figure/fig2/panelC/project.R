@@ -1,6 +1,6 @@
 # Run from the manuscript root using GeneralDualSimplex 0.47.0.
-# This archive contains pure features and samples, which project to the true
-# vertices. Their named rows and columns also recover the noiseless factors.
+# Generates Panel C coordinates using set.seed(1000) for Random marginals,
+# saving to figure/fig2/panelC/.
 if (nzchar(Sys.getenv("GDS_LIB"))) .libPaths(c(Sys.getenv("GDS_LIB"), .libPaths()))
 suppressPackageStartupMessages({
   library(data.table)
@@ -18,6 +18,7 @@ read_seed_one <- function(archive) {
 }
 
 project_marginals <- function(input, out) {
+  dir.create(out, recursive = TRUE, showWarnings = FALSE)
   V <- input$V
   m <- nrow(V)
   n <- ncol(V)
@@ -28,7 +29,7 @@ project_marginals <- function(input, out) {
   H <- sweep(V[pure_rows, ], 1L, diag(W[pure_rows, ]), "/")
   normalize <- function(x) x / sum(x)
 
-  set.seed(1)
+  set.seed(1000)
   targets <- list(
     Uniform = list(r = rep(1 / m, m), c = rep(1 / n, n)),
     Expression = list(r = normalize(rowSums(V)), c = normalize(colSums(V))),
@@ -114,6 +115,7 @@ if (sys.nframe() == 0L) {
     "Supplied archive (generating commit unknown), SHA-256:",
     system2("sha256sum", archive, stdout = TRUE),
     "Archive selection: K=3, SEED=1, NOISE=none, NOISE_LEVEL=0, MARGINAL=expression",
+    "Random marginal seed: 1000",
     paste("R version:", getRversion()), paste("R RNG:", paste(RNGkind(), collapse = ", "))
   ), file.path(out, "package_commit.txt"))
 }

@@ -1,38 +1,17 @@
 # Figure 2 caption notes
 
-**Fig. 2 | Positive row and column scaling preserves linked dual simplices.**
-**A**, For the noiseless factorization, row and column normalization of Ṽ
-give points in the feature simplex (in sample space) and the sample
-simplex (in feature space), respectively. **B**,
-Correspondence analysis estimates the simplex subspaces by decomposing the
-marginal-weighted matrix Z. The first coordinate in each projection is 1.
-The two vertex matrices satisfy ΩMX = Σₖ, where Σₖ is diagonal with the
-leading k singular values of Z. A and B use illustrative points and vertices.
-**C**, Sinkhorn–Knopp finds diagonal scaling matrices D_a and D_b for the
-prescribed row and column marginals r and c. The plots illustrate the three
-choices using the same noiseless simulation. The random marginals use seed 1
-with Uniform(0.1, 1.1) draws for rows then columns, and each vector sums to one. Orange and blue
-circles mark projected pure cases at the feature and sample simplex vertices.
-Axes share limits within each simplex type, and signs are oriented to match
-the expression projection. **D**, The workflow scales the data to the
-prescribed marginals, estimates the subspaces after marginal standardization,
-finds a solution and reverses the scaling. Matrix colours are illustrative.
-Dₓ denotes the diagonal matrix with diagonal x.
+## Draft caption
 
-## Panel C evidence
+**Fig. 2 | Positive row and column scaling preserves linked dual simplices, with planes estimable from data (noiseless rank `k`).**
+**A**, For a noiseless nonnegative rank-`k` signal `V = WH` (nonnegative factors `W` and `H` of inner dimension `k`, with positive row and column totals), any positive row and column scaling `Ṽ = D_a V D_b` (with positive vectors **a**, **b**, normalized so `∑_{ij} Ṽ_{ij} = 1`) preserves the nonnegative tri-factorization `Ṽ = W̃ M H̃`, where columns of `W̃` and rows of `H̃` sum to 1 and the diagonal matrix `M` holds each component's share of total scaled signal. Positive scalings set feasible unit-sum row and column totals **r** = `Ṽ`**1** and **c** = `Ṽᵀ`**1**; conversely, for a fixed `V`, feasible target totals (**r**, **c**) specify a unique scaled matrix `Ṽ` when a positive scaling exists (and for connected support, **a** and **b** are unique up to a reciprocal constant; obtainable via Sinkhorn–Knopp scaling). Normalizing rows (`V_ss = D_r⁻¹ Ṽ`) places every feature as a weighted average of the `k` component patterns (rows of `H̃`, labelled `h̃₁, h̃₂, h̃₃` in the `k = 3` schematic, distinct from the scaling sum vector **h**) on a `(k − 1)`-dimensional simplex plane (feature simplex, measured across samples); normalizing columns (`V_fs = Ṽ D_c⁻¹`) places every sample as a weighted average of the `k` component profiles (column vectors **w̃₁**, **w̃₂**, **w̃₃** of `W̃`, distinct from the scaling sum vector **w**) on a `(k − 1)`-dimensional simplex plane (sample simplex, measured across features). While positive scaling can move both planes and vertices, it preserves their `(k − 1)`-dimensional simplex structure and coupling.
+**B**, Singular value decomposition of the marginal-weighted matrix `Z = D_r⁻¹/² Ṽ D_c⁻¹/² = Sᵀ Σ R` (correspondence analysis of `Ṽ` with the trivial first dimension `σ₁ = 1` retained; the leading singular-vector pair is unique up to sign for connected support, and choosing the positive pair `S_{1,*} = (√r)ᵀ`, `R_{1,*} = (√c)ᵀ` fixes the sign, whereas repeated nontrivial singular values allow rotations within their shared subspace) yields projection matrices `Φ = S_{1..k,*} D_r⁻¹/²` and `Ψ = R_{1..k,*} D_c⁻¹/²` whose first rows equal **1**ᵀ. Every normalized point (`D_r⁻¹ Ṽ Ψᵀ` and `Φ Ṽ D_c⁻¹`) and unknown corner (`X = H̃ Ψᵀ`, rows `x₁, x₂, x₃`, columns `ψ₁, ψ₂, ψ₃`; `Ω = Φ W̃`, column vectors **ω₁**, **ω₂**, **ω₃**, rows `φ₁, φ₂, φ₃`) therefore has first coordinate `1` (`ψ₁` and `φ₁`, grey cells), so axes `2..k` (`ψ₂, ψ₃` and `φ₂, φ₃`, correspondence-analysis metric, centered around the origin) map both clouds directly onto their `(k − 1)`-dimensional simplex planes from `Ṽ` alone. Inside these planes, the unknown vertices satisfy `Ω M X = Φ Ṽ Ψᵀ = Σ_k`, where `Σ_k = Σ_{1..k,1..k}` is the diagonal matrix of the `k` leading singular values of `Z`; in fixed coordinates with ordered vertices, specifying one valid vertex matrix determines `M` and the other vertex matrix. Separating plane estimation from corner fitting mirrors oracle subspace projection error versus end-to-end deconvolution error in Figs. 1 and 3. Panels A and B show illustrative schematic point clouds, corners, and axes (`k = 3`); the displayed equation describes the theoretical vertices rather than the illustrative schematic coordinates.
+**C**, For feasible target totals (**r**, **c**), Sinkhorn–Knopp scaling finds diagonal scaling matrices `D_a` and `D_b` such that `Ṽ = D_a V D_b` has row sums **r** and column sums **c** (for Expression targets, `D_a V D_b = V / T` directly). Independent projections of the same noiseless `k = 3` simulated mixture are shown under three feasible marginal choices: Uniform (`r_i = 1/m, c_j = 1/n`, used in Fig. 1, scaled via Sinkhorn–Knopp), Expression (`Ṽ = V / T`, `T = ∑_{ij} V_{ij}`, grand-total scaling yielding classical correspondence analysis), and Random feasible marginals (**r** then **c** drawn from Uniform(0.1, 1.1) with `set.seed(1000)` and normalized, scaled via Sinkhorn–Knopp). Dashed triangles join the projected pure observations at the three component corners (`pure_feature1..3`, `pure_sample1..3`). Within each simplex type, axes share identical square limits; signs are oriented to match Expression on the feature coordinates and the same signs are applied to the sample coordinates. Axes are derived independently per scaling, so corner displacement across scalings reflects coordinate reweighting rather than a biological change.
+**D**, Generalized DualSimplex workflow: choose feasible target totals (**r**, **c**), scale `V` to `Ṽ`, form the marginal-weighted matrix `Z` to estimate both simplex planes, jointly fit the linked corners `(Ω, X)`, and undo the scaling to estimate `Ŵ` (orange profiles matrix) and `Ĥ` (blue coefficients matrix; matrix colours are illustrative). Under noise, the choice of scaling affects simplex-plane and end-to-end factor accuracy (Fig. 3). `D_y` denotes the diagonal matrix with diagonal **y**.
 
-Source: `/data/k3_simulation_balanced-population.rds`, the noiseless K=3,
-SEED=1 expression-marginal archive record at level 0. The archive does not
-record its generating commit. Its SHA-256 is
-`eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772`.
-The reader and Sinkhorn–Knopp build
-(GeneralDualSimplex 0.47.0, commit
-`337174d007a9205e0fc6368ead65c7e265eae340`) is recorded in
-`figure/fig2/panelC/package_commit.txt`.
+## Provenance
 
-`figure/fig2/panelC/project.R` computes the C projections and plots the
-archived pure features and samples as vertices. The random targets are
-generated with one R `set.seed(1)` call, row draws followed by column draws
-from `runif(min = 0.1, max = 1.1)`, and each vector is divided by its sum.
-Uniform and random targets use Sinkhorn–Knopp. Expression targets follow
-from dividing V by its grand total.
+- Panel C coordinates: `figure/fig2/panelC/coordinates.csv` generated by `figure/fig2/panelC/project.R` (`set.seed(1000)` for Random marginals; Uniform and Expression agree with the pre-promotion `figure/fig2/panelC/coordinates.csv` at `516d87a3cce239d3acfdb87a6098f8fe5f0fc492` to numerical precision, max absolute differences `2.03e-15` and `1.06e-15`, respectively). Source archive `/data/k3_simulation_balanced-population.rds`, SHA-256 `eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772`, archive generating commit unknown; reader and Sinkhorn–Knopp scaling build: GeneralDualSimplex 0.47.0 at `337174d007a9205e0fc6368ead65c7e265eae340`, checkout HEAD `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89`, see `figure/fig2/panelC/package_commit.txt`.
+- Panel C link verification: `figure/fig2/panelC/project.R` reports `max |ΩMX − Σ_k|` = `1.16e-16` (Uniform), `2.37e-16` (Expression), and `1.22e-15` (Random, seed 1000), with `σ₄ ≤ 4.26e-16` and max relative marginal error `≤ 2.16e-12` (Uniform) and `≤ 3.30e-13` (Random); Uniform and Expression match the independent check in `artifact/handoff/20261210-1733_claude_figure2_redesign_response.md`.
+- Positive-scaling ↔ feasible-marginals equivalence: package note `.ai/20261204_direct-mp-marginals-and-brine.md` §1 (checkout `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89`); primary Sinkhorn scaling citations (`sinkhorn1964`, `sinkhorn1967knopp`, `idel2016matrixscaling`) are in the manuscript bibliography.
+- Panel A and B schematic geometry: `figure/fig1/figure1.svg` (`schematicA-*`).
+- Panel D illustrative matrices: `figure/fig2/schematic.py` (unchanged).

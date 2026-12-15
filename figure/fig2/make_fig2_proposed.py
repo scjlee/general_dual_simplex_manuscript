@@ -564,7 +564,17 @@ def document(rows):
 
 
 def main():
-    output = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "figure2-proposed.svg"
+    if len(sys.argv) < 2:
+        raise SystemExit(
+            "Pass an explicit proof output path (e.g. /tmp/figure2-proposed-proof.svg); "
+            "figure2-proposed.svg is derived from the hand-edited master via update_proposed_draft.py."
+        )
+    output = Path(sys.argv[1])
+    if output.resolve() == (HERE / "figure2-proposed.svg").resolve():
+        raise SystemExit(
+            "Refusing to overwrite figure2-proposed.svg with legacy schematic; "
+            "use update_proposed_draft.py or write to a proof path."
+        )
     rows = read_projections()
     artwork = document(rows)
     output.write_text(artwork, encoding="utf-8")
