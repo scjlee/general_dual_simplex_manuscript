@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg id="fig3_stretched" version="1.1" width="100.0mm" height="80.0mm" viewBox="0 0 100.0 80.0"
+   sodipodi:docname="fig3_stretched.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+<title id="fig3_stretched_title">CA geometry schematic — Step 3: Stretched profiles with aligned normal and weighted center</title>
+<sodipodi:namedview id="fig3_stretched_namedview" inkscape:document-units="mm" pagecolor="#ffffff"
+   inkscape:pageopacity="1" inkscape:current-layer="layer_labels"/>
+<defs id="fig3_stretched_defs">
+  <marker id="arr_axis" orient="auto" markerUnits="strokeWidth" markerWidth="7.5" markerHeight="7.5" viewBox="0 0 9 9" refX="8.0" refY="4.5" style="overflow:visible">
+    <path id="arr_axis_path" d="M 0,1.0 L 9,4.5 L 0,8.0 Z" style="fill:#7c8594;stroke:none"/>
+  </marker>
+  <marker id="arr_purple" orient="auto" markerUnits="strokeWidth" markerWidth="7.5" markerHeight="7.5" viewBox="0 0 9 9" refX="8.0" refY="4.5" style="overflow:visible">
+    <path id="arr_purple_path" d="M 0,1.0 L 9,4.5 L 0,8.0 Z" style="fill:#7b2d8e;stroke:none"/>
+  </marker>
+  <marker id="arr_purple_soft" orient="auto" markerUnits="strokeWidth" markerWidth="7.5" markerHeight="7.5" viewBox="0 0 9 9" refX="8.0" refY="4.5" style="overflow:visible">
+    <path id="arr_purple_soft_path" d="M 0,1.0 L 9,4.5 L 0,8.0 Z" style="fill:#7b2d8e;fill-opacity:0.45;stroke:none"/>
+  </marker>
+</defs>
+<g id="layer_background" inkscape:groupmode="layer" inkscape:label="Background">
+<rect id="bg_canvas" x="0.000" y="0.000" width="100.000" height="80.000" style="fill:#ffffff;stroke:none;stroke-width:0.0000"/>
+</g>
+<g id="layer_axes_back" inkscape:groupmode="layer" inkscape:label="Axes and aligned ray (behind simplex)">
+<path id="axis_Jointly_stretched_back" d="M 26.000,60.500 L 63.784,53.759" style="fill:none;stroke:#7b2d8e;stroke-width:0.1940;stroke-linecap:round;stroke-opacity:0.450;marker-end:url(#arr_purple_soft)"/>
+<path id="ray_aligned_purple" d="M 26.000,60.500 L 45.875,50.812" style="fill:none;stroke:#7b2d8e;stroke-width:0.2540;stroke-linecap:round;marker-end:url(#arr_purple)"/>
+<path id="ray_aligned_green_dash" d="M 26.000,60.500 L 44.212,51.622" style="fill:none;stroke:#2b8a44;stroke-width:0.2540;stroke-linecap:round;stroke-dasharray:1.1,1.1"/>
+</g>
+<g id="layer_simplex" inkscape:groupmode="layer" inkscape:label="Stretched simplex">
+<polygon id="simplex_unit_ghost" points="26.000,36.248 48.084,56.560 38.750,67.324" style="fill:none;fill-opacity:0.000;stroke:#9ca3af;stroke-width:0.1482;stroke-linejoin:round;stroke-dasharray:1.0,1.0"/>
+<polygon id="simplex_stretched_fill" points="26.000,12.540 63.784,53.759 46.092,71.254" style="fill:#e8c4f2;fill-opacity:0.220;stroke:none;stroke-width:0.0000;stroke-linejoin:round"/>
+<polygon id="simplex_stretched_border" points="26.000,12.540 63.784,53.759 46.092,71.254" style="fill:none;fill-opacity:0.000;stroke:#7b2d8e;stroke-width:0.1940;stroke-linejoin:round;stroke-dasharray:1.3,1.0"/>
+</g>
+<g id="layer_axes_front" inkscape:groupmode="layer" inkscape:label="Axes (front and extensions)">
+<path id="axis_Husband_ext" d="M 26.000,12.540 L 26.000,8.358" style="fill:none;stroke:#7c8594;stroke-width:0.1693;stroke-linecap:round;stroke-dasharray:1.8,1.1;marker-end:url(#arr_axis)"/>
+<path id="axis_Jointly_ext" d="M 63.784,53.759 L 71.271,52.423" style="fill:none;stroke:#7c8594;stroke-width:0.1693;stroke-linecap:round;stroke-dasharray:1.8,1.1;marker-end:url(#arr_axis)"/>
+<path id="axis_Wife_ext" d="M 46.092,71.254 L 50.863,73.807" style="fill:none;stroke:#7c8594;stroke-width:0.1693;stroke-linecap:round;stroke-dasharray:1.8,1.1;marker-end:url(#arr_axis)"/>
+<path id="axis_Husband_stretched" d="M 26.000,60.500 L 26.000,12.540" style="fill:none;stroke:#7b2d8e;stroke-width:0.2117;stroke-linecap:round;marker-end:url(#arr_purple)"/>
+<path id="axis_Wife_stretched" d="M 26.000,60.500 L 46.092,71.254" style="fill:none;stroke:#7b2d8e;stroke-width:0.2117;stroke-linecap:round;marker-end:url(#arr_purple)"/>
+<circle id="origin_dot" cx="26.000" cy="60.500" r="0.520" style="fill:#1f2937;fill-opacity:1.000;stroke:none;stroke-width:0.0000;stroke-opacity:1.000"/>
+</g>
+<g id="layer_points" inkscape:groupmode="layer" inkscape:label="Stretched points and aligned center">
+<g id="group_stretched_dots">
+<circle id="dot_Holidays" cx="62.358" cy="52.204" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Finances" cx="53.549" cy="47.377" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Insurance" cx="48.247" cy="38.943" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Dishes" cx="55.725" cy="58.197" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Shopping" cx="54.259" cy="55.886" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Tidying" cx="54.996" cy="61.741" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Official" cx="42.157" cy="38.997" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Repairs" cx="26.466" cy="13.049" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Driving" cx="29.571" cy="20.617" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Dinner" cx="47.013" cy="64.672" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Breakfast" cx="44.385" cy="61.608" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Main_meal" cx="45.869" cy="68.521" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_Laundry" cx="46.281" cy="70.097" r="0.780" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1764;stroke-opacity:1.000;paint-order:stroke fill"/>
+</g>
+<g id="group_center_markers">
+<g id="marker_sqrt_c">
+<polygon id="marker_sqrt_c_left" points="46.998,49.064 46.998,51.464 45.798,50.264" style="fill:#7b2d8e;fill-opacity:1.000;stroke:none;stroke-width:0.0000;stroke-linejoin:round"/>
+<polygon id="marker_sqrt_c_right" points="46.998,49.064 48.198,50.264 46.998,51.464" style="fill:#2b8a44;fill-opacity:1.000;stroke:none;stroke-width:0.0000;stroke-linejoin:round"/>
+<polygon id="marker_sqrt_c_outline" points="46.998,49.064 48.198,50.264 46.998,51.464 45.798,50.264" style="fill:none;fill-opacity:0.000;stroke:#ffffff;stroke-width:0.1588;stroke-linejoin:round"/>
+</g>
+</g>
+</g>
+<g id="layer_labels" inkscape:groupmode="layer" inkscape:label="Labels and annotations">
+<text id="label_axis_Husband" x="28.500" y="10.558" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.7517px;line-height:1.28;text-anchor:start;fill:#1f2937"><tspan id="label_axis_Husband_l1" sodipodi:role="line" x="28.500" y="10.558"><tspan id="label_axis_Husband_l1_r1" style="font-weight:bold">Husband</tspan></tspan></text>
+<text id="label_axis_Jointly" x="73.471" y="53.323" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.7517px;line-height:1.28;text-anchor:start;fill:#1f2937"><tspan id="label_axis_Jointly_l1" sodipodi:role="line" x="73.471" y="53.323"><tspan id="label_axis_Jointly_l1_r1" style="font-weight:bold">Jointly</tspan></tspan></text>
+<text id="label_axis_Wife" x="53.063" y="75.007" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.7517px;line-height:1.28;text-anchor:start;fill:#1f2937"><tspan id="label_axis_Wife_l1" sodipodi:role="line" x="53.063" y="75.007"><tspan id="label_axis_Wife_l1_r1" style="font-weight:bold">Wife</tspan></tspan></text>
+<text id="label_origin" x="24.000" y="61.900" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:end;fill:#1f2937"><tspan id="label_origin_l1" sodipodi:role="line" x="24.000" y="61.900"><tspan id="label_origin_l1_r1" style="font-weight:bold">(0, 0, 0)</tspan></tspan></text>
+<text id="label_vertex_Husband" x="23.800" y="13.340" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.26;text-anchor:end;fill:#7b2d8e"><tspan id="label_vertex_Husband_l1" sodipodi:role="line" x="23.800" y="13.340"><tspan id="label_vertex_Husband_l1_r1" style="font-weight:bold">(0, 1/√c</tspan><tspan id="label_vertex_Husband_l1_r2" dy="0.525" style="font-weight:bold;font-size:1.5748px">H</tspan><tspan id="label_vertex_Husband_l1_r2_rst" dy="-0.525">&#8203;</tspan><tspan id="label_vertex_Husband_l1_r3" style="font-weight:bold">, 0)</tspan></tspan></text>
+<text id="label_vertex_Jointly" x="63.284" y="49.059" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.26;text-anchor:start;fill:#7b2d8e"><tspan id="label_vertex_Jointly_l1" sodipodi:role="line" x="63.284" y="49.059"><tspan id="label_vertex_Jointly_l1_r1" style="font-weight:bold">(0, 0, 1/√c</tspan><tspan id="label_vertex_Jointly_l1_r2" dy="0.525" style="font-weight:bold;font-size:1.5748px">J</tspan><tspan id="label_vertex_Jointly_l1_r2_rst" dy="-0.525">&#8203;</tspan><tspan id="label_vertex_Jointly_l1_r3" style="font-weight:bold">)</tspan></tspan></text>
+<text id="label_vertex_Wife" x="43.892" y="75.254" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.26;text-anchor:middle;fill:#7b2d8e"><tspan id="label_vertex_Wife_l1" sodipodi:role="line" x="43.892" y="75.254"><tspan id="label_vertex_Wife_l1_r1" style="font-weight:bold">(1/√c</tspan><tspan id="label_vertex_Wife_l1_r2" dy="0.525" style="font-weight:bold;font-size:1.5748px">W</tspan><tspan id="label_vertex_Wife_l1_r2_rst" dy="-0.525">&#8203;</tspan><tspan id="label_vertex_Wife_l1_r3" style="font-weight:bold">, 0, 0)</tspan></tspan></text>
+<g id="group_ray_labels">
+<path id="leader_sqrt_c" d="M 60.500,30.400 L 47.954,48.858" style="fill:none;stroke:#7b2d8e;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_sqrt_c" x="61.500" y="29.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.24;text-anchor:start;fill:#1f2937"><tspan id="label_sqrt_c_l1" sodipodi:role="line" x="61.500" y="29.000"><tspan id="label_sqrt_c_l1_r1" style="font-weight:bold;fill:#7b2d8e">plane normal</tspan></tspan><tspan id="label_sqrt_c_l2" sodipodi:role="line" x="61.500" y="31.712"><tspan id="label_sqrt_c_l2_r1" style="font-weight:bold;fill:#1a592b">= weighted center</tspan></tspan><tspan id="label_sqrt_c_l3" sodipodi:role="line" x="61.500" y="34.424"><tspan id="label_sqrt_c_l3_r1" style="font-weight:bold;fill:#1f2937">= √</tspan><tspan id="label_sqrt_c_l3_r2" style="font-weight:bold;font-style:italic;fill:#1f2937">c</tspan></tspan></text>
+</g>
+<g id="group_task_labels">
+<path id="leader_Repairs" d="M 22.300,17.540 L 25.562,14.024" style="fill:none;stroke:#1a592b;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_task_Repairs" x="21.200" y="18.140" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:end;fill:#1a592b"><tspan id="label_task_Repairs_l1" sodipodi:role="line" x="21.200" y="18.140"><tspan id="label_task_Repairs_l1_r1" style="font-weight:bold">Repairs</tspan></tspan></text>
+<path id="leader_Holidays" d="M 60.784,64.159 L 62.184,53.522" style="fill:none;stroke:#1a592b;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_task_Holidays" x="61.584" y="64.959" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:start;fill:#1a592b"><tspan id="label_task_Holidays_l1" sodipodi:role="line" x="61.584" y="64.959"><tspan id="label_task_Holidays_l1_r1" style="font-weight:bold">Holidays</tspan></tspan></text>
+<path id="leader_Laundry" d="M 28.100,76.154 L 45.019,70.518" style="fill:none;stroke:#1a592b;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_task_Laundry" x="27.000" y="76.854" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:end;fill:#1a592b"><tspan id="label_task_Laundry_l1" sodipodi:role="line" x="27.000" y="76.854"><tspan id="label_task_Laundry_l1_r1" style="font-weight:bold">Laundry</tspan></tspan></text>
+</g>
+</g>
+</svg>
