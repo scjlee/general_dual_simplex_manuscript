@@ -1674,6 +1674,80 @@ existing generator produces the same SVG bytes with no Figure 2 edits.
 
 Revisit if. The earlier comparison or the long layout is requested again.
 
+## 2026-12-09 — Refresh the Figure 3 row layout and group scree plots by noise model
+
+Context. The user supplied a five-level archive and a revised Figure 3 Rmd.
+They selected the row layout and requested scientific notation as in
+Figure 1, with scree plots for NB and Gamma only.
+
+Options. Retain the old grouping by marginal or follow the Rmd's grouping
+by noise model. Extend the fixed-level plots to the sweep or use the Rmd's
+fixed level and show the sweep in the ratio and error plots.
+
+Decision. Render the row master with the supplied balanced-population
+archive. Use 10⁻¹ in A, B and both scree plots. Keep the noiseless control
+in A and throughout the sweep. Plot Raw, Uniform, Expression and Landa in
+C, with the existing marginal colours and a dashed Landa scree curve to
+make its near overlap with Expression visible. Keep all five perturbed
+levels in the C ratio and both RMSE panels.
+
+Evidence. The archive checksum, recorded version and full reader commit
+are in `figure/fig3/panelC/package_commit.txt`. Saved ratios and errors
+match the corresponding archived evaluations. A fresh singular value
+decomposition checks the saved scree values for one seed per displayed
+model and marginal. The 600 dpi proof and Inkscape text bounds pass,
+including the five tick labels in each noise-model facet of the sweep plots.
+Claude approved the data and artwork in
+`artifact/handoff/20261209-1308_claude_figure3_archive_response.md`.
+
+Revisit if. The archive, the fixed comparison level or the selected
+noise models change.
+
+## 2026-12-09 — Frame Figures 2 and 3 around scaling-invariant dual simplices and noise-matched scaling
+
+Context. The literature reviews show that the tri-factorization, the
+CA–latent class link and bi-whitening are known. The user asked what is new
+and how Figure 2 should show it.
+
+Options. Claim the combination of known parts, or claim that any positive
+scaling keeps the linked dual simplex and that the scaling should match the
+noise.
+
+Decision. Adopt the second framing as the working direction. Drop the current
+Figure 2E and discuss the exponents in the text. The proposed Figure 2 and 3
+layouts, the Figure 2C data and the new baselines are not yet decided.
+
+Evidence. Figure 3 inputs at `ab694f465d800b744468457443a97028b454a892`:
+Expression has lower H RMSE than Uniform in 240 of 240 same-seed Normal,
+Poisson and NB comparisons, and Uniform is lower in 80 of 80 multiplicative
+ones. Exploratory, unreviewed simulations and the full discussion are in
+`artifact/20261209_novelty_and_figure2_3_redesign.md`.
+
+Revisit if. An unscaled or KL-NMF baseline matches Expression, or a primary
+source already shows linked simplices under general scaling.
+
+## 2026-12-10 — Standardize manuscript notation on (r, c) marginals and (a, b) scaling factors
+
+Context. `README.md` previously used `r, c` for diagonal scaling weights and
+`a, b` for row and column marginals, whereas the `(r, c)`-scaling literature
+and Figure 2's working drafts use `r, c` for row and column marginals and
+`a, b` for scaling factors.
+
+Options. Keep `README.md`'s old convention and rewrite Figure 2, or swap the
+manuscript-wide notation table in `README.md` to match `(r, c)`-scaling.
+
+Decision. Adopt `(r, c)` for row and column marginals (`r = Ṽ1`, `c = Ṽᵀ1`)
+and `(a, b)` for positive scaling factors (`Ṽ = D_a V D_b`) as the canonical
+manuscript notation in `README.md`. Update `Z` to "marginal-weighted matrix"
+and `Φ, Ψ` to "projection matrices" in the same table to match the Figure 2
+redesign terminology. Earlier drafts such as `artifact/20261206_method.md`
+still reflect the pre-swap symbols until revised.
+
+Evidence. User confirmation on 2026-12-10; `README.md` lines 94–114 checked
+for every algebraic identity after the symbol swap.
+
+Revisit if. A journal or co-author requests reverting to `(a, b)` marginals.
+
 ## 2026-12-10 — Redraw Figure 2 around the linked simplices and prescribed marginals
 
 Context. The user supplied an A–D draft and asked for plotted noiseless

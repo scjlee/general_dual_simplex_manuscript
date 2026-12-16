@@ -144,3 +144,6 @@ One line per lesson, dated.
 - 2026-10-29: Use LaTeX formulas freely, but a `\( \)` formula breaks every
   file link in the same message. In a message with a formula, give file paths
   in inline code instead of links; elsewhere, follow each link with its path.
+- 2026-12-08: Never label a paper's notation or matrix form as "explicit"
+  unless inspected in the primary text; distinguish a paper's stated equation
+  (e.g., scalar or rank-1 sum) from an algebraically equivalent rewrite.
