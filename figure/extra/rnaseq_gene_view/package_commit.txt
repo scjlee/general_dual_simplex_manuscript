@@ -1,0 +1,4 @@
+This illustrative k=3 RNA-seq schematic uses no GeneralDualSimplex package code; values are synthetic.
+commit adc58ef59e44e4179b69f9d824b82913eb16ac2a
+version 0.48.0
+git status --porcelain R src:

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg id="fig2_simplex" version="1.1" width="100.0mm" height="80.0mm" viewBox="0 0 100.0 80.0"
+   sodipodi:docname="fig2_simplex.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+<title id="fig2_simplex_title">RNA-seq gene view (k=3) — Step 2: Row-normalized gene profiles inside hidden cell-type triangle</title>
+<sodipodi:namedview id="fig2_simplex_namedview" inkscape:document-units="mm" pagecolor="#ffffff"
+   inkscape:pageopacity="1" inkscape:current-layer="layer_labels"/>
+<defs id="fig2_simplex_defs">
+  <marker id="arr_axis" orient="auto" markerUnits="strokeWidth" markerWidth="7.5" markerHeight="7.5" viewBox="0 0 9 9" refX="8.0" refY="4.5" style="overflow:visible">
+    <path id="arr_axis_path" d="M 0,1.0 L 9,4.5 L 0,8.0 Z" style="fill:#7c8594;stroke:none"/>
+  </marker>
+  <marker id="arr_black" orient="auto" markerUnits="strokeWidth" markerWidth="7.5" markerHeight="7.5" viewBox="0 0 9 9" refX="8.0" refY="4.5" style="overflow:visible">
+    <path id="arr_black_path" d="M 0,1.0 L 9,4.5 L 0,8.0 Z" style="fill:#1f2937;stroke:none"/>
+  </marker>
+  <marker id="arr_black_soft" orient="auto" markerUnits="strokeWidth" markerWidth="7.5" markerHeight="7.5" viewBox="0 0 9 9" refX="8.0" refY="4.5" style="overflow:visible">
+    <path id="arr_black_soft_path" d="M 0,1.0 L 9,4.5 L 0,8.0 Z" style="fill:#1f2937;fill-opacity:0.42;stroke:none"/>
+  </marker>
+  <marker id="arr_green" orient="auto" markerUnits="strokeWidth" markerWidth="7.5" markerHeight="7.5" viewBox="0 0 9 9" refX="8.0" refY="4.5" style="overflow:visible">
+    <path id="arr_green_path" d="M 0,1.0 L 9,4.5 L 0,8.0 Z" style="fill:#237338;stroke:none"/>
+  </marker>
+</defs>
+<g id="layer_background" inkscape:groupmode="layer" inkscape:label="Background">
+<rect id="bg_canvas" x="0.000" y="0.000" width="100.000" height="80.000" style="fill:#ffffff;stroke:none;stroke-width:0.0000"/>
+</g>
+<g id="layer_axes_back" inkscape:groupmode="layer" inkscape:label="Sample axes and rays (behind simplex)">
+<path id="axis_Sample3_unit_back" d="M 26.000,60.500 L 48.084,56.560" style="fill:none;stroke:#1f2937;stroke-width:0.1940;stroke-linecap:round;stroke-opacity:0.420;marker-end:url(#arr_black_soft)"/>
+<path id="ray_normal" d="M 26.000,60.500 L 36.631,53.979" style="fill:none;stroke:#1f2937;stroke-width:0.2293;stroke-linecap:round;marker-end:url(#arr_black)"/>
+<path id="ray_center" d="M 26.000,60.500 L 37.648,56.178" style="fill:none;stroke:#237338;stroke-width:0.2293;stroke-linecap:round;marker-end:url(#arr_green)"/>
+</g>
+<g id="layer_simplex" inkscape:groupmode="layer" inkscape:label="Hidden cell-type triangle">
+<polygon id="simplex_hidden_fill" points="30.877,43.442 43.940,55.845 39.410,62.901" style="fill:#fde6b4;fill-opacity:0.280;stroke:none;stroke-width:0.0000;stroke-linejoin:round"/>
+<polygon id="simplex_hidden_border" points="30.877,43.442 43.940,55.845 39.410,62.901" style="fill:none;fill-opacity:0.000;stroke:#c87200;stroke-width:0.2046;stroke-linejoin:round;stroke-dasharray:1.3,0.9"/>
+</g>
+<g id="layer_axes_front" inkscape:groupmode="layer" inkscape:label="Sample axes (front and extensions)">
+<path id="axis_Sample2_ext" d="M 26.000,36.248 L 26.000,8.358" style="fill:none;stroke:#7c8594;stroke-width:0.1693;stroke-linecap:round;stroke-dasharray:1.8,1.1;marker-end:url(#arr_axis)"/>
+<path id="axis_Sample3_ext" d="M 48.084,56.560 L 71.271,52.423" style="fill:none;stroke:#7c8594;stroke-width:0.1693;stroke-linecap:round;stroke-dasharray:1.8,1.1;marker-end:url(#arr_axis)"/>
+<path id="axis_Sample1_ext" d="M 38.750,67.324 L 50.863,73.807" style="fill:none;stroke:#7c8594;stroke-width:0.1693;stroke-linecap:round;stroke-dasharray:1.8,1.1;marker-end:url(#arr_axis)"/>
+<path id="axis_Sample2_unit" d="M 26.000,60.500 L 26.000,36.248" style="fill:none;stroke:#1f2937;stroke-width:0.2117;stroke-linecap:round;marker-end:url(#arr_black)"/>
+<path id="axis_Sample1_unit" d="M 26.000,60.500 L 38.750,67.324" style="fill:none;stroke:#1f2937;stroke-width:0.2117;stroke-linecap:round;marker-end:url(#arr_black)"/>
+<circle id="origin_dot" cx="26.000" cy="60.500" r="0.520" style="fill:#1f2937;fill-opacity:1.000;stroke:none;stroke-width:0.0000;stroke-opacity:1.000"/>
+</g>
+<g id="layer_points" inkscape:groupmode="layer" inkscape:label="Gene dots, hidden corners, and surface markers">
+<g id="group_gene_dots">
+<circle id="dot_CT3_marker_1" cx="43.165" cy="55.693" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT3_marker_2" cx="42.820" cy="56.187" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT3_marker_3" cx="42.259" cy="55.628" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT3_marker_5" cx="41.221" cy="54.853" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT3_marker_4" cx="42.059" cy="56.282" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT3_marker_6" cx="41.103" cy="55.964" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_4" cx="39.664" cy="55.364" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_15" cx="38.997" cy="54.366" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_12" cx="40.150" cy="56.310" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_5" cx="40.555" cy="57.042" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_3" cx="38.361" cy="54.327" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_2" cx="37.736" cy="53.499" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_14" cx="40.407" cy="57.869" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT2_marker_5" cx="34.925" cy="49.051" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT2_marker_3" cx="33.658" cy="47.307" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT2_marker_6" cx="35.471" cy="50.614" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_1" cx="37.885" cy="54.682" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT2_marker_1" cx="32.142" cy="45.404" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT2_marker_2" cx="32.921" cy="46.727" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT2_marker_4" cx="34.095" cy="48.974" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_10" cx="40.140" cy="58.876" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_11" cx="37.878" cy="55.426" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_9" cx="37.188" cy="54.449" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_6" cx="39.404" cy="58.576" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_13" cx="38.951" cy="58.300" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_7" cx="38.436" cy="57.536" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_background_8" cx="37.903" cy="56.745" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT1_marker_6" cx="39.017" cy="59.298" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT1_marker_5" cx="38.714" cy="59.648" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT1_marker_4" cx="39.050" cy="60.408" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT1_marker_3" cx="39.171" cy="60.974" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT1_marker_2" cx="39.380" cy="61.595" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+<circle id="dot_CT1_marker_1" cx="39.424" cy="62.156" r="0.540" style="fill:#237338;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1341;stroke-opacity:1.000;paint-order:stroke fill"/>
+</g>
+<g id="group_hidden_corners">
+<polygon id="corner_CT1" points="39.410,61.912 40.270,63.520 38.550,63.520" style="fill:#ffffff;fill-opacity:0.950;stroke:#c87200;stroke-width:0.1940;stroke-linejoin:round"/>
+<polygon id="corner_CT2" points="30.877,42.453 31.737,44.062 30.017,44.062" style="fill:#ffffff;fill-opacity:0.950;stroke:#c87200;stroke-width:0.1940;stroke-linejoin:round"/>
+<polygon id="corner_CT3" points="43.940,54.856 44.800,56.464 43.080,56.464" style="fill:#ffffff;fill-opacity:0.950;stroke:#c87200;stroke-width:0.1940;stroke-linejoin:round"/>
+</g>
+<g id="group_center_markers">
+<polygon id="marker_normal_foot" points="37.611,52.277 38.711,53.377 37.611,54.477 36.511,53.377" style="fill:#1f2937;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1940;stroke-linejoin:round"/>
+<polygon id="marker_weighted_center" points="38.726,54.678 39.826,55.778 38.726,56.878 37.626,55.778" style="fill:#2b8a44;fill-opacity:1.000;stroke:#ffffff;stroke-width:0.1940;stroke-linejoin:round"/>
+</g>
+</g>
+<g id="layer_labels" inkscape:groupmode="layer" inkscape:label="Labels and annotations">
+<text id="label_axis_Sample2" x="28.500" y="10.558" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.7517px;line-height:1.28;text-anchor:start;fill:#1f2937"><tspan id="label_axis_Sample2_l1" sodipodi:role="line" x="28.500" y="10.558"><tspan id="label_axis_Sample2_l1_r1" style="font-weight:bold">Sample 2</tspan></tspan></text>
+<text id="label_axis_Sample3" x="73.471" y="53.323" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.7517px;line-height:1.28;text-anchor:start;fill:#1f2937"><tspan id="label_axis_Sample3_l1" sodipodi:role="line" x="73.471" y="53.323"><tspan id="label_axis_Sample3_l1_r1" style="font-weight:bold">Sample 3</tspan></tspan></text>
+<text id="label_axis_Sample1" x="53.063" y="75.007" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.7517px;line-height:1.28;text-anchor:start;fill:#1f2937"><tspan id="label_axis_Sample1_l1" sodipodi:role="line" x="53.063" y="75.007"><tspan id="label_axis_Sample1_l1_r1" style="font-weight:bold">Sample 1</tspan></tspan></text>
+<text id="label_origin" x="24.000" y="61.900" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:end;fill:#1f2937"><tspan id="label_origin_l1" sodipodi:role="line" x="24.000" y="61.900"><tspan id="label_origin_l1_r1" style="font-weight:bold">(0, 0, 0)</tspan></tspan></text>
+<text id="label_vertex_Sample2" x="23.800" y="37.048" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:end;fill:#1f2937"><tspan id="label_vertex_Sample2_l1" sodipodi:role="line" x="23.800" y="37.048"><tspan id="label_vertex_Sample2_l1_r1" style="font-weight:bold">(S1:0, S2:1, S3:0)</tspan></tspan></text>
+<text id="label_vertex_Sample3" x="48.684" y="54.260" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:start;fill:#1f2937"><tspan id="label_vertex_Sample3_l1" sodipodi:role="line" x="48.684" y="54.260"><tspan id="label_vertex_Sample3_l1_r1" style="font-weight:bold">(0, 0, 1)</tspan></tspan></text>
+<text id="label_vertex_Sample1" x="37.250" y="70.924" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:middle;fill:#1f2937"><tspan id="label_vertex_Sample1_l1" sodipodi:role="line" x="37.250" y="70.924"><tspan id="label_vertex_Sample1_l1_r1" style="font-weight:bold">(1, 0, 0)</tspan></tspan></text>
+<text id="label_corner_CT2" x="32.877" y="44.942" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.9050px;line-height:1.28;text-anchor:start;fill:#9a5500"><tspan id="label_corner_CT2_l1" sodipodi:role="line" x="32.877" y="44.942"><tspan id="label_corner_CT2_l1_r1" style="font-weight:bold">CT2</tspan></tspan></text>
+<text id="label_corner_CT3" x="44.140" y="53.745" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.9050px;line-height:1.28;text-anchor:middle;fill:#9a5500"><tspan id="label_corner_CT3_l1" sodipodi:role="line" x="44.140" y="53.745"><tspan id="label_corner_CT3_l1_r1" style="font-weight:bold">CT3</tspan></tspan></text>
+<text id="label_corner_CT1" x="37.810" y="64.201" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.9050px;line-height:1.28;text-anchor:end;fill:#9a5500"><tspan id="label_corner_CT1_l1" sodipodi:role="line" x="37.810" y="64.201"><tspan id="label_corner_CT1_l1_r1" style="font-weight:bold">CT1</tspan></tspan></text>
+<g id="group_callouts">
+<path id="leader_hidden_tri" d="M 48.500,23.400 L 31.834,42.353" style="fill:none;stroke:#9a5500;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_hidden_tri" x="49.500" y="22.800" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.24;text-anchor:start;fill:#9a5500"><tspan id="label_hidden_tri_l1" sodipodi:role="line" x="49.500" y="22.800"><tspan id="label_hidden_tri_l1_r1" style="font-weight:bold;fill:#9a5500">hidden cell-type triangle</tspan></tspan><tspan id="label_hidden_tri_l2" sodipodi:role="line" x="49.500" y="25.512"><tspan id="label_hidden_tri_l2_r1" style="fill:#9a5500">(unknown corners, rows of H̃)</tspan></tspan></text>
+<path id="leader_normal_foot" d="M 55.500,34.200 L 38.668,52.244" style="fill:none;stroke:#1f2937;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_normal_foot" x="56.500" y="34.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.22;text-anchor:start;fill:#1f2937"><tspan id="label_normal_foot_l1" sodipodi:role="line" x="56.500" y="34.000"><tspan id="label_normal_foot_l1_r1" style="font-weight:bold;fill:#1f2937">plane normal</tspan></tspan><tspan id="label_normal_foot_l2" sodipodi:role="line" x="56.500" y="36.668"><tspan id="label_normal_foot_l2_r1" style="fill:#1f2937">direction (1, 1, 1)</tspan></tspan></text>
+<path id="leader_weighted_center" d="M 52.500,43.900 L 39.900,54.766" style="fill:none;stroke:#1a592b;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_weighted_center" x="53.500" y="44.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.26;text-anchor:start;fill:#1a592b"><tspan id="label_weighted_center_l1" sodipodi:role="line" x="53.500" y="44.200"><tspan id="label_weighted_center_l1_r1" style="font-weight:bold;fill:#1a592b">weighted center (</tspan><tspan id="label_weighted_center_l1_r2" style="font-weight:bold;font-style:italic;fill:#1a592b">c</tspan><tspan id="label_weighted_center_l1_r3" style="font-weight:bold;fill:#1a592b">)</tspan></tspan></text>
+<path id="leader_marker_CT2" d="M 22.800,45.504 L 31.192,45.414" style="fill:none;stroke:#1a592b;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_task_marker_CT2" x="21.800" y="46.004" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:end;fill:#1a592b"><tspan id="label_task_marker_CT2_l1" sodipodi:role="line" x="21.800" y="46.004"><tspan id="label_task_marker_CT2_l1_r1" style="font-weight:bold">CT2 marker</tspan></tspan></text>
+<path id="leader_marker_CT1" d="M 48.950,63.456 L 40.365,62.285" style="fill:none;stroke:#1a592b;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
+<text id="label_task_marker_CT1" x="49.950" y="63.956" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.28;text-anchor:start;fill:#1a592b"><tspan id="label_task_marker_CT1_l1" sodipodi:role="line" x="49.950" y="63.956"><tspan id="label_task_marker_CT1_l1_r1" style="font-weight:bold">CT1 marker</tspan></tspan></text>
+</g>
+</g>
+</svg>
