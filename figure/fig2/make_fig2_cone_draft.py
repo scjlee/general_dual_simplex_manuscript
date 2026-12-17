@@ -59,6 +59,11 @@ FEATURE_TEXT, SAMPLE_TEXT = "#9a6300", "#1b6ca8"
 TILDE = "\u0303"
 WIDTH = 180.0
 HEIGHT = 206.0
+CENTER_WIDTH = 77.0
+CENTER_MID = WIDTH / 2
+CENTER_LEFT = CENTER_MID - CENTER_WIDTH / 2
+CENTER_RIGHT = CENTER_MID + CENTER_WIDTH / 2
+CENTER_TITLE_SIZE, CENTER_EQUATION_SIZE, CENTER_NOTE_SIZE = T65, T75, T55
 
 
 # ---------------------------------------------------------------- Pure-Python linear algebra (k = 3)
@@ -421,7 +426,7 @@ def parse(markup):
 
 
 def text(id_, x, y, markup, size=T6, anchor="middle", bold=False, colour="#1a1a1a",
-         rotate=None, italic=False):
+         rotate=None, italic=False, note=None):
     spans = []
     for idx, (content, kind, run_bold) in enumerate(parse(markup), 1):
         style = f"font-weight:{'bold' if (run_bold ^ bold) else 'normal'}"
@@ -430,6 +435,9 @@ def text(id_, x, y, markup, size=T6, anchor="middle", bold=False, colour="#1a1a1
         if kind:
             style += f";font-size:{max(T5, 0.78 * size):.4f}px;baseline-shift:{'sub' if kind == 'sub' else 'super'}"
         spans.append(f'<tspan id="{id_}_run{idx}" style="{style}">{escape(content)}</tspan>')
+    if note is not None:
+        spans.append(f'<tspan id="{id_}_note" style="font-size:{CENTER_NOTE_SIZE:.4f}px;'
+                     f'fill:{MUTED}">{escape(note)}</tspan>')
     transform = f' transform="rotate({rotate},{x:.3f},{y:.3f})"' if rotate is not None else ""
     return (f'<text id="{id_}" x="{x:.3f}" y="{y:.3f}"{transform} xml:space="preserve" '
             f'style="{FONT};font-size:{size:.4f}px;text-anchor:{anchor};fill:{colour}">'
@@ -719,20 +727,22 @@ def panel_a(y0, model):
             ["**Sample cone**", "each dot is a sample"], T5, bold=False,
             colours=["#1a1a1a", MUTED]),
         # Center factorization box
-        rect("A_factorization_box", 49.0, y0 + 2.0, 82.0, 21.8, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
-        text("A_fact_l1", 90.0, y0 + 6.1,
-             "**Scaled nonnegative rank-k signal V = WH**", T6),
-        text("A_fact_l2", 90.0, y0 + 11.4,
-             f"Ṽ = D_{{a}} V D_{{b}} = W{TILDE} M H{TILDE}", T75),
-        text("A_fact_l3", 90.0, y0 + 16.5,
-             "∑_{ij} Ṽ_{ij} = 1;   row sums **r**;   column sums **c**", T58, colour="#262626"),
-        text("A_fact_l4", 90.0, y0 + 21.0,
-             "M: component shares of total scaled signal", T52, colour=MUTED),
+        rect("A_factorization_box", CENTER_LEFT, y0 + 2.0, CENTER_WIDTH, 21.8,
+             BOX_FILL, BOX_STROKE, LINE, rx=0.8),
+        text("A_fact_l1", CENTER_MID, y0 + 6.1,
+             "**Scaled nonnegative rank-k signal V = WH**", CENTER_TITLE_SIZE),
+        text("A_fact_l2", CENTER_MID, y0 + 11.4,
+             f"Ṽ = D_{{a}} V D_{{b}} = W{TILDE} M H{TILDE}", CENTER_EQUATION_SIZE),
+        text("A_fact_l3", CENTER_MID, y0 + 16.5,
+             "∑_{ij} Ṽ_{ij} = 1;   row sums **r**;   column sums **c**",
+             CENTER_NOTE_SIZE, colour=MUTED),
+        text("A_fact_l4", CENTER_MID, y0 + 21.0,
+             "M: component shares of total scaled signal", CENTER_NOTE_SIZE, colour=MUTED),
         # Outward connectors from shared matrix Ṽ to both cones
-        arrow("A_to_feature_cone", [(48.6, y0 + 15.6), (41.0, y0 + 15.6)]),
-        text("A_to_feature_label", 44.8, y0 + 14.2, "rows", T52, colour="#333333"),
-        arrow("A_to_sample_cone", [(131.4, y0 + 15.6), (139.0, y0 + 15.6)]),
-        text("A_to_sample_label", 135.4, y0 + 14.2, "columns", T52, colour="#333333"),
+        arrow("A_to_feature_cone", [(CENTER_LEFT - 0.4, y0 + 15.6), (41.0, y0 + 15.6)]),
+        text("A_to_feature_label", 46.0, y0 + 14.2, "rows", T52, colour="#333333"),
+        arrow("A_to_sample_cone", [(CENTER_RIGHT + 0.4, y0 + 15.6), (139.0, y0 + 15.6)]),
+        text("A_to_sample_label", 134.0, y0 + 14.2, "columns", T52, colour="#333333"),
         # Vertically stacked footers placed clear of orthant coordinate arrows
         text("A_feature_footer_l1", 2.0, oy + 3.8,
              "Dots: rows of Ṽ", T5, "start", colour=MUTED),
@@ -773,16 +783,15 @@ def panel_b(y0, model):
         box("B_title_sample", 144.5, y0 + 0.2, 25.0, 4.2,
             ["**Sample simplex**"], T52, bold=False, colours=["#1a1a1a"]),
         # Shared central statement
-        rect("B_center_box", 49.0, y0 + 4.4, 82.0, 21.6, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
-        text("B_center_l1", 90.0, y0 + 8.6,
-             "**Normalization moves each cloud onto a simplex plane**", T58),
-        text("B_center_l2", 90.0, y0 + 13.8,
-             "D_{r} V_{ss} = Ṽ = V_{fs} D_{c}", T75),
-        text("B_center_l3", 90.0, y0 + 18.8,
+        rect("B_center_box", CENTER_LEFT, y0 + 4.4, CENTER_WIDTH, 17.6,
+             BOX_FILL, BOX_STROKE, LINE, rx=0.8),
+        text("B_center_l1", CENTER_MID, y0 + 8.7,
+             "**Normalization moves each cloud onto a simplex plane**", CENTER_TITLE_SIZE),
+        text("B_center_l2", CENTER_MID, y0 + 14.4,
+             "D_{r} V_{ss} = Ṽ = V_{fs} D_{c}", CENTER_EQUATION_SIZE),
+        text("B_center_l3", CENTER_MID, y0 + 19.3,
              "With unequal totals, generally not proportional, but linked by **r** and **c**",
-             T52, colour="#333333"),
-        text("B_center_l4", 90.0, y0 + 23.2,
-             "**Same components, same shares M**", T55, colour="#1a1a1a"),
+             CENTER_NOTE_SIZE, colour=MUTED),
         # Vertically stacked footers placed strictly below the orthant arrows
         text("B_feature_footer_l1", 2.0, oy + 7.4,
              "Dots: normalized features", T5, "start", colour=MUTED),
@@ -863,14 +872,17 @@ def panel_c(y0, model):
     link_top = top + 9.2
     arrow_y = link_top + 8.8
     link_box = group("C_link_block", [
-        rect("C_link_frame", 51.5, link_top, 77.0, 17.6, "#ffffff", "#8c8c8c", LINE, rx=0.8),
-        text("C_link_title", 90.0, link_top + 4.3, "**Linked dual-simplex equation**", T65),
-        text("C_link_equation", 90.0, link_top + 10.0, "Ω M X = Φ Ṽ Ψ^{T} = Σ_{k}", T75),
-        text("C_link_gloss", 90.0, link_top + 14.9,
+        rect("C_link_frame", CENTER_LEFT, link_top, CENTER_WIDTH, 17.6,
+             "#ffffff", "#8c8c8c", LINE, rx=0.8),
+        text("C_link_title", CENTER_MID, link_top + 4.3,
+             "**Linked dual-simplex equation**", CENTER_TITLE_SIZE),
+        text("C_link_equation", CENTER_MID, link_top + 10.0,
+             "Ω M X = Φ Ṽ Ψ^{T} = Σ_{k}", CENTER_EQUATION_SIZE),
+        text("C_link_gloss", CENTER_MID, link_top + 14.9,
              f"X = H{TILDE}Ψ^{{T}};  Ω = ΦW{TILDE};  Σ_{{k}}: diag. top-k singular values",
-             T55, colour=MUTED),
-        arrow("C_link_feature", [(51.0, arrow_y), (44.6, arrow_y)]),
-        arrow("C_link_sample", [(129.0, arrow_y), (134.8, arrow_y)]),
+             CENTER_NOTE_SIZE, colour=MUTED),
+        arrow("C_link_feature", [(CENTER_LEFT - 0.5, arrow_y), (44.6, arrow_y)]),
+        arrow("C_link_sample", [(CENTER_RIGHT + 0.5, arrow_y), (134.8, arrow_y)]),
     ])
 
     # Vertical projection lines placed symmetrically clear of ψ3 (~x=22) and φ3 (~x=152)
@@ -881,25 +893,27 @@ def panel_c(y0, model):
     items = [
         panel_letter("C", 2.0, y0 + 2.8),
         # Central downward arrow from Panel B's Ṽ box into Panel C's Z SVD box
-        arrow("BC_center_arrow", [(90.0, y0 - 10.7), (90.0, y0 + 0.5)]),
+        arrow("BC_center_arrow", [(CENTER_MID, y0 - 14.7), (CENTER_MID, y0 + 0.5)]),
         # Top SVD box
-        rect("C_header_box", 46.5, y0 + 0.8, 87.0, 15.6, BOX_FILL, BOX_STROKE, LINE, rx=0.8),
-        text("C_hdr_l1", 90.0, y0 + 4.9,
-             "**One SVD of Z gives coordinates for both simplex planes**", T62),
-        text("C_hdr_l2", 90.0, y0 + 9.7,
-             "Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2} = S^{T} Σ R  (marginal-weighted SVD)", T58),
-        text("C_hdr_l3", 90.0, y0 + 14.0,
-             "Ψ = R_{1..k,*} D_{c}^{−1/2};   Φ = S_{1..k,*} D_{r}^{−1/2}  (projection matrices)",
-             T55, colour="#333333"),
+        rect("C_header_box", CENTER_LEFT, y0 + 0.8, CENTER_WIDTH, 15.6,
+             BOX_FILL, BOX_STROKE, LINE, rx=0.8),
+        text("C_hdr_l1", CENTER_MID, y0 + 4.9,
+             "**One SVD of Z gives coordinates for both simplex planes**", CENTER_TITLE_SIZE),
+        text("C_hdr_l2", CENTER_MID, y0 + 9.7,
+             "Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2} = S^{T} Σ R", CENTER_EQUATION_SIZE,
+             note="  (marginal-weighted SVD)"),
+        text("C_hdr_l3", CENTER_MID, y0 + 14.0,
+             "Ψ = R_{1..k,*} D_{c}^{−1/2};   Φ = S_{1..k,*} D_{r}^{−1/2}", CENTER_EQUATION_SIZE,
+             note="  (projection matrices)"),
         # Left projection path: normalized features V_ss downward + Ψ joining from Z box
         arrow("C_map_feature_arrow", [(left_ax_x, y0 - 0.8), (left_ax_x, y0 + 16.0)]),
-        arrow("C_psi_feed", [(46.2, join_y), (left_ax_x + 0.5, join_y)]),
+        arrow("C_psi_feed", [(CENTER_LEFT - 0.3, join_y), (left_ax_x + 0.5, join_y)]),
         text("C_psi_label", 37.8, join_y - 1.3, "**Ψ**", T58, colour="#1a1a1a"),
         text("C_map_feature_l1", left_ax_x - 2.0, y0 + 6.4, "**V_{ss} Ψ^{T}**", T55, "end"),
         text("C_map_feature_l2", left_ax_x - 2.0, y0 + 9.3, "coordinates (ψ_{2}, ψ_{3})", T5, "end", colour=MUTED),
         # Right projection path: normalized samples V_fs downward + Φ joining from Z box
         arrow("C_map_sample_arrow", [(right_ax_x, y0 - 0.8), (right_ax_x, y0 + 16.0)]),
-        arrow("C_phi_feed", [(133.8, join_y), (right_ax_x - 0.5, join_y)]),
+        arrow("C_phi_feed", [(CENTER_RIGHT + 0.3, join_y), (right_ax_x - 0.5, join_y)]),
         text("C_phi_label", 145.8, join_y - 1.3, "**Φ**", T58, colour="#1a1a1a"),
         text("C_map_sample_l1", right_ax_x + 2.0, y0 + 6.4, "**Φ V_{fs}**", T55, "start"),
         text("C_map_sample_l2", right_ax_x + 2.0, y0 + 9.3, "coordinates (φ_{2}, φ_{3})", T5, "start", colour=MUTED),
