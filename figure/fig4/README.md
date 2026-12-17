@@ -1,15 +1,16 @@
-# Figure 3
+# Figure 4
 
-The 180 mm-wide row layout is the current figure. Its [Inkscape master](figure3.svg)
+The 180 mm-wide row layout is the current figure. Its [Inkscape master](figure4.svg)
 has editable text, vector plot marks and one layer per panel. The current
-exports are the [vector PDF](figure3.pdf) and [600 dpi PNG](figure3.png).
-The [original PDF outline](reference/261207_figure3_outline_long.pdf)
-preserves the draft caption. Superseded artwork is in Git history.
+exports are the [vector PDF](figure4.pdf) and [600 dpi PNG](figure4.png).
+The [original PDF outline](reference/261207_figure4_outline_long.pdf)
+preserves the draft caption. The outline and uploaded Rmd retain the original
+Figure 3 numbering in their contents. Superseded artwork is in Git history.
 
 ## Data and plot code
 
 [extract_data.R](extract_data.R) and [render_plots.R](render_plots.R) adapt the
-[uploaded Rmd](reference/261208_figure3_components.Rmd) to the figure's panel
+[uploaded Rmd](reference/261208_figure4_components.Rmd) to the figure's panel
 sizes and styling. All plotted values come from
 `/data/k3_simulation_balanced-population.rds`. Each panel's
 `package_commit.txt` records the archive checksum, recorded package version
@@ -54,11 +55,11 @@ Rendering from the saved panel inputs requires only the plotting packages.
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 GDS_LIB=/tmp/gds-mul-review-library \
   GDS_BUILD_COMMIT=337174d007a9205e0fc6368ead65c7e265eae340 \
-  Rscript figure/fig3/extract_data.R
-Rscript figure/fig3/render_plots.R
-python3 -B figure/fig3/assemble.py
-inkscape figure/fig3/figure3.svg --export-type=pdf
-inkscape figure/fig3/figure3.svg --export-type=png --export-dpi=600
+  Rscript figure/fig4/extract_data.R
+Rscript figure/fig4/render_plots.R
+python3 -B figure/fig4/assemble.py
+inkscape figure/fig4/figure4.svg --export-type=pdf
+inkscape figure/fig4/figure4.svg --export-type=png --export-dpi=600
 ```
 
 The assembler replaces the contents of the row master's named plot groups

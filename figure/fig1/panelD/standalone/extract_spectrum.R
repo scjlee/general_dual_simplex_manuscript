@@ -16,7 +16,7 @@ message("Reading ", archive)
 runs <- readRDS(archive)[MARGINAL == "uniform" & NOISE_LEVEL %in% c("0", example_level)]
 versions <- unique(vapply(runs$result, `[[`, "", "package_version"))
 
-# Use the raw normalization from Figure 3C on the matching Figure 1D runs.
+# Use the raw normalization from Figure 4C on the matching Figure 1D runs.
 raw <- rbindlist(lapply(seq_len(nrow(runs)), function(i) {
   dso <- unpack_simulation_dso(runs$result[[i]])
   d <- svd(as.matrix(GetData(dso, "active")), nu = 0, nv = 0)$d
@@ -52,5 +52,5 @@ writeLines(c(
   "Marginal: uniform",
   "Scaled input: figure/fig1/panelD/input_data.rds, spectrum",
   "See figure/fig1/panelD/package_commit.txt for the scaled input's provenance.",
-  "Raw normalization: figure/fig3/extract_data.R, Figure 3C spectrum."
+  "Raw normalization: figure/fig4/extract_data.R, Figure 4C spectrum."
 ), file.path(folder, "package_commit.txt"))

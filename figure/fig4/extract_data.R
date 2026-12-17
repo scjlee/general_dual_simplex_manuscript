@@ -1,4 +1,4 @@
-# Data preparation extracted from 261208_figure3_components.Rmd, sections A–D.
+# Data preparation extracted from 261208_figure4_components.Rmd, sections A–D.
 # Unpack only the DSOs needed for the scree plots and singular-value ratios.
 if (nzchar(Sys.getenv("GDS_LIB"))) .libPaths(c(Sys.getenv("GDS_LIB"), .libPaths()))
 suppressPackageStartupMessages({
@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 source("figure/fig1/simulation_helpers.R")
 
 supplement <- "--supplement" %in% commandArgs(trailingOnly = TRUE)
-out <- if (supplement) "figure/fig2S" else "figure/fig3"
+out <- if (supplement) "figure/fig2S" else "figure/fig4"
 main_archive <- "/data/k3_simulation_balanced-population.rds"
 supplement_archive <- "/data/k3_simulation_balanced-population_homo_QVF.rds"
 noise <- c("none", "Normal", "Poisson", "Gamma", "NB")
@@ -178,7 +178,7 @@ note <- c(
   "Supplied archives (generating commits unknown):",
   provenance,
   if (supplement) "Mode: --supplement. Expression and Homoskedastic run grid and raw feature statistics matched (tolerance 1e-12).",
-  "Generator: figure/fig3/extract_data.R, from 261208_figure3_components.Rmd"
+  "Generator: figure/fig4/extract_data.R, from 261208_figure4_components.Rmd"
 )
 for (panel in names(inputs)) {
   folder <- file.path(out, paste0("panel", panel))

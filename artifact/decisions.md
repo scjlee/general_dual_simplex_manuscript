@@ -1845,3 +1845,18 @@ inputs and verified the previously plotted values in
 `artifact/handoff/20261214-1808_claude_figure2S_all_noise_review_response.md`.
 
 Revisit if. The archived noise models or the sweep change.
+
+## 2026-12-17 — Renumber the marginal-scaling simulation figure as Figure 4
+
+Context. The user plans to insert a new Figure 3 after Figure 2.
+
+Options. Reserve Figure 3 now or renumber when the new artwork is ready.
+
+Decision. Reserve Figure 3 now. Move the former Figure 3 files to
+`figure/fig4/`, rename the standalone Panel 4E image, and update active
+references. Keep the numbering in archived reviews and source contents.
+
+Evidence. The user's 2026-12-17 request sets the figure order. The old and new
+SVG masters render to identical 600 dpi PNGs.
+
+Revisit if. The planned insertion changes position.

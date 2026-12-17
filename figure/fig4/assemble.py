@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Initialize the Figure 3 row master or refresh its named plot groups."""
+"""Initialize the Figure 4 row master or refresh its named plot groups."""
 import csv
 from pathlib import Path
 import re
@@ -56,7 +56,7 @@ def initialize(slots, figure):
         "id": figure, "width": "180mm", "height": f"{height}mm",
         "viewBox": f"0 0 180 {height}",
     })
-    number = "2S" if supplement else "3"
+    number = "2S" if supplement else "4"
     add(root, "title", f"{figure}-title").text = (
         f"Figure {number} — marginal scaling in rank-3 simulations"
     )
@@ -129,7 +129,7 @@ def assemble(slots, target):
 
 if __name__ == "__main__":
     target = (HERE.parent / "fig2S" / "figure2S.svg" if "--supplement" in sys.argv[1:]
-              else HERE / "figure3.svg")
+              else HERE / "figure4.svg")
     with target.with_name("plot-slots.csv").open() as stream:
         all_slots = list(csv.DictReader(stream))
     assemble(all_slots, target)

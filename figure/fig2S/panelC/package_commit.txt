@@ -8,4 +8,4 @@ Supplied archives (generating commits unknown):
 /data/k3_simulation_balanced-population_homo_QVF.rds 0.47.0 8837d476cd8cc084dfb9ef57f18e721e42fbd4b551839c16ce142ebb3a856725
 /data/k3_simulation_balanced-population.rds 0.47.0 eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772
 Mode: --supplement. Expression and Homoskedastic run grid and raw feature statistics matched (tolerance 1e-12).
-Generator: figure/fig3/extract_data.R, from 261208_figure3_components.Rmd
+Generator: figure/fig4/extract_data.R, from 261208_figure4_components.Rmd
