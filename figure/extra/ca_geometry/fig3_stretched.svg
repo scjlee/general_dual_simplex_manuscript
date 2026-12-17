@@ -4,7 +4,7 @@
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
-<title id="fig3_stretched_title">CA geometry schematic — Step 3: Stretched profiles with aligned normal and weighted center</title>
+<title id="fig3_stretched_title">CA geometry schematic — Step 3: Stretched profiles with aligned normal and center of mass</title>
 <sodipodi:namedview id="fig3_stretched_namedview" inkscape:document-units="mm" pagecolor="#ffffff"
    inkscape:pageopacity="1" inkscape:current-layer="layer_labels"/>
 <defs id="fig3_stretched_defs">
@@ -73,7 +73,7 @@
 <text id="label_vertex_Wife" x="43.892" y="75.254" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.26;text-anchor:middle;fill:#7b2d8e"><tspan id="label_vertex_Wife_l1" sodipodi:role="line" x="43.892" y="75.254"><tspan id="label_vertex_Wife_l1_r1" style="font-weight:bold">(1/√c</tspan><tspan id="label_vertex_Wife_l1_r2" dy="0.525" style="font-weight:bold;font-size:1.5748px">W</tspan><tspan id="label_vertex_Wife_l1_r2_rst" dy="-0.525">&#8203;</tspan><tspan id="label_vertex_Wife_l1_r3" style="font-weight:bold">, 0, 0)</tspan></tspan></text>
 <g id="group_ray_labels">
 <path id="leader_sqrt_c" d="M 60.500,30.400 L 47.954,48.858" style="fill:none;stroke:#7b2d8e;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>
-<text id="label_sqrt_c" x="61.500" y="29.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.24;text-anchor:start;fill:#1f2937"><tspan id="label_sqrt_c_l1" sodipodi:role="line" x="61.500" y="29.000"><tspan id="label_sqrt_c_l1_r1" style="font-weight:bold;fill:#7b2d8e">plane normal</tspan></tspan><tspan id="label_sqrt_c_l2" sodipodi:role="line" x="61.500" y="31.712"><tspan id="label_sqrt_c_l2_r1" style="font-weight:bold;fill:#1a592b">= weighted center</tspan></tspan><tspan id="label_sqrt_c_l3" sodipodi:role="line" x="61.500" y="34.424"><tspan id="label_sqrt_c_l3_r1" style="font-weight:bold;fill:#1f2937">= √</tspan><tspan id="label_sqrt_c_l3_r2" style="font-weight:bold;font-style:italic;fill:#1f2937">c</tspan></tspan></text>
+<text id="label_sqrt_c" x="61.500" y="29.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1872px;line-height:1.24;text-anchor:start;fill:#1f2937"><tspan id="label_sqrt_c_l1" sodipodi:role="line" x="61.500" y="29.000"><tspan id="label_sqrt_c_l1_r1" style="font-weight:bold;fill:#7b2d8e">plane normal</tspan></tspan><tspan id="label_sqrt_c_l2" sodipodi:role="line" x="61.500" y="31.712"><tspan id="label_sqrt_c_l2_r1" style="font-weight:bold;fill:#1a592b">= center of mass</tspan></tspan><tspan id="label_sqrt_c_l3" sodipodi:role="line" x="61.500" y="34.424"><tspan id="label_sqrt_c_l3_r1" style="font-weight:bold;fill:#1f2937">= √</tspan><tspan id="label_sqrt_c_l3_r2" style="font-weight:bold;font-style:italic;fill:#1f2937">c</tspan></tspan></text>
 </g>
 <g id="group_task_labels">
 <path id="leader_Repairs" d="M 22.300,17.540 L 25.562,14.024" style="fill:none;stroke:#1a592b;stroke-width:0.1482;stroke-linecap:round;stroke-opacity:0.820"/>

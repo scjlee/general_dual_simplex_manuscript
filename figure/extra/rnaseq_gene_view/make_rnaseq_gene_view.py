@@ -447,7 +447,7 @@ def build_fig2_simplex(data, cam, pts):
         f1.svg_line("leader_weighted_center", (p_cent_lbl[0] - 1.0, p_cent_lbl[1] - 0.3),
                     f234.trim_segment((p_cent_lbl[0] - 1.0, p_cent_lbl[1] - 0.3), pts["C"], 1.55), COL_GREEN_DARK, 0.42, opacity=0.82),
         f234.svg_rich_text("label_weighted_center", p_cent_lbl[0], p_cent_lbl[1], [
-            [{"t": "weighted center (", "bold": True, "fill": COL_GREEN_DARK},
+            [{"t": "center of mass (", "bold": True, "fill": COL_GREEN_DARK},
              {"t": "c", "bold": True, "italic": True, "fill": COL_GREEN_DARK},
              {"t": ")", "bold": True, "fill": COL_GREEN_DARK}],
         ], size_pt=LABEL_FONT_PT, fill=COL_GREEN_DARK, anchor="start"),
@@ -553,7 +553,7 @@ def build_fig3_or_4(data, cam, pts, weighted=False):
                     f234.trim_segment((p_lbl[0] - 1.0, p_lbl[1] + 1.4), pts["SqC"], 1.75), COL_INK, 0.42, opacity=0.82),
         f234.svg_rich_text("label_sqrt_c", p_lbl[0], p_lbl[1], [
             [{"t": "plane normal", "bold": True, "fill": COL_INK}],
-            [{"t": "= weighted center", "bold": True, "fill": COL_GREEN_DARK}],
+            [{"t": "= center of mass", "bold": True, "fill": COL_GREEN_DARK}],
             [{"t": "= \u221a", "bold": True, "fill": COL_INK}, {"t": "c", "bold": True, "italic": True, "fill": COL_INK}],
         ], size_pt=LABEL_FONT_PT, fill=COL_INK, anchor="start", line_height=1.24),
     ]

@@ -7,8 +7,8 @@ All 5 figures share the exact same `100 × 80 mm` canvas and 3D camera (`Sample 
 
 - **Black (`#1f2937`):** Observed sample axes, unit/stretched coordinates, and plane normal direction `(1, 1, 1)`.
 - **Amber (`#c87200`):** Hidden `k = 3` cell-type cone/triangle and its unknown corners (`CT1`, `CT2`, `CT3` — rows of `H̃`).
-- **Green (`#237338`):** Simulated gene rows (`m = 33` illustrative noiseless genes: 3 marker arms + interior background genes), projection rays (`fig1`), and weighted center `c`.
-- **Black + green dashed (`fig3`–`fig4`):** Aligned `plane normal = weighted center = √c`.
+- **Green (`#237338`):** Simulated gene rows (`m = 33` illustrative noiseless genes: 3 marker arms + interior background genes), projection rays (`fig1`), and center of mass `c`.
+- **Black + green dashed (`fig3`–`fig4`):** Aligned `plane normal = center of mass = √c`.
 
 ---
 
@@ -32,18 +32,18 @@ All 5 figures share the exact same `100 × 80 mm` canvas and 3D camera (`Sample 
 - **Right-side callout box:**
   - **Row profiles (`V_ss = D_r^{-1} Ṽ = B_ss H̃`):**
   - Every gene lands on the flat `sum = 1` sample plane — and strictly inside the **hidden cell-type triangle** (`CT1–CT3`, rows of `H̃`).
-  - Marker genes reach toward the unknown cell-type corners (not the sample corners); background genes cluster around weighted center `c`.
+  - Marker genes reach toward the unknown cell-type corners (not the sample corners); background genes cluster around center of mass `c`.
 - **Speaker note:** We do not know `CT1–CT3` yet — only the measured table and sample totals `(r, c)`. Because `c` does not align with the `sum = 1` plane normal `(1, 1, 1)`, Step 3 stretches the sample axes by `1/√c_j`.
 
 ---
 
 ## Figure 3 — Stretched Aligned Simplex (`fig3_stretched.*`, `V_ss D_c^{-1/2}`)
 
-- **Slide title:** `Stretch rarer samples more: normal meets weighted center inside the hidden triangle`
+- **Slide title:** `Stretch rarer samples more: normal meets center of mass inside the hidden triangle`
 - **Right-side callout box:**
   - **Stretched profiles (`V_ss D_c^{-1/2} = B_ss (H̃ D_c^{-1/2})`):**
   - Stretching the sample axes carries the hidden cell-type triangle and all genes linearly together (preserving every gene's mixture weights `B_ss`).
-  - The plane normal from `(0, 0, 0)` now hits the weighted center `√c` inside the hidden triangle.
+  - The plane normal from `(0, 0, 0)` now hits the center of mass `√c` inside the hidden triangle.
   - *Note:* `Sample 2` has the smallest total (`c_2 = 0.253`), so it stretches most (`1.99×`).
 - **Speaker note:** Because `√c` is perpendicular to the entire ambient `(n−1)`-D stretched hyperplane, it is automatically perpendicular to the hidden `(k−1)`-D cell-type sheet inside it — without knowing where the hidden corners lie.
 
