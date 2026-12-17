@@ -1,6 +1,8 @@
-# Figure 2 caption notes (committee comparison draft)
+# Figure 2 caption notes (superseded committee comparison draft — DO NOT PROMOTE)
 
-Committee comparison draft (`figure/fig2/figure2-proposed.{svg,png,pdf}`) built from the promoted Inkscape master `figure/fig2/figure2.svg`, adding the Panel 2A shared-components/weights link line and replacing the Panel 2B schematic with an exact `k = 3` coupled pair `(X, M, Ω, Σ_3)` and corner-to-opposite-edge highlight (`x₁` ↔ **ω₂**–**ω₃**). Leaves promoted `figure/fig2/figure2.{svg,png,pdf}` and `figure/fig2/panelC/` untouched.
+> **Mathematical defect (2026-12-15, `artifact/handoff/20261215-0343_committee_figure2_cone_draft_response.md`):** Although the hand-chosen rational Panel 2B pair satisfies `Ω M X = Σ_3` algebraically, `x₁ x₃ᵀ = 1 − 1.311 + 0.145 = −0.166 < 0`, violating the necessary nonnegative-factorizability condition `X Xᵀ = H̃ D_c⁻¹ H̃ᵀ ≥ 0`. This draft cannot arise from any nonnegative factorization `V = WH` and is superseded by the realizable 5-panel comparison draft `figure/fig2/figure2-cone-draft.{svg,png,pdf}` (`caption_notes_cone_draft.md`).
+
+Earlier comparison draft (`figure/fig2/figure2-proposed.{svg,png,pdf}`) built from the promoted Inkscape master `figure/fig2/figure2.svg`, adding the Panel 2A shared-components/weights link line and replacing the Panel 2B schematic with an algebraically coupled pair `(X, M, Ω, Σ_3)` and corner-to-opposite-edge highlight (`x₁` ↔ **ω₂**–**ω₃**). Leaves promoted `figure/fig2/figure2.{svg,png,pdf}` and `figure/fig2/panelC/` untouched.
 
 ## Draft caption
 
