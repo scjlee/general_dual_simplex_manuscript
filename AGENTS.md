@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Rules for Claude and Codex in `general_dual_simplex_manuscript`. The user often
-reads from a phone: be complete and compact.
+Rules for all agents (Antigravity, Claude, Codex) in `general_dual_simplex_manuscript`.
+The user often reads from a phone: be complete and compact.
 
 This repository holds manuscript text, figures and the research record. It
 holds no algorithm code. Read `README.md` first.
@@ -10,15 +10,23 @@ holds no algorithm code. Read `README.md` first.
 
 Each session has one role. State it once at the start.
 
-- **Lead** (usually Claude, working with the user): discusses the science,
-  drafts text, makes figures, keeps `artifact/`. Start with
-  `script/decision-log.py artifact/decisions.md -r 5` and
-  `git log --oneline -20`; state where the work stands in one or two sentences.
-- **Reviewer** (usually Codex, started by the lead): read-only unless the
-  prompt assigns edits. Checks mathematics, evidence, figures or language.
-  Returns a verdict, findings with file and line, and open questions.
-- Either agent may take either role. Ask the user before changing scientific
-  claims, mathematical assumptions, manuscript format or scope.
+- **Lead** (any provider, working with the user): discusses the science,
+  drafts text, makes figures, keeps `artifact/`. For edits, prose or design
+  decisions, start with `script/decision-log.py artifact/decisions.md -r 5` and
+  `git log --oneline -20` and state where the work stands in one or two
+  sentences (never redirect startup checks to `>/dev/null`). For quick
+  read-only questions, read only the referenced files.
+- **Reviewer** (a fresh Advisor from a different provider than the lead, or a
+  two-member Committee of contrasting Advisors): read-only unless the prompt
+  assigns edits. Checks mathematics, evidence, figures or language. Returns a
+  verdict, findings with file and line, and open questions.
+- **Implementer** (delegated scoped edits, when launched by the lead): edits
+  only assigned files and reports results.
+- Any provider may take any role. Ask the user before changing scientific
+  claims, mathematical assumptions, manuscript format or scope. During
+  discussion, review or planning turns, default to analysis only: do not run
+  experiments, create/edit figure files or modify tracked files unless
+  explicitly asked.
 
 ## Sources
 
@@ -75,11 +83,20 @@ Each session has one role. State it once at the start.
 - Editing with the user: the user saves as Inkscape SVG; the agent keeps a
   numbered backup, edits, and asks the user to use File → Revert. Diff by
   meaning (query boxes and text by id), not by Git lines: Inkscape reformats.
+- Deliverables and progress: after any figure edit, return paths for the
+  editable SVG, PDF and 600 dpi PNG together. Before multi-figure renders or
+  long tool chains, print a one-line status update stating what is running.
+- Active figure promotion: when the user selects a new main figure, record it
+  in `artifact/decisions.md` and state both the active review target and the
+  editable master on the first line of `figure/<figN>/README.md`.
 
 ## Writing and language checks
 
 - Plain English, short sentences, active voice. Define a term once and keep it.
   Prefer numbers to vague quantities.
+- Target computational biology methods journals (*Nature Methods*,
+  *Nature Communications*, *Genome Biology*): prefer geometric and statistical
+  intuition over avoidable math jargon.
 - A language check changes wording, never meaning. Report each change as
   location, original, suggestion and reason. Flag, do not fix, any sentence
   whose claim the evidence does not support.
@@ -92,22 +109,41 @@ Each session has one role. State it once at the start.
   context, options, decision, evidence and revisit-if. Append one after a
   conversation that changes direction. Find old ones with `-l` or `-g`.
 - Long material goes in `artifact/YYYYMMDD_<topic>.md`; reply with its path.
+  When summarizing a discussion to resume later, use five short headings:
+  Context, Verified Conclusions, Active Files, Open Decisions, Next Step.
 - Tasks for another agent go in `artifact/handoff/YYYYMMDD-HHMM_<recipient>_<topic>.md`
   (local time). Never rename old files.
 
 ## Agents
 
-- Start agents only through Paseo `list_profiles` then `create_agent`; copy the
-  profile settings unchanged and label `profile=<name>`. Put the recipient,
-  repository and workspace ID in the prompt. Do not use the built-in Agent tool.
-- A fresh reviewer from the other provider checks every change to
-  mathematics, evidence or figure data, however small. Skip review only when
-  the change cannot alter a formula, a claim or a cited number: wording,
-  typos, layout, colour, fonts, label position, file moves, README or
-  AGENTS.md edits, and illustrative figure data that no claim relies on
-  and whose caption draft says it is illustrative. Any other change to a
-  generator's data or parameters needs review. When skipping, end the
-  commit message with "No review: <reason>". If unsure, review.
+- Start agents only through Paseo `list_profiles` then `create_agent` (see the
+  `paseo` skill): combine profile `provider` and `model` as
+  `provider: "<provider>/<model>"`, copy `modeId`, `thinkingOptionId`,
+  `systemPrompt` and `options` unchanged, pass `labels` as a JSON object
+  `{"profile": "<name>"}`, and omit `workspaceId` on the same host unless
+  deliberate cross-workspace placement is needed. Put the recipient, repository
+  and workspace ID (`$PASEO_WORKSPACE_ID`) in the prompt. Do not use the
+  built-in Agent tool.
+- A fresh reviewer from another provider (any provider other than the lead's)
+  checks every change to mathematics, evidence or figure data, however small.
+  Skip review only when the change cannot alter a formula, a claim or a cited
+  number: wording, typos, layout, colour, fonts, label position, file moves,
+  README or AGENTS.md edits, and illustrative figure data that no claim relies
+  on and whose caption draft says it is illustrative. Any other change to a
+  generator's data or parameters needs review. When skipping, end the commit
+  message with "No review: <reason>". If unsure, review. Name the actual
+  reviewing model (e.g., Opus 5.5, GPT-6.3-Astra, GPT-6.2-Sol) in consequential
+  review records and commit messages.
+- End every read-only review or committee prompt in this repository with:
+  "Analysis only. Do not edit files, write code or run experiments. Read-only
+  inspection of supplied sources and existing results is permitted. State which
+  visual materials you actually opened and identify any unavailable evidence."
+  When reviewing PDFs or figures across providers, supply extracted text or
+  page-image paths in `out/` when helpful so all reviewers inspect identical
+  material.
+- Committee exception to bundled `paseo-committee`: reconcile material
+  disagreements once (at most two rounds total), then report unresolved
+  differences and minority dissent directly to the user.
 - Print `/sys/fs/cgroup/pids.current` before each launch. Read each agent's last
   message with `get_agent_activity`, then archive it.
 - One new task, one new agent.
@@ -121,6 +157,9 @@ Each session has one role. State it once at the start.
   push protections.
 - Never delete or move a file you did not create to clean Git status; list
   untracked files instead.
+- All local Paseo workspaces share one checkout and Git index: avoid concurrent
+  committing sessions on the same checkout (use separate worktrees for parallel
+  figure edits).
 - Never create, change or print keys, tokens or SSH configuration. Never print
   process command lines; list processes with `ps -o pid,ppid,stat,comm`.
 
@@ -147,3 +186,6 @@ One line per lesson, dated.
 - 2026-12-08: Never label a paper's notation or matrix form as "explicit"
   unless inspected in the primary text; distinguish a paper's stated equation
   (e.g., scalar or rank-1 sum) from an algebraically equivalent rewrite.
+- 2026-12-18: When several versions of a figure coexist, name the
+  user-selected review target and the editable master separately before
+  reviewing or regenerating.

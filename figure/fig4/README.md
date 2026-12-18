@@ -1,5 +1,7 @@
 # Figure 4
 
+Active review target and editable master: `figure4.svg` (180 × 180 mm; renumbered from Figure 3 in `8086faa`).
+
 The 180 mm-wide row layout is the current figure. Its [Inkscape master](figure4.svg)
 has editable text, vector plot marks and one layer per panel. The current
 exports are the [vector PDF](figure4.pdf) and [600 dpi PNG](figure4.png).

@@ -1860,3 +1860,51 @@ Evidence. The user's 2026-12-17 request sets the figure order. The old and new
 SVG masters render to identical 600 dpi PNGs.
 
 Revisit if. The planned insertion changes position.
+
+## 2026-12-14 — Convert noise displays to nominal SNR, promote Figure 1 scree overlay, and label multiplicative noise as Mul (recorded 2026-12-18)
+
+Context. On 2026-12-14, the user requested converting displayed noise levels across Figures 1 and 3 to nominal SNR, promoting the Figure 1D raw-vs.-scaled scree overlay to the main Figure 1, and replacing "Gamma" labels with "Mul" / "Multiplicative".
+
+Options. Retain archived noise-to-signal ratios and separate scree-overlay files, or display reciprocal nominal SNR across figures and consolidate on the scree-overlay Figure 1.
+
+Decision. Display nominal SNR (reciprocal of archived noise-to-signal variance ratio; ∞ for noiseless, 10⁴ to 10⁰ for perturbed runs) across Figures 1 and 3 (`836133266df13d6faf2771f9b9ff569aae2fd861`), add uniform-totals context to Panel 1A and lighten its citation while promoting the scree-overlay layout to `figure/fig1/figure1.{svg,pdf,png}` (`f31417552de4ed59932a7d7e734a12391318f8a8`), and standardize "Gamma" labels to "Mul" / "Multiplicative" across figures (`f498af31514def11c890d1402d2e473ddccce9ba`).
+
+Evidence. Nominal SNR conversion was reviewed by Claude Opus 5.5 (`artifact/handoff/20261214-0350_claude_figure_snr_review.md`; session `e341dd42`); scree promotion and multiplicative relabeling altered no plotted values.
+
+Revisit if. The simulation archive calibration or panel layout changes.
+
+## 2026-12-15 — Promote Figure 2 layout and add realizable cone-to-simplex draft (recorded 2026-12-18)
+
+Context. After promoting the seed-1000 `figure2-proposed` layout to `figure/fig2/figure2.*` and creating a coupled Panel 2B comparison draft (`434e4b6969ce8e761b23cacc332d9b406100a862`), review found the comparison draft's Panel B triangles were not nonnegatively realizable (`x₁ x₃ᵀ = -0.166 < 0`). The user asked for a 5-panel cone-to-simplex design built from an explicit nonnegative rank-3 factorization, and on 2026-12-18 identified that cone draft as the active Figure 2 review target while redesigning the Figure 1 → Figure 2 narrative bridge.
+
+Options. Keep the promoted 4-panel `figure2.svg` as the active review target, or review and iterate on the 5-panel cone-to-simplex draft until a final redesign (Option A1/A2) is chosen.
+
+Decision. Preserve the promoted 4-panel master `figure/fig2/figure2.{svg,pdf,png}` on disk (`434e4b6969ce8e761b23cacc332d9b406100a862`), mark `figure2-proposed.*` superseded (`c7101d0ee0fc4d28ea1abd7f844429716e649d68`), and designate `figure/fig2/figure2-cone-draft.{svg,pdf,png}` (`c7101d0ee0fc4d28ea1abd7f844429716e649d68`, center boxes aligned in `3621cae4e6a611c7bb368d9f1c52640e9ca18b76`) as the active Figure 2 review target in `figure/fig2/README.md`.
+
+Evidence. Promotion and coupled draft reviewed by Codex GPT-6.2-Sol (`artifact/handoff/20261215-0240_codex_figure2_promotion_and_draft_review_response.md`); cone-to-simplex draft reviewed by committee (Claude Opus 5.5 + Codex GPT-6.3-Astra, `artifact/handoff/20261215-0343_committee_figure2_cone_draft_response.md`) and Codex GPT-6.2-Sol (`artifact/handoff/20261215-0410_codex_figure2_cone_draft_review_response.md`); user selected the cone draft as active review target in session `604cca99` (`artifact/handoff/20261218-0328_committee_fig1_fig2_narrative_bridge_response.md`).
+
+Revisit if. The user selects and promotes a final Figure 2 redesign (Option A1/A2 in `artifact/20261218_figure2_redesign_drafts.md`).
+
+## 2026-12-16 — Use "center of mass" wording in CA geometry presentation figures (recorded 2026-12-18)
+
+Context. While preparing the lab work-in-progress presentation schematics (`figure/extra/ca_geometry/` and `figure/extra/rnaseq_gene_view/`), the user noted colleagues commonly say "center of mass" rather than "weighted center".
+
+Options. Retain "weighted center" across presentation SVGs and slide text, or adopt "center of mass" after verifying mathematical accuracy.
+
+Decision. Replace "weighted center" with "center of mass" across `figure/extra/ca_geometry/` and `figure/extra/rnaseq_gene_view/`, add column-view `fig4_weighted_col.{svg,png}` and simplified `panel3E_simplified.png` (later renamed `panel4E_simplified.png` in `8086faa`), and commit in `ff0f5c89b1c444e374aa9e85ec1fd50cbc99ddcd`.
+
+Evidence. Claude Opus 5.5 verified the center-of-mass claims and updated figures (`artifact/handoff/20261216-0523_claude_verify_center_of_mass_claims_response.md`) and simplified Panel 3E (`artifact/handoff/20261216-0415_claude_panel3E_snr100_1_review_response.md`).
+
+Revisit if. Presentation schematics are adapted into manuscript Figure 3.
+
+## 2026-12-18 — Refresh AGENTS.md and Paseo workflow after 10-day audit
+
+Context. A 10-day audit of active Paseo chat histories (2026-12-08 to 2026-12-18; 29 manuscript sessions and 3 package sessions) found outdated provider examples in `AGENTS.md`, an uninstalled bundled `paseo` skill, outdated `Advisor - Codex` profile pointing to `gpt-6.2-sol`, unrecorded figure promotion status, and recurring prompt boilerplate.
+
+Options. Build broad new scripts, custom skills, and directory restructurings, or adopt a lean P0/P1 core focused on Paseo profiles, bundled `paseo` skill installation, targeted `AGENTS.md` edits, and active promotion records.
+
+Decision. Adopt the committee-converged lean core (`artifact/20261218_workflow_improvement_report.md`): update Paseo profiles (`Advisor - Opus 5.5`, `Advisor - Neon`, `Advisor - Astra 6.3` with cross-repo-safe read-only + visual-disclosure `systemPrompt`; `Implementer - Hydrogen`, `Implementer - Sol 6.2`, `Implementer - Sonnet 5.5`), install Paseo's bundled `paseo/SKILL.md` across all three provider skill directories while leaving `paseo-committee` unmodified, refresh `AGENTS.md` (provider-neutral roles, exact `create_agent` syntax, reviewing-model attribution, manuscript no-experiments suffix, 1-reconciliation committee cap preserving dissent, shared-checkout precaution, and the `2026-12-18` multi-version figure house rule), record active targets on line 1 of figure READMEs, backfill missing December decisions, and refresh `todo.md`. Defer any global `renv` upgrade of `GeneralDualSimplex` (`0.38.0` → `0.48.0`) due to the silent `(a, b) ↔ (r, c)` swap risk (`../general_dual_simplex/.ai/decisions.md`, `adc58ef59e44e4179b69f9d824b82913eb16ac2a`).
+
+Evidence. Full audit and 2-round converged committee review by Claude Opus 5.5 (high) and Codex GPT-6.3-Astra (high) in `artifact/20261218_workflow_improvement_report.md`. Three-provider smoke tests (`d522d415`, `6ecd4c7f`, `4678c37f`) verified `paseo` skill discovery (`YES` on Claude, Antigravity, Codex), same-host workspace inheritance, verbatim `systemPrompt` delivery on Claude and Antigravity, and `supportsAppendSystemPrompt: true` plus behavioral compliance on Codex.
+
+Revisit if. The user adopts Poppler in `README.md`, revises `artifact/handoff/` retention, or approves `script/verify-svg.py`.

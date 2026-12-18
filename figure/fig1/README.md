@@ -1,5 +1,7 @@
 # Figure 1
 
+Active review target and editable master: `figure1.svg` (180 × 151 mm; promoted in `f314175`).
+
 The main figure is 180 × 151 mm. Panels D and E share one row. The
 nominal SNR values appear as powers of ten, with ∞ for the noiseless
 control. Panel A's matrix tiles are illustrative.

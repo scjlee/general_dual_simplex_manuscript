@@ -1,5 +1,7 @@
 # Supplementary Figure 2S
 
+Active review target and editable master: `figure2S.svg` (180 × 180 mm; panels follow Figure 4; naming alignment with Figure 4 pending).
+
 [Editable SVG](figure2S.svg) · [Vector PDF](figure2S.pdf) · [600 dpi PNG](figure2S.png)
 
 ## Caption draft
