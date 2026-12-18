@@ -1,0 +1,874 @@
+% Bibliography: Simplex Geometry, Correspondence Analysis, and Prescribed-Marginal / Sinkhorn CA
+% Companion to artifact/20261210_correspondence_analysis_simplex_literature.md
+% Zotero import: File -> Import -> select this .bib file (maps keywords -> Tags, annote -> Notes).
+% 23 citation keys are reused from 20261202, 20261204, and 20261208 .bib files (with tags and annote tailored here).
+
+% ============================================================================
+% Topic 1: Ambient profile simplex in classical Correspondence Analysis
+% ============================================================================
+
+@book{benzecri1973ca,
+  author = {Benz{\'e}cri, Jean-Paul},
+  title = {{L'Analyse des Donn{\'e}es. Tome 2: L'Analyse des Correspondances}},
+  publisher = {Dunod},
+  address = {Paris},
+  year = {1973},
+  keywords = {topic-1-ambient-ca-simplex, history},
+  annote = {Foundational French-school monograph developing Correspondence Analysis as low-rank chi-square geometry of row and column profile clouds and their barycentric transition formulas.}
+}
+
+@book{greenacre1984ca,
+  author = {Greenacre, Michael J.},
+  title = {{Theory and Applications of Correspondence Analysis}},
+  publisher = {Academic Press},
+  address = {London},
+  year = {1984},
+  keywords = {topic-1-ambient-ca-simplex},
+  annote = {Rigorous English-language mathematical development of Correspondence Analysis via metric-weighted generalized SVD, detailing ambient profile clouds in the simplex, chi-square stretching, and row-column duality.}
+}
+
+@article{greenacre1987geometric,
+  author = {Greenacre, Michael J. and Hastie, Trevor},
+  title = {{The Geometric Interpretation of Correspondence Analysis}},
+  journal = {Journal of the American Statistical Association},
+  year = {1987},
+  volume = {82},
+  number = {398},
+  pages = {437--447},
+  doi = {10.1080/01621459.1987.10478446},
+  url = {https://doi.org/10.1080/01621459.1987.10478446},
+  keywords = {topic-1-ambient-ca-simplex},
+  annote = {Concise primary journal paper laying out the geometric interpretation of Correspondence Analysis: profile clouds in the ambient simplex, chi-square metric rescaling, low-dimensional projection, and barycentric category displays (not inspected in full PDF).}
+}
+
+@book{greenacre2017ca,
+  author = {Greenacre, Michael},
+  title = {{Correspondence Analysis in Practice}},
+  publisher = {Chapman and Hall/CRC},
+  edition = {3rd},
+  year = {2017},
+  doi = {10.1201/9781315369983},
+  url = {https://doi.org/10.1201/9781315369983},
+  keywords = {topic-1-ambient-ca-simplex, first-read},
+  annote = {Standard reference for CA and metric-weighted GSVD; Chapter 2 introduces profiles inside the ambient profile simplex with unit-vector vertices and barycentric coordinates, and Chapters 8-9 develop asymmetric biplots projecting category points alongside barycentric profile coordinates (projected category images need not all remain distinct extreme points or form a simplex).}
+}
+
+@book{beh2014ca,
+  author = {Beh, Eric J. and Lombardo, Rosaria},
+  title = {{Correspondence Analysis: Theory, Practice and New Strategies}},
+  publisher = {Wiley},
+  address = {Chichester},
+  year = {2014},
+  isbn = {978-1-119-95324-1},
+  doi = {10.1002/9781118762875},
+  url = {https://doi.org/10.1002/9781118762875},
+  keywords = {topic-1-ambient-ca-simplex},
+  annote = {Modern monograph covering geometric interpretations of Correspondence Analysis, asymmetric and barycentric displays, CA variants, and links to categorical-data models (not inspected in full PDF).}
+}
+
+@incollection{abdi2018ca,
+  author = {Abdi, Herv{\'e} and B{\'e}ra, Michel},
+  title = {{Correspondence Analysis}},
+  booktitle = {Encyclopedia of Social Network Analysis and Mining},
+  editor = {Alhajj, Reda and Rokne, Jon},
+  edition = {2nd},
+  publisher = {Springer},
+  address = {New York, NY},
+  year = {2018},
+  pages = {429--439},
+  doi = {10.1007/978-1-4939-7131-2_140},
+  url = {https://doi.org/10.1007/978-1-4939-7131-2_140},
+  keywords = {topic-1-ambient-ca-simplex},
+  annote = {Concise geometric exposition associated with the 'stretched simplex' illustration of how row and column profiles and their barycenter lie inside the chi-square-stretched category simplex (not inspected in full PDF; secondary records show conflicting pagination).}
+}
+
+% ============================================================================
+% Topic 2: Low-rank k-simplex in two-way LCA, Latent Budget Analysis (LBA),
+%          and Correspondence Analysis
+% ============================================================================
+
+@article{goodman1974lca,
+  author = {Goodman, Leo A.},
+  title = {{Exploratory latent structure analysis using both identifiable and unidentifiable models}},
+  journal = {Biometrika},
+  year = {1974},
+  volume = {61},
+  number = {2},
+  pages = {215--231},
+  doi = {10.1093/biomet/61.2.215},
+  url = {https://doi.org/10.1093/biomet/61.2.215},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Classic maximum-likelihood formulation of discrete latent class models expressing joint contingency probabilities via conditional independence given a k-state latent variable, alongside foundational local identifiability analysis.}
+}
+
+@article{gilula1979svd,
+  author = {Gilula, Zvi},
+  title = {{Singular value decomposition of probability matrices: probabilistic aspects of latent dichotomous variables}},
+  journal = {Biometrika},
+  year = {1979},
+  volume = {66},
+  number = {2},
+  pages = {339--344},
+  doi = {10.1093/biomet/66.2.339},
+  url = {https://doi.org/10.1093/biomet/66.2.339},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Early bridge comparing the SVD / canonical decomposition of a bivariate probability matrix to latent dichotomous conditional-independence factorizations; de Leeuw and van der Heijden (1991) later corrected its theorem and example on ordinary vs. nonnegative rank.}
+}
+
+@article{clogg1981mobility,
+  author = {Clogg, Clifford C.},
+  title = {{Latent structure models of mobility}},
+  journal = {American Journal of Sociology},
+  year = {1981},
+  volume = {86},
+  number = {4},
+  pages = {836--868},
+  doi = {10.1086/227319},
+  url = {https://doi.org/10.1086/227319},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Applies two-way latent class factorization to mobility contingency tables and introduces directional conditional-probability parameterizations that motivated Latent Budget Analysis.}
+}
+
+@article{gilula1983lci,
+  author = {Gilula, Zvi},
+  title = {{Latent conditional independence in two-way contingency tables: A diagnostic approach}},
+  journal = {British Journal of Mathematical and Statistical Psychology},
+  year = {1983},
+  volume = {36},
+  number = {1},
+  pages = {114--122},
+  doi = {10.1111/j.2044-8317.1983.tb00767.x},
+  url = {https://doi.org/10.1111/j.2044-8317.1983.tb00767.x},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Analyzes two-way latent conditional independence and develops rank-based diagnostics linking table rank to the number of latent classes.}
+}
+
+@article{gilula1984cca_lca,
+  author = {Gilula, Zvi},
+  title = {{On some similarities between canonical correlation models and latent class models for two-way contingency tables}},
+  journal = {Biometrika},
+  year = {1984},
+  volume = {71},
+  number = {3},
+  pages = {523--529},
+  doi = {10.1093/biomet/71.3.523},
+  url = {https://doi.org/10.1093/biomet/71.3.523},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Directly compares canonical correlation / Correspondence Analysis models with two-way latent class models, clarifying how an exact k-class table lies inside a reduced-rank canonical subspace subject to nonnegativity and simplex constraints.}
+}
+
+@article{deleeuw1990lba,
+  author = {de Leeuw, Jan and van der Heijden, Peter G. M. and Verboon, Peter},
+  title = {{A latent time-budget model}},
+  journal = {Statistica Neerlandica},
+  year = {1990},
+  volume = {44},
+  number = {1},
+  pages = {1--22},
+  doi = {10.1111/j.1467-9574.1990.tb01268.x},
+  url = {https://doi.org/10.1111/j.1467-9574.1990.tb01268.x},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Formalizes Latent Budget Analysis (LBA), modeling compositional row profiles as convex mixtures of k latent budgets (our row-profile factorization V_ss = B_ss H_tilde) and establishing algebraic equivalence with two-way LCA on the joint table.}
+}
+
+@article{deleeuw1991reduced,
+  author = {de Leeuw, Jan and van der Heijden, Peter G. M.},
+  title = {{Reduced rank models for contingency tables}},
+  journal = {Biometrika},
+  year = {1991},
+  volume = {78},
+  number = {1},
+  pages = {229--232},
+  doi = {10.1093/biomet/78.1.229},
+  url = {https://doi.org/10.1093/biomet/78.1.229},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Concise four-page comparison of Correspondence Analysis (reduced ordinary rank) and two-way LCA/LBA (nonnegative reduced-rank models equivalent to our Expression marginal case); reproduces Thomas's example of an entrywise nonnegative matrix of ordinary rank 3 lacking a 3-component nonnegative factorization and explicitly corrects Gilula (1979).}
+}
+
+@article{vanderheijden1992clba,
+  author = {van der Heijden, Peter G. M. and Mooijaart, Ab and de Leeuw, Jan},
+  title = {{Constrained latent budget analysis}},
+  journal = {Sociological Methodology},
+  year = {1992},
+  volume = {22},
+  pages = {279--320},
+  doi = {10.2307/270999},
+  url = {https://doi.org/10.2307/270999},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Develops the symmetric relationship between row-budget LBA, column-budget LBA, and two-way LCA, along with identifiability conditions and parameter constraints (full text not inspected directly).}
+}
+
+@incollection{vanderark1998graphical,
+  author = {van der Ark, L. Andries and van der Heijden, Peter G. M.},
+  title = {{Graphical display of latent budget analysis and latent class analysis, with special reference to correspondence analysis}},
+  booktitle = {Visualization of Categorical Data},
+  editor = {Blasius, J{\"o}rg and Greenacre, Michael},
+  publisher = {Academic Press},
+  year = {1998},
+  pages = {489--509},
+  isbn = {978-0122990458},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Develops graphical displays relating LBA, LCA, and Correspondence Analysis. Chapter text was not inspected directly; verify whether both fitted profile k-simplices are overlaid directly in CA coordinates and which coordinate scalings are used before citing specifics.}
+}
+
+@phdthesis{vanderark1999thesis,
+  author = {van der Ark, L. Andries},
+  title = {{Contributions to Latent Budget Analysis: A Tool for the Analysis of Compositional Data}},
+  school = {Utrecht University},
+  address = {Leiden},
+  publisher = {DSWO Press},
+  year = {1999},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Ph.D. monograph collecting van der Ark's developments on Latent Budget Analysis for compositional data (not inspected in full PDF; verify chapter contents and exact CA/simplex displays before citing specifics).}
+}
+
+@article{vanderheijden1999ca_lca,
+  author = {van der Heijden, Peter G. M. and Gilula, Zvi and van der Ark, L. Andries},
+  title = {{An extended study into the relationship between correspondence analysis and latent class analysis}},
+  journal = {Sociological Methodology},
+  year = {1999},
+  volume = {29},
+  number = {1},
+  pages = {147--186},
+  doi = {10.1111/0081-1750.00063},
+  url = {https://doi.org/10.1111/0081-1750.00063},
+  keywords = {topic-2-lca-lba-ca-simplex, first-read},
+  annote = {Closest classical precedent to our Expression marginal case: relates bivariate CA coordinates to rescaled latent-class parameters when both models describe the same exact full-rank-k fitted table, and extends the relation to multiway tables via joint correspondence analysis (JCA) of fitted bivariate margins in at most k-1 nontrivial dimensions.}
+}
+
+@article{vanderark1999identifiability,
+  author = {van der Ark, L. Andries and van der Heijden, Peter G. M. and Sikkel, Dirk},
+  title = {{On the identifiability in the latent budget model}},
+  journal = {Journal of Classification},
+  year = {1999},
+  volume = {16},
+  number = {1},
+  pages = {117--137},
+  doi = {10.1007/s003579900045},
+  url = {https://doi.org/10.1007/s003579900045},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Analyzes rotational non-uniqueness in LBA via inner extreme and outer extreme solutions on the compositional simplex, paralleling NMF volume identifiability and chemometric feasible-solution regions (full text not inspected directly).}
+}
+
+@article{mooijaart1999compositional,
+  author = {Mooijaart, Ab and van der Heijden, Peter G. M. and van der Ark, L. Andries},
+  title = {{A least squares algorithm for a mixture model for compositional data}},
+  journal = {Computational Statistics \& Data Analysis},
+  year = {1999},
+  volume = {30},
+  number = {4},
+  pages = {359--379},
+  doi = {10.1016/S0167-9473(98)00098-X},
+  url = {https://doi.org/10.1016/S0167-9473(98)00098-X},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Develops weighted and unweighted least-squares fitting for the Latent Budget Analysis compositional mixture model on the simplex as an alternative to multinomial ML, contrasting directly with chi-square CA fitting (not inspected in full PDF).}
+}
+
+@article{qi2024lsa_ca,
+  author = {Qi, Qianqian and Hessen, David J. and Deoskar, Tejaswini and van der Heijden, Peter G. M.},
+  title = {{A comparison of latent semantic analysis and correspondence analysis of document-term matrices}},
+  journal = {Natural Language Engineering},
+  year = {2024},
+  volume = {30},
+  number = {4},
+  pages = {722--752},
+  doi = {10.1017/S1351324923000244},
+  url = {https://doi.org/10.1017/S1351324923000244},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Compares Correspondence Analysis against four LSA variants on document-term matrices, analyzing how CA accounts for row and column margins in its geometry while remaining generally sensitive to arbitrary row and column rescaling (not inspected in full PDF).}
+}
+
+@misc{qi2026compositional,
+  author = {Qi, Qianqian and van der Heijden, Peter G. M. and Prins, Maarten A.},
+  title = {{Nonnegative matrix factorizations and related compositional models: Equivalence, identifiability, and an application on the grain-size analysis of sediments}},
+  year = {2026},
+  eprint = {2512.22282v2},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2512.22282v2},
+  note = {arXiv preprint arXiv:2512.22282v2 (v1 Dec 2025; v2 Sep 2026)},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Direct cross-disciplinary synthesis unifying NMF, symmetric and asymmetric pLSA, two-way LCA, LBA, and geological end-member analysis on the compositional simplex; explicitly prints the stochastic-diagonal-stochastic factorization Psi = A Theta B (v2, Eq. 5) and compares identifiability criteria.}
+}
+
+@article{qi2026mavnmf,
+  author = {Qi, Qianqian and Chen, Zhongming and van der Heijden, Peter G. M.},
+  title = {{Identification of NMF by Choosing Maximum-Volume Basis Vectors}},
+  journal = {IEEE Signal Processing Letters},
+  year = {2026},
+  volume = {33},
+  pages = {2595--2599},
+  doi = {10.1109/LSP.2026.3706072},
+  url = {https://doi.org/10.1109/LSP.2026.3706072},
+  eprint = {2603.24227v1},
+  archiveprefix = {arXiv},
+  keywords = {topic-2-lca-lba-ca-simplex},
+  annote = {Introduces maximum-volume-constrained NMF (MAV-NMF) for highly mixed compositional data; Theorem 1 establishes identifiability under full rank of both factors and sufficient scattering of the transposed basis, giving a conceptual analogy to LBA outer-extreme solutions.}
+}
+
+% ============================================================================
+% Topic 3: Compositional and simplicial geometry of contingency tables vs. CA
+% ============================================================================
+
+@article{fienberg1968geometry,
+  author = {Fienberg, Stephen E.},
+  title = {{The Geometry of an $r \times c$ Contingency Table}},
+  journal = {The Annals of Mathematical Statistics},
+  year = {1968},
+  volume = {39},
+  number = {4},
+  pages = {1186--1190},
+  doi = {10.1214/aoms/1177698242},
+  url = {https://doi.org/10.1214/aoms/1177698242},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Represents an r x c joint probability table as a point inside the (rc - 1)-dimensional probability simplex and characterizes constant cross-product-ratio interaction manifolds within it (not inspected in full PDF).}
+}
+
+@article{fienberg1970twobytwo,
+  author = {Fienberg, Stephen E. and Gilbert, John P.},
+  title = {{The Geometry of a Two by Two Contingency Table}},
+  journal = {Journal of the American Statistical Association},
+  year = {1970},
+  volume = {65},
+  number = {330},
+  pages = {694--701},
+  doi = {10.1080/01621459.1970.10481117},
+  url = {https://doi.org/10.1080/01621459.1970.10481117},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Classic visual analysis of the 2 x 2 probability table inside the 3-simplex (tetrahedron), depicting the independence surface, constant-odds-ratio manifolds, and fixed-marginal slices (not inspected in full PDF).}
+}
+
+@article{fienberg1970iterative,
+  author = {Fienberg, Stephen E.},
+  title = {{An Iterative Procedure for Estimation in Contingency Tables}},
+  journal = {The Annals of Mathematical Statistics},
+  year = {1970},
+  volume = {41},
+  number = {3},
+  pages = {907--917},
+  doi = {10.1214/aoms/1177696968},
+  url = {https://doi.org/10.1214/aoms/1177696968},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Geometric convergence proof for Iterative Proportional Fitting (IPF / Sinkhorn scaling to prescribed marginals) using manifolds of constant interaction and orthosimplotopes inside the probability simplex (not inspected in full PDF).}
+}
+
+@article{aitchison2002biplots,
+  author = {Aitchison, John and Greenacre, Michael},
+  title = {{Biplots of compositional data}},
+  journal = {Journal of the Royal Statistical Society: Series C (Applied Statistics)},
+  year = {2002},
+  volume = {51},
+  number = {4},
+  pages = {375--392},
+  doi = {10.1111/1467-9876.00275},
+  url = {https://doi.org/10.1111/1467-9876.00275},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Foundational paper on centered log-ratio biplots for compositional data on the simplex, establishing the contrast with Correspondence Analysis biplots (not inspected in full PDF).}
+}
+
+@article{greenacre2009distributional,
+  author = {Greenacre, Michael and Lewi, Paul J.},
+  title = {{Distributional Equivalence and Subcompositional Coherence in the Analysis of Compositional Data, Contingency Tables and Ratio-Scale Measurements}},
+  journal = {Journal of Classification},
+  year = {2009},
+  volume = {26},
+  number = {1},
+  pages = {29--54},
+  doi = {10.1007/s00357-009-9027-y},
+  url = {https://doi.org/10.1007/s00357-009-9027-y},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Compares CA's distributional equivalence under chi-square geometry against log-ratio analysis's subcompositional coherence under Aitchison geometry, and develops a weighting scheme reconciling both properties (not inspected in full PDF).}
+}
+
+@article{greenacre2009power,
+  author = {Greenacre, Michael},
+  title = {{Power transformations in correspondence analysis}},
+  journal = {Computational Statistics \& Data Analysis},
+  year = {2009},
+  volume = {53},
+  number = {8},
+  pages = {3107--3116},
+  doi = {10.1016/j.csda.2008.09.001},
+  url = {https://doi.org/10.1016/j.csda.2008.09.001},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Introduces Box-Cox power-transformed CA as a continuous bridge between classical CA (alpha = 1) and log-ratio geometry (alpha -> 0) under appropriate rescaling (not inspected in full PDF).}
+}
+
+@article{greenacre2010logratio,
+  author = {Greenacre, Michael},
+  title = {{Log-Ratio Analysis Is a Limiting Case of Correspondence Analysis}},
+  journal = {Mathematical Geosciences},
+  year = {2010},
+  volume = {42},
+  number = {1},
+  pages = {129--134},
+  doi = {10.1007/s11004-008-9212-2},
+  url = {https://doi.org/10.1007/s11004-008-9212-2},
+  keywords = {topic-3-compositional-simplicial-ca, first-read},
+  annote = {Concise six-page bridge showing that the alpha -> 0 limit of appropriately rescaled power-transformed CA gives unweighted log-ratio analysis when powering positive raw entries and weighted log-ratio analysis when powering contingency ratios in the weighted construction (not inspected in full PDF).}
+}
+
+@book{pawlowskyglahn2015coda,
+  author = {Pawlowsky-Glahn, Vera and Egozcue, Juan Jos{\'e} and Tolosana-Delgado, Raimon},
+  title = {{Modeling and Analysis of Compositional Data}},
+  publisher = {Wiley},
+  address = {Chichester},
+  year = {2015},
+  isbn = {978-1-119-00313-7},
+  doi = {10.1002/9781119003144},
+  url = {https://doi.org/10.1002/9781119003144},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Standard mathematical reference for Aitchison simplicial geometry (perturbation, powering, simplicial inner product, and isometric log-ratio coordinates) on the probability simplex (not inspected in full PDF).}
+}
+
+@article{egozcue2015contingency,
+  author = {Egozcue, Juan Jos{\'e} and Pawlowsky-Glahn, Vera and Templ, Matthias and Hron, Karel},
+  title = {{Independence in Contingency Tables Using Simplicial Geometry}},
+  journal = {Communications in Statistics - Theory and Methods},
+  year = {2015},
+  volume = {44},
+  number = {18},
+  pages = {3978--3996},
+  doi = {10.1080/03610926.2013.824980},
+  url = {https://doi.org/10.1080/03610926.2013.824980},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Models normalized contingency tables in Aitchison simplicial geometry, where independent tables form a linear subspace enabling orthogonal decomposition into independent and interaction parts, contrasting with CA's chi-square metric (not inspected in full PDF).}
+}
+
+@book{greenacre2018coda,
+  author = {Greenacre, Michael},
+  title = {{Compositional Data Analysis in Practice}},
+  publisher = {Chapman and Hall/CRC},
+  address = {Boca Raton, FL},
+  year = {2018},
+  isbn = {978-1-138-31661-4},
+  doi = {10.1201/9780429455537},
+  url = {https://doi.org/10.1201/9780429455537},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Practical textbook connecting compositional simplex geometry, log-ratio analysis, and Correspondence Analysis; notes that CA can compute coordinates with zero cells and positive margins while ordinary CA's independence baseline still assigns positive expected mass to structural zeros (not inspected in full PDF).}
+}
+
+@article{nakamura2026simplicial,
+  author = {Nakamura, Keita and Nakagawa, Tomoyuki and Tahata, Kouji},
+  title = {{Quasi-symmetry and geometric marginal homogeneity: a simplicial approach to square contingency tables}},
+  journal = {Information Geometry},
+  year = {2026},
+  volume = {9},
+  number = {2},
+  pages = {419--443},
+  doi = {10.1007/s41884-025-00176-1},
+  url = {https://doi.org/10.1007/s41884-025-00176-1},
+  keywords = {topic-3-compositional-simplicial-ca},
+  annote = {Extends Egozcue et al.'s simplicial contingency-table framework to square tables: the quasi-symmetry and geometric-marginal-homogeneity model subspaces share the symmetric subspace, and Theorems 2-4 establish orthogonality of the two departure components of skewness inside the Aitchison simplex.}
+}
+
+% ============================================================================
+% Topic 4: Directional rays, Association Plots, and single-cell CA geometry
+% ============================================================================
+
+@article{gralinska2022apl,
+  author = {Gralinska, Elzbieta and Kohl, Clemens and Sokhandan Fadakar, Bita and Vingron, Martin},
+  title = {{Visualizing Cluster-specific Genes from Single-cell Transcriptomics Data Using Association Plots}},
+  journal = {Journal of Molecular Biology},
+  year = {2022},
+  volume = {434},
+  number = {11},
+  pages = {167525},
+  doi = {10.1016/j.jmb.2022.167525},
+  url = {https://doi.org/10.1016/j.jmb.2022.167525},
+  keywords = {topic-4-singlecell-ca-geometry},
+  annote = {Introduces Association Plots (APL) for scRNA-seq, projecting high-dimensional CA gene coordinates onto cell-cluster directions to identify cluster-specific marker genes (not inspected in full PDF).}
+}
+
+@article{gralinska2023apl,
+  author = {Gralinska, Elzbieta and Vingron, Martin},
+  title = {{Association Plots: visualizing cluster-specific associations in high-dimensional correspondence analysis biplots}},
+  journal = {Journal of the Royal Statistical Society: Series C (Applied Statistics)},
+  year = {2023},
+  volume = {72},
+  number = {4},
+  pages = {1023--1040},
+  doi = {10.1093/jrsssc/qlad039},
+  url = {https://doi.org/10.1093/jrsssc/qlad039},
+  keywords = {topic-4-singlecell-ca-geometry},
+  annote = {Statistical and geometric formalization of Association Plots, connecting angular alignment and projection lengths in high-dimensional CA biplots to cluster-specific row-column associations (not inspected in full PDF).}
+}
+
+@article{hsu2023corral,
+  author = {Hsu, Lauren L. and Culhane, Aed{\'i}n C.},
+  title = {{Correspondence analysis for dimension reduction, batch integration, and visualization of single-cell RNA-seq data}},
+  journal = {Scientific Reports},
+  year = {2023},
+  volume = {13},
+  number = {1},
+  pages = {1197},
+  doi = {10.1038/s41598-022-26434-1},
+  url = {https://doi.org/10.1038/s41598-022-26434-1},
+  keywords = {topic-4-singlecell-ca-geometry},
+  annote = {Modern genomics benchmark comparing classical CA and variance-stabilized variants (notably Freeman-Tukey residuals) on scRNA-seq count matrices.}
+}
+
+@article{zhao2024cabinet,
+  author = {Zhao, Yan and Kohl, Clemens and Rosebrock, Daniel and Hu, Qinan and Hu, Yuhui and Vingron, Martin},
+  title = {{CAbiNet: joint clustering and visualization of cells and genes for single-cell transcriptomics}},
+  journal = {Nucleic Acids Research},
+  year = {2024},
+  volume = {52},
+  number = {13},
+  pages = {e57},
+  doi = {10.1093/nar/gkae480},
+  url = {https://doi.org/10.1093/nar/gkae480},
+  keywords = {topic-4-singlecell-ca-geometry},
+  annote = {Graph-based biclustering of cells and genes in shared Correspondence Analysis space linked to Association Plot marker diagnostics (not inspected in full PDF).}
+}
+
+@article{kohl2026cadir,
+  author = {Kohl, Clemens and Vingron, Martin},
+  title = {{CAdir: Joint clustering of cells and genes for single-cell transcriptomics with visualization-driven cluster quality assessment}},
+  journal = {PLOS Computational Biology},
+  year = {2026},
+  volume = {22},
+  number = {6},
+  pages = {e1014418},
+  doi = {10.1371/journal.pcbi.1014418},
+  url = {https://doi.org/10.1371/journal.pcbi.1014418},
+  keywords = {topic-4-singlecell-ca-geometry, first-read},
+  annote = {Motivated by ambient CA profile geometry, CAdir fits origin-based directions to cell principal coordinates in truncated CA space (where retained CA dimension and cluster count are separate), assigns cells by orthogonal distance subject to nonnegative projection, splits/merges clusters by angles, and then assigns selected genes to the fitted directions.}
+}
+
+% ============================================================================
+% Topic 5: Spectral mixed-membership, bipartite co-clustering,
+%          and ideal-simplex vertex hunting
+% ============================================================================
+
+@inproceedings{dhillon2001coclustering,
+  author = {Dhillon, Inderjit S.},
+  title = {{Co-clustering documents and words using bipartite spectral graph partitioning}},
+  booktitle = {Proceedings of the Seventh ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '01)},
+  year = {2001},
+  pages = {269--274},
+  publisher = {ACM},
+  doi = {10.1145/502512.502550},
+  url = {https://doi.org/10.1145/502512.502550},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Foundational spectral co-clustering paper taking the SVD of the unregularized degree-normalized matrix D_r^{-1/2} A D_c^{-1/2} (algebraically uncentered CA) to jointly partition rows and columns via normalized cuts (not inspected in full PDF).}
+}
+
+@article{kluger2003spectral,
+  author = {Kluger, Yuval and Basri, Ronen and Chang, Joseph T. and Gerstein, Mark},
+  title = {{Spectral Biclustering of Microarray Data: Coclustering Genes and Conditions}},
+  journal = {Genome Research},
+  year = {2003},
+  volume = {13},
+  number = {4},
+  pages = {703--716},
+  doi = {10.1101/gr.648603},
+  url = {https://doi.org/10.1101/gr.648603},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Key transcriptomic precedent comparing three spectral preprocessing routes prior to SVD: independent marginal normalization (uncentered CA), iterative bistochastization (uniform Sinkhorn scaling), and log-interaction normalization.}
+}
+
+@article{rohe2016disim,
+  author = {Rohe, Karl and Qin, Tai and Yu, Bin},
+  title = {{Co-clustering directed graphs to discover asymmetries and directional communities}},
+  journal = {Proceedings of the National Academy of Sciences},
+  year = {2016},
+  volume = {113},
+  number = {45},
+  pages = {12679--12684},
+  doi = {10.1073/pnas.1525793113},
+  url = {https://doi.org/10.1073/pnas.1525793113},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Co-clusters directed and bipartite graphs via SVD of the degree-regularized Laplacian D_{r,tau}^{-1/2} A D_{c,tau}^{-1/2} (matching uncentered CA at tau = 0), then normalizes each embedded node row to unit length before k-means clustering (hard partitioning, no simplex recovery).}
+}
+
+@inproceedings{duan2019markov,
+  author = {Duan, Yaqi and Ke, Zheng Tracy and Wang, Mengdi},
+  title = {{State aggregation learning from Markov transition data}},
+  booktitle = {Advances in Neural Information Processing Systems 32 (NeurIPS 2019)},
+  year = {2019},
+  pages = {4463--4474},
+  url = {https://proceedings.neurips.cc/paper/2019/hash/070dbb6024b5ef93784428afc71f2146-Abstract.html},
+  eprint = {1811.02619},
+  archiveprefix = {arXiv},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Models Markov transitions as P = U V^T (Eq. 2); for a positive stationary distribution pi, the stationary joint law D_pi P admits the normalized tri-factorization (D_pi U D_mu^{-1}) D_mu V^T, while the main spectral algorithm hunts disaggregation anchors on the right (with a left-sided variant for aggregation anchors).}
+}
+
+@article{mao2021mixed,
+  author = {Mao, Xueyu and Sarkar, Purnamrita and Chakrabarti, Deepayan},
+  title = {{Estimating Mixed Memberships With Sharp Eigenvector Deviations}},
+  journal = {Journal of the American Statistical Association},
+  year = {2021},
+  volume = {116},
+  number = {536},
+  pages = {1928--1940},
+  doi = {10.1080/01621459.2020.1751645},
+  url = {https://doi.org/10.1080/01621459.2020.1751645},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Establishes sharp entrywise eigenvector perturbation bounds for adjacency-matrix spectral embedding in Mixed Membership Stochastic Blockmodels, where rows of the population eigenvector embedding lie in an ideal (k-1)-simplex recovered by corner finding (not inspected in full PDF).}
+}
+
+@article{qing2023didcmm,
+  author = {Qing, Huan},
+  title = {{Estimating Mixed Memberships in Directed Networks by Spectral Clustering}},
+  journal = {Entropy},
+  year = {2023},
+  volume = {25},
+  number = {2},
+  pages = {345},
+  doi = {10.3390/e25020345},
+  url = {https://doi.org/10.3390/e25020345},
+  eprint = {2109.07826},
+  archiveprefix = {arXiv},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Introduces the Directed Degree-Corrected Mixed Membership (DiDCMM) model and DiMSC algorithm, applying top-k SVD to the raw directed adjacency matrix A and exploiting a column simplex and row simplicial-cone construction (Section 3) to recover both row and column mixed memberships.}
+}
+
+@article{jin2024mixedscore,
+  author = {Jin, Jiashun and Ke, Zheng Tracy and Luo, Shengming},
+  title = {{Mixed membership estimation for social networks}},
+  journal = {Journal of Econometrics},
+  year = {2024},
+  volume = {239},
+  number = {2},
+  pages = {105369},
+  doi = {10.1016/j.jeconom.2022.12.003},
+  url = {https://doi.org/10.1016/j.jeconom.2022.12.003},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Develops Mixed-SCORE for Degree-Corrected Mixed Membership models using adjacency eigenvector ratios (dividing eigenvectors 2..k by the first eigenvector to cancel degree heterogeneity and expose a population ideal (k-1)-simplex—algebraically analogous to CA standard coordinates when applied to Z) (not inspected in full PDF).}
+}
+
+@article{ke2024topicscore,
+  author = {Ke, Zheng Tracy and Wang, Minzhe},
+  title = {{Using SVD for Topic Modeling}},
+  journal = {Journal of the American Statistical Association},
+  year = {2024},
+  volume = {119},
+  number = {545},
+  pages = {434--449},
+  doi = {10.1080/01621459.2022.2123813},
+  url = {https://doi.org/10.1080/01621459.2022.2123813},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Fits the pLSI topic model E[D] = A W via word-weighted SVD, post-SVD left singular-vector ratios (SCORE), and one-sided anchor-word vertex hunting, distinct from symmetric prescribed-marginal GSVD with coupled dual simplices.}
+}
+
+@article{qing2024bimmdf,
+  author = {Qing, Huan and Wang, Jingli},
+  title = {{Bipartite mixed membership distribution-free model. A novel model for community detection in overlapping bipartite weighted networks}},
+  journal = {Expert Systems with Applications},
+  year = {2024},
+  volume = {235},
+  pages = {121088},
+  doi = {10.1016/j.eswa.2023.121088},
+  url = {https://doi.org/10.1016/j.eswa.2023.121088},
+  eprint = {2211.00912},
+  archiveprefix = {arXiv},
+  keywords = {topic-5-spectral-mixed-membership, first-read},
+  annote = {Applies raw adjacency SVD to weighted bipartite networks: in the population singular vectors, row and column nodes form two ideal simplices linked by a general (possibly signed) interaction matrix (Section 3), and Algorithm 1 performs separate pure-node vertex searches on both sides using neither SCORE ratios nor cones.}
+}
+
+@article{qing2026dimmsb,
+  author = {Qing, Huan and Wang, Jingli},
+  title = {{Directed mixed membership stochastic blockmodel}},
+  journal = {Information Sciences},
+  year = {2026},
+  volume = {751},
+  pages = {123577},
+  doi = {10.1016/j.ins.2026.123577},
+  url = {https://doi.org/10.1016/j.ins.2026.123577},
+  eprint = {2101.02307},
+  archiveprefix = {arXiv},
+  keywords = {topic-5-spectral-mixed-membership},
+  annote = {Formulates the directed/bipartite mixed-membership stochastic blockmodel (DiMMSB) and spectral algorithm DiSP using raw adjacency SVD and separate pure-node vertex searches on both sides to recover row and column mixed-membership simplices (not inspected in full PDF).}
+}
+
+% ============================================================================
+% Topic 6: Information-theoretic inertia on the probability simplex
+% ============================================================================
+
+@article{calmon2017pic,
+  author = {du Pin Calmon, Fl{\'a}vio and Makhdoumi, Ali and M{\'e}dard, Muriel and Varia, Mayank and Christiansen, Mark M. and Duffy, Ken R.},
+  title = {{Principal Inertia Components and Applications}},
+  journal = {IEEE Transactions on Information Theory},
+  year = {2017},
+  volume = {63},
+  number = {8},
+  pages = {5011--5038},
+  doi = {10.1109/TIT.2017.2700857},
+  url = {https://doi.org/10.1109/TIT.2017.2700857},
+  eprint = {1704.00820},
+  archiveprefix = {arXiv},
+  keywords = {topic-6-information-geometry-pic},
+  annote = {Defines principal inertia components as squared nontrivial singular values of the normalized joint law and the corresponding singular functions as principal functions (Definition 1 and Theorem 1), linking CA inertia geometry on the ambient probability simplex to estimation and privacy bounds.}
+}
+
+% ============================================================================
+% Topic 7: Prescribed-marginal, marginal-free, and Sinkhorn-scaled
+%          Correspondence Analysis
+% ============================================================================
+
+@article{sinkhorn1964,
+  author = {Sinkhorn, Richard},
+  title = {{A Relationship Between Arbitrary Positive Matrices and Doubly Stochastic Matrices}},
+  journal = {The Annals of Mathematical Statistics},
+  year = {1964},
+  volume = {35},
+  number = {2},
+  pages = {876--879},
+  doi = {10.1214/aoms/1177703591},
+  url = {https://doi.org/10.1214/aoms/1177703591},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Foundational theorem proving existence and uniqueness (up to reciprocal scalar) of positive diagonal scaling of strictly positive square matrices to doubly stochastic form.}
+}
+
+@article{mosteller1968association,
+  author = {Mosteller, Frederick},
+  title = {{Association and Estimation in Contingency Tables}},
+  journal = {Journal of the American Statistical Association},
+  year = {1968},
+  volume = {63},
+  number = {321},
+  pages = {1--28},
+  doi = {10.1080/01621459.1968.11009219},
+  url = {https://doi.org/10.1080/01621459.1968.11009219},
+  keywords = {topic-7-prescribed-marginal-ca, history},
+  annote = {Classic statistical argument for standardizing contingency tables via IPF to uniform or prescribed marginals to compare association structure independently of marginal totals—a direct precursor to Goodman's mfCA (not inspected in full PDF).}
+}
+
+@article{madre1980ajustement,
+  author = {Madre, Jean-Louis},
+  title = {{M{\'e}thodes d'ajustement d'un tableau {\`a} des marges}},
+  journal = {Les Cahiers de l'Analyse des Donn{\'e}es},
+  year = {1980},
+  volume = {5},
+  number = {1},
+  pages = {87--99},
+  url = {https://www.numdam.org/item/CAD_1980__5_1_87_0/},
+  keywords = {topic-7-prescribed-marginal-ca, history},
+  annote = {Early French-school exposition comparing methods for adjusting a contingency table to pre-specified marginals prior to Correspondence Analysis.}
+}
+
+@article{benzecri1983marges,
+  author = {Benz{\'e}cri, Jean-Paul},
+  title = {{Sur une g{\'e}n{\'e}ralisation du probl{\`e}me de l'ajustement d'une mesure {\`a} des marges}},
+  journal = {Les Cahiers de l'Analyse des Donn{\'e}es},
+  year = {1983},
+  volume = {8},
+  number = {3},
+  pages = {359--370},
+  url = {https://www.numdam.org/item/CAD_1983__8_3_359_0/},
+  keywords = {topic-7-prescribed-marginal-ca, history},
+  annote = {French-school generalization of adjusting a table/measure to pre-specified marginals, part of the 1980s Cahiers de l'Analyse des Donnees lineage cited by Choulakian for Correspondence Analysis with pre-specified marginals.}
+}
+
+@article{rothblum1989scaling,
+  author = {Rothblum, Uriel G. and Schneider, Hans},
+  title = {{Scalings of matrices which have prespecified row sums and column sums via optimization}},
+  journal = {Linear Algebra and its Applications},
+  year = {1989},
+  volume = {114--115},
+  pages = {737--764},
+  doi = {10.1016/0024-3795(89)90491-6},
+  url = {https://doi.org/10.1016/0024-3795(89)90491-6},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Establishes necessary and sufficient support conditions for positive diagonal scaling V_tilde = D_a V D_b to feasible positive prescribed row and column marginals (r, c) of equal total mass.}
+}
+
+@article{goodman1996reconciliation,
+  author = {Goodman, Leo A.},
+  title = {{A Single General Method for the Analysis of Cross-Classified Data: Reconciliation and Synthesis of Some Methods of Pearson, Yule, and Fisher, and Also Some Methods of Correspondence Analysis and Association Analysis}},
+  journal = {Journal of the American Statistical Association},
+  year = {1996},
+  volume = {91},
+  number = {433},
+  pages = {408--428},
+  doi = {10.1080/01621459.1996.10476702},
+  url = {https://doi.org/10.1080/01621459.1996.10476702},
+  keywords = {topic-7-prescribed-marginal-ca, first-read},
+  annote = {Introduces marginal-free correspondence analysis (mfCA) to remove marginal dependence and reconcile Pearson's correlation framework with Yule's odds-ratio association measures. The IPF construction of the uniform-marginal table (Eq. 46) is verified via Choulakian (2022, Section 4); Goodman's primary text was not inspected directly.}
+}
+
+@misc{choulakian2022mfca,
+  author = {Choulakian, Vartan},
+  title = {{Some notes on Goodman's marginal-free correspondence analysis}},
+  year = {2022},
+  eprint = {2202.01620},
+  archiveprefix = {arXiv},
+  primaryclass = {stat.AP},
+  url = {https://arxiv.org/abs/2202.01620},
+  note = {arXiv preprint arXiv:2202.01620},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Section 4 details the two-stage pipeline: first construct a new table matching target marginals (via either association-preserving IPF/Sinkhorn when feasible or a separate least-squares criterion), then run ordinary CA on that adjusted table—showing Goodman's mfCA (Eq. 46) is the uniform-target IPF branch of Benzecri's 1980s CA with pre-specified marginals and a first-order approximation to unweighted log-ratio analysis.}
+}
+
+@misc{choulakian2023scaleinvariant,
+  author = {Choulakian, Vartan},
+  title = {{Scale Invariant Correspondence Analysis}},
+  year = {2023},
+  eprint = {2311.17594v1},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2311.17594v1},
+  note = {arXiv preprint arXiv:2311.17594v1 (later 2025 revision co-authored with Allard under the Analytics title)},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Preprint v1 organizing scale-invariant CA transformations—including Sinkhorn/IPF bistochastization (Goodman's mfCA)—to eliminate dependence on arbitrary row and column rescalings.}
+}
+
+@incollection{choulakian2024prespecified,
+  author = {Choulakian, Vartan and Mahdi, Smail},
+  title = {{Correspondence Analysis with Pre-Specified Marginals and Goodman's Marginal-Free Correspondence Analysis}},
+  booktitle = {Analysis of Categorical Data from Historical Perspectives: Essays in Honour of Shizuhiko Nishisato},
+  editor = {Beh, Eric J. and Lombardo, Rosaria and Clavel, Jose G.},
+  series = {Behaviormetrics: Quantitative Approaches to Human Behavior},
+  volume = {17},
+  publisher = {Springer},
+  address = {Singapore},
+  year = {2024},
+  pages = {335--352},
+  isbn = {978-981-99-5328-8},
+  doi = {10.1007/978-981-99-5329-5_20},
+  url = {https://doi.org/10.1007/978-981-99-5329-5_20},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Formal book-chapter synthesis placing Goodman's marginal-free CA inside the broader framework of Correspondence Analysis with pre-specified marginals (not inspected in full PDF).}
+}
+
+@article{choulakian2025scaleinvariant,
+  author = {Choulakian, Vartan and Allard, Jacques},
+  title = {{Scale-Invariant Correspondence Analysis of Compositional Data}},
+  journal = {Analytics},
+  year = {2025},
+  volume = {4},
+  number = {4},
+  pages = {32},
+  doi = {10.3390/analytics4040032},
+  url = {https://doi.org/10.3390/analytics4040032},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Sections 2-5 compare three scale-invariant CA routes across sparsity regimes—Greenacre's small-power limit, Goodman's IPF-based mfCA, and CA of the sign-transformed table—bridging compositional simplex geometry and Sinkhorn-scaled CA without coupled low-rank dual-simplex deconvolution.}
+}
+
+@article{landa2022biwhitening,
+  author = {Landa, Boris and Zhang, Thomas T. C. K. and Kluger, Yuval},
+  title = {{Biwhitening Reveals the Rank of a Count Matrix}},
+  journal = {SIAM Journal on Mathematics of Data Science},
+  year = {2022},
+  volume = {4},
+  number = {4},
+  pages = {1420--1446},
+  doi = {10.1137/21M1456807},
+  url = {https://doi.org/10.1137/21M1456807},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Applies Sinkhorn scaling to entrywise variance estimates to stabilize heteroskedastic count noise; letting Q denote the Poisson-biwhitened input matrix, under the feasibility and positive-leading-pair conditions checked in artifact/20261130_figure2_math_check.md, one prescribed-marginal choice in generalized DualSimplex gives Z = Q / sigma_1(Q) before SVD (supporting SVD-input proportionality, not a performance comparison of rank estimators or deconvolution procedures).}
+}
+
+@article{kleverov2026dualsimplex,
+  author = {Kleverov, Denis and Aladyeva, Ekaterina and Serdyukov, Alexey and Artyomov, Maxim N.},
+  title = {{Non-negative matrix factorization and deconvolution as a dual simplex problem}},
+  journal = {Genome Biology},
+  year = {2026},
+  volume = {27},
+  number = {1},
+  pages = {25},
+  doi = {10.1186/s13059-025-03910-1},
+  url = {https://doi.org/10.1186/s13059-025-03910-1},
+  keywords = {topic-7-prescribed-marginal-ca},
+  annote = {Direct baseline corresponding to the Uniform marginal special case up to scalar normalization, combining uniform Sinkhorn scaling with coupled feature- and sample-space simplices without the general feasible-marginal CA/GSVD framework or noise-matched target selection.}
+}

@@ -1,0 +1,944 @@
+% Bibliography for the generalized DualSimplex manuscript Introduction
+% Companion to artifact/20261202_introduction_literature.md
+% Zotero import: File -> Import -> select this .bib file (maps keywords -> Tags, annote -> Notes).
+
+@article{venet2001,
+  author = {Venet, D. and Pecasse, F. and Maenhaut, C. and Bersini, H.},
+  title = {{Separation of samples into their constituents using gene expression data}},
+  journal = {Bioinformatics},
+  year = {2001},
+  volume = {17},
+  number = {suppl_1},
+  pages = {S279--S287},
+  doi = {10.1093/bioinformatics/17.suppl_1.s279},
+  url = {https://doi.org/10.1093/bioinformatics/17.suppl_1.s279},
+  keywords = {topic-1-reference-free},
+  annote = {An early formulation of complete gene expression deconvolution as a constrained matrix factorization problem without reference profiles.}
+}
+
+@article{repsilber2010deconf,
+  author = {Repsilber, Dirk and Kern, Sabine and Telaar, Anna and Walzl, Gerhard and Black, Gillian F and Selbig, Joachim and Parida, Shreemanta K and Kaufmann, Stefan HE and Jacobsen, Marc},
+  title = {{Biomarker discovery in heterogeneous tissue samples -taking the in-silico deconfounding approach}},
+  journal = {BMC Bioinformatics},
+  year = {2010},
+  volume = {11},
+  number = {1},
+  pages = {27},
+  doi = {10.1186/1471-2105-11-27},
+  url = {https://doi.org/10.1186/1471-2105-11-27},
+  keywords = {topic-1-reference-free},
+  annote = {Early alternating least-squares NMF approach to unsupervised tissue deconvolution; illustrates the non-uniqueness and initialization sensitivity of unconstrained NMF in biology.}
+}
+
+@article{schwartz2010unmixing,
+  author = {Schwartz, Russell and Shackney, Stanley E},
+  title = {{Applying unmixing to gene expression data for tumor phylogeny inference}},
+  journal = {BMC Bioinformatics},
+  year = {2010},
+  volume = {11},
+  number = {1},
+  pages = {42},
+  doi = {10.1186/1471-2105-11-42},
+  url = {https://doi.org/10.1186/1471-2105-11-42},
+  keywords = {topic-1-reference-free},
+  annote = {Early biological application of geometric simplex unmixing to bulk tumor gene expression, predating CAM and showing the direct transfer of convex geometry to transcriptomics.}
+}
+
+@article{wang2016cam,
+  author = {Wang, Niya and Hoffman, Eric P. and Chen, Lulu and Chen, Li and Zhang, Zhen and Liu, Chunyu and Yu, Guoqiang and Herrington, David M. and Clarke, Robert and Wang, Yue},
+  title = {{Mathematical modelling of transcriptional heterogeneity identifies novel markers and subpopulations in complex tissues}},
+  journal = {Scientific Reports},
+  year = {2016},
+  volume = {6},
+  number = {1},
+  pages = {18909},
+  doi = {10.1038/srep18909},
+  url = {https://doi.org/10.1038/srep18909},
+  keywords = {topic-1-reference-free, minimal-reading-list},
+  annote = {Introduces Convex Analysis of Mixtures (CAM) to transcriptomics, identifying cell-type-specific marker genes as vertices of a simplex in sample space without prior signatures.}
+}
+
+@article{chen2020debcam,
+  author = {Chen, Lulu and Wu, Chiung-Ting and Wang, Niya and Herrington, David M and Clarke, Robert and Wang, Yue},
+  title = {{debCAM: a bioconductor R package for fully unsupervised deconvolution of complex tissues}},
+  journal = {Bioinformatics},
+  year = {2020},
+  volume = {36},
+  number = {12},
+  pages = {3927--3929},
+  doi = {10.1093/bioinformatics/btaa205},
+  url = {https://doi.org/10.1093/bioinformatics/btaa205},
+  keywords = {topic-1-reference-free},
+  annote = {Practical Bioconductor implementation of CAM-based fully unsupervised convex-geometry deconvolution; a direct reference-free competitor in the R ecosystem.}
+}
+
+@article{kang2019cdseq,
+  author = {Kang, Kai and Meng, Qian and Shats, Igor and Umbach, David M. and Li, Melissa and Li, Yuanyuan and Li, Xiaoling and Li, Leping},
+  title = {{CDSeq: A novel complete deconvolution method for dissecting heterogeneous samples using gene expression data}},
+  journal = {PLoS Computational Biology},
+  year = {2019},
+  volume = {15},
+  number = {12},
+  pages = {e1007510},
+  doi = {10.1371/journal.pcbi.1007510},
+  url = {https://doi.org/10.1371/journal.pcbi.1007510},
+  keywords = {topic-1-reference-free},
+  annote = {Representative probabilistic (Latent Dirichlet Allocation–based) fully unsupervised deconvolution method operating on bulk RNA-seq counts; contrasts generative count modeling with geometric SVD/simplex approaches.}
+}
+
+@article{peng2019decoder,
+  author = {Peng, Xianlu Laura and Moffitt, Richard A. and Torphy, Robert J. and Volmar, Keith E. and Yeh, Jen Jen},
+  title = {{De novo compartment deconvolution and weight estimation of tumor samples using DECODER}},
+  journal = {Nature Communications},
+  year = {2019},
+  volume = {10},
+  number = {1},
+  pages = {4729},
+  doi = {10.1038/s41467-019-12517-7},
+  url = {https://doi.org/10.1038/s41467-019-12517-7},
+  keywords = {topic-1-reference-free},
+  annote = {Widely cited NMF-based reference-free tumor compartment deconvolution method showing practical utility of unsupervised factorization in oncology.}
+}
+
+@article{li2019toast,
+  author = {Li, Ziyi and Wu, Hao},
+  title = {{TOAST: improving reference-free cell composition estimation by cross-cell type differential analysis}},
+  journal = {Genome Biology},
+  year = {2019},
+  volume = {20},
+  number = {1},
+  pages = {190},
+  doi = {10.1186/s13059-019-1778-0},
+  url = {https://doi.org/10.1186/s13059-019-1778-0},
+  keywords = {topic-1-reference-free},
+  annote = {Shows that iterative feature selection substantially improves reference-free deconvolution, underscoring how feature weighting and selection affect unsupervised recovery.}
+}
+
+@article{zaitsev2019linseed,
+  author = {Zaitsev, Konstantin and Bambouskova, Monika and Swain, Amanda and Artyomov, Maxim N.},
+  title = {{Complete deconvolution of cellular mixtures based on linearity of transcriptional signatures}},
+  journal = {Nature Communications},
+  year = {2019},
+  volume = {10},
+  number = {1},
+  pages = {2209},
+  doi = {10.1038/s41467-019-09990-5},
+  url = {https://doi.org/10.1038/s41467-019-09990-5},
+  keywords = {topic-1-reference-free, minimal-reading-list},
+  annote = {Direct precursor to DualSimplex. Exploits mutual linearity of marker genes and simplex geometry in gene/sample space, laying the conceptual foundation for dual-space deconvolution.}
+}
+
+@article{kleverov2026dualsimplex,
+  author = {Kleverov, Denis and Aladyeva, Ekaterina and Serdyukov, Alexey and Artyomov, Maxim N.},
+  title = {{Non-negative matrix factorization and deconvolution as a dual simplex problem}},
+  journal = {Genome Biology},
+  year = {2026},
+  volume = {27},
+  number = {1},
+  pages = {25},
+  doi = {10.1186/s13059-025-03910-1},
+  url = {https://doi.org/10.1186/s13059-025-03910-1},
+  keywords = {topic-1-reference-free, minimal-reading-list},
+  annote = {The direct foundation that this manuscript analyzes and generalizes. Formulates deconvolution in two linked simplices via uniform Sinkhorn row/column-sum scaling and SVD. Our manuscript examines how uniform Sinkhorn scaling redistributes variation across expression levels and how recovery under uniform scaling varies across perturbation models (Figure 1), then generalizes the dual-simplex construction to feasible positive prescribed marginals of equal total mass (Figure 2).}
+}
+
+@article{jin2021benchmark,
+  author = {Jin, Haijing and Liu, Zhandong},
+  title = {{A benchmark for RNA-seq deconvolution analysis under dynamic testing environments}},
+  journal = {Genome Biology},
+  year = {2021},
+  volume = {22},
+  number = {1},
+  pages = {102},
+  doi = {10.1186/s13059-021-02290-6},
+  url = {https://doi.org/10.1186/s13059-021-02290-6},
+  keywords = {topic-1-reference-free, appendix-benchmarks},
+  annote = {Explicitly benchmarks fully unsupervised methods (LinSeed and CAMfree) alongside marker-guided and reference-based methods across varying noise and testing environments—directly relevant to evaluating reference-free recovery under perturbation.}
+}
+
+@article{paatero1994pmf,
+  author = {Paatero, Pentti and Tapper, Unto},
+  title = {{Positive matrix factorization: A non‐negative factor model with optimal utilization of error estimates of data values}},
+  journal = {Environmetrics},
+  year = {1994},
+  volume = {5},
+  number = {2},
+  pages = {111--126},
+  doi = {10.1002/env.3170050203},
+  url = {https://doi.org/10.1002/env.3170050203},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Early introduction of Positive Matrix Factorization in chemometrics and environmental source apportionment; notably weighted entries by measurement uncertainty—a theme our generalized scaling revisits in a spectral dual-simplex setting.}
+}
+
+@article{lee1999nmf,
+  author = {Lee, Daniel D. and Seung, H. Sebastian},
+  title = {{Learning the parts of objects by non-negative matrix factorization}},
+  journal = {Nature},
+  year = {1999},
+  volume = {401},
+  number = {6755},
+  pages = {788--791},
+  doi = {10.1038/44565},
+  url = {https://doi.org/10.1038/44565},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Foundational paper popularizing NMF as a parts-based representation across machine learning and biology.}
+}
+
+@inproceedings{donoho2003nmf,
+  author = {Donoho, David L. and Stodden, Victoria},
+  editor = {Thrun, Sebastian and Saul, Lawrence K. and Schölkopf, Bernhard},
+  title = {{When Does Non-Negative Matrix Factorization Give a Correct Decomposition into Parts?}},
+  booktitle = {Advances in Neural Information Processing Systems},
+  publisher = {MIT Press},
+  year = {2003},
+  volume = {16},
+  url = {https://papers.neurips.cc/paper_files/paper/2003/hash/1843e35d41ccf6e63273495ba42df3c1-Abstract.html},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Seminal geometric analysis of NMF identifiability: under full-rank and separability (anchor-feature) assumptions, the decomposition is unique up to permutation and positive diagonal scaling.}
+}
+
+@article{craig1994minvol,
+  author = {Craig, M.D.},
+  title = {{Minimum-volume transforms for remotely sensed data}},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {1994},
+  volume = {32},
+  number = {3},
+  pages = {542--552},
+  doi = {10.1109/36.297973},
+  url = {https://doi.org/10.1109/36.297973},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Origin of Craig's minimum-volume simplex criterion in hyperspectral unmixing—the geometric principle for recovering endmembers without pure samples.}
+}
+
+@article{nascimento2005vca,
+  author = {Nascimento, J.M.P. and Dias, J.M.B.},
+  title = {{Vertex component analysis: a fast algorithm to unmix hyperspectral data}},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2005},
+  volume = {43},
+  number = {4},
+  pages = {898--910},
+  doi = {10.1109/TGRS.2005.844293},
+  url = {https://doi.org/10.1109/TGRS.2005.844293},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Canonical pure-pixel simplex algorithm in remote sensing, illustrating the parallel between hyperspectral unmixing and biological deconvolution.}
+}
+
+@article{bioucasdias2012unmixing,
+  author = {Bioucas-Dias, José M. and Plaza, Antonio and Dobigeon, Nicolas and Parente, Mario and Du, Qian and Gader, Paul and Chanussot, Jocelyn},
+  title = {{Hyperspectral Unmixing Overview: Geometrical, Statistical, and Sparse Regression-Based Approaches}},
+  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  year = {2012},
+  volume = {5},
+  number = {2},
+  pages = {354--379},
+  doi = {10.1109/JSTARS.2012.2194696},
+  url = {https://doi.org/10.1109/JSTARS.2012.2194696},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Authoritative survey connecting linear mixing models, simplex geometry, and noise sensitivity in hyperspectral imaging.}
+}
+
+@article{li2015mvsa,
+  author = {Li, Jun and Agathos, Alexander and Zaharie, Daniela and Bioucas-Dias, Jose M. and Plaza, Antonio and Li, Xia},
+  title = {{Minimum Volume Simplex Analysis: A Fast Algorithm for Linear Hyperspectral Unmixing}},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year = {2015},
+  volume = {53},
+  number = {9},
+  pages = {5067--5082},
+  doi = {10.1109/TGRS.2015.2417162},
+  url = {https://doi.org/10.1109/TGRS.2015.2417162},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Classic optimization framework solving the hard-constrained minimum-volume simplex problem (and contrasting it with soft-penalty robust variants such as SISAL when noise pushes points outside the simplex).}
+}
+
+@article{gillis2014spa,
+  author = {Gillis, Nicolas and Vavasis, Stephen A.},
+  title = {{Fast and Robust Recursive Algorithms for Separable Nonnegative Matrix Factorization}},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2014},
+  volume = {36},
+  number = {4},
+  pages = {698--714},
+  doi = {10.1109/TPAMI.2013.226},
+  url = {https://doi.org/10.1109/TPAMI.2013.226},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Provably robust recursive algorithm (Successive Projection Algorithm) for separable NMF under bounded noise; standard theoretical benchmark for simplex vertex extraction.}
+}
+
+@article{fu2018identifiability,
+  author = {Fu, Xiao and Huang, Kejun and Sidiropoulos, Nicholas D.},
+  title = {{On Identifiability of Nonnegative Matrix Factorization}},
+  journal = {IEEE Signal Processing Letters},
+  year = {2018},
+  volume = {25},
+  number = {3},
+  pages = {328--332},
+  doi = {10.1109/LSP.2018.2789405},
+  url = {https://doi.org/10.1109/LSP.2018.2789405},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Establishes that for a full-rank non-negative matrix, the sufficiently scattered condition (strictly weaker than separability) guarantees uniqueness up to permutation and scaling under the minimum-volume NMF criterion.}
+}
+
+@article{fu2019nmfreview,
+  author = {Fu, Xiao and Huang, Kejun and Sidiropoulos, Nicholas D. and Ma, Wing-Kin},
+  title = {{Nonnegative Matrix Factorization for Signal and Data Analytics: Identifiability, Algorithms, and Applications}},
+  journal = {IEEE Signal Processing Magazine},
+  year = {2019},
+  volume = {36},
+  number = {2},
+  pages = {59--80},
+  doi = {10.1109/MSP.2018.2877582},
+  url = {https://doi.org/10.1109/MSP.2018.2877582},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Accessible, comprehensive review linking NMF identifiability theory, simplex geometry, topic modeling, and spectral unmixing; ideal single background survey for readers outside signal processing.}
+}
+
+@book{gillis2020nmfbook,
+  author = {Gillis, Nicolas},
+  title = {{Nonnegative Matrix Factorization}},
+  publisher = {Society for Industrial and Applied Mathematics},
+  year = {2020},
+  pages = {103--149},
+  doi = {10.1137/1.9781611976410},
+  url = {https://doi.org/10.1137/1.9781611976410},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Modern textbook covering NMF theory, separability, minimum-volume factorization, and algorithmic solvers.}
+}
+
+@article{abdolali2021ssmf,
+  author = {Abdolali, Maryam and Gillis, Nicolas},
+  title = {{Simplex-Structured Matrix Factorization: Sparsity-Based Identifiability and Provably Correct Algorithms}},
+  journal = {SIAM Journal on Mathematics of Data Science},
+  year = {2021},
+  volume = {3},
+  number = {2},
+  pages = {593--623},
+  doi = {10.1137/20M1354982},
+  url = {https://doi.org/10.1137/20M1354982},
+  keywords = {topic-2-nmf-simplex},
+  annote = {Formalizes Simplex-Structured Matrix Factorization (SSMF), closely related to the single-simplex view; provides a precise backdrop for contrasting single-simplex versus linked dual-simplex formulations.}
+}
+
+@article{cutler1994archetypal,
+  author = {Cutler, Adele and Breiman, Leo},
+  title = {{Archetypal Analysis}},
+  journal = {Technometrics},
+  year = {1994},
+  volume = {36},
+  number = {4},
+  pages = {338--347},
+  doi = {10.1080/00401706.1994.10485840},
+  url = {https://doi.org/10.1080/00401706.1994.10485840},
+  keywords = {topic-3-related-simplex},
+  annote = {Foundational convex-hull / simplex representation where observations are convex combinations of extremal archetypes and archetypes are convex combinations of observations—conceptually parallel to dual-space simplex modeling.}
+}
+
+@article{blei2003lda,
+  author = {Blei, David M. and Ng, Andrew Y. and Jordan, Michael I.},
+  title = {{Latent Dirichlet Allocation}},
+  journal = {Journal of Machine Learning Research},
+  year = {2003},
+  volume = {3},
+  pages = {993--1022},
+  url = {https://www.jmlr.org/papers/v3/blei03a.html},
+  keywords = {topic-3-related-simplex},
+  annote = {Canonical probabilistic simplex mixture model for count tables (documents $\times$ words), widely adapted to reference-free transcriptomic and spatial deconvolution.}
+}
+
+@article{ding2008nmfplsi,
+  author = {Ding, Chris and Li, Tao and Peng, Wei},
+  title = {{On the equivalence between Non-negative Matrix Factorization and Probabilistic Latent Semantic Indexing}},
+  journal = {Computational Statistics \& Data Analysis},
+  year = {2008},
+  volume = {52},
+  number = {8},
+  pages = {3913--3927},
+  doi = {10.1016/j.csda.2008.01.011},
+  url = {https://doi.org/10.1016/j.csda.2008.01.011},
+  keywords = {topic-3-related-simplex},
+  annote = {Establishes the equivalence between KL-divergence NMF and probabilistic latent semantic indexing (pLSI) under appropriate normalization (distinct from Bayesian topic models with Dirichlet priors).}
+}
+
+@article{carbonetto2026fasttopics,
+  author = {Carbonetto, Peter and Sarkar, Abhishek and Wang, Zihao and Stephens, Matthew},
+  title = {{Non-negative matrix factorization algorithms generally improve topic model fits}},
+  journal = {Statistics and Computing},
+  year = {2026},
+  volume = {36},
+  number = {3},
+  pages = {131},
+  doi = {10.1007/s11222-026-10866-0},
+  url = {https://doi.org/10.1007/s11222-026-10866-0},
+  keywords = {topic-3-related-simplex},
+  annote = {Connects Poisson NMF directly to multinomial topic-model likelihoods and shows practical optimization advantages of NMF solvers on count data.}
+}
+
+@article{carbonetto2023gomde,
+  author = {Carbonetto, Peter and Luo, Kaixuan and Sarkar, Abhishek and Hung, Anthony and Tayeb, Karl and Pott, Sebastian and Stephens, Matthew},
+  title = {{GoM DE: interpreting structure in sequence count data with differential expression analysis allowing for grades of membership}},
+  journal = {Genome Biology},
+  year = {2023},
+  volume = {24},
+  number = {1},
+  pages = {236},
+  doi = {10.1186/s13059-023-03067-9},
+  url = {https://doi.org/10.1186/s13059-023-03067-9},
+  keywords = {topic-3-related-simplex},
+  annote = {Demonstrates practical Grade-of-Membership topic modeling and downstream interpretation on single-cell RNA-seq count matrices.}
+}
+
+@article{ke2024topicscore,
+  author = {Ke, Zheng Tracy and Wang, Minzhe},
+  title = {{Using SVD for Topic Modeling}},
+  journal = {Journal of the American Statistical Association},
+  year = {2024},
+  volume = {119},
+  number = {545},
+  pages = {434--449},
+  doi = {10.1080/01621459.2022.2123813},
+  url = {https://doi.org/10.1080/01621459.2022.2123813},
+  keywords = {topic-3-related-simplex},
+  annote = {Recovers simplex vertices from count matrices by combining pre-SVD normalization (for word-frequency heterogeneity) with post-SVD singular-vector ratios—an instructive statistical parallel to pre-SVD scaling in DualSimplex.}
+}
+
+@article{dey2017countclust,
+  author = {Dey, Kushal K. and Hsiao, Chiaowen Joyce and Stephens, Matthew},
+  title = {{Visualizing the structure of RNA-seq expression data using grade of membership models}},
+  journal = {PLoS Genetics},
+  year = {2017},
+  volume = {13},
+  number = {3},
+  pages = {e1006599},
+  doi = {10.1371/journal.pgen.1006599},
+  url = {https://doi.org/10.1371/journal.pgen.1006599},
+  keywords = {topic-3-related-simplex},
+  annote = {Early application of continuous simplex/topic models to bulk and single-cell RNA-seq, bridging hard clustering (pure cells) and continuous mixtures.}
+}
+
+@article{kotliar2019cnmf,
+  author = {Kotliar, Dylan and Veres, Adrian and Nagy, M. Aurel and Tabrizi, Shervin and Hodis, Eran and Melton, Douglas A. and Sabeti, Pardis C.},
+  title = {{Identifying gene expression programs of cell-type identity and cellular activity with single-cell RNA-Seq}},
+  journal = {eLife},
+  year = {2019},
+  volume = {8},
+  pages = {e43803},
+  doi = {10.7554/eLife.43803},
+  url = {https://doi.org/10.7554/eLife.43803},
+  keywords = {topic-3-related-simplex},
+  annote = {Widely adopted unsupervised NMF method for discovering cell-identity and continuous activity programs in scRNA-seq, illustrating how mixture factorization extends from bulk tissues to single-cell data.}
+}
+
+@article{miller2022stdeconvolve,
+  author = {Miller, Brendan F. and Huang, Feiyang and Atta, Lyla and Sahoo, Arpan and Fan, Jean},
+  title = {{Reference-free cell type deconvolution of multi-cellular pixel-resolution spatially resolved transcriptomics data}},
+  journal = {Nature Communications},
+  year = {2022},
+  volume = {13},
+  number = {1},
+  pages = {2339},
+  doi = {10.1038/s41467-022-30033-z},
+  url = {https://doi.org/10.1038/s41467-022-30033-z},
+  keywords = {topic-3-related-simplex},
+  annote = {Prominent reference-free spatial transcriptomics deconvolution method (built on LDA), demonstrating demand for unsupervised mixture methods in spatial omics.}
+}
+
+@article{houseman2016reffreeewas,
+  author = {Houseman, E. Andres and Kile, Molly L. and Christiani, David C. and Ince, Tan A. and Kelsey, Karl T. and Marsit, Carmen J.},
+  title = {{Reference-free deconvolution of DNA methylation data and mediation by cell composition effects}},
+  journal = {BMC Bioinformatics},
+  year = {2016},
+  volume = {17},
+  number = {1},
+  pages = {259},
+  doi = {10.1186/s12859-016-1140-4},
+  url = {https://doi.org/10.1186/s12859-016-1140-4},
+  keywords = {topic-3-related-simplex},
+  annote = {Demonstrates that reference-free deconvolution of non-negative mixture matrices spans molecular modalities beyond transcriptomics.}
+}
+
+@article{sinkhorn1964,
+  author = {Sinkhorn, Richard},
+  title = {{A Relationship Between Arbitrary Positive Matrices and Doubly Stochastic Matrices}},
+  journal = {The Annals of Mathematical Statistics},
+  year = {1964},
+  volume = {35},
+  number = {2},
+  pages = {876--879},
+  doi = {10.1214/aoms/1177703591},
+  url = {https://doi.org/10.1214/aoms/1177703591},
+  keywords = {topic-4-scaling-ca},
+  annote = {Original theorem proving existence and uniqueness (up to reciprocal scalar) of positive diagonal scaling of strictly positive matrices to doubly stochastic form—the basis of uniform Sinkhorn scaling in original DualSimplex.}
+}
+
+@article{sinkhorn1967knopp,
+  author = {Sinkhorn, Richard and Knopp, Paul},
+  title = {{Concerning nonnegative matrices and doubly stochastic matrices}},
+  journal = {Pacific Journal of Mathematics},
+  year = {1967},
+  volume = {21},
+  number = {2},
+  pages = {343--348},
+  doi = {10.2140/pjm.1967.21.343},
+  url = {https://doi.org/10.2140/pjm.1967.21.343},
+  keywords = {topic-4-scaling-ca},
+  annote = {Establishes the classical non-negative square-matrix scaling theorems: support suffices for convergence of the normalized matrices, total support guarantees finite positive diagonal factors, and full indecomposability gives uniqueness of the diagonal factors up to reciprocal scale.}
+}
+
+@article{rothblum1989scaling,
+  author = {Rothblum, Uriel G. and Schneider, Hans},
+  title = {{Scalings of matrices which have prespecified row sums and column sums via optimization}},
+  journal = {Linear Algebra and its Applications},
+  year = {1989},
+  volume = {114-115},
+  pages = {737--764},
+  doi = {10.1016/0024-3795(89)90491-6},
+  url = {https://doi.org/10.1016/0024-3795(89)90491-6},
+  keywords = {topic-4-scaling-ca, minimal-reading-list},
+  annote = {Gives exact feasibility conditions for diagonal scaling to positive prescribed row and column marginals of equal total mass when matrices have zeros—essential for qualifying when prescribed-marginal Sinkhorn scaling exists on sparse data.}
+}
+
+@misc{idel2016matrixscaling,
+  author = {Idel, Martin},
+  title = {{A review of matrix scaling and Sinkhorn's normal form for matrices and positive maps}},
+  year = {2016},
+  eprint = {1609.06349},
+  archiveprefix = {arXiv},
+  primaryclass = {math.RA},
+  doi = {10.48550/arXiv.1609.06349},
+  url = {https://arxiv.org/abs/1609.06349},
+  keywords = {topic-4-scaling-ca},
+  annote = {Modern survey of matrix scaling to prescribed row and column marginals, covering algorithms, uniqueness, and cross-disciplinary applications.}
+}
+
+@article{kluger2003spectral,
+  author = {Kluger, Yuval and Basri, Ronen and Chang, Joseph T. and Gerstein, Mark},
+  title = {{Spectral Biclustering of Microarray Data: Coclustering Genes and Conditions}},
+  journal = {Genome Research},
+  year = {2003},
+  volume = {13},
+  number = {4},
+  pages = {703--716},
+  doi = {10.1101/gr.648603},
+  url = {https://doi.org/10.1101/gr.648603},
+  keywords = {topic-4-scaling-ca},
+  annote = {Key transcriptomic precedent directly comparing independent row/column marginal normalization and iterative bistochastization (Sinkhorn scaling) of gene-expression matrices prior to SVD—important context so we state our novelty precisely as deriving how these scaling choices enter the linked dual-simplex factorization.}
+}
+
+@book{greenacre2017ca,
+  author = {Greenacre, Michael},
+  title = {{Correspondence Analysis in Practice}},
+  publisher = {Chapman and Hall/CRC},
+  edition = {3rd},
+  year = {2017},
+  doi = {10.1201/9781315369983},
+  url = {https://doi.org/10.1201/9781315369983},
+  keywords = {topic-4-scaling-ca, minimal-reading-list},
+  annote = {Standard reference for Correspondence Analysis (CA) and the generalized SVD of contingency tables. Our Expression-marginal scaling produces the uncentered standardized correspondence matrix $D_a^{-1/2} \widetilde{V} D_b^{-1/2}$; removing its leading unit singular component gives the classical CA standardized residual matrix.}
+}
+
+@article{culhane2002bga,
+  author = {Culhane, Aedín C. and Perrière, Guy and Considine, Elizabeth C. and Cotter, Thomas G. and Higgins, Desmond G.},
+  title = {{Between-group analysis of microarray data}},
+  journal = {Bioinformatics},
+  year = {2002},
+  volume = {18},
+  number = {12},
+  pages = {1600--1608},
+  doi = {10.1093/bioinformatics/18.12.1600},
+  url = {https://doi.org/10.1093/bioinformatics/18.12.1600},
+  keywords = {topic-4-scaling-ca},
+  annote = {Early influential application of Correspondence Analysis for joint gene-and-sample ordination in transcriptomics.}
+}
+
+@article{hsu2023corral,
+  author = {Hsu, Lauren L. and Culhane, Aedín C.},
+  title = {{Correspondence analysis for dimension reduction, batch integration, and visualization of single-cell RNA-seq data}},
+  journal = {Scientific Reports},
+  year = {2023},
+  volume = {13},
+  number = {1},
+  pages = {1197},
+  doi = {10.1038/s41598-022-26434-1},
+  url = {https://doi.org/10.1038/s41598-022-26434-1},
+  keywords = {topic-4-scaling-ca},
+  annote = {Modern genomics application comparing CA and variance-stabilized variants on scRNA-seq count matrices. Note that its strongest empirical results are for Freeman–Tukey residuals rather than classical Pearson/CA standardization, so it motivates exploring CA-type scalings rather than establishing performance of our Expression case.}
+}
+
+@article{rocke2001microarray,
+  author = {Rocke, David M. and Durbin, Blythe},
+  title = {{A Model for Measurement Error for Gene Expression Arrays}},
+  journal = {Journal of Computational Biology},
+  year = {2001},
+  volume = {8},
+  number = {6},
+  pages = {557--569},
+  doi = {10.1089/106652701753307485},
+  url = {https://doi.org/10.1089/106652701753307485},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Classic additive-plus-multiplicative error model for microarray intensities, providing a plausible noise-law framing for microarray mixtures (without identifying the specific noise law of processed GSE19830).}
+}
+
+@article{love2014deseq2,
+  author = {Love, Michael I and Huber, Wolfgang and Anders, Simon},
+  title = {{Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2}},
+  journal = {Genome Biology},
+  year = {2014},
+  volume = {15},
+  number = {12},
+  pages = {550},
+  doi = {10.1186/s13059-014-0550-8},
+  url = {https://doi.org/10.1186/s13059-014-0550-8},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Standard reference for the negative binomial mean–variance model ($\mathrm{Var} = \mu + \alpha \mu^2$) in bulk RNA-seq counts (noting that dispersion $\alpha$ can encompass biological as well as technical variation).}
+}
+
+@article{townes2019glmpca,
+  author = {Townes, F. William and Hicks, Stephanie C. and Aryee, Martin J. and Irizarry, Rafael A.},
+  title = {{Feature selection and dimension reduction for single-cell RNA-Seq based on a multinomial model}},
+  journal = {Genome Biology},
+  year = {2019},
+  volume = {20},
+  number = {1},
+  pages = {295},
+  doi = {10.1186/s13059-019-1861-6},
+  url = {https://doi.org/10.1186/s13059-019-1861-6},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Highlights how standard log-normalization interacts with sparse count noise and motivates count-aware dimension reduction and residual-based approximations.}
+}
+
+@article{hafemeister2019sctransform,
+  author = {Hafemeister, Christoph and Satija, Rahul},
+  title = {{Normalization and variance stabilization of single-cell RNA-seq data using regularized negative binomial regression}},
+  journal = {Genome Biology},
+  year = {2019},
+  volume = {20},
+  number = {1},
+  pages = {296},
+  doi = {10.1186/s13059-019-1874-1},
+  url = {https://doi.org/10.1186/s13059-019-1874-1},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Widely used variance-stabilizing normalization for UMI counts based on regularized negative binomial Pearson residuals, underscoring the genomics community's attention to mean–variance stabilization before SVD/PCA.}
+}
+
+@article{lause2021pearson,
+  author = {Lause, Jan and Berens, Philipp and Kobak, Dmitry},
+  title = {{Analytic Pearson residuals for normalization of single-cell RNA-seq UMI data}},
+  journal = {Genome Biology},
+  year = {2021},
+  volume = {22},
+  number = {1},
+  pages = {258},
+  doi = {10.1186/s13059-021-02451-7},
+  url = {https://doi.org/10.1186/s13059-021-02451-7},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Analyzes analytic Pearson residuals for Poisson and negative binomial count matrices prior to PCA. Note that the negative binomial Pearson denominator includes a quadratic mean term and generally cannot be realized by two diagonal CA scaling factors alone—clarifying the boundary between diagonal scaling and general entrywise variance stabilization.}
+}
+
+@article{ahlmanneltze2023transformations,
+  author = {Ahlmann-Eltze, Constantin and Huber, Wolfgang},
+  title = {{Comparison of transformations for single-cell RNA-seq data}},
+  journal = {Nature Methods},
+  year = {2023},
+  volume = {20},
+  number = {5},
+  pages = {665--672},
+  doi = {10.1038/s41592-023-01814-1},
+  url = {https://doi.org/10.1038/s41592-023-01814-1},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Empirical benchmark of count transformations before PCA/SVD showing that performance depends on data and noise regime, motivating systematic evaluation across mean–variance structures.}
+}
+
+@article{marchenko1967mp,
+  author = {Marčenko, V A and Pastur, L A},
+  title = {{Distribution of eigenvalues for some sets of random matrices}},
+  journal = {Mathematics of the USSR-Sbornik},
+  year = {1967},
+  volume = {1},
+  number = {4},
+  pages = {457--483},
+  doi = {10.1070/SM1967v001n04ABEH001994},
+  url = {https://doi.org/10.1070/SM1967v001n04ABEH001994},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Foundational random matrix theorem giving the limiting covariance-eigenvalue distribution under i.i.d./isotropic noise assumptions (from which the limiting singular-value bulk follows by rescaling and taking square roots).}
+}
+
+@article{gavish2014threshold,
+  author = {Gavish, Matan and Donoho, David L.},
+  title = {{The Optimal Hard Threshold for Singular Values is \(4/\sqrt {3}\)}},
+  journal = {IEEE Transactions on Information Theory},
+  year = {2014},
+  volume = {60},
+  number = {8},
+  pages = {5040--5053},
+  doi = {10.1109/TIT.2014.2323359},
+  url = {https://doi.org/10.1109/TIT.2014.2323359},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Derives optimal singular-value thresholding under a specified homoskedastic noise model, illustrating why spectral rank selection and denoising rely on noise-variance homogeneity.}
+}
+
+@article{gavish2017shrinkage,
+  author = {Gavish, Matan and Donoho, David L.},
+  title = {{Optimal Shrinkage of Singular Values}},
+  journal = {IEEE Transactions on Information Theory},
+  year = {2017},
+  volume = {63},
+  number = {4},
+  pages = {2137--2152},
+  doi = {10.1109/TIT.2017.2653801},
+  url = {https://doi.org/10.1109/TIT.2017.2653801},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Derives optimal singular-value thresholding under a specified homoskedastic noise model, illustrating why spectral rank selection and denoising rely on noise-variance homogeneity.}
+}
+
+@article{hong2018heteropca,
+  author = {Hong, David and Balzano, Laura and Fessler, Jeffrey A.},
+  title = {{Asymptotic performance of PCA for high-dimensional heteroscedastic data}},
+  journal = {Journal of Multivariate Analysis},
+  year = {2018},
+  volume = {167},
+  pages = {435--452},
+  doi = {10.1016/j.jmva.2018.06.002},
+  url = {https://doi.org/10.1016/j.jmva.2018.06.002},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Quantifies how sample-dependent heteroscedastic noise degrades standard PCA subspace recovery, motivating noise-aware weighting before SVD.}
+}
+
+@article{zhang2022heteropca,
+  author = {Zhang, Anru R. and Cai, T. Tony and Wu, Yihong},
+  title = {{Heteroskedastic PCA: Algorithm, optimality, and applications}},
+  journal = {The Annals of Statistics},
+  year = {2022},
+  volume = {50},
+  number = {1},
+  pages = {53--80},
+  doi = {10.1214/21-AOS2074},
+  url = {https://doi.org/10.1214/21-AOS2074},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Analyzes inconsistency and diagonal bias of standard PCA under entrywise heteroskedastic noise, addressing it via iterative diagonal imputation (a distinct spectral mechanism from diagonal bi-whitening).}
+}
+
+@article{landa2022biwhitening,
+  author = {Landa, Boris and Zhang, Thomas T. C. K. and Kluger, Yuval},
+  title = {{Biwhitening Reveals the Rank of a Count Matrix}},
+  journal = {SIAM Journal on Mathematics of Data Science},
+  year = {2022},
+  volume = {4},
+  number = {4},
+  pages = {1420--1446},
+  doi = {10.1137/21M1456807},
+  url = {https://doi.org/10.1137/21M1456807},
+  keywords = {topic-5-noise-biwhitening, minimal-reading-list},
+  annote = {Central bridge for our noise-whitened scaling mode. Applies Sinkhorn scaling to an entrywise noise-variance estimate and scales observations by square-root factors so row and column average noise variances equalize. For Poisson counts, one marginal choice in generalized DualSimplex yields $Z = Q / \sigma_1(Q)$ before SVD, preserving Landa's singular vectors and relative spectrum (with absolute singular-value thresholds scaled by $1/\sigma_1(Q)$). Landa's broader quadratic-variance-function procedure requires a matching variance estimate and is not established merely by prescribing marginals.}
+}
+
+@article{landa2025dyson,
+  author = {Landa, Boris and Kluger, Yuval},
+  title = {{The Dyson equalizer: adaptive noise stabilization for low-rank signal detection and recovery}},
+  journal = {Information and Inference: A Journal of the IMA},
+  year = {2025},
+  volume = {14},
+  number = {1},
+  pages = {iaae036},
+  doi = {10.1093/imaiai/iaae036},
+  url = {https://doi.org/10.1093/imaiai/iaae036},
+  keywords = {topic-5-noise-biwhitening},
+  annote = {Recent extension of bi-whitening for adaptive heteroskedastic noise stabilization in low-rank matrix recovery, showing active statistical development of diagonal noise equalization.}
+}
+
+@article{abbas2009gse11058,
+  author = {Abbas, Alexander R. and Wolslegel, Kristen and Seshasayee, Dhaya and Modrusan, Zora and Clark, Hilary F.},
+  title = {{Deconvolution of Blood Microarray Data Identifies Cellular Activation Patterns in Systemic Lupus Erythematosus}},
+  journal = {PLoS ONE},
+  year = {2009},
+  volume = {4},
+  number = {7},
+  pages = {e6098},
+  doi = {10.1371/journal.pone.0006098},
+  url = {https://doi.org/10.1371/journal.pone.0006098},
+  keywords = {appendix-physical-mixtures},
+  annote = {Provenance of GSE11058, mixing four human immune cell lines in known cell-line proportions. Treat as benchmark provenance unless a completed analysis supports an empirical claim about it.}
+}
+
+@article{shenorr2010gse19830,
+  author = {Shen-Orr, Shai S and Tibshirani, Robert and Khatri, Purvesh and Bodian, Dale L and Staedtler, Frank and Perry, Nicholas M and Hastie, Trevor and Sarwal, Minnie M and Davis, Mark M and Butte, Atul J},
+  title = {{Cell type–specific gene expression differences in complex tissues}},
+  journal = {Nature Methods},
+  year = {2010},
+  volume = {7},
+  number = {4},
+  pages = {287--289},
+  doi = {10.1038/nmeth.1439},
+  url = {https://doi.org/10.1038/nmeth.1439},
+  keywords = {appendix-physical-mixtures},
+  annote = {Provenance of GSE19830, mixing rat brain, liver, and lung cRNA from one animal across compositions with three technical replicates each (so mixing fractions are cRNA fractions, not cell-number fractions). Cite in the main text alongside the project's GSE19830 analysis wherever the technical-replicate redistribution result appears.}
+}
+
+@article{gaujoux2012ssnmf,
+  author = {Gaujoux, Renaud and Seoighe, Cathal},
+  title = {{Semi-supervised Nonnegative Matrix Factorization for gene expression deconvolution: A case study}},
+  journal = {Infection, Genetics and Evolution},
+  year = {2012},
+  volume = {12},
+  number = {5},
+  pages = {913--921},
+  doi = {10.1016/j.meegid.2011.08.014},
+  url = {https://doi.org/10.1016/j.meegid.2011.08.014},
+  keywords = {appendix-marker-sc-assisted},
+  annote = {Semi-supervised NMF incorporating supplied marker genes to resolve identifiability limits of plain NMF.}
+}
+
+@article{zhong2013dsa,
+  author = {Zhong, Yi and Wan, Ying-Wooi and Pang, Kaifang and Chow, Lionel ML and Liu, Zhandong},
+  title = {{Digital sorting of complex tissues for cell type-specific gene expression profiles}},
+  journal = {BMC Bioinformatics},
+  year = {2013},
+  volume = {14},
+  number = {1},
+  pages = {89},
+  doi = {10.1186/1471-2105-14-89},
+  url = {https://doi.org/10.1186/1471-2105-14-89},
+  keywords = {appendix-marker-sc-assisted},
+  annote = {Classic marker-guided complete deconvolution method requiring a supplied list of cell-type-specific markers.}
+}
+
+@article{li2025gsnmf,
+  author = {Li, Shaoyu and Xu, Su and Wang, Xue and Ertekin-Taner, Nilüfer and Chen, Duan},
+  title = {{An augmented GSNMF model for complete deconvolution of bulk RNA-seq data}},
+  journal = {Mathematical Biosciences \& Engineering},
+  year = {2025},
+  volume = {22},
+  number = {4},
+  pages = {988--1018},
+  doi = {10.3934/mbe.2025036},
+  url = {https://doi.org/10.3934/mbe.2025036},
+  keywords = {appendix-marker-sc-assisted},
+  annote = {Recent geometric NMF bulk deconvolution framework, but relies on external single-cell RNA-seq data to construct pseudobulk mixtures that augment the observed bulk matrix—hence single-cell-assisted rather than fully reference-free.}
+}
+
+@article{newman2015cibersort,
+  author = {Newman, Aaron M and Liu, Chih Long and Green, Michael R and Gentles, Andrew J and Feng, Weiguo and Xu, Yue and Hoang, Chuong D and Diehn, Maximilian and Alizadeh, Ash A},
+  title = {{Robust enumeration of cell subsets from tissue expression profiles}},
+  journal = {Nature Methods},
+  year = {2015},
+  volume = {12},
+  number = {5},
+  pages = {453--457},
+  doi = {10.1038/nmeth.3337},
+  url = {https://doi.org/10.1038/nmeth.3337},
+  keywords = {appendix-reference-based-bulk},
+  annote = {Canonical first-generation signature-matrix reference-based method (support vector regression).}
+}
+
+@article{newman2019cibersortx,
+  author = {Newman, Aaron M. and Steen, Chloé B. and Liu, Chih Long and Gentles, Andrew J. and Chaudhuri, Aadel A. and Scherer, Florian and Khodadoust, Michael S. and Esfahani, Mohammad S. and Luca, Bogdan A. and Steiner, David and Diehn, Maximilian and Alizadeh, Ash A.},
+  title = {{Determining cell type abundance and expression from bulk tissues with digital cytometry}},
+  journal = {Nature Biotechnology},
+  year = {2019},
+  volume = {37},
+  number = {7},
+  pages = {773--782},
+  doi = {10.1038/s41587-019-0114-2},
+  url = {https://doi.org/10.1038/s41587-019-0114-2},
+  keywords = {appendix-reference-based-bulk},
+  annote = {Representative second-generation method using scRNA-seq references and batch correction; illustrates continued dependence on matched reference atlases.}
+}
+
+@article{wang2019music,
+  author = {Wang, Xuran and Park, Jihwan and Susztak, Katalin and Zhang, Nancy R. and Li, Mingyao},
+  title = {{Bulk tissue cell type deconvolution with multi-subject single-cell expression reference}},
+  journal = {Nature Communications},
+  year = {2019},
+  volume = {10},
+  number = {1},
+  pages = {380},
+  doi = {10.1038/s41467-018-08023-x},
+  url = {https://doi.org/10.1038/s41467-018-08023-x},
+  keywords = {appendix-reference-based-bulk},
+  annote = {Illustrates supervised gene weighting by cross-subject variance—a contrast to unsupervised matrix scaling in reference-free deconvolution.}
+}
+
+@article{chu2022bayesprism,
+  author = {Chu, Tinyi and Wang, Zhong and Pe’er, Dana and Danko, Charles G.},
+  title = {{Cell type and gene expression deconvolution with BayesPrism enables Bayesian integrative analysis across bulk and single-cell RNA sequencing in oncology}},
+  journal = {Nature Cancer},
+  year = {2022},
+  volume = {3},
+  number = {4},
+  pages = {505--517},
+  doi = {10.1038/s43018-022-00356-3},
+  url = {https://doi.org/10.1038/s43018-022-00356-3},
+  keywords = {appendix-reference-based-bulk},
+  annote = {Bayesian reference-based method adapting scRNA-seq references to bulk tissues; illustrates the remaining gap when reference cell states are absent or unknown.}
+}
+
+@article{cable2022rctd,
+  author = {Cable, Dylan M. and Murray, Evan and Zou, Luli S. and Goeva, Aleksandrina and Macosko, Evan Z. and Chen, Fei and Irizarry, Rafael A.},
+  title = {{Robust decomposition of cell type mixtures in spatial transcriptomics}},
+  journal = {Nature Biotechnology},
+  year = {2022},
+  volume = {40},
+  number = {4},
+  pages = {517--526},
+  doi = {10.1038/s41587-021-00830-w},
+  url = {https://doi.org/10.1038/s41587-021-00830-w},
+  keywords = {appendix-reference-based-spatial},
+  annote = {Representative reference-based spatial deconvolution method accounting for platform effects and count noise.}
+}
+
+@article{kleshchevnikov2022cell2location,
+  author = {Kleshchevnikov, Vitalii and Shmatko, Artem and Dann, Emma and Aivazidis, Alexander and King, Hamish W. and Li, Tong and Elmentaite, Rasa and Lomakin, Artem and Kedlian, Veronika and Gayoso, Adam and Jain, Mika Sarkin and Park, Jun Sung and Ramona, Lauma and Tuck, Elizabeth and Arutyunyan, Anna and Vento-Tormo, Roser and Gerstung, Moritz and James, Louisa and Stegle, Oliver and Bayraktar, Omer Ali},
+  title = {{Cell2location maps fine-grained cell types in spatial transcriptomics}},
+  journal = {Nature Biotechnology},
+  year = {2022},
+  volume = {40},
+  number = {5},
+  pages = {661--671},
+  doi = {10.1038/s41587-021-01139-4},
+  url = {https://doi.org/10.1038/s41587-021-01139-4},
+  keywords = {appendix-reference-based-spatial},
+  annote = {Leading Bayesian hierarchical negative-binomial spatial deconvolution method using scRNA-seq references.}
+}
+
+@article{avilacobos2020benchmark,
+  author = {Avila Cobos, Francisco and Alquicira-Hernandez, José and Powell, Joseph E. and Mestdagh, Pieter and De Preter, Katleen},
+  title = {{Benchmarking of cell type deconvolution pipelines for transcriptomics data}},
+  journal = {Nature Communications},
+  year = {2020},
+  volume = {11},
+  number = {1},
+  pages = {5650},
+  doi = {10.1038/s41467-020-19015-1},
+  url = {https://doi.org/10.1038/s41467-020-19015-1},
+  keywords = {appendix-benchmarks},
+  annote = {Major benchmark showing that normalization and scaling choices strongly influence accuracy across the evaluated deconvolution pipelines.}
+}
+
+@article{li2022spatialbenchmark,
+  author = {Li, Bin and Zhang, Wen and Guo, Chuang and Xu, Hao and Li, Longfei and Fang, Minghao and Hu, Yinlei and Zhang, Xinye and Yao, Xinfeng and Tang, Meifang and Liu, Ke and Zhao, Xuetong and Lin, Jun and Cheng, Linzhao and Chen, Falai and Xue, Tian and Qu, Kun},
+  title = {{Benchmarking spatial and single-cell transcriptomics integration methods for transcript distribution prediction and cell type deconvolution}},
+  journal = {Nature Methods},
+  year = {2022},
+  volume = {19},
+  number = {6},
+  pages = {662--670},
+  doi = {10.1038/s41592-022-01480-9},
+  url = {https://doi.org/10.1038/s41592-022-01480-9},
+  keywords = {appendix-benchmarks},
+  annote = {Comprehensive spatial deconvolution benchmark highlighting spot-level sparsity and reference mismatch.}
+}
+
+@article{dietrich2026omnideconv,
+  author = {Dietrich, Alexander and Merotto, Lorenzo and Pelz, Konstantin and Eder, Bernhard and Zackl, Constantin and Reinisch, Katharina and Edenhofer, Frank and Marini, Federico and Sturm, Gregor and List, Markus and Finotello, Francesca},
+  title = {{omnideconv: a unifying framework for using and benchmarking single-cell-informed deconvolution of bulk RNA-seq data}},
+  journal = {Genome Biology},
+  year = {2026},
+  volume = {27},
+  number = {1},
+  pages = {6},
+  doi = {10.1186/s13059-026-03955-w},
+  url = {https://doi.org/10.1186/s13059-026-03955-w},
+  keywords = {appendix-benchmarks},
+  annote = {Current comprehensive benchmark of single-cell-informed deconvolution methods; documents persistent reference-bias limitations.}
+}

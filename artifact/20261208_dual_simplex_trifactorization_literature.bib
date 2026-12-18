@@ -1,0 +1,548 @@
+% Bibliography on the nonnegative tri-factorization (V_tilde = W_tilde M H_tilde) and dual-simplex geometry
+% Companion to artifact/20261208_dual_simplex_trifactorization_literature.md
+% Zotero import: File -> Import -> select this .bib file (maps keywords -> Tags, annote -> Notes).
+
+% ============================================================================
+% Topic 1: Two-way Latent Class Analysis (LCA), Latent Budget Analysis (LBA),
+%          and the Correspondence Analysis (GSVD) bridge
+% ============================================================================
+
+@article{goodman1974lca,
+  author = {Goodman, Leo A.},
+  title = {{Exploratory latent structure analysis using both identifiable and unidentifiable models}},
+  journal = {Biometrika},
+  year = {1974},
+  volume = {61},
+  number = {2},
+  pages = {215--231},
+  doi = {10.1093/biomet/61.2.215},
+  url = {https://doi.org/10.1093/biomet/61.2.215},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Classic maximum-likelihood formulation of discrete latent class models expressing joint contingency probabilities via conditional independence given a k-state latent variable (equivalent in structure to V_tilde = W_tilde M H_tilde), with foundational local identifiability analysis.}
+}
+
+@article{gilula1979svd,
+  author = {Gilula, Zvi},
+  title = {{Singular value decomposition of probability matrices: probabilistic aspects of latent dichotomous variables}},
+  journal = {Biometrika},
+  year = {1979},
+  volume = {66},
+  number = {2},
+  pages = {339--344},
+  doi = {10.1093/biomet/66.2.339},
+  url = {https://doi.org/10.1093/biomet/66.2.339},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Early bridge comparing the SVD / canonical decomposition of a bivariate probability matrix to latent dichotomous conditional-independence factorizations; de Leeuw and van der Heijden (1991) later corrected its theorem and example on ordinary vs. nonnegative rank.}
+}
+
+@article{clogg1981mobility,
+  author = {Clogg, Clifford C.},
+  title = {{Latent structure models of mobility}},
+  journal = {American Journal of Sociology},
+  year = {1981},
+  volume = {86},
+  number = {4},
+  pages = {836--868},
+  doi = {10.1086/227319},
+  url = {https://doi.org/10.1086/227319},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Applies two-way latent class factorization to mobility contingency tables and introduces directional conditional-probability parameterizations that motivated Latent Budget Analysis.}
+}
+
+@article{gilula1983lci,
+  author = {Gilula, Zvi},
+  title = {{Latent conditional independence in two-way contingency tables: A diagnostic approach}},
+  journal = {British Journal of Mathematical and Statistical Psychology},
+  year = {1983},
+  volume = {36},
+  number = {1},
+  pages = {114--122},
+  doi = {10.1111/j.2044-8317.1983.tb00767.x},
+  url = {https://doi.org/10.1111/j.2044-8317.1983.tb00767.x},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Analyzes two-way latent conditional independence (structurally equivalent to W_tilde M H_tilde) and develops rank-based diagnostics linking table rank to the number of latent classes.}
+}
+
+@article{gilula1984cca_lca,
+  author = {Gilula, Zvi},
+  title = {{On some similarities between canonical correlation models and latent class models for two-way contingency tables}},
+  journal = {Biometrika},
+  year = {1984},
+  volume = {71},
+  number = {3},
+  pages = {523--529},
+  doi = {10.1093/biomet/71.3.523},
+  url = {https://doi.org/10.1093/biomet/71.3.523},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Compares canonical correlation / Correspondence Analysis models of two-way contingency tables with two-way latent class models, showing how an exact k-class table lies inside a reduced-rank canonical subspace while imposing nonnegativity and simplex constraints.}
+}
+
+@article{deleeuw1990lba,
+  author = {de Leeuw, Jan and van der Heijden, Peter G. M. and Verboon, Peter},
+  title = {{A latent time-budget model}},
+  journal = {Statistica Neerlandica},
+  year = {1990},
+  volume = {44},
+  number = {1},
+  pages = {1--22},
+  doi = {10.1111/j.1467-9574.1990.tb01268.x},
+  url = {https://doi.org/10.1111/j.1467-9574.1990.tb01268.x},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Formalizes Latent Budget Analysis (LBA), modeling observed row budgets as convex mixtures of k latent budgets (our row-profile factorization V_ss = B_ss H_tilde) and establishing algebraic equivalence with two-way LCA on the joint table.}
+}
+
+@article{deleeuw1991reduced,
+  author = {de Leeuw, Jan and van der Heijden, Peter G. M.},
+  title = {{Reduced rank models for contingency tables}},
+  journal = {Biometrika},
+  year = {1991},
+  volume = {78},
+  number = {1},
+  pages = {229--232},
+  doi = {10.1093/biomet/78.1.229},
+  url = {https://doi.org/10.1093/biomet/78.1.229},
+  keywords = {topic-1-lca-lba-ca, first-read},
+  annote = {Concise four-page comparison of Correspondence Analysis (reduced ordinary rank) and two-way LCA/LBA (nonnegative reduced-rank models equivalent to our Expression marginal case); reproduces Thomas's example of an entrywise nonnegative matrix of ordinary rank 3 lacking a 3-component nonnegative factorization and explicitly corrects Gilula (1979).}
+}
+
+@article{vanderheijden1992clba,
+  author = {van der Heijden, Peter G. M. and Mooijaart, Ab and de Leeuw, Jan},
+  title = {{Constrained latent budget analysis}},
+  journal = {Sociological Methodology},
+  year = {1992},
+  volume = {22},
+  pages = {279--320},
+  doi = {10.2307/270999},
+  url = {https://doi.org/10.2307/270999},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Develops the symmetric relationship between row-budget LBA, column-budget LBA, and two-way LCA, along with identifiability conditions and parameter constraints (full text not inspected directly).}
+}
+
+@incollection{vanderark1998graphical,
+  author = {van der Ark, L. Andries and van der Heijden, Peter G. M.},
+  title = {{Graphical display of latent budget analysis and latent class analysis, with special reference to correspondence analysis}},
+  booktitle = {Visualization of Categorical Data},
+  editor = {Blasius, J{\"o}rg and Greenacre, Michael},
+  publisher = {Academic Press},
+  year = {1998},
+  pages = {489--509},
+  isbn = {978-0122990458},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Develops graphical displays relating LBA, LCA, and Correspondence Analysis. Chapter text was not inspected directly; verify exact coordinate/simplex display details from the chapter before citing specifics.}
+}
+
+@article{vanderheijden1999ca_lca,
+  author = {van der Heijden, Peter G. M. and Gilula, Zvi and van der Ark, L. Andries},
+  title = {{An extended study into the relationship between correspondence analysis and latent class analysis}},
+  journal = {Sociological Methodology},
+  year = {1999},
+  volume = {29},
+  number = {1},
+  pages = {147--186},
+  doi = {10.1111/0081-1750.00063},
+  url = {https://doi.org/10.1111/0081-1750.00063},
+  keywords = {topic-1-lca-lba-ca, first-read},
+  annote = {Relates bivariate CA coordinates to rescaled latent-class parameters when the fitted tables coincide, and extends the relation to multiway tables via joint correspondence analysis (JCA) of fitted bivariate margins in at most k-1 nontrivial dimensions.}
+}
+
+@article{vanderark1999identifiability,
+  author = {van der Ark, L. Andries and van der Heijden, Peter G. M. and Sikkel, Dirk},
+  title = {{On the identifiability in the latent budget model}},
+  journal = {Journal of Classification},
+  year = {1999},
+  volume = {16},
+  number = {1},
+  pages = {117--137},
+  doi = {10.1007/s003579900045},
+  url = {https://doi.org/10.1007/s003579900045},
+  keywords = {topic-1-lca-lba-ca},
+  annote = {Analyzes rotational non-uniqueness and identifiability bounds of the latent-budget simplex, paralleling NMF identifiability and chemometric feasible-solution regions (full text not inspected directly).}
+}
+
+@misc{qi2026compositional,
+  author = {Qi, Qianqian and van der Heijden, Peter G. M. and Prins, Maarten A.},
+  title = {{Nonnegative matrix factorizations and related compositional models: Equivalence, identifiability, and an application on the grain-size analysis of sediments}},
+  year = {2026},
+  eprint = {2512.22282v2},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2512.22282v2},
+  note = {arXiv preprint arXiv:2512.22282v2 (v1 Dec 2025; v2 Sep 2026)},
+  keywords = {topic-1-lca-lba-ca, first-read},
+  annote = {Direct cross-disciplinary synthesis unifying NMF, symmetric and asymmetric pLSA, two-way LCA, LBA, and geological end-member analysis; explicitly prints the stochastic-diagonal-stochastic matrix factorization Psi = A Theta B (v2, Eq. 5) and compares identifiability criteria.}
+}
+
+% ============================================================================
+% Topic 2: Probabilistic Latent Semantic Analysis (pLSA / pLSI), PLCA,
+%          and KL-NMF equivalence
+% ============================================================================
+
+@inproceedings{hofmann1999plsi,
+  author = {Hofmann, Thomas},
+  title = {{Probabilistic latent semantic indexing}},
+  booktitle = {Proceedings of the 22nd Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '99)},
+  year = {1999},
+  pages = {50--57},
+  publisher = {ACM},
+  doi = {10.1145/312624.312649},
+  url = {https://doi.org/10.1145/312624.312649},
+  keywords = {topic-2-plsa-plca-nmf},
+  annote = {Introduces pLSI's symmetric aspect model P(d,w) = sum_z P(z) P(d|z) P(w|z) and explicitly prints a stochastic-diagonal-stochastic three-matrix product (§4.3) as a probabilistic counterpart to LSA's SVD.}
+}
+
+@article{hofmann2001plsa,
+  author = {Hofmann, Thomas},
+  title = {{Unsupervised learning by probabilistic latent semantic analysis}},
+  journal = {Machine Learning},
+  year = {2001},
+  volume = {42},
+  number = {1--2},
+  pages = {177--196},
+  doi = {10.1023/A:1007617005950},
+  url = {https://doi.org/10.1023/A:1007617005950},
+  keywords = {topic-2-plsa-plca-nmf},
+  annote = {Full journal treatment of pLSA, explicitly printing the stochastic-diagonal-stochastic three-matrix decomposition (p. 184) alongside symmetric/asymmetric parameterizations, tempered EM estimation, and contrast with SVD/LSA.}
+}
+
+@inproceedings{gaussier2005plsa_nmf,
+  author = {Gaussier, Eric and Goutte, Cyril},
+  title = {{Relation between PLSA and NMF and implications}},
+  booktitle = {Proceedings of the 28th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '05)},
+  year = {2005},
+  pages = {601--602},
+  publisher = {ACM},
+  doi = {10.1145/1076034.1076148},
+  url = {https://doi.org/10.1145/1076034.1076148},
+  keywords = {topic-2-plsa-plca-nmf},
+  annote = {Explicitly factors WH = (W A^{-1})(A B)(B^{-1} H) (§2, p. 601) with diagonal scaling matrices A, B to obtain stochastic outer factors, proving objective equivalence between generalized KL-NMF on counts (with matched total mass) and pLSA.}
+}
+
+@article{ding2008nmfplsi,
+  author = {Ding, Chris and Li, Tao and Peng, Wei},
+  title = {{On the equivalence between Non-negative Matrix Factorization and Probabilistic Latent Semantic Indexing}},
+  journal = {Computational Statistics \& Data Analysis},
+  year = {2008},
+  volume = {52},
+  number = {8},
+  pages = {3913--3927},
+  doi = {10.1016/j.csda.2008.01.011},
+  url = {https://doi.org/10.1016/j.csda.2008.01.011},
+  keywords = {topic-2-plsa-plca-nmf, first-read},
+  annote = {Scales the observed frequency table to unit mass and explicitly writes the L1-normalized three-matrix product C H^T = C_tilde S H_tilde^T with S = D_C D_H (§4, Eqs. 11-13), formalizing objective equivalence between generalized KL-NMF (matched total mass) and pLSI; derives the quadratic small-residual term delta_ij^2 / (2 F_ij) in Eq. 8 (printed Eq. 9 writes F_ij^2) on observed normalized frequencies F_ij.}
+}
+
+@article{shashanka2008plca,
+  author = {Shashanka, Madhusudana and Raj, Bhiksha and Smaragdis, Paris},
+  title = {{Probabilistic latent variable models as nonnegative factorizations}},
+  journal = {Computational Intelligence and Neuroscience},
+  year = {2008},
+  volume = {2008},
+  pages = {947438},
+  doi = {10.1155/2008/947438},
+  url = {https://doi.org/10.1155/2008/947438},
+  keywords = {topic-2-plsa-plca-nmf},
+  annote = {Presents Probabilistic Latent Component Analysis (PLCA) via both the symmetric scalar sum (Eq. 2) and the explicit three-matrix product P = W S G (Eq. 3) for audio/spectral NMF, extending it to higher-order tensors and shift-invariant mixtures.}
+}
+
+% ============================================================================
+% Topic 3: Nonnegative rank, probability matrix decompositions,
+%          and nested-polytope geometry
+% ============================================================================
+
+@article{cohen1993nonnegative,
+  author = {Cohen, Joel E. and Rothblum, Uriel G.},
+  title = {{Nonnegative ranks, decompositions, and factorizations of nonnegative matrices}},
+  journal = {Linear Algebra and its Applications},
+  year = {1993},
+  volume = {190},
+  pages = {149--168},
+  doi = {10.1016/0024-3795(93)90224-C},
+  url = {https://doi.org/10.1016/0024-3795(93)90224-C},
+  keywords = {topic-3-nonnegative-rank, first-read},
+  annote = {Full PDF inspected. Does not write a stochastic-diagonal-stochastic three-matrix factorization of P: Lemma 2.8 (p. 154) proves positive diagonal scaling B = DAE preserves rank_+; Theorem 3.1 and proof (pp. 155-156) write P = sum_t beta_t (v'^t)(u'^t)^T and Section 6, Eq. (6.1) (p. 164; converse p. 165) writes P = sum_k z_k x^(k) [y^(k)]^T (entrywise equivalent to W_tilde M H_tilde); Lemma 2.1 (p. 151) and Theorem 3.2 (pp. 156-157) give two-factor products A = VU and stochastic P = RS alongside the convex-hull Inscribing-Polytope Problem.}
+}
+
+@article{finesso2006nmf,
+  author = {Finesso, Lorenzo and Spreij, Peter},
+  title = {{Nonnegative matrix factorization and I-divergence alternating minimization}},
+  journal = {Linear Algebra and its Applications},
+  year = {2006},
+  volume = {416},
+  number = {2--3},
+  pages = {270--287},
+  doi = {10.1016/j.laa.2005.11.012},
+  url = {https://doi.org/10.1016/j.laa.2005.11.012},
+  keywords = {topic-3-nonnegative-rank},
+  annote = {Analyzes approximate nonnegative factorization of probability and nonnegative matrices under I-divergence via Csiszar-Tusnady alternating minimization, linking nonnegative rank theory to probabilistic factorizations.}
+}
+
+@article{vavasis2009complexity,
+  author = {Vavasis, Stephen A.},
+  title = {{On the complexity of nonnegative matrix factorization}},
+  journal = {SIAM Journal on Optimization},
+  year = {2009},
+  volume = {20},
+  number = {3},
+  pages = {1364--1377},
+  doi = {10.1137/070709967},
+  url = {https://doi.org/10.1137/070709967},
+  keywords = {topic-3-nonnegative-rank},
+  annote = {Shows that deciding whether ordinary rank equals nonnegative rank is equivalent to the Intermediate Simplex Problem (nesting a (k-1)-simplex between an inner data polytope and an outer nonnegative cross-section) and proves NP-hardness.}
+}
+
+@article{carlini2010probability,
+  author = {Carlini, Enrico and Rapallo, Fabio},
+  title = {{Probability matrices, non-negative rank, and parameterization of mixture models}},
+  journal = {Linear Algebra and its Applications},
+  year = {2010},
+  volume = {433},
+  number = {2},
+  pages = {424--432},
+  doi = {10.1016/j.laa.2010.03.010},
+  url = {https://doi.org/10.1016/j.laa.2010.03.010},
+  keywords = {topic-3-nonnegative-rank},
+  annote = {Studies the probability-matrix mixture parameterization as an expanded sum of weighted rank-1 outer products (preprint Eq. 3, entrywise equivalent to W_tilde M H_tilde) from an algebraic-statistics and nonnegative-rank perspective, giving minimal parameterizations for rank at most two.}
+}
+
+@article{gillis2012geometric,
+  author = {Gillis, Nicolas and Glineur, Fran{\c{c}}ois},
+  title = {{On the geometric interpretation of the nonnegative rank}},
+  journal = {Linear Algebra and its Applications},
+  year = {2012},
+  volume = {437},
+  number = {11},
+  pages = {2685--2712},
+  doi = {10.1016/j.laa.2012.06.038},
+  url = {https://doi.org/10.1016/j.laa.2012.06.038},
+  keywords = {topic-3-nonnegative-rank},
+  annote = {Reformulates nonnegative rank as the Nested Polytope Problem (NPP), develops its polarity/duality geometry, and explicitly distinguishes general nested-polytope geometry from Restricted NMF (where factor vertices lie in the column space of the data matrix).}
+}
+
+% ============================================================================
+% Topic 4: Chemometrics — SMCR, receptor duality, and Dual Borgen Plots
+% ============================================================================
+
+@article{lawton1971smcr,
+  author = {Lawton, William H. and Sylvestre, Edward A.},
+  title = {{Self modeling curve resolution}},
+  journal = {Technometrics},
+  year = {1971},
+  volume = {13},
+  number = {3},
+  pages = {617--633},
+  doi = {10.1080/00401706.1971.10488823},
+  url = {https://doi.org/10.1080/00401706.1971.10488823},
+  keywords = {topic-4-chemometrics-duality},
+  annote = {Founding paper of Self-Modeling Curve Resolution (SMCR) for two-component mixtures, projecting nonnegative profiles into a 2D SVD/PCA subspace and deriving exact nonnegativity bounds on feasible decompositions.}
+}
+
+@article{borgen1985three,
+  author = {Borgen, Odd S. and Kowalski, Bruce R.},
+  title = {{An extension of the multivariate component-resolution method to three components}},
+  journal = {Analytica Chimica Acta},
+  year = {1985},
+  volume = {174},
+  pages = {1--26},
+  doi = {10.1016/S0003-2670(00)84361-5},
+  url = {https://doi.org/10.1016/S0003-2670(00)84361-5},
+  keywords = {topic-4-chemometrics-duality},
+  annote = {Extends Lawton-Sylvestre to k=3 via Borgen plots, constructing inner and outer bounding simplices/polygons in the 2D affine SVD plane and exploiting row-column duality to delineate all feasible nonnegative factorizations.}
+}
+
+@article{henry2005duality,
+  author = {Henry, Ronald C.},
+  title = {{Duality in multivariate receptor models}},
+  journal = {Chemometrics and Intelligent Laboratory Systems},
+  year = {2005},
+  volume = {77},
+  number = {1--2},
+  pages = {59--63},
+  doi = {10.1016/j.chemolab.2005.04.001},
+  url = {https://doi.org/10.1016/j.chemolab.2005.04.001},
+  keywords = {topic-4-chemometrics-duality},
+  annote = {Formalizes linear-algebraic and polar-cone duality in SVD-based multivariate receptor unmixing (UNMIX), exchanging source-composition points and source-contribution hyperplanes across the two spaces.}
+}
+
+@article{rajko2006duality,
+  author = {Rajk{\'o}, R{\'o}bert},
+  title = {{Natural duality in minimal constrained self modeling curve resolution}},
+  journal = {Journal of Chemometrics},
+  year = {2006},
+  volume = {20},
+  number = {3--4},
+  pages = {164--169},
+  doi = {10.1002/cem.999},
+  url = {https://doi.org/10.1002/cem.999},
+  keywords = {topic-4-chemometrics-duality, first-read},
+  annote = {Full PDF inspected (journal issue 2006, published online Feb 2007). Generalizes Henry (2005) to minimal-constraint (nonnegativity-only) unweighted-SVD SMCR in an exact rank-N model (positive retained singular values D): writes R = C S^T = [(U D) T][T^{-1} V^T] (Eqs. 1-3, pp. 165-166) and proves reciprocal polar-cone duality between U-space and V-space under the nonnegative-convention polar cone with <y,z> = y^T D^{-1} z (Eqs. 4-9, pp. 166-167), yielding a one-to-one correspondence between distinct extreme rays of each inner cone and facets of the opposite outer cone (and vertices vs. facets in proper affine slices). Contains no prescribed-marginal Sinkhorn scaling, GSVD standardization, or stochastic-diagonal-stochastic W_tilde M H_tilde model.}
+}
+
+@article{sawall2017dual1,
+  author = {Sawall, Mathias and J{\"u}r{\ss}, Annekathrin and Schr{\"o}der, Henning and Neymeyr, Klaus},
+  title = {{Simultaneous construction of dual Borgen plots. I: The case of noise-free data}},
+  journal = {Journal of Chemometrics},
+  year = {2017},
+  volume = {31},
+  number = {12},
+  pages = {e2954},
+  doi = {10.1002/cem.2954},
+  url = {https://doi.org/10.1002/cem.2954},
+  keywords = {topic-4-chemometrics-duality},
+  annote = {Uses D = (U Sigma T^{-1})(T V^T) (Eq. 2, where U, Sigma, V denote the truncated rank-k SVD) to construct coupled dual Borgen plots mapping the Area of Feasible Solutions (rotational ambiguity) for both matrix factors simultaneously in normalized affine coordinates for noiseless three-component systems.}
+}
+
+@article{sawall2018dual2,
+  author = {Sawall, Mathias and Moog, Annekathrin and Kubis, Christoph and Schr{\"o}der, Henning and Selent, Detlef and Franke, Robert and Br{\"a}cher, Alexander and B{\"o}rner, Armin and Neymeyr, Klaus},
+  title = {{Simultaneous construction of dual Borgen plots. II: Algorithmic enhancement for applications to noisy spectral data}},
+  journal = {Journal of Chemometrics},
+  year = {2018},
+  volume = {32},
+  number = {6},
+  pages = {e3012},
+  doi = {10.1002/cem.3012},
+  url = {https://doi.org/10.1002/cem.3012},
+  keywords = {topic-4-chemometrics-duality},
+  annote = {Extends simultaneous dual Borgen plot construction to noisy spectral matrices, illustrating how unweighted SVD dual feasible regions behave under measurement noise.}
+}
+
+% ============================================================================
+% Topic 5: Related spectral/tri-factor models and terminological look-alikes
+% ============================================================================
+
+@inproceedings{ding2006nmtf,
+  author = {Ding, Chris and Li, Tao and Peng, Wei and Park, Haesun},
+  title = {{Orthogonal nonnegative matrix tri-factorizations for clustering}},
+  booktitle = {Proceedings of the 12th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '06)},
+  year = {2006},
+  pages = {126--135},
+  publisher = {ACM},
+  doi = {10.1145/1150402.1150420},
+  url = {https://doi.org/10.1145/1150402.1150420},
+  keywords = {topic-5-distinct-lookalikes},
+  annote = {Introduces Nonnegative Matrix Tri-Factorization (NMTF), X ~= F S G^T. Differs structurally from W_tilde M H_tilde: S is a general interaction matrix that can be rectangular (k x l), typically paired with orthogonality constraints on F and G for co-clustering.}
+}
+
+@article{abdolali2024dsvm,
+  author = {Abdolali, Maryam and Barbarino, Giovanni and Gillis, Nicolas},
+  title = {{Dual simplex volume maximization for simplex-structured matrix factorization}},
+  journal = {SIAM Journal on Imaging Sciences},
+  year = {2024},
+  volume = {17},
+  number = {4},
+  pages = {2362--2391},
+  doi = {10.1137/24M1650600},
+  url = {https://doi.org/10.1137/24M1650600},
+  keywords = {topic-5-distinct-lookalikes},
+  annote = {Key terminological disambiguation: uses 'dual simplex' for polarity of a translated single simplex in SSMF (X = W H, column-stochastic H, W not restricted to be nonnegative), with translation and dimension reduction as preprocessing—not coupled feature and sample simplices.}
+}
+
+@inproceedings{duan2019markov,
+  author = {Duan, Yaqi and Ke, Zheng Tracy and Wang, Mengdi},
+  title = {{State aggregation learning from Markov transition data}},
+  booktitle = {Advances in Neural Information Processing Systems 32 (NeurIPS 2019)},
+  year = {2019},
+  pages = {4463--4474},
+  url = {https://proceedings.neurips.cc/paper/2019/hash/070dbb6024b5ef93784428afc71f2146-Abstract.html},
+  eprint = {1811.02619},
+  archiveprefix = {arXiv},
+  keywords = {topic-5-distinct-lookalikes},
+  annote = {Models Markov transitions as P = U V^T (Eq. 2; U row-stochastic, V column-stochastic), whose stationary joint law D_pi P converts algebraically to (D_pi U D_mu^{-1}) D_mu V^T; algorithmically uses one disaggregation anchor per meta-state for right-sided vertex hunting (with a left-sided aggregation-anchor variant) rather than joint dual-simplex link optimization.}
+}
+
+@article{ke2024topicscore,
+  author = {Ke, Zheng Tracy and Wang, Minzhe},
+  title = {{Using SVD for Topic Modeling}},
+  journal = {Journal of the American Statistical Association},
+  year = {2024},
+  volume = {119},
+  number = {545},
+  pages = {434--449},
+  doi = {10.1080/01621459.2022.2123813},
+  url = {https://doi.org/10.1080/01621459.2022.2123813},
+  keywords = {topic-5-distinct-lookalikes},
+  annote = {Fits the pLSI topic model E[D] = A W (algebraically convertible to W_tilde M H_tilde) via pre-SVD diagonal word-frequency normalization, post-SVD singular-vector ratios (SCORE), and one-sided anchor-word vertex hunting, distinct from symmetric prescribed-marginal GSVD with coupled dual simplices.}
+}
+
+% ============================================================================
+% Topic 6: Baseline DualSimplex and generalized-scaling anchors
+% ============================================================================
+
+@article{kleverov2026dualsimplex,
+  author = {Kleverov, Denis and Aladyeva, Ekaterina and Serdyukov, Alexey and Artyomov, Maxim N.},
+  title = {{Non-negative matrix factorization and deconvolution as a dual simplex problem}},
+  journal = {Genome Biology},
+  year = {2026},
+  volume = {27},
+  number = {1},
+  pages = {25},
+  doi = {10.1186/s13059-025-03910-1},
+  url = {https://doi.org/10.1186/s13059-025-03910-1},
+  keywords = {topic-6-project-anchors},
+  annote = {Direct baseline (Uniform special case up to scalar normalization): forms two proportional rectangular Sinkhorn limits (in project notation V_ss^infty = m V_tilde and V_fs^infty = n V_tilde). Eq. 8 prints the projected link Omega D X with tr(D) = m (so M = D/m, and the unprojected project-notation rewrite is V_ss^infty = W_tilde D H_tilde). The k(k-1) variable count belongs to the minimal single-vertex-matrix formulation, while the main block-wise solver updates both vertex matrices and D.}
+}
+
+@article{zaitsev2019linseed,
+  author = {Zaitsev, Konstantin and Bambouskova, Monika and Swain, Amanda and Artyomov, Maxim N.},
+  title = {{Complete deconvolution of cellular mixtures based on linearity of transcriptional signatures}},
+  journal = {Nature Communications},
+  year = {2019},
+  volume = {10},
+  number = {1},
+  pages = {2209},
+  doi = {10.1038/s41467-019-09990-5},
+  url = {https://doi.org/10.1038/s41467-019-09990-5},
+  keywords = {topic-6-project-anchors},
+  annote = {Biological precursor motivating mutual linearity and dual feature/sample simplex geometry in transcriptomic deconvolution prior to the Sinkhorn scaling and coupled-simplex optimization in DualSimplex.}
+}
+
+@article{rothblum1989scaling,
+  author = {Rothblum, Uriel G. and Schneider, Hans},
+  title = {{Scalings of matrices which have prespecified row sums and column sums via optimization}},
+  journal = {Linear Algebra and its Applications},
+  year = {1989},
+  volume = {114--115},
+  pages = {737--764},
+  doi = {10.1016/0024-3795(89)90491-6},
+  url = {https://doi.org/10.1016/0024-3795(89)90491-6},
+  keywords = {topic-6-project-anchors},
+  annote = {Necessary and sufficient support conditions for positive diagonal scaling V_tilde = D_r V D_c to prescribed positive marginals of equal total mass—generalizing beyond raw Expression marginals (Topics 1-2) and uniform marginals (Kleverov et al. 2026).}
+}
+
+@article{kluger2003spectral,
+  author = {Kluger, Yuval and Basri, Ronen and Chang, Joseph T. and Gerstein, Mark},
+  title = {{Spectral Biclustering of Microarray Data: Coclustering Genes and Conditions}},
+  journal = {Genome Research},
+  year = {2003},
+  volume = {13},
+  number = {4},
+  pages = {703--716},
+  doi = {10.1101/gr.648603},
+  url = {https://doi.org/10.1101/gr.648603},
+  keywords = {topic-6-project-anchors},
+  annote = {Key transcriptomic precedent directly comparing independent row/column marginal normalization and iterative bistochastization (Sinkhorn scaling) of gene-expression matrices prior to SVD.}
+}
+
+@book{greenacre2017ca,
+  author = {Greenacre, Michael},
+  title = {{Correspondence Analysis in Practice}},
+  publisher = {Chapman and Hall/CRC},
+  edition = {3rd},
+  year = {2017},
+  doi = {10.1201/9781315369983},
+  url = {https://doi.org/10.1201/9781315369983},
+  keywords = {topic-6-project-anchors},
+  annote = {Standard reference for Correspondence Analysis and metric-weighted GSVD; our Expression marginal case yields the uncentered standardized correspondence matrix, connecting generalized DualSimplex directly to Topic 1.}
+}
+
+@article{landa2022biwhitening,
+  author = {Landa, Boris and Zhang, Thomas T. C. K. and Kluger, Yuval},
+  title = {{Biwhitening Reveals the Rank of a Count Matrix}},
+  journal = {SIAM Journal on Mathematics of Data Science},
+  year = {2022},
+  volume = {4},
+  number = {4},
+  pages = {1420--1446},
+  doi = {10.1137/21M1456807},
+  url = {https://doi.org/10.1137/21M1456807},
+  keywords = {topic-6-project-anchors},
+  annote = {Provides the Poisson noise-stabilizing scaling regime: when uniform balancing exists, the leading singular pair of Q is positive, and the scaling matches the Poisson variance choice, one prescribed marginal choice in generalized DualSimplex gives Z = Q / sigma_1(Q) before SVD.}
+}
