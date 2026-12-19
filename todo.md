@@ -31,23 +31,19 @@ Context: `text/method/method.md`,
 
 - [ ] **Fix clipped normal noise formula (`text/method/method.md:29–31`).** Replace unshifted `ε ~ N(0, σ²)` with the implemented mean-preserving shift before clipping (`ApplyNormalNoise`, `artifact/20261217_figure1_verified_numbers.md` §6) so `E[V_ij] = V*_ij`.
 - [ ] **Fix NB variance formula & SNR calibration wording (`text/method/method.md:35–37, 44–48`).** Include the squared depth factor in NB count variance (`d_NB V*_ij + φ_NB (d_NB V*_ij)²`, fixing typos `Poission` / `f_Poission`), and distinguish pooled calibration across features/replicates from single-run realized variance.
-- [ ] **Align GDS inputs & scaling routes (`text/method/method.md:52–75`) and `README.md` notation.** Add `rank k` as an explicit input, drop the `sum Ṽ = 1` requirement in Figure 2 / sync `README.md` (`1/√T` constant first coordinate where `T = ∑_{ij} Ṽ_{ij}`, `M` component totals summing to `T`, `Z = (√(mn)/T) Ṽ` under Uniform, `Ṽ = V*` directly under Expression; note `ScaleDSO` still normalizes to unit sum internally), distinguish theoretical arbitrary positive scaling `(a, b)` from the current `ScaleDSO` interface (named methods + feasible prescribed marginals `(r, c)`, `R/dso-scaling.R:173–238`), state connected-support / feasibility conditions, and note the scaling ↔ separable-weight SVD equivalence proof (`artifact/handoff/20261218-1638_committee_fig2_messages_and_a2_review_response.md` §2C).
+- [ ] **Align GDS inputs & scaling routes (`text/method/method.md:52–75`).** Add `rank k` as an explicit input; align with the canonical `README.md` convention (`T = 1` table + general-`T` scaling note: `S_{1,*} = (√r)^T / √T`, `R_{1,*} = (√c)^T / √T`, `Φ_{1,*} = T^{-1/2} 1_m^T`, `Ψ_{1,*} = T^{-1/2} 1_n^T`, `∑_j M_{jj} = T`, `Z = (√(mn)/T) Ṽ` under Uniform, `Ṽ = V*` directly under Expression; note `ScaleDSO` scales to `T = 1` and `dual_gsvd` returns `r`, `c`, `Φ` and `Ψ` in the `T = 1` convention whatever the input total); distinguish theoretical arbitrary positive scaling `(a, b)` from the current `ScaleDSO` interface (named methods + feasible prescribed marginals `(r, c)`, `R/dso-scaling.R:173–238, 270–304`), state connected-support / feasibility conditions, and note the scaling ↔ separable-weight SVD equivalence proof (`artifact/handoff/20261218-1638_committee_fig2_messages_and_a2_review_response.md` §2C).
 
 ## Figure 2
 
 Context: `figure/fig2/README.md`, `artifact/20261218_figure2_option_a2_layout.md`,
 `artifact/handoff/20261218-1638_committee_fig2_messages_and_a2_review_response.md`,
-`artifact/handoff/20261218-2151_committee_fig2_a2_layout_and_fig1_bridge_edits_response.md`.
+`artifact/handoff/20261218-2151_committee_fig2_a2_layout_and_fig1_bridge_edits_response.md`,
+`artifact/handoff/20261218-2306_committee_fig2_scope_reduction_and_kleverov_box_response.md`.
 
-- [ ] **Build and promote Figure 2 Option A2 (without `sum Ṽ = 1`).** User selected **Option A2** (flat matrices + marginal bars, 4 panels, publisher full-page size budget) and dropped the `sum Ṽ = 1` requirement; prior Figure 2 files backed up in `figure/fig2/backup_20261218/`. Review Panels A–B prototype (`figure/fig2/figure2_AB_draft.{svg,pdf,png}`), extend to full Panels A–D, verify Panel C cross-record `V*` identity with Fig. 1 (`project.R` Expression vs. Fig. 1 Uniform), draft `text/result/figure2.md`, run cross-provider review (required because dropping `sum Ṽ = 1` changes formulas), then promote and update `figure/fig2/README.md` and `artifact/decisions.md`.
-- [ ] **Text–figure sync on promotion.** Update stale `"Fig. 3"` references to
-  `"Fig. 4"` in `figure/fig2/caption_notes_cone_draft.md` (and `caption_notes.md`
-  / `caption_notes_proposed.md` as applicable), and define how hand edits
-  survive generator regeneration.
-- [ ] **Old panel drafts.** Delete `figure/fig2/panelA/` and `panelB/`
-  (2026-11-19 drafts, superseded by `figure2.svg`; kept on branch
-  `backup/figure2-2026-11-30`), and superseded `figure2-proposed.*` once no
-  longer needed. Ask the user before deleting.
+- [ ] **Finalize and promote Figure 2 Scope S1 (flat 2D triangles, no unit total).** User selected **Scope S1** (2-panel, flat 2D triangles, no unit-total constraint; prior Figure 2 files backed up in `figure/fig2/backup_20261218/` in `3a434f8`). Review rebuilt `figure/fig2/figure2_AB_draft.{svg,pdf,png}` (180 × 95 mm in working tree; 99 mm at HEAD), keep common-`T` plotting for multi-scaling Supplement (`README.md` notation now synced with `T = 1` table + general-`T` note), draft `text/result/figure2.md` (with entry multiplier `a_i b_j / √(r_i c_j)` in text), run cross-provider review before promoting to `figure/fig2/figure2.svg`, and update `artifact/decisions.md`.
+- [ ] **Demoted Figure 2C/2D placement.** Move Uniform vs. Expression noiseless examples (formerly 2C; verify cross-record `V*` identity with Fig. 1) to Supplement at a common `T`, and place the GDS workflow (formerly 2D) in Methods or the opening panel of Figure 3.
+- [ ] **Protect hand-edited `figure2_AB_draft.svg` before regenerating.** Both `7a8e0c3` and a subsequent uncommitted save hand-edited `figure/fig2/figure2_AB_draft.svg`, while `figure/fig2/make_fig2_AB_draft.py:833` overwrites the entire SVG; commit the current SVG and update the generator to replace only named data groups (per `AGENTS.md`) before re-running it.
+- [ ] **Archived Figure 2 drafts cleanup (low priority).** Old `panelA/`, `panelB/`, `figure2-proposed.*` and `caption_notes*.md` are tracked on `main` in `figure/fig2/backup_20261218/` (`panelA/`, `panelB/` and `caption_notes.md` are also on `backup/figure2-2026-11-30`); ask the user before deleting any tracked backup files.
 
 ## Figure 3
 
@@ -59,21 +55,14 @@ Context: `figure/fig2/README.md`, `artifact/20261218_figure2_option_a2_layout.md
 Context: `figure/fig4/README.md`, `figure/fig2S/README.md`.
 
 - [ ] **Supplement renumbering & missing covariance figure.** Current `figure/fig2S/` is stale and needs renumbering; create the planned covariance supplementary figure/table referenced by `text/result/figure1.md:59`.
+- [ ] **Resolve `/data/` archive checksum mismatch for Figures 1, 4 and 2S.** `/data/k3_simulation_balanced-population.rds` (`1f68d68d…` now, recorded as 0.49.0 in working-tree Figure 1 provenance, vs `eea9198b…` recorded in `artifact/20261217_figure1_verified_numbers.md:12` and `figure/fig4/panelA/package_commit.txt:8`) and `/data/k3_simulation_balanced-population_homo_QVF.rds` (`a624cc24…` now vs `8837d476…` recorded in `figure/fig2S/panelA/package_commit.txt:8–9`) have been replaced on disk. Recheck Figure 1 verified numbers against `1f68d68d…`; for Figures 4 and 2S, saved panel inputs still render, so decide whether to stay on saved inputs or re-extract with numerical diff and cross-provider review.
 - [ ] **Reconcile Figure 1 vs. Figure 4 binning & panel ordering (if Candidate 3 is promoted).** `figure/fig1/figure1_components.Rmd:244–265` uses within-run expression-rank bins (16 paired Normal runs), whereas `figure/fig4/extract_data.R:87–105, 126–146` filters inactive features and uses pooled ranks across runs and scaling series; Fig. 4 also differs in NB/Mul order and swaps `W`/`H` order between D and E.
 
 ## Repository and workflow
 
 Context: `artifact/20261218_workflow_improvement_report.md`.
 
-- [ ] **Commit uncommitted notes and handoffs.** Inventory and commit remaining
-  untracked files (`artifact/20261202..1218_*`, `artifact/20261206_method.md`,
-  committee handoffs, and verify Git recoverability of
-  `figure/extra/backup_weighted_center/` before any cleanup).
-- [ ] **Optional workflow follow-ups.** Decide on listing Poppler in
-  `README.md`, adding P1 `script/verify-svg.py`, revising `artifact/handoff/`
-  retention in `AGENTS.md`, archiving duplicate `Tool` workspace, and updating
-  old profile names in `../general_dual_simplex/CLAUDE.md`.
-- [ ] **Deferred `GeneralDualSimplex` 0.48.0 migration.** Do not upgrade
-  manuscript `renv` (`0.38.0`) globally; migrate per figure when its data are
-  next regenerated, with before/after numerical diff and cross-provider review
-  due to the `(a, b) ↔ (r, c)` meaning swap (`adc58ef`).
+- [ ] **Text-size compliance check (NRJ 5–7 pt limit).** `figure/fig1/reference/artwork-guide.pdf` (byte-identical to `data/NRJs-guide-to-preparing-final-artwork.pdf`) caps text at 5–7 pt with no 8 pt exception. Current SVGs exceed 7 pt in 8 pt (`2.822 mm`) panel letters across Figures 1, 2 draft, 2S and 4 (`figure/fig1/assemble_layout.py:193,201`, `figure/fig4/assemble.py:81`, `figure/fig2/figure2_AB_draft.svg`) plus `figure2_AB_draft.svg` panel titles (7.2 pt) and the `Ω M X = Φ Ṽ Ψᵀ = Σ` equation (7.1 pt). Adjust to <= 7 pt on the next figure edit (or confirm an explicit house exception before submission).
+- [ ] **Commit remaining uncommitted work.** Inventory and commit remaining untracked/modified files (`text/method/method.md`, `artifact/20261218_figure2_scope_s1_handoff.md`, working-tree edits in `figure/fig1/`, `figure/fig2/`, `renv.lock`, and verify Git recoverability of `figure/extra/backup_weighted_center/` before any cleanup).
+- [ ] **Optional workflow follow-ups.** Decide on adding P1 `script/verify-svg.py`, revising `artifact/handoff/` retention in `AGENTS.md`, archiving duplicate `Tool` workspace, and updating old profile names in `../general_dual_simplex/CLAUDE.md`.
+- [ ] **Verify `GeneralDualSimplex` 0.49.0 `renv.lock` migration.** HEAD `renv.lock` is `0.38.0`, while the working-tree `renv.lock` and installed package are version `0.49.0` (local checkout HEAD `69f2b577`). Confirm whether to commit the `0.49.0` lockfile (with before/after numerical diff and cross-provider review for regenerated figures due to the 0.48.0 `(a, b) ↔ (r, c)` swap `a2074f69` and 0.49.0 generator renumbering `14219aea`) or revert `renv.lock`.

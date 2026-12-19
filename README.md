@@ -1,6 +1,6 @@
 # general_dual_simplex_manuscript
 
-Manuscript drafts, figures and the research record for the general dual simplex project. No manuscript format or scientific content is chosen yet, and the historical slide deck is not imported. Agents read `AGENTS.md` before editing; it holds the rules for all agents (Antigravity, Claude, Codex).
+Manuscript drafts, figures and the research record for the general dual simplex project. Agents read `AGENTS.md` before editing; it holds the rules for all agents (Antigravity, Claude, Codex).
 
 ## Related repositories
 
@@ -13,22 +13,24 @@ Manuscript drafts, figures and the research record for the general dual simplex 
 - The package's discussion record lives in its `.ai/` folder. Agents read it but never edit it.
 - The legacy pilot study predates the package. It is kept for reference and is not developed further. Cite its reports with the full commit.
 - The legacy `DualSimplex` package is installed for comparison only.
-- Setup state (2026-10-09): pilot study at `fe436483d4f394d3312d4bf02cd9938ab534fe3b`, GeneralDualSimplex 0.1.0 at `aa2717e59b098bcc31995d3dde5ab021aca6d087`. Cite the versions that support each later claim, not these.
 
 ## Layout
 
 - `AGENTS.md`: rules for agents. `CLAUDE.md` only imports it.
-- `artifact/`: the decision record (`decisions.md`), long notes (`YYYYMMDD_<topic>.md`) and agent tasks (`handoff/`, created when needed).
-- `figure/<figN>/<panel>/`: the SVG (the master after a hand edit), its generator, input data, `package_commit.txt` and PDF/PNG previews.
-- `script/`: local tools, copied from the pilot study at the setup commit; their MIT notice is in `script/LICENSE`.
-- `out/`: ignored scratch output, such as report extracts.
+- `todo.md`: open decisions and active task list.
+- `text/`: manuscript drafts (`result/`, `method/`).
+- `artifact/`: the decision record (`decisions.md`), long notes (`YYYYMMDD_<topic>.md`) and agent tasks (`handoff/`).
+- `figure/<figN>/`: the master SVG, exports and README; panel folders hold input data and generated SVGs, with provenance in `package_commit.txt` beside the data.
+- `script/`: local tools, copied from the pilot study at `fe436483d4f394d3312d4bf02cd9938ab534fe3b`; their MIT notice is in `script/LICENSE`.
+- `data/`: ignored local inputs and artwork guides; current simulation archives are in `/data/`.
+- `out/`: ignored scratch output, such as report extracts and temporary SVG backups.
 - `renv/`, `renv.lock`, `.Rprofile`: the R environment.
 
 ## R environment
 
-R 4.5.3 with renv and Bioconductor 3.22. After cloning, run `renv::restore()` from the repository root. Run figure scripts from the root too, for example `Rscript figure/fig1/panelA/points.R`.
+R 4.5.3 with renv and Bioconductor 3.22. After cloning, run `renv::restore()` from the repository root (needs the matching `GeneralDualSimplex` version checked out at `../general_dual_simplex`). Run figure scripts from the root too, for example `Rscript figure/fig4/render_plots.R`.
 
-- `GeneralDualSimplex` is installed from the local checkout, so `renv.lock` records `Source: Local` with no commit. Each figure script writes the package commit, installed version and uncommitted `R/` and `src/` changes to `package_commit.txt`. After the package changes, reinstall with `renv::install("../general_dual_simplex")` and `renv::snapshot()`.
+- `GeneralDualSimplex` is installed from the local checkout, so `renv.lock` records `Source: Local` with no commit. Scripts that extract or generate figure data write provenance (package commit, installed version, uncommitted `R/` and `src/` changes, and input archive metadata where applicable) to `package_commit.txt`. Before re-extracting data, compare the archive's SHA-256 with the recorded checksum. After a package upgrade (`renv::install("../general_dual_simplex")`), compare regenerated numerical results before updating `renv.lock` with `renv::snapshot()`.
 - `DualSimplex` is pinned by its GitHub commit in `renv.lock`.
 - Approved packages: GeneralDualSimplex, DualSimplex, ggplot2, patchwork, scales, svglite, data.table, ggh4x, colorspace, ggrastr, ggnewscale, rmarkdown, ggtext (plus their dependencies). The report packages were approved for the Figure 1 Rmd on 2026-11-13. Ask before adding others.
 
@@ -41,7 +43,7 @@ System tools: Inkscape 1.4 or later, Liberation Sans (or Arial), Python 3 (stand
 
 ## Git setup
 
-The SSH origin is `git@github-gds_manuscript:scjlee/general_dual_simplex_manuscript.git`. Stage files by name. Agents push only when the user asks. The tracked push-deny settings are in `.claude/settings.json`. After cloning, install the local hook with:
+The SSH origin is `git@github-gds_manuscript:scjlee/general_dual_simplex_manuscript.git`. Stage files by name. Agents push only when the user asks. The tracked push-deny settings in `.claude/settings.json` apply to Claude only. After cloning, install the local hook (rejects deletion and non-fast-forward updates to `main`) with:
 
 ```sh
 cp script/git-hooks/pre-push .git/hooks/pre-push
@@ -57,6 +59,15 @@ Cloning does not install the hook. Do not bypass push protections or copy creden
 - **DO NOT over-engineer.** Start with the simplest, most straightforward approach that solves the problem. Add complexity only when it is justified.
 - **DO NOT write defensive code.** This is research code, and its inputs are known. Add a check only after a real run gave a wrong result without an error.
 - **DO NOT copy a value just to rename it.** Read a field where you use it. Add a variable only to change a value or to avoid repeating work.
+
+## Final artwork constraints
+
+Nature Branded Research Journals, *Guide to Preparing Final Artwork* (`figure/fig1/reference/artwork-guide.pdf`, byte-identical to `data/NRJs-guide-to-preparing-final-artwork.pdf`), original research content:
+
+- **Dimensions:** width 88 mm (1-column) or 180 mm (2-column); max height by caption length — `<300` words ~130 mm (1-col) / ~185 mm (2-col), `<150` words ~180 / ~210 mm, `<50` words ~220 / ~225 mm.
+- **Text and colour:** sans-serif text, preferably Helvetica or Arial (house substitute: metric-compatible Liberation Sans), 5–7 pt (no 8 pt exception in the guide); RGB colour mode.
+- **Vector and raster output:** editable vector output (PDF, EPS or AI) for line art, graphs, charts, schematics and all overlaid text, axes, boxes, arrows and scale bars, with no rasterizing graphical effects (drop shadow, 3D rotate, bevel); embedded bitmaps kept separate underneath vector overlays at >= 300 dpi at display size (or native resolution if captured below 300 dpi; never artificially upsample); target <= 50 MB per final figure.
+- **Rights:** secure rights for any third-party images (internet images require the correct Public Domain licence; avoid Wikimedia/Flickr; include BioRender figures on the Third Party Rights form, declaring full licence vs. free trial).
 
 ## Mathematical Notation
 
@@ -83,3 +94,5 @@ We write $V^* = WH$ for the ground-truth signal and $V$ for the observed data. I
 | $V_{\text{fs}}, V_{\text{ss}}$ | $m \times n, m \times n$ | Normalized profiles: sample-space $V_{\text{ss}} = D_r^{-1} \widetilde{V}$ with $V_{\text{ss}} \mathbf{1} = \mathbf{1}$; feature-space $V_{\text{fs}} = \widetilde{V} D_c^{-1}$ with $V_{\text{fs}}^T \mathbf{1} = \mathbf{1}$ |
 | $B_{\text{fs}}, B_{\text{ss}}$ | $k \times n, m \times k$ | Barycentric coordinates: $B_{\text{fs}} = M\widetilde{H}D_c^{-1}$ with columns sum 1 and $V_{\text{fs}} = \widetilde{W}B_{\text{fs}}$; $B_{\text{ss}} = D_r^{-1}\widetilde{W}M$ with rows sum 1 and $V_{\text{ss}} = B_{\text{ss}}\widetilde{H}$ |
 | $\Omega, X$ | $k \times k, k \times k$ | Theoretical simplex vertices in GSVD space: $\Omega = \Phi \widetilde{W}$ and $X = \widetilde{H} \Psi^T$ satisfying the link $\Omega M X = \Sigma_{1..k,1..k}$ |
+
+The table uses the package convention $T = 1$, where the scalar $T = \sum_{ij} \widetilde{V}_{ij}$ (`ScaleDSO` scales to $T = 1$; `dual_gsvd` returns $\mathbf{r}$, $\mathbf{c}$, $\Phi$ and $\Psi$ in the $T = 1$ convention whatever the input total). The results hold for any $T > 0$, with $S_{1,\ast} = (\sqrt{\mathbf{r}})^T / \sqrt{T}$ and $R_{1,\ast} = (\sqrt{\mathbf{c}})^T / \sqrt{T}$ (unit singular vectors of $Z$). Relative to $T = 1$ under global rescaling of $\widetilde{V}$ by $T$, $\widetilde{V}$, $M$, $\mathbf{r}$ and $\mathbf{c}$ scale by $T$, and $\Phi$, $\Psi$, $\Omega$ and $X$ scale by $T^{-1/2}$; with consistent singular-vector choices, $S$, $R$, $\Sigma$, $Z$, $\widetilde{W}$, $\widetilde{H}$, $V_{\text{ss}}$, $V_{\text{fs}}$, $B_{\text{ss}}$, $B_{\text{fs}}$ and $\Omega M X = \Sigma_{1..k,1..k}$ are unchanged (individual scaling factors $\mathbf{a}, \mathbf{b}$ and sums $\mathbf{w}, \mathbf{h}$ depend on how $T$ is allocated across rows and columns).
