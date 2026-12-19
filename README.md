@@ -1,73 +1,51 @@
 # general_dual_simplex_manuscript
 
-Manuscript drafts, figures and the research record for the general dual simplex project. Agents read `AGENTS.md` before editing; it holds the rules for all agents (Antigravity, Claude, Codex).
+Manuscript drafts, figures and the research record for the general dual simplex project. Agents follow `AGENTS.md`.
 
 ## Related repositories
 
-| Role | Repository | Local directory |
+| Role | Repository | Local path / notes |
 |---|---|---|
-| Current R package `GeneralDualSimplex` | `scjlee/general_dual_simplex` | `../general_dual_simplex` |
-| Legacy pilot study (experiments and reports) | `scjlee/dual_simplex_functional` | `../general_dual_simplex_experiment` |
-| Legacy DSO R package `DualSimplex` | `artyomovlab/dualsimplex` | installed in this renv |
-
-- The package's discussion record lives in its `.ai/` folder. Agents read it but never edit it.
-- The legacy pilot study predates the package. It is kept for reference and is not developed further. Cite its reports with the full commit.
-- The legacy `DualSimplex` package is installed for comparison only.
+| `GeneralDualSimplex` (current R package) | `scjlee/general_dual_simplex` | `../general_dual_simplex` (read-only; notes in `.ai/`) |
+| Legacy pilot study | `scjlee/dual_simplex_functional` | `../general_dual_simplex_experiment` (read-only, frozen; cite full commit) |
+| Legacy `DualSimplex` (comparison only) | `artyomovlab/dualsimplex` | Pinned by GitHub commit in `renv.lock` |
 
 ## Layout
 
-- `AGENTS.md`: rules for agents. `CLAUDE.md` only imports it.
-- `todo.md`: open decisions and active task list.
 - `text/`: manuscript drafts (`result/`, `method/`).
-- `artifact/`: the decision record (`decisions.md`), long notes (`YYYYMMDD_<topic>.md`) and agent tasks (`handoff/`).
-- `figure/<figN>/`: the master SVG, exports and README; panel folders hold input data and generated SVGs, with provenance in `package_commit.txt` beside the data.
-- `script/`: local tools, copied from the pilot study at `fe436483d4f394d3312d4bf02cd9938ab534fe3b`; their MIT notice is in `script/LICENSE`.
-- `data/`: ignored local inputs and artwork guides; current simulation archives are in `/data/`.
-- `out/`: ignored scratch output, such as report extracts and temporary SVG backups.
-- `renv/`, `renv.lock`, `.Rprofile`: the R environment.
+- `artifact/`: decision log (`decisions.md`), long notes (`YYYYMMDD_<topic>.md`), and agent tasks (`handoff/`).
+- `figure/<figN>/`: master SVG, exports and README; panel folders hold input data, generated SVGs, and `package_commit.txt`.
+- `script/`: local tools (`decision-log.py`, `extract-report.py`, `git-hooks/pre-push`; MIT notice in `script/LICENSE`, copied from pilot commit `fe436483d4f394d3312d4bf02cd9938ab534fe3b`).
+- `data/` and `/data/`: `data/` holds ignored local inputs and guides; active simulation archives live at `/data/`.
+- `out/`: ignored scratch output (report extracts, temporary SVG backups).
 
-## R environment
+## Environment and tools
 
-R 4.5.3 with renv and Bioconductor 3.22. After cloning, run `renv::restore()` from the repository root (needs the matching `GeneralDualSimplex` version checked out at `../general_dual_simplex`). Run figure scripts from the root too, for example `Rscript figure/fig4/render_plots.R`.
-
-- `GeneralDualSimplex` is installed from the local checkout, so `renv.lock` records `Source: Local` with no commit. Scripts that extract or generate figure data write provenance (package commit, installed version, uncommitted `R/` and `src/` changes, and input archive metadata where applicable) to `package_commit.txt`. Before re-extracting data, compare the archive's SHA-256 with the recorded checksum. After a package upgrade (`renv::install("../general_dual_simplex")`), compare regenerated numerical results before updating `renv.lock` with `renv::snapshot()`.
-- `DualSimplex` is pinned by its GitHub commit in `renv.lock`.
-- Approved packages: GeneralDualSimplex, DualSimplex, ggplot2, patchwork, scales, svglite, data.table, ggh4x, colorspace, ggrastr, ggnewscale, rmarkdown, ggtext (plus their dependencies). The report packages were approved for the Figure 1 Rmd on 2026-11-13. Ask before adding others.
-
-System tools: Inkscape 1.4 or later, Liberation Sans (or Arial), Python 3 (standard library, plus Pillow for `script/extract-report.py`), and Poppler (`poppler-utils`: `pdftoppm`, `pdftotext`, `pdfinfo`; approved 2026-12-18).
-
-## Local tools
-
-- `script/decision-log.py artifact/decisions.md -r 5`: read recent decisions; `-l` lists titles, `-g <pattern>` searches, `-t <words>` prints one entry.
-- `script/extract-report.py <report.html> --out out/<report-name>`: extract report text and figures; it uses Python Pillow. Use `--fig-scale 1` for full-size figures. Extraction does not rerun anything.
+- **R (`renv`):** R 4.5.3 with Bioconductor 3.22. Packages are locked in `renv.lock` (ask before adding dependencies). Run `renv::restore()` (requires the matching `GeneralDualSimplex` version checked out at `../general_dual_simplex`) and figure scripts from the repository root (e.g., `Rscript figure/fig4/render_plots.R`).
+- **`GeneralDualSimplex` provenance:** Installed locally (`Source: Local`, no commit in `renv.lock`). Scripts that extract or generate figure data write package commit, version, `git status --porcelain R src`, and input archive metadata to `package_commit.txt`. Before re-extracting data, compare the archive's SHA-256 with the recorded checksum; after a package upgrade (`renv::install("../general_dual_simplex")`), compare regenerated numerical results before running `renv::snapshot()`.
+- **System tools:** Inkscape 1.4+, Liberation Sans (or Arial), Python 3 (+ Pillow), and Poppler (`pdftoppm`, `pdftotext`, `pdfinfo`).
+- **Local scripts:** `script/decision-log.py artifact/decisions.md` (`-r 5`, `-l`, `-g <pattern>`, `-t <words>`); `script/extract-report.py <report.html> --out out/<name>` (`--fig-scale 1` for full-size figures).
 
 ## Git setup
 
-The SSH origin is `git@github-gds_manuscript:scjlee/general_dual_simplex_manuscript.git`. Stage files by name. Agents push only when the user asks. The tracked push-deny settings in `.claude/settings.json` apply to Claude only. After cloning, install the local hook (rejects deletion and non-fast-forward updates to `main`) with:
+Origin: `git@github-gds_manuscript:scjlee/general_dual_simplex_manuscript.git`. Push-deny settings in `.claude/settings.json` apply to Claude only. After cloning, install the local `pre-push` hook (rejects deletion and non-fast-forward updates to `main`):
 
 ```sh
-cp script/git-hooks/pre-push .git/hooks/pre-push
-chmod +x .git/hooks/pre-push
+cp script/git-hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
 ```
 
-Cloning does not install the hook. Do not bypass push protections or copy credentials and local configuration from another repository.
+## Coding style
 
-## Coding style guides
-
-- **Code should explain itself.**
-- **Use comments wisely.** Comments mainly convey intent, rationale, or context that cannot be expressed clearly in the code itself.
-- **DO NOT over-engineer.** Start with the simplest, most straightforward approach that solves the problem. Add complexity only when it is justified.
-- **DO NOT write defensive code.** This is research code, and its inputs are known. Add a check only after a real run gave a wrong result without an error.
-- **DO NOT copy a value just to rename it.** Read a field where you use it. Add a variable only to change a value or to avoid repeating work.
+Keep research code simple and self-explanatory (comment only for intent or context). Do not over-engineer, add speculative defensive checks (add checks only after a silent wrong result), or copy values just to rename fields.
 
 ## Final artwork constraints
 
-Nature Branded Research Journals, *Guide to Preparing Final Artwork* (`figure/fig1/reference/artwork-guide.pdf`, byte-identical to `data/NRJs-guide-to-preparing-final-artwork.pdf`), original research content:
+Nature Branded Research Journals, *Guide to Preparing Final Artwork* (`figure/fig1/reference/artwork-guide.pdf`, identical to `data/NRJs-guide-to-preparing-final-artwork.pdf`), original research content:
 
-- **Dimensions:** width 88 mm (1-column) or 180 mm (2-column); max height by caption length — `<300` words ~130 mm (1-col) / ~185 mm (2-col), `<150` words ~180 / ~210 mm, `<50` words ~220 / ~225 mm.
-- **Text and colour:** sans-serif text, preferably Helvetica or Arial (house substitute: metric-compatible Liberation Sans), 5–7 pt (no 8 pt exception in the guide); RGB colour mode.
-- **Vector and raster output:** editable vector output (PDF, EPS or AI) for line art, graphs, charts, schematics and all overlaid text, axes, boxes, arrows and scale bars, with no rasterizing graphical effects (drop shadow, 3D rotate, bevel); embedded bitmaps kept separate underneath vector overlays at >= 300 dpi at display size (or native resolution if captured below 300 dpi; never artificially upsample); target <= 50 MB per final figure.
-- **Rights:** secure rights for any third-party images (internet images require the correct Public Domain licence; avoid Wikimedia/Flickr; include BioRender figures on the Third Party Rights form, declaring full licence vs. free trial).
+- **Dimensions:** width 88 mm (1-col) or 180 mm (2-col); max height by caption length — `<300` words ~130 / ~185 mm, `<150` words ~180 / ~210 mm, `<50` words ~220 / ~225 mm (1-col / 2-col).
+- **Text and colour:** sans-serif Helvetica or Arial (house substitute: metric-compatible Liberation Sans), 5–7 pt (no 8 pt exception in the guide); RGB colour mode.
+- **Vector and raster:** editable vector output (PDF, EPS or AI) for line art, plots, schematics and overlaid text/axes/boxes/arrows/scale bars, with no rasterizing effects (drop shadow, 3D rotate, bevel); separate bitmaps >= 300 dpi at display size (or native if captured below 300 dpi; never upsample); target <= 50 MB per final figure.
+- **Rights:** secure rights for any third-party images (Public Domain licence for internet images; avoid Wikimedia/Flickr; list BioRender figures on the Third Party Rights form, stating full licence vs. free trial).
 
 ## Mathematical Notation
 
