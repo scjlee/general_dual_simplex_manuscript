@@ -1,49 +1,57 @@
 ## Positive diagonal scaling preserves the link between feature and sample simplices
 
-The noise patterns in Fig. 1 prompted us to ask whether DualSimplex requires uniform row and column sums.
-We first returned to the noiseless model $V=WH$, with $m$ features, $n$ samples, $k$ nonnegative components and rank $k$.
-We assumed positive row and column sums.
-For a scaled matrix $\widetilde V=D_a V D_b$ with positive diagonal scaling factors, let $\mathbf r$ and $\mathbf c$ denote its row and column sums and $T$ its total.
-Dividing each row by its sum gives a profile for each feature across samples ($V_{\mathrm{ss}}$).
-Dividing each column by its sum gives a profile for each sample across features ($V_{\mathrm{fs}}$).
+Under several noise models, low-expression features accounted for much of the noise variance after uniform Sinkhorn scaling (Fig. 1).
+Could we change the row and column sums while keeping the feature and sample simplices linked?
+We first considered a noiseless matrix $V=WH$ of rank $k$ with $k$ nonnegative components, $m$ features, $n$ samples and positive row and column sums.
 
-Uniform Sinkhorn scaling in DualSimplex #ref:Kleverov& gives each row sum $T/m$ and each column sum $T/n$.
-The two profile matrices are then proportional, $V_{\mathrm{ss}}=(m/n)V_{\mathrm{fs}}$, so a single SVD of $\widetilde V$ supplies both sets of singular vectors (Fig. 2A).
+Uniform Sinkhorn scaling in DualSimplex #ref:Kleverov& gives a matrix $\widetilde V$ with total $T$, row sums $T/m$ and column sums $T/n$.
+Row normalization describes each feature by its profile across samples ($V_{\mathrm{ss}}$, sample space).
+Column normalization describes each sample by its profile across features ($V_{\mathrm{fs}}$, feature space).
+Both profile matrices are then proportional to $\widetilde V$, with $V_{\mathrm{ss}}=(m/n)V_{\mathrm{fs}}$ (Fig. 2A).
+A single SVD of $\widetilde V$ therefore serves both profile matrices, and we can choose constant leading singular vectors.
+
 Preserving the original relative sums (Expression) generally breaks this proportionality.
-Yet both normalizations recover the same matrix when reversed, $D_r V_{\mathrm{ss}}=\widetilde V=V_{\mathrm{fs}}D_c$.
-Taking the entrywise geometric mean of the profiles divides each entry symmetrically between the two normalizations,
+For positive row multipliers $a_i$ and column multipliers $b_j$, write $\widetilde V=D_a V D_b$, where $D_x$ places the entries of $\mathbf x$ on the diagonal.
+The row sums $\mathbf r$ and column sums $\mathbf c$ link the two profile matrices through $D_r V_{\mathrm{ss}}=\widetilde V=V_{\mathrm{fs}}D_c$.
+We combine the two normalizations symmetrically by taking their entrywise geometric mean
 
 $$
 Z_{ij}=\sqrt{(V_{\mathrm{ss}})_{ij}(V_{\mathrm{fs}})_{ij}}
 =\frac{\widetilde V_{ij}}{\sqrt{r_i c_j}}.
 $$
 
-Under uniform sums, $Z$ is a scalar multiple of $\widetilde V$.
-For either scaling, we use one marginal-weighted SVD, $Z=S^T\Sigma R$, with $k$ singular values in $\Sigma$ (Fig. 2B).
-It gives feature coordinates $V_{\mathrm{ss}}\Psi^T$ and sample coordinates $\Phi V_{\mathrm{fs}}$, where $\Psi=R D_c^{-1/2}$ and $\Phi=S D_r^{-1/2}$.
+Under uniform sums, $Z$ is proportional to $\widetilde V$.
+More generally, a single marginal-weighted SVD $Z=S^T\Sigma R$ gives both projections (Fig. 2B).
+The rows of $S$ and $R$ are the left and right singular vectors for the $k$ nonzero singular values in $\Sigma$.
+The projection matrices $\Psi=R D_c^{-1/2}$ and $\Phi=S D_r^{-1/2}$ give feature coordinates $V_{\mathrm{ss}}\Psi^T$ and sample coordinates $\Phi V_{\mathrm{fs}}$.
 
-Choosing $\sqrt{\mathbf r/T}$ and $\sqrt{\mathbf c/T}$ as the leading left and right singular vectors makes every entry in the first row of each projection matrix equal to $1/\sqrt T$.
-The first projection direction is therefore perpendicular to the corresponding unit-sum plane (Fig. 2C).
+Choosing $\sqrt{\mathbf r/T}$ and $\sqrt{\mathbf c/T}$ as the leading singular vectors makes every entry in the first row of each projection matrix equal to $1/\sqrt T$.
+The first projection direction is therefore perpendicular to the plane of unit-sum profiles (Fig. 2C).
 Every profile has first coordinate $1/\sqrt T$, leaving $k-1$ coordinates to locate it within its simplex.
 
-To see how the two simplices are linked, write $\widetilde V=\widetilde W M\widetilde H$ with unit-sum columns of $\widetilde W$, unit-sum rows of $\widetilde H$ and diagonal component masses $M$.
+Positive diagonal scaling preserves the factorization because $\widetilde V=(D_a W)(H D_b)$.
+Normalizing the columns of $D_a W$ and the rows of $H D_b$ to sum to one gives $\widetilde W$ and $\widetilde H$.
+The product of each pair of sums gives the mass of that component. Placing these masses on the diagonal of $M$ gives $\widetilde V=\widetilde W M\widetilde H$.
 Each feature profile is a convex combination of rows of $\widetilde H$, and each sample profile is a convex combination of columns of $\widetilde W$.
-The projected vertices $X=\widetilde H\Psi^T$ and $\Omega=\Phi\widetilde W$ thus satisfy
+Their projected vertices $X=\widetilde H\Psi^T$ and $\Omega=\Phi\widetilde W$ satisfy the same diagonal link for every positive scaling (Fig. 2C),
 
 $$
 \Omega M X=\Phi\widetilde V\Psi^T=\Sigma.
 $$
 
-This link holds for every positive diagonal scaling, although vertex positions, component masses and singular values can change.
 Scaling therefore lets us vary the weight $a_i b_j/\sqrt{r_i c_j}$ applied to each $V_{ij}$ in the SVD while retaining the link.
+We can choose these weights indirectly by prescribing positive row and column sums.
+Targets are feasible if a nonnegative matrix with exactly the same nonzero positions as $V$ has those sums.
+For feasible targets, the Sinkhorn–Knopp algorithm alternately rescales rows and columns and converges to the unique scaled matrix #ref:Idel&.
 
-We can choose these weights indirectly by prescribing feasible row and column sums.
-Targets are feasible if a nonnegative matrix with the same zero pattern as $V$ has those sums.
-The Sinkhorn–Knopp algorithm then alternately rescales rows and columns to obtain the unique scaled matrix #ref:Idel&.
-In one noiseless rank-three example, both triangles remained recognizable under Uniform, Expression and randomly prescribed feasible sums (Fig. 2D).
-The dashed outlines connect known pure observations.
+In one noiseless rank-three example, both simplices remained recognizable as triangles in coordinates 2 and 3 with uniform, expression-based and randomly prescribed feasible sums (Fig. 2D).
+The dashed outlines join known pure observations.
+Vertex positions, component masses and singular values can change with scaling.
 
 For perturbed data $V_{\mathrm{obs}}$, Generalized DualSimplex (GDS) takes a target rank $k$ and a scaling choice (Fig. 2E).
-After removing empty rows and columns, GDS scales the data and uses the leading $k$ singular vectors on each side of the marginal-weighted SVD to estimate the two subspaces.
-It then fits the linked vertices, reconstructs the scaled factors and reverses the scaling to estimate component expression profiles $\widehat W$ and sample mixing proportions $\widehat H$.
-This separates the question of which scalings preserve the noiseless geometry from how accurately each scaling recovers the factors under noise.
+After empty rows and columns are removed, the remaining matrix must have connected support for the projection step.
+GDS scales the data and uses the leading $k$ singular vectors on each side of the marginal-weighted SVD to estimate the two subspaces.
+It then fits linked vertices, reconstructs the scaled factors using the relations in Fig. 2C and reverses the scaling.
+This leaves a free scale for each component.
+For deconvolution, GDS fits these scales by least squares to bring the sum of the estimated mixing proportions in each sample close to one.
+The resulting approximation $V_{\mathrm{obs}}\approx\widehat W\widehat H$ lets us compare how scaling affects recovery of component expression profiles and sample mixing proportions under noise.
