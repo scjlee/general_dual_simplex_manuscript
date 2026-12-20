@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" id="figure2_C_simple" width="180mm" height="59mm" viewBox="0 0 180 59" font-family="Liberation Sans, Arial, sans-serif">
+<title>Figure 2C. Normalized profiles and their first projected coordinate</title>
+<desc>Illustrative ambient views. Uniform sums illustration. Arrows mark the first three projection directions. Point positions adapted from archived Panel C, 3a434f8eba7fca2a5d2e31ce939b04efd6a75ea5.</desc>
+<sodipodi:namedview id="canvas_view" inkscape:document-units="mm" pagecolor="#ffffff" inkscape:pageopacity="1"/>
+<rect id="canvas_bg" width="180" height="59" fill="#ffffff"/>
+<g id="layer_shared" inkscape:groupmode="layer" inkscape:label="Panel label and message">
+<text id="panel_label_C" x="2.000" y="4.000" text-anchor="start" font-size="2.469" fill="#202b3a" font-weight="bold">C</text>
+</g>
+<g id="layer_feature" inkscape:groupmode="layer" inkscape:label="Features">
+<text id="C_feature_title" x="43" y="5.2" text-anchor="middle" font-size="2.35" fill="#202b3a"><tspan font-weight="bold">Feature simplex</tspan><tspan x="43" y="8.5">(rows of V<tspan font-size="1.78" baseline-shift="sub">ss</tspan>)</tspan></text>
+
+<path id="C_feature_last_line" d="M 14.000,42.500 L 5.612,36.908" stroke="#586577" stroke-width="0.16" fill="none" />
+<path id="C_feature_last_head" d="M 5.000,36.500 L 6.107,36.733 L 5.641,37.432 Z" fill="#586577"/>
+<text id="C_feature_last_label" x="7.000" y="34.500" text-anchor="middle" font-size="1.94" fill="#586577">Sample n</text>
+<text id="C_feature_ellipsis" x="10.000" y="37.200" text-anchor="middle" font-size="2.25" fill="#586577">⋯</text>
+<path id="C_feature_edge_ray_1" d="M 14.000,42.500 L 31.837,42.255" stroke="#a2acb6" stroke-width="0.15" fill="none" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_feature_edge_ray_2" d="M 14.000,42.500 L 15.104,7.078" stroke="#a2acb6" stroke-width="0.15" fill="none" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_feature_edge_ray_3" d="M 14.000,42.500 L 39.292,30.210" stroke="#a2acb6" stroke-width="0.15" fill="none" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_feature_coordinate_1_line" d="M 14.000,42.500 L 35.888,56.071" stroke="#586577" stroke-width="0.182" fill="none" />
+<path id="C_feature_coordinate_1_head" d="M 36.620,56.524 L 35.315,56.294 L 35.834,55.458 Z" fill="#586577"/>
+<path id="C_feature_coordinate_2_line" d="M 14.000,42.500 L 14.000,6.217" stroke="#586577" stroke-width="0.182" fill="none" />
+<path id="C_feature_coordinate_2_head" d="M 14.000,5.356 L 14.492,6.586 L 13.508,6.586 Z" fill="#586577"/>
+<path id="C_feature_coordinate_3_line" d="M 14.000,42.500 L 48.452,35.380" stroke="#586577" stroke-width="0.182" fill="none" />
+<path id="C_feature_coordinate_3_head" d="M 49.295,35.206 L 48.190,35.936 L 47.991,34.973 Z" fill="#586577"/>
+<path id="C_feature_face" d="M 31.837,42.255 L 15.104,7.078 L 39.292,30.210 Z" fill="#f8ebd6" fill-opacity=".56"/>
+<g id="C_feature_dots">
+<circle id="C_feature_dot_002" cx="31.925" cy="37.194" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_007" cx="32.194" cy="38.754" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_022" cx="31.650" cy="35.539" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_027" cx="31.916" cy="40.697" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_117" cx="27.152" cy="24.680" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_118" cx="24.969" cy="21.389" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_121" cx="21.847" cy="17.101" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_125" cx="23.965" cy="19.363" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_126" cx="19.185" cy="13.293" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_127" cx="20.633" cy="14.953" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_129" cx="29.339" cy="27.769" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_140" cx="25.943" cy="22.801" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_144" cx="18.259" cy="11.528" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_152" cx="29.106" cy="26.182" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_189" cx="37.370" cy="30.172" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_191" cx="35.712" cy="30.312" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_281" cx="27.417" cy="28.841" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_283" cx="26.164" cy="26.065" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_284" cx="34.355" cy="26.832" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_286" cx="23.560" cy="17.634" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_292" cx="35.169" cy="34.801" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_295" cx="29.039" cy="23.914" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_297" cx="31.535" cy="26.356" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_302" cx="30.487" cy="29.035" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_326" cx="29.277" cy="34.510" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_332" cx="28.222" cy="30.377" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_336" cx="30.002" cy="22.369" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_358" cx="28.435" cy="32.434" r="0.31" fill="#804b13" opacity=".89"/>
+<circle id="C_feature_dot_359" cx="28.043" cy="21.583" r="0.31" fill="#804b13" opacity=".89"/>
+</g>
+<path id="C_feature_outline" d="M 31.837,42.255 L 15.104,7.078 L 39.292,30.210 Z" fill="none" stroke="#ad660c" stroke-width=".196" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_feature_normal_halo" d="M 14.000,42.500 L 31.379,32.288" stroke="#ffffff" stroke-width="0.68" fill="none" />
+<path id="C_feature_normal_line" d="M 14.000,42.500 L 30.962,32.533" stroke="#202b3a" stroke-width="0.21" fill="none" />
+<path id="C_feature_normal_head" d="M 31.758,32.065 L 30.888,33.189 L 30.353,32.278 Z" fill="#202b3a"/>
+<path id="C_feature_basis_2_halo" d="M 31.758,32.065 L 33.991,23.801" stroke="#ffffff" stroke-width="0.68" fill="none" />
+<path id="C_feature_basis_2_line" d="M 31.758,32.065 L 33.887,24.187" stroke="#176a58" stroke-width="0.208" fill="none" />
+<path id="C_feature_basis_2_head" d="M 34.106,23.376 L 34.256,24.660 L 33.330,24.410 Z" fill="#176a58"/>
+<text id="C_feature_basis_label_2" x="35.506" y="23.776" text-anchor="start" font-size="2.03" fill="#176a58" font-weight="bold">ψ<tspan font-size="1.78" baseline-shift="sub">2</tspan></text>
+<path id="C_feature_right_angle" d="M 30.120,33.027 L 30.616,31.193 L 32.254,30.230" stroke="#202b3a" stroke-width="0.16" fill="none" />
+<path id="C_feature_basis_3_halo" d="M 31.758,32.065 L 38.926,40.749" stroke="#ffffff" stroke-width="0.68" fill="none" />
+<path id="C_feature_basis_3_line" d="M 31.758,32.065 L 38.671,40.441" stroke="#176a58" stroke-width="0.208" fill="none" />
+<path id="C_feature_basis_3_head" d="M 39.206,41.088 L 38.072,40.468 L 38.812,39.857 Z" fill="#176a58"/>
+<text id="C_feature_basis_label_3" x="40.606" y="41.488" text-anchor="start" font-size="2.03" fill="#176a58" font-weight="bold">ψ<tspan font-size="1.78" baseline-shift="sub">3</tspan></text>
+<circle id="C_feature_corner_1" cx="31.837" cy="42.255" r="0.49" fill="#ffffff" stroke="#ad660c" stroke-width=".19"/>
+<circle id="C_feature_corner_2" cx="15.104" cy="7.078" r="0.49" fill="#ffffff" stroke="#ad660c" stroke-width=".19"/>
+<circle id="C_feature_corner_3" cx="39.292" cy="30.210" r="0.49" fill="#ffffff" stroke="#ad660c" stroke-width=".19"/>
+<text id="C_feature_coordinate_label_1" x="37.620" y="57.304" text-anchor="start" font-size="1.96" fill="#586577">Sample 1</text>
+<text id="C_feature_coordinate_label_2" x="15.300" y="4.356" text-anchor="start" font-size="1.96" fill="#586577">Sample 2</text>
+<text id="C_feature_coordinate_label_3" x="48.795" y="33.706" text-anchor="middle" font-size="1.96" fill="#586577">Sample 3</text>
+<text id="C_feature_component_1" x="33.137" y="44.650" text-anchor="start" font-size="2.04" fill="#804b13" font-weight="bold">h̃<tspan font-size="1.78" baseline-shift="sub">1</tspan></text>
+<text id="C_feature_component_2" x="17.204" y="7.428" text-anchor="start" font-size="2.04" fill="#804b13" font-weight="bold">h̃<tspan font-size="1.78" baseline-shift="sub">2</tspan></text>
+<text id="C_feature_component_3" x="40.392" y="28.910" text-anchor="start" font-size="2.04" fill="#804b13" font-weight="bold">h̃<tspan font-size="1.78" baseline-shift="sub">3</tspan></text>
+<circle id="C_feature_origin" cx="14.000" cy="42.500" r="0.36" fill="#202b3a" />
+<text id="C_feature_origin_label" x="12.650" y="43.750" text-anchor="end" font-size="1.82" fill="#202b3a">0</text>
+<text id="C_feature_normal_label" x="21.800" y="34.800" text-anchor="middle" font-size="2.04" fill="#202b3a" font-weight="bold">ψ<tspan font-size="1.78" baseline-shift="sub">1</tspan></text>
+</g>
+<g id="layer_sample" inkscape:groupmode="layer" inkscape:label="Samples">
+<text id="C_sample_title" x="159" y="5.2" text-anchor="middle" font-size="2.35" fill="#202b3a"><tspan font-weight="bold">Sample simplex</tspan><tspan x="159" y="8.5">(columns of V<tspan font-size="1.78" baseline-shift="sub">fs</tspan>)</tspan></text>
+
+<path id="C_sample_last_line" d="M 129.000,42.500 L 120.612,36.908" stroke="#586577" stroke-width="0.16" fill="none" />
+<path id="C_sample_last_head" d="M 120.000,36.500 L 121.107,36.733 L 120.641,37.432 Z" fill="#586577"/>
+<text id="C_sample_last_label" x="122.000" y="34.500" text-anchor="middle" font-size="1.94" fill="#586577">Feature m</text>
+<text id="C_sample_ellipsis" x="125.000" y="37.200" text-anchor="middle" font-size="2.25" fill="#586577">⋯</text>
+<path id="C_sample_edge_ray_1" d="M 129.000,42.500 L 146.344,40.908" stroke="#a2acb6" stroke-width="0.15" fill="none" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_sample_edge_ray_2" d="M 129.000,42.500 L 133.039,11.767" stroke="#a2acb6" stroke-width="0.15" fill="none" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_sample_edge_ray_3" d="M 129.000,42.500 L 153.590,29.819" stroke="#a2acb6" stroke-width="0.15" fill="none" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_sample_coordinate_1_line" d="M 129.000,42.500 L 150.888,56.071" stroke="#586577" stroke-width="0.182" fill="none" />
+<path id="C_sample_coordinate_1_head" d="M 151.620,56.524 L 150.315,56.294 L 150.834,55.458 Z" fill="#586577"/>
+<path id="C_sample_coordinate_2_line" d="M 129.000,42.500 L 129.000,6.217" stroke="#586577" stroke-width="0.182" fill="none" />
+<path id="C_sample_coordinate_2_head" d="M 129.000,5.356 L 129.492,6.586 L 128.508,6.586 Z" fill="#586577"/>
+<path id="C_sample_coordinate_3_line" d="M 129.000,42.500 L 163.452,35.380" stroke="#586577" stroke-width="0.182" fill="none" />
+<path id="C_sample_coordinate_3_head" d="M 164.295,35.206 L 163.190,35.936 L 162.991,34.973 Z" fill="#586577"/>
+<path id="C_sample_face" d="M 146.344,40.908 L 133.039,11.767 L 153.590,29.819 Z" fill="#e2f0f8" fill-opacity=".56"/>
+<g id="C_sample_dots">
+<circle id="C_sample_dot_005" cx="152.432" cy="31.549" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_006" cx="149.805" cy="30.199" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_008" cx="145.916" cy="26.923" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_009" cx="151.531" cy="28.277" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_012" cx="138.731" cy="17.284" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_013" cx="142.957" cy="23.662" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_015" cx="144.770" cy="37.277" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_019" cx="150.658" cy="33.418" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_023" cx="147.895" cy="37.594" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_028" cx="140.700" cy="19.491" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_031" cx="140.925" cy="24.610" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_039" cx="141.380" cy="22.463" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_043" cx="144.733" cy="35.126" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_050" cx="149.932" cy="27.561" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_053" cx="146.294" cy="24.628" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_057" cx="141.859" cy="26.973" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_058" cx="146.177" cy="39.064" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_065" cx="146.316" cy="36.330" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_068" cx="145.120" cy="22.862" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_069" cx="141.983" cy="31.251" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_077" cx="151.993" cy="29.890" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_079" cx="134.559" cy="13.744" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_085" cx="136.933" cy="16.303" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_118" cx="136.435" cy="14.788" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_119" cx="144.829" cy="28.945" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_125" cx="143.275" cy="30.152" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_143" cx="139.583" cy="23.668" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_161" cx="143.600" cy="21.831" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_166" cx="141.440" cy="28.687" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_193" cx="149.149" cy="36.374" r="0.31" fill="#205677" opacity=".89"/>
+<circle id="C_sample_dot_229" cx="134.908" cy="15.861" r="0.31" fill="#205677" opacity=".89"/>
+</g>
+<path id="C_sample_outline" d="M 146.344,40.908 L 133.039,11.767 L 153.590,29.819 Z" fill="none" stroke="#347cac" stroke-width=".196" stroke-dasharray=".84 .67" stroke-linecap="round"/>
+<path id="C_sample_normal_halo" d="M 129.000,42.500 L 146.379,32.288" stroke="#ffffff" stroke-width="0.68" fill="none" />
+<path id="C_sample_normal_line" d="M 129.000,42.500 L 145.962,32.533" stroke="#202b3a" stroke-width="0.21" fill="none" />
+<path id="C_sample_normal_head" d="M 146.758,32.065 L 145.888,33.189 L 145.353,32.278 Z" fill="#202b3a"/>
+<path id="C_sample_basis_2_halo" d="M 146.758,32.065 L 148.991,23.801" stroke="#ffffff" stroke-width="0.68" fill="none" />
+<path id="C_sample_basis_2_line" d="M 146.758,32.065 L 148.887,24.187" stroke="#176a58" stroke-width="0.208" fill="none" />
+<path id="C_sample_basis_2_head" d="M 149.106,23.376 L 149.256,24.660 L 148.330,24.410 Z" fill="#176a58"/>
+<text id="C_sample_basis_label_2" x="150.506" y="23.776" text-anchor="start" font-size="2.03" fill="#176a58" font-weight="bold">φ<tspan font-size="1.78" baseline-shift="sub">2</tspan></text>
+<path id="C_sample_right_angle" d="M 145.120,33.027 L 145.616,31.193 L 147.254,30.230" stroke="#202b3a" stroke-width="0.16" fill="none" />
+<path id="C_sample_basis_3_halo" d="M 146.758,32.065 L 153.926,40.749" stroke="#ffffff" stroke-width="0.68" fill="none" />
+<path id="C_sample_basis_3_line" d="M 146.758,32.065 L 153.671,40.441" stroke="#176a58" stroke-width="0.208" fill="none" />
+<path id="C_sample_basis_3_head" d="M 154.206,41.088 L 153.072,40.468 L 153.812,39.857 Z" fill="#176a58"/>
+<text id="C_sample_basis_label_3" x="155.606" y="41.488" text-anchor="start" font-size="2.03" fill="#176a58" font-weight="bold">φ<tspan font-size="1.78" baseline-shift="sub">3</tspan></text>
+<circle id="C_sample_corner_1" cx="146.344" cy="40.908" r="0.49" fill="#ffffff" stroke="#347cac" stroke-width=".19"/>
+<circle id="C_sample_corner_2" cx="133.039" cy="11.767" r="0.49" fill="#ffffff" stroke="#347cac" stroke-width=".19"/>
+<circle id="C_sample_corner_3" cx="153.590" cy="29.819" r="0.49" fill="#ffffff" stroke="#347cac" stroke-width=".19"/>
+<text id="C_sample_coordinate_label_1" x="152.620" y="57.304" text-anchor="start" font-size="1.96" fill="#586577">Feature 1</text>
+<text id="C_sample_coordinate_label_2" x="130.300" y="4.356" text-anchor="start" font-size="1.96" fill="#586577">Feature 2</text>
+<text id="C_sample_coordinate_label_3" x="163.795" y="33.706" text-anchor="middle" font-size="1.96" fill="#586577">Feature 3</text>
+<text id="C_sample_component_1" x="147.644" y="43.310" text-anchor="start" font-size="2.04" fill="#205677" font-weight="bold">w̃<tspan font-size="1.78" baseline-shift="sub">1</tspan></text>
+<text id="C_sample_component_2" x="135.139" y="12.117" text-anchor="start" font-size="2.04" fill="#205677" font-weight="bold">w̃<tspan font-size="1.78" baseline-shift="sub">2</tspan></text>
+<text id="C_sample_component_3" x="154.690" y="28.519" text-anchor="start" font-size="2.04" fill="#205677" font-weight="bold">w̃<tspan font-size="1.78" baseline-shift="sub">3</tspan></text>
+<circle id="C_sample_origin" cx="129.000" cy="42.500" r="0.36" fill="#202b3a" />
+<text id="C_sample_origin_label" x="127.650" y="43.750" text-anchor="end" font-size="1.82" fill="#202b3a">0</text>
+<text id="C_sample_normal_label" x="136.800" y="34.800" text-anchor="middle" font-size="2.04" fill="#202b3a" font-weight="bold">φ<tspan font-size="1.78" baseline-shift="sub">1</tspan></text>
+</g>
+<g id="layer_dual_link" inkscape:groupmode="layer" inkscape:label="General dual simplex form">
+<rect id="dual_link_box" x="64.0" y="20.7" width="52.0" height="23.5" rx="1.2" fill="#f3f4f5" stroke="#616872" stroke-width=".183"/>
+<text id="first_projected_coordinate" x="90" y="48.5" text-anchor="middle" font-size="2.23" fill="#202b3a"><tspan font-weight="bold">First projected coordinate</tspan> = 1/√<tspan font-style="italic">T</tspan> for every point</text>
+<text id="link_title" x="90.000" y="25.350" text-anchor="middle" font-size="2.35" fill="#202b3a" font-weight="bold">General dual simplex form</text>
+<text id="link_identity" x="90.000" y="30.650" text-anchor="middle" font-size="2.42" fill="#202b3a">Ω M X = Φ Ṽ Ψ<tspan font-size="1.78" baseline-shift="super">T</tspan> = Σ</text>
+
+<g id="simplex_vertices" fill="#202b3a" font-size="2.07">
+<text id="vertex_heading" x="66.2" y="38.1">Vertices of simplices</text>
+<path id="vertex_brace" d="M 88.4,33.5 C 86.4,33.5 88.4,37.35 86.2,37.35 C 88.4,37.35 86.4,41.2 88.4,41.2" stroke="#202b3a" stroke-width=".19" fill="none"/>
+<text id="sample_vertices" x="89.6" y="36">W̃ = D<tspan font-size="1.78" baseline-shift="sub">r</tspan> Φ<tspan font-size="1.78" baseline-shift="super">T</tspan> Ω</text>
+<text id="sample_key" x="104" y="36" fill="#205677">(sample)</text>
+<text id="feature_vertices" x="89.6" y="40.2">H̃ = X Ψ D<tspan font-size="1.78" baseline-shift="sub">c</tspan></text>
+<text id="feature_key" x="104" y="40.2" fill="#804b13">(feature)</text>
+</g>
+<path id="link_to_features_line" d="M 62.400,30.300 L 59.265,30.300" stroke="#586577" stroke-width="0.154" fill="none" />
+<path id="link_to_features_head" d="M 58.600,30.300 L 59.550,29.920 L 59.550,30.680 Z" fill="#586577"/>
+<path id="link_to_samples_line" d="M 117.600,30.300 L 120.735,30.300" stroke="#586577" stroke-width="0.154" fill="none" />
+<path id="link_to_samples_head" d="M 121.400,30.300 L 120.450,30.680 L 120.450,29.920 Z" fill="#586577"/>
+</g>
+</svg>
