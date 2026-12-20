@@ -1908,3 +1908,15 @@ Decision. Adopt the committee-converged lean core (`artifact/20261218_workflow_i
 Evidence. Full audit and 2-round converged committee review by Claude Opus 5.5 (high) and Codex GPT-6.3-Astra (high) in `artifact/20261218_workflow_improvement_report.md`. Three-provider smoke tests (`d522d415`, `6ecd4c7f`, `4678c37f`) verified `paseo` skill discovery (`YES` on Claude, Antigravity, Codex), same-host workspace inheritance, verbatim `systemPrompt` delivery on Claude and Antigravity, and `supportsAppendSystemPrompt: true` plus behavioral compliance on Codex.
 
 Revisit if. The user adopts Poppler in `README.md`, revises `artifact/handoff/` retention, or approves `script/verify-svg.py`.
+
+## 2026-12-20 — Assemble the full five-panel Figure 2 for review
+
+Context. The user accepted the Panel C drawing and requested the full figure.
+
+Options. Compare two scalings or include Random alongside Uniform and Expression.
+
+Decision. Use `figure/fig2/figure2.png` for review and `figure/fig2/figure2.svg` for edits. Keep the archived Random pair. Its resemblance to Uniform illustrates recognizable simplex structure after scaling to randomly prescribed feasible sums. Explain the uniform-sums geometry of C in the caption.
+
+Evidence. Claude Opus 5.5 and Gemini 4 Neon supported retaining Random. See the initial composite at `7e1f065ad81d29a28667f6c9e92229dff4e4dc1f`, Panel D and `figure/fig2/figure2_sources.md` for archive provenance and limitations.
+
+Revisit if. The original simulation archive is verified or the user requests a different comparison.

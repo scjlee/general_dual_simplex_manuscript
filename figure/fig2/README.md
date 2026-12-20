@@ -1,6 +1,6 @@
 # Figure 2
 
-Active visual review draft (Panels 2A and 2B only, Option A2 without `sum Ṽ = 1`): `figure2_AB_draft.svg` (180 × 128 mm; exports `figure2_AB_draft.pdf`, `figure2_AB_draft.png` at 600 dpi). Prior Figure 2 files (including previous active cone draft `figure2-cone-draft.svg` and promoted editable master `figure2.svg`) are backed up in `backup_20261218/`.
+Active full-figure review target: `figure2.png` (600 dpi). Editable master: `figure2.svg`. Vector export: `figure2.pdf`. See `caption.md` and `figure2_sources.md`.
 
 ## Option A2 Panels 2A–2B prototype (`figure2_AB_draft.*`)
 

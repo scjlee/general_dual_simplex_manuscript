@@ -4,7 +4,7 @@
 <sodipodi:namedview id="page" inkscape:document-units="mm" pagecolor="#ffffff" inkscape:pageopacity="1"/>
 <rect id="paper" width="180" height="185" fill="white"/>
 <g id="layer_panelA" inkscape:groupmode="layer" inkscape:label="Panel A">
-<text id="panel_label_A" x="2.000" y="4.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:start;fill:#000000"><tspan id="panel_label_A_r1" style="font-weight:bold">A</tspan></text>
+<text id="panel_label_A" x="2.000" y="4.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:start;fill:#202b3a"><tspan id="panel_label_A_r1" style="font-weight:bold">A</tspan></text>
 <text id="A_V_lbl" x="8.600" y="14.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_V_lbl_r1" style="font-weight:bold">V = WH</tspan></text>
 <g id="data_A_V">
 <g id="A_V_mat">
@@ -138,7 +138,7 @@
 </g>
 
 <g transform="translate(92 0)" id="layer_panelB" inkscape:groupmode="layer" inkscape:label="Panel B">
-<text id="panel_label_B" x="2.000" y="4.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:start;fill:#000000"><tspan id="panel_label_B_r1" style="font-weight:bold">B</tspan></text>
+<text id="panel_label_B" x="2.000" y="4.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:start;fill:#202b3a"><tspan id="panel_label_B_r1" style="font-weight:bold">B</tspan></text>
 <text id="B_in_lbl1" x="8.500" y="19.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#555555"><tspan id="B_in_lbl1_r1" style="font-weight:normal">either</tspan></text>
 <text id="B_in_lbl2" x="8.500" y="21.900" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#555555"><tspan id="B_in_lbl2_r1" style="font-weight:normal">scaling</tspan></text>
 <g id="B_in">
@@ -316,7 +316,7 @@
 <rect id="dual_link_box" x="64.0" y="20.7" width="52.0" height="23.5" rx="1.2" fill="#f3f4f5" stroke="#616872" stroke-width=".183"/>
 <text id="first_projected_coordinate" x="90" y="48.5" text-anchor="middle" font-size="2.23" fill="#202b3a"><tspan font-weight="bold">First projected coordinate</tspan> = 1/√<tspan font-style="italic">T</tspan> for every point</text>
 <text id="link_title" x="90.000" y="25.350" text-anchor="middle" font-size="2.35" fill="#202b3a" font-weight="bold">General dual simplex form</text>
-<text id="link_identity" x="90.000" y="30.650" text-anchor="middle" font-size="2.42" fill="#202b3a">Ω M X = Φ Ṽ Ψ<tspan font-size="1.78" baseline-shift="super">T</tspan> = Σ</text>
+<text id="link_identity" font-weight="bold" x="90.000" y="30.650" text-anchor="middle" font-size="2.42" fill="#202b3a">Ω M X = Φ Ṽ Ψ<tspan font-size="1.78" baseline-shift="super">T</tspan> = Σ</text>
 
 <g id="simplex_vertices" fill="#202b3a" font-size="2.07">
 <text id="vertex_heading" x="66.2" y="38.1">Vertices of simplices</text>
@@ -338,7 +338,7 @@
 <text id="D_heading" x="7" y="3.8" text-anchor="start" font-weight="bold" font-size="2.3" fill="#202b3a">Both simplices remain recognizable under different scalings</text>
 <rect id="D_uniform_bar" x="2" y="5.8" width="56" height="7.5" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
 <text id="D_uniform_name" x="30" y="8.8" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Uniform sums</text>
-<text id="D_uniform_route" x="30" y="11.9" text-anchor="middle" font-weight="normal" font-size="1.94" fill="#414d5c">Sinkhorn–Knopp to equal row and column sums</text>
+<text id="D_uniform_route" x="30" y="11.9" text-anchor="middle" font-weight="normal" font-size="1.94" fill="#414d5c">Sinkhorn–Knopp to equal row sums and equal column sums</text>
 <g id="D_uniform_feature_plot" transform="translate(0 -137)"><text id="D_uniform_feature_title" x="17.400" y="153.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.8344px;text-anchor:middle;fill:#804b13"><tspan id="D_uniform_feature_title_run1" style="font-weight:bold">Feature simplex</tspan></text>
 <g id="D_uniform_feature">
 <rect id="D_uniform_feature_plane_bg" x="7.900" y="155.300" width="19.000" height="19.000" style="fill:#e69f00;stroke:none;stroke-width:0.1411;fill-opacity:0.04"/>
@@ -8496,10 +8496,10 @@
 <path id="D_bracket" d="M5,43.6 v1 H175 v-1" stroke="#758090" stroke-width=".16" fill="none"/>
 <text id="D_link" x="90" y="48" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Ω M X = Σ holds for every positive diagonal scaling of V</text>
 </g>
-<g id="layer_panelE" inkscape:groupmode="layer" inkscape:label="Panel E — Estimation" transform="translate(0 166)">
+<g id="layer_panelE" inkscape:groupmode="layer" inkscape:label="Panel E — Estimation" transform="translate(0 164.5)">
 <text id="panel_label_E" x="2" y="3.6" text-anchor="start" font-weight="bold" font-size="2.469" fill="#202b3a">E</text>
 <text id="E_heading" x="7" y="3.6" text-anchor="start" font-weight="bold" font-size="2.3" fill="#202b3a">Generalized DualSimplex workflow</text>
-<g transform="translate(0 -186)" id="E_matrices"><g id="E_data_grid">
+<g transform="translate(0 -186)" id="E_matrices"><g id="E_data_grid" transform="translate(0 0.7)">
 <g id="E_data_grid_cells">
 <rect id="E_data_grid_r1_c1" x="3.200" y="193.200" width="1.500" height="1.500" style="fill:#3daec7;stroke:#ffffff;stroke-width:0.1411"/>
 <rect id="E_data_grid_r1_c2" x="4.700" y="193.200" width="1.500" height="1.500" style="fill:#1a9e66;stroke:#ffffff;stroke-width:0.1411"/>
@@ -8535,73 +8535,73 @@
 <rect id="E_data_grid_frame" x="3.200" y="193.200" width="7.500" height="9.000" style="fill:none;stroke:#1a1a1a;stroke-width:0.1411"/>
 </g>
 <text id="E_estimate_title" x="164.750" y="190.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.0461px;text-anchor:middle;fill:#1a1a1a"><tspan id="E_estimate_title_run1" style="font-weight:bold">Estimate</tspan></text>
-<rect id="E_estimate_frame" x="152.000" y="191.300" width="25.500" height="13.200" style="fill:none;stroke:#666666;stroke-width:0.1588;stroke-dasharray:0.65,0.45"/>
+<rect id="E_estimate_frame" x="152.000" y="191.300" width="25.500" height="13.000" style="fill:none;stroke:#666666;stroke-width:0.1588;stroke-dasharray:0.65,0.45"/>
 <text id="E_estimate_W_label" x="157.450" y="193.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.0461px;text-anchor:middle;fill:#1a1a1a"><tspan id="E_estimate_W_label_run1" style="font-weight:normal">Ŵ</tspan></text>
 <text id="E_estimate_H_label" x="170.050" y="193.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.0461px;text-anchor:middle;fill:#1a1a1a"><tspan id="E_estimate_H_label_run1" style="font-weight:normal">Ĥ</tspan></text>
 <g id="E_estimate_W">
 <g id="E_estimate_W_cells">
-<rect id="E_estimate_W_r1_c1" x="155.200" y="194.600" width="1.500" height="1.500" style="fill:#e08842;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r1_c2" x="156.700" y="194.600" width="1.500" height="1.500" style="fill:#e9a977;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r1_c3" x="158.200" y="194.600" width="1.500" height="1.500" style="fill:#f3d3b8;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r2_c1" x="155.200" y="196.100" width="1.500" height="1.500" style="fill:#d55e00;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r2_c2" x="156.700" y="196.100" width="1.500" height="1.500" style="fill:#efc29e;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r2_c3" x="158.200" y="196.100" width="1.500" height="1.500" style="fill:#e4985c;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r3_c1" x="155.200" y="197.600" width="1.500" height="1.500" style="fill:#edba91;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r3_c2" x="156.700" y="197.600" width="1.500" height="1.500" style="fill:#dc7728;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r3_c3" x="158.200" y="197.600" width="1.500" height="1.500" style="fill:#ebb284;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r4_c1" x="155.200" y="199.100" width="1.500" height="1.500" style="fill:#e2904f;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r4_c2" x="156.700" y="199.100" width="1.500" height="1.500" style="fill:#de7f35;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r4_c3" x="158.200" y="199.100" width="1.500" height="1.500" style="fill:#f6dbc6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r5_c1" x="155.200" y="200.600" width="1.500" height="1.500" style="fill:#f8e4d3;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r5_c2" x="156.700" y="200.600" width="1.500" height="1.500" style="fill:#e6a169;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r5_c3" x="158.200" y="200.600" width="1.500" height="1.500" style="fill:#d96f1a;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r6_c1" x="155.200" y="202.100" width="1.500" height="1.500" style="fill:#f1cbab;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r6_c2" x="156.700" y="202.100" width="1.500" height="1.500" style="fill:#faece0;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_W_r6_c3" x="158.200" y="202.100" width="1.500" height="1.500" style="fill:#d7660d;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r1_c1" x="155.200" y="194.600" width="1.500" height="1.500" style="fill:#8e8e8e;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r1_c2" x="156.700" y="194.600" width="1.500" height="1.500" style="fill:#aeaeae;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r1_c3" x="158.200" y="194.600" width="1.500" height="1.500" style="fill:#d5d5d5;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r2_c1" x="155.200" y="196.100" width="1.500" height="1.500" style="fill:#666666;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r2_c2" x="156.700" y="196.100" width="1.500" height="1.500" style="fill:#c5c5c5;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r2_c3" x="158.200" y="196.100" width="1.500" height="1.500" style="fill:#9d9d9d;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r3_c1" x="155.200" y="197.600" width="1.500" height="1.500" style="fill:#bdbdbd;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r3_c2" x="156.700" y="197.600" width="1.500" height="1.500" style="fill:#7e7e7e;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r3_c3" x="158.200" y="197.600" width="1.500" height="1.500" style="fill:#b6b6b6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r4_c1" x="155.200" y="199.100" width="1.500" height="1.500" style="fill:#969696;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r4_c2" x="156.700" y="199.100" width="1.500" height="1.500" style="fill:#868686;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r4_c3" x="158.200" y="199.100" width="1.500" height="1.500" style="fill:#dddddd;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r5_c1" x="155.200" y="200.600" width="1.500" height="1.500" style="fill:#e5e5e5;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r5_c2" x="156.700" y="200.600" width="1.500" height="1.500" style="fill:#a5a5a5;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r5_c3" x="158.200" y="200.600" width="1.500" height="1.500" style="fill:#767676;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r6_c1" x="155.200" y="202.100" width="1.500" height="1.500" style="fill:#cdcdcd;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r6_c2" x="156.700" y="202.100" width="1.500" height="1.500" style="fill:#ededed;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_W_r6_c3" x="158.200" y="202.100" width="1.500" height="1.500" style="fill:#6e6e6e;stroke:#ffffff;stroke-width:0.1411"/>
 </g>
 <rect id="E_estimate_W_frame" x="155.200" y="194.600" width="4.500" height="9.000" style="fill:none;stroke:#1a1a1a;stroke-width:0.1411"/>
 </g>
 <text id="E_estimate_times" x="163.000" y="199.977" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="E_estimate_times_run1" style="font-weight:normal">×</tspan></text>
 <g id="E_estimate_H">
 <g id="E_estimate_H_cells">
-<rect id="E_estimate_H_r1_c1" x="166.300" y="196.850" width="1.500" height="1.500" style="fill:#e0eef6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r1_c2" x="167.800" y="196.850" width="1.500" height="1.500" style="fill:#4095c5;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r1_c3" x="169.300" y="196.850" width="1.500" height="1.500" style="fill:#0072b2;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r1_c4" x="170.800" y="196.850" width="1.500" height="1.500" style="fill:#80b9d9;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r1_c5" x="172.300" y="196.850" width="1.500" height="1.500" style="fill:#107bb7;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r2_c1" x="166.300" y="198.350" width="1.500" height="1.500" style="fill:#60a7cf;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r2_c2" x="167.800" y="198.350" width="1.500" height="1.500" style="fill:#b0d3e7;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r2_c3" x="169.300" y="198.350" width="1.500" height="1.500" style="fill:#90c2de;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r2_c4" x="170.800" y="198.350" width="1.500" height="1.500" style="fill:#a0cbe3;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r2_c5" x="172.300" y="198.350" width="1.500" height="1.500" style="fill:#d0e5f1;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r3_c1" x="166.300" y="199.850" width="1.500" height="1.500" style="fill:#308dc1;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r3_c2" x="167.800" y="199.850" width="1.500" height="1.500" style="fill:#509eca;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r3_c3" x="169.300" y="199.850" width="1.500" height="1.500" style="fill:#c0dcec;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r3_c4" x="170.800" y="199.850" width="1.500" height="1.500" style="fill:#2084bc;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="E_estimate_H_r3_c5" x="172.300" y="199.850" width="1.500" height="1.500" style="fill:#70b0d4;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r1_c1" x="166.300" y="196.850" width="1.500" height="1.500" style="fill:#ececec;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r1_c2" x="167.800" y="196.850" width="1.500" height="1.500" style="fill:#898989;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r1_c3" x="169.300" y="196.850" width="1.500" height="1.500" style="fill:#616161;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r1_c4" x="170.800" y="196.850" width="1.500" height="1.500" style="fill:#b1b1b1;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r1_c5" x="172.300" y="196.850" width="1.500" height="1.500" style="fill:#6b6b6b;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r2_c1" x="166.300" y="198.350" width="1.500" height="1.500" style="fill:#9d9d9d;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r2_c2" x="167.800" y="198.350" width="1.500" height="1.500" style="fill:#cecece;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r2_c3" x="169.300" y="198.350" width="1.500" height="1.500" style="fill:#bbbbbb;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r2_c4" x="170.800" y="198.350" width="1.500" height="1.500" style="fill:#c5c5c5;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r2_c5" x="172.300" y="198.350" width="1.500" height="1.500" style="fill:#e2e2e2;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r3_c1" x="166.300" y="199.850" width="1.500" height="1.500" style="fill:#7f7f7f;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r3_c2" x="167.800" y="199.850" width="1.500" height="1.500" style="fill:#939393;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r3_c3" x="169.300" y="199.850" width="1.500" height="1.500" style="fill:#d8d8d8;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r3_c4" x="170.800" y="199.850" width="1.500" height="1.500" style="fill:#757575;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="E_estimate_H_r3_c5" x="172.300" y="199.850" width="1.500" height="1.500" style="fill:#a7a7a7;stroke:#ffffff;stroke-width:0.1411"/>
 </g>
 <rect id="E_estimate_H_frame" x="166.300" y="196.850" width="7.500" height="4.500" style="fill:none;stroke:#1a1a1a;stroke-width:0.1411"/>
 </g>
 </g>
-<text id="E_data" x="7" y="6.1" text-anchor="middle" font-weight="bold" font-size="2.1" fill="#202b3a">V<tspan font-size="1.78" baseline-shift="sub">obs</tspan></text>
+<text id="E_data" x="7" y="6.95" text-anchor="middle" font-weight="bold" font-size="2.1" fill="#202b3a">V<tspan font-size="1.78" baseline-shift="sub">obs</tspan></text>
 <text id="E_plus" x="13" y="12.2" text-anchor="middle" font-weight="normal" font-size="2.45" fill="#202b3a">+</text>
 <text id="E_rank" x="23" y="10.6" text-anchor="middle" font-weight="normal" font-size="2" fill="#202b3a">Rank k and</text>
 <text id="E_scaling" x="23" y="13.6" text-anchor="middle" font-weight="normal" font-size="2" fill="#202b3a">scaling choice</text>
 <path id="E_arrow0" d="M31.45,11.4 H34.7" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_arrow0_tip" d="M35.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
 <rect id="E_step0" x="36" y="6.6" width="18" height="9.6" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
 <text id="E_action0" x="45.0" y="10.6" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">Scale</text>
-<text id="E_detail0" x="45.0" y="13.65" text-anchor="middle" font-weight="bold" font-size="2" fill="#202b3a">data</text>
+<text id="E_detail0" x="45.0" y="13.65" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">data</text>
 <path id="E_arrow1" d="M54.45,11.4 H57.7" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_arrow1_tip" d="M58.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
 <rect id="E_step1" x="59" y="6.6" width="30" height="9.6" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
 <text id="E_action1" x="74.0" y="10.6" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">Marginal-weighted SVD</text>
-<text id="E_detail1" x="74.0" y="13.65" text-anchor="middle" font-weight="normal" font-size="2" fill="#202b3a">Estimate subspaces</text>
+<text id="E_detail1" x="74.0" y="13.65" text-anchor="middle" font-weight="normal" font-size="2.04" fill="#202b3a">Estimate subspaces</text>
 <path id="E_arrow2" d="M89.45,11.4 H92.69999999999999" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_arrow2_tip" d="M93.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
 <rect id="E_step2" x="94" y="6.6" width="23" height="9.6" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
 <text id="E_action2" x="105.5" y="10.6" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">Fit linked corners</text>
-<text id="E_detail2" x="105.5" y="13.65" text-anchor="middle" font-weight="normal" font-size="2" fill="#202b3a">(Ω, X)</text>
+<text id="E_detail2" x="105.5" y="13.65" text-anchor="middle" font-weight="normal" font-size="2.04" fill="#202b3a">Estimate Ω and X</text>
 <path id="E_arrow3" d="M117.45,11.4 H120.69999999999999" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_arrow3_tip" d="M121.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
 <rect id="E_step3" x="122" y="6.6" width="25" height="9.6" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
 <text id="E_action3" x="134.5" y="10.6" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">Reconstruct factors</text>
-<text id="E_detail3" x="134.5" y="13.65" text-anchor="middle" font-weight="bold" font-size="2" fill="#202b3a">and undo scaling</text>
+<text id="E_detail3" x="134.5" y="13.65" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">and undo scaling</text>
 <path id="E_out" d="M147.4,11.4 H150.7" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_out_tip" d="M151.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
 </g></svg>
