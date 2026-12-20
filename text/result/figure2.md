@@ -54,14 +54,15 @@ Vertex positions, masses and singular values can change with scaling, but the li
 We can thus vary the weight $a_i b_j/\sqrt{r_i c_j}$ applied to each $V_{ij}$ in the SVD by prescribing feasible positive row and column sums.
 Targets are feasible if a non-negative matrix with exactly the same nonzero positions as $V$ has those sums.
 Alternating row and column rescaling by the Sinkhorn–Knopp algorithm then converges to the unique scaled matrix #ref:Idel&.
-In one noiseless rank-three example, both triangles remained recognizable in coordinates 2 and 3 under Uniform, Expression and randomly prescribed feasible sums (Fig. 2D).
+In one noiseless rank-three example, both triangles remained recognizable in coordinates 2 and 3 under Uniform, Expression and randomly drawn feasible sums (Fig. 2D).
 
 For perturbed data $V_{\mathrm{obs}}$, Generalized DualSimplex (GDS) takes a target rank $k$ and a scaling choice (Fig. 2E).
-After removing empty rows and columns, we require that the remaining features and samples form a connected graph, with an edge for each nonzero entry.
+After removing empty rows and columns, we connect each feature to each sample in which it has a nonzero entry.
+The projection step requires this graph to be connected so that the leading singular pair is unique up to sign.
 GDS scales the data and estimates both subspaces from the leading $k$ singular vectors on each side of the marginal-weighted SVD.
 It then fits linked vertices, reconstructs the scaled factors using the relations in Fig. 2C and reverses the scaling.
 
 The product $\widehat W\widehat H\approx V_{\mathrm{obs}}$ leaves the scale of each component undetermined.
-For depth-corrected data, we assume that the true mixing proportions sum to one in each sample.
+For depth-corrected data, we assume a factorization $V=WH$ in which each column of $H$ contains mixing proportions that sum to one.
 GDS fits component scales by least squares to bring the column sums of $\widehat H$ close to one.
 We can then compare recovery of component expression profiles and sample mixing proportions across scaling choices under noise.
