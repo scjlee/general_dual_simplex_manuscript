@@ -1909,6 +1909,30 @@ Evidence. Full audit and 2-round converged committee review by Claude Opus 5.5 (
 
 Revisit if. The user adopts Poppler in `README.md`, revises `artifact/handoff/` retention, or approves `script/verify-svg.py`.
 
+## 2026-12-19 — Write V = WH for factorizable data and V_obs for perturbed data
+
+Context. `README.md`, Methods and Figure 1 use `V* = WH` for the noiseless signal and `V` for observed data. The user does not want readers to think that the method works only in ideal conditions.
+
+Options. (1) Keep `V*` and `V`, and start Panel 2A from observed `V` (preferred by Codex GPT-6.3-Astra and Claude Opus 5.5). (2) Define `V = WH` as factorizable nonnegative data and give perturbed data its own symbol (`V_ε` or `V_obs`).
+
+Decision. Option 2 with `V_obs`, for all figures and text. The main text may stay informal, as is usual in the target journals; Methods or Supplementary Notes state the exact conditions (number of components `k`, noiseless geometry, feasibility of uniform scaling). Applied on 2026-12-19 to `README.md`, `text/method/method.md` (conditions stated under "Mathematical setup"), `text/result/figure1.md`, Figure 1 (SVG, exports, caption, `assemble_layout.py`) and `figure/fig2/figure2_A_simple.*`. Earlier records and the superseded Figure 2 `_draft` and `_proposed` files keep the old symbols.
+
+Evidence. `artifact/handoff/20261219-1945_astra_fig2A_notation_review.md` and its `_response.md`.
+
+Revisit if. A reviewer or co-author reads `V = WH` as a claim that real data factorize exactly.
+
+## 2026-12-19 — Assess the Random case in Figure 2D by recognizability
+
+Context. Claude Opus 5.5 and Gemini 4 Neon recommended two plotted comparisons plus a prescribed-sums diagram for the Figure 2D draft. They observed that the archived Random example looked similar to Uniform.
+
+Options. Plot the archived Random case alongside Uniform and Expression, or illustrate prescribed feasible sums with the diagram and two plotted cases.
+
+Decision. Evaluate the Random case by whether both simplex structures are still recognizable under feasible random scaling. The user sees the visual similarity to Uniform as serving that purpose. The user asked for a visual draft of 2C first, with the Opus and Neon discussion of 2D to follow their review of 2C. The choice of 2D layout remains open.
+
+Evidence. The existing examples are in `figure/fig2/backup_20261218/figure2-cone-draft.png`, Panel D, commit `3a434f8eba7fca2a5d2e31ce939b04efd6a75ea5`. The earlier review is in `artifact/handoff/20261219-2207_committee_fig2_CDE_reconciliation.md`. The user's rationale is about the visual example. The general link is justified by the noiseless identity.
+
+Revisit if. The user has reviewed `figure/fig2/figure2_C_simple.png` and the committee can weigh the visual example against the space needed for it.
+
 ## 2026-12-20 — Assemble the full five-panel Figure 2 for review
 
 Context. The user accepted the Panel C drawing and requested the full figure.

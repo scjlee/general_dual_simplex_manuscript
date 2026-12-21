@@ -51,12 +51,12 @@ Nature Branded Research Journals, *Guide to Preparing Final Artwork* (`figure/fi
 
 For all notations, capital letters indicate real matrices and $\mathbf{bold}$ lower case letters indicate column vectors. We assume $k \ll n < m$. $\mathbf{1}$ indicates a column vector of all 1s with appropriate dimensionality. $D_x$ denotes the diagonal matrix formed from vector $\mathbf{x}$. For any matrix $A$, $A_{i..j, \ast}$ denotes rows $i$ to $j$; $A_{\ast, i..j}$ denotes columns $i$ to $j$.
 
-We write $V^* = WH$ for the ground-truth signal and $V$ for the observed data. In the noiseless theoretical model below, $V = V^*$ and $\mathrm{rank}(V)=k$. Scaling factors $\mathbf{a}, \mathbf{b}$ and the entries of $\mathbf{r}, \mathbf{c}, \mathbf{w}, \mathbf{h}$ are positive, so all diagonal inverses below exist. We choose the first singular vectors as $S_{1,\ast}=(\sqrt{\mathbf{r}})^T$ and $R_{1,\ast}=(\sqrt{\mathbf{c}})^T$, with square roots taken entrywise.
+We write $V = WH$ for factorizable non-negative data and $V_{\text{obs}}$ for perturbed data (records before 2026-12-19 write $V^*$ and $V$, respectively). The theory below assumes $\mathrm{rank}(V)=k$. Scaling factors $\mathbf{a}, \mathbf{b}$ and the entries of $\mathbf{r}, \mathbf{c}, \mathbf{w}, \mathbf{h}$ are positive, so all diagonal inverses below exist. We choose the first singular vectors as $S_{1,\ast}=(\sqrt{\mathbf{r}})^T$ and $R_{1,\ast}=(\sqrt{\mathbf{c}})^T$, with square roots taken entrywise.
 
 | Notation | Dimension | Description |
 |:---|:---|:---|
-| $V^*$ | $m \times n$ | Ground-truth signal matrix $V^* = W H$ ($m$ features, $n$ samples) |
-| $V$ | $m \times n$ | Observed data matrix; $V = V^*$ in the noiseless theoretical model |
+| $V$ | $m \times n$ | Factorizable non-negative data $V = W H$ ($m$ features, $n$ samples); the noiseless signal in simulations |
+| $V_{\text{obs}}$ | $m \times n$ | Perturbed data; takes the place of $V$ in computation, where the rank-$k$ factorization is generally approximate |
 | $W$ | $m \times k$ | Basis matrix with non-negative feature profiles |
 | $H$ | $k \times n$ | Coefficient matrix with non-negative entries |
 | $\mathbf{a}, \mathbf{b}$ | $m, n$ | Positive row and column scaling factors defining the pre-processing |

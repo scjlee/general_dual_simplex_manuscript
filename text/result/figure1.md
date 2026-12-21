@@ -2,12 +2,12 @@
 
 ## Sinkhorn scaling upweights noise-dominated low-expression features
 
-DualSimplex #ref:Kleverov& scales a non-negative data matrix $V$ to uniform row and column sums using Sinkhorn scaling.
+DualSimplex<sup>ref:Kleverov</sup> scales a non-negative data matrix to uniform row and column sums using Sinkhorn scaling.
 It then estimates low-dimensional feature and sample subspaces by singular value decomposition (SVD).
 Finally, it finds linked simplex vertices in those subspaces to recover component expression profiles $\widehat{W}$ and sample mixing proportions $\widehat{H}$ (Fig. 1A).
-To test how noise structure affects this pipeline, we simulated 20 replicate rank-3 noiseless matrices $V^* = WH$ with 2,153 features and 503 samples.
+To test how noise structure affects this pipeline, we simulated 20 replicate rank-3 noiseless matrices $V = WH$ with 2,153 features and 503 samples.
 Columns of $W$ give component expression profiles, and columns of $H$ give sample mixing proportions (Fig. 1A; Methods).
-We independently perturbed each entry of $V^*$ under four noise models: clipped normal (Normal), Poisson, negative binomial (NB), and multiplicative gamma (Mul).
+We independently perturbed each entry of $V$ to obtain $V_{\text{obs}}$ under four noise models: clipped normal (Normal), Poisson, negative binomial (NB), and multiplicative gamma (Mul).
 We tested signal-to-noise ratios (SNRs) from $10^4$ to $1$ with a noiseless control ($\varnothing$, SNR $\infty$; Methods).
 At each SNR, we set model parameters to match the same target pooled-variance SNR #ref:Hastie;Hu&, while allowing the noise distribution to vary with expression levels (Methods).
 
