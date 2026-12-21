@@ -129,7 +129,7 @@ def assemble(slots, target):
 
 if __name__ == "__main__":
     target = (HERE.parent / "fig2S" / "figure2S.svg" if "--supplement" in sys.argv[1:]
-              else HERE / "figure4.svg")
+              else HERE / "figure3.svg")
     with target.with_name("plot-slots.csv").open() as stream:
         all_slots = list(csv.DictReader(stream))
     assemble(all_slots, target)

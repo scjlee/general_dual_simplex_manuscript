@@ -1,6 +1,6 @@
 # Supplementary Figure 2S
 
-Active review target and editable master: `figure2S.svg` (180 × 180 mm; panels follow Figure 4; naming alignment with Figure 4 pending).
+Active review target: `figure2S.png` (600 dpi). Editable master: `figure2S.svg` (180 × 180 mm; panels follow Figure 3; naming alignment with Figure 3 pending).
 
 [Editable SVG](figure2S.svg) · [Vector PDF](figure2S.pdf) · [600 dpi PNG](figure2S.png)
 
@@ -8,7 +8,7 @@ Active review target and editable master: `figure2S.svg` (180 × 180 mm; panels 
 
 Homoskedastic and quadratic variance function (QVF) marginal scaling in the
 rank-3 balanced-population simulation, with Expression scaling as the
-reference. The panels follow Figure 4.
+reference. The panels follow Figure 3.
 
 - **A** shows feature variance shares before scaling and after scaling or
   standardization. The shades mark bins formed from pooled raw-expression
@@ -28,7 +28,7 @@ reference. The panels follow Figure 4.
   at rank 3. The dashed Raw curve with open points marks the overlap with
   Homoskedastic. The dotted QVF curve with open points distinguishes it
   from the nearby Expression curve. The spectra use the normalization
-  described for Figure 4C.
+  described for Figure 3C.
   For NB and Normal, QVF selected β = 0 (Landa Poisson bi-whitening) except
   for NB at SNR 10⁰, where the fits include β = 0.05.
 - **D** shows projection RMSE. **E** shows deconvolution RMSE. Within each
@@ -61,18 +61,18 @@ record is in `artifact/handoff/20261214-0434_claude_figure2S_review_response.md`
 Run from the repository root with the manuscript renv. For extraction,
 set `GDS_LIB` to a library containing GeneralDualSimplex 0.47.0 built from
 commit `337174d007a9205e0fc6368ead65c7e265eae340` as in the
-[Figure 4 instructions](../fig4/README.md). Rendering from the saved panel
+[Figure 3 instructions](../fig3/README.md). Rendering from the saved panel
 inputs requires only the plotting packages.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 GDS_LIB=/tmp/gds-mul-review-library \
   GDS_BUILD_COMMIT=337174d007a9205e0fc6368ead65c7e265eae340 \
-  Rscript figure/fig4/extract_data.R --supplement
-Rscript figure/fig4/render_plots.R --supplement
-python3 -B figure/fig4/assemble.py --supplement
+  Rscript figure/fig3/extract_data.R --supplement
+Rscript figure/fig3/render_plots.R --supplement
+python3 -B figure/fig3/assemble.py --supplement
 inkscape figure/fig2S/figure2S.svg --export-type=pdf
 inkscape figure/fig2S/figure2S.svg --export-type=png --export-dpi=600
 ```
 
 The assembler refreshes the named plot groups in the SVG master. The
-normalization and nominal SNR calibration follow [Figure 4](../fig4/README.md).
+normalization and nominal SNR calibration follow [Figure 3](../fig3/README.md).

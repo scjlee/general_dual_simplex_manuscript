@@ -6,4 +6,4 @@ Loaded package build commit: 337174d007a9205e0fc6368ead65c7e265eae340
 Selected noise level (A, B, C spectra): 1/10
 Supplied archives (generating commits unknown):
 /data/k3_simulation_balanced-population.rds 0.47.0 eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772
-Generator: figure/fig4/extract_data.R, from 261208_figure4_components.Rmd
+Generator: figure/fig3/extract_data.R, from 261208_figure3_components.Rmd

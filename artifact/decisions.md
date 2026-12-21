@@ -1944,3 +1944,15 @@ Decision. Use `figure/fig2/figure2.png` for review and `figure/fig2/figure2.svg`
 Evidence. Claude Opus 5.5 and Gemini 4 Neon supported retaining Random. See the initial composite at `7e1f065ad81d29a28667f6c9e92229dff4e4dc1f`, Panel D and `figure/fig2/figure2_sources.md` for archive provenance and limitations.
 
 Revisit if. The original simulation archive is verified or the user requests a different comparison.
+
+## 2026-12-21 — Restore marginal-scaling simulations as Figure 3 and set the five-figure plan
+
+Context. After completing the five-panel Figure 2 draft and reviewing the stale Figure 3–4 text (`fig3-4.pdf`) alongside `figure/fig4/figure4.png`, the user set the manuscript's five-figure structure: (1) Figure 1 uniform-scaling noise vulnerability, (2) Figure 2 positive diagonal scaling and linked dual simplices, (3) restore the marginal-scaling simulation benchmark as Figure 3, (4) dedicate Figure 4 to the correspondence analysis (CA) connection with classical contingency education data (touching on Poisson noise and referencing Figure 3), and (5) dedicate Figure 5 to real TCGA data analysis.
+
+Options. (a) Keep Figure 3 reserved for CA or TCGA and leave the simulations at Figure 4; (b) restore the simulations as Figure 3 with Homoskedastic promoted to main Figure 3 and an early CA pointer in Figure 2 prose; (c) restore the simulations as Figure 3 with Uniform, Expression and Landa (keeping Homoskedastic and QVF in the supplement), leave `text/result/figure2.md` without an early CA pointer, and place CA/education at Figure 4 and TCGA at Figure 5.
+
+Decision. Adopt option (c). Move `figure/fig4/` back to `figure/fig3/` (active review target `figure/fig3/figure3.png`, editable master `figure/fig3/figure3.svg`) and update active script/README references without regenerating artwork yet. Keep Homoskedastic and QVF in the supplementary figure (`figure/fig2S/`, to be renumbered) and cite them in `text/result/figure3.md`. Leave `text/result/figure2.md` unchanged (introduce CA in Figure 4). Draft revised `text/result/figure3.md` around the noise-dependent scaling reversal and submit it for fresh cross-provider review.
+
+Evidence. Both Lead (`artifact/handoff/20261220-2005_lead_fig3_fig4_narrative_feedback.md`) and independent Codex GPT-6.3-Astra review (`artifact/handoff/20261220-2005_astra_fig3_fig4_narrative_review_response.md`) confirmed that `text/result/figure2.md` hands off directly to the simulation comparison, that the stale Figure 3 draft inverted the multiplicative-noise result (Uniform beats Expression and Landa in 100/100 matched `H` runs in `figure/fig3/panelD/input_data.rds`), and that the five-figure sequence is coherent provided Figure 4 demonstrates a clear GDS contribution beyond classical CA.
+
+Revisit if. The chosen education contingency table fails to yield stable, interpretable GDS simplices beyond classical CA, or if Figure 3 artwork is refreshed to expose the multiplicative-noise reversal and reconcile archive/binning differences with Figure 1.

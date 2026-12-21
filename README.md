@@ -21,7 +21,7 @@ Manuscript drafts, figures and the research record for the general dual simplex 
 
 ## Environment and tools
 
-- **R (`renv`):** R 4.5.3 with Bioconductor 3.22. Packages are locked in `renv.lock` (ask before adding dependencies). Run `renv::restore()` (requires the matching `GeneralDualSimplex` version checked out at `../general_dual_simplex`) and figure scripts from the repository root (e.g., `Rscript figure/fig4/render_plots.R`).
+- **R (`renv`):** R 4.5.3 with Bioconductor 3.22. Packages are locked in `renv.lock` (ask before adding dependencies). Run `renv::restore()` (requires the matching `GeneralDualSimplex` version checked out at `../general_dual_simplex`) and figure scripts from the repository root (e.g., `Rscript figure/fig3/render_plots.R`).
 - **`GeneralDualSimplex` provenance:** Installed locally (`Source: Local`, no commit in `renv.lock`). Scripts that extract or generate figure data write package commit, version, `git status --porcelain R src`, and input archive metadata to `package_commit.txt`. Before re-extracting data, compare the archive's SHA-256 with the recorded checksum; after a package upgrade (`renv::install("../general_dual_simplex")`), compare regenerated numerical results before running `renv::snapshot()`.
 - **System tools:** Inkscape 1.4+, Liberation Sans (or Arial), Python 3 (+ Pillow), and Poppler (`pdftoppm`, `pdftotext`, `pdfinfo`).
 - **Local scripts:** `script/decision-log.py artifact/decisions.md` (`-r 5`, `-l`, `-g <pattern>`, `-t <words>`); `script/extract-report.py <report.html> --out out/<name>` (`--fig-scale 1` for full-size figures).

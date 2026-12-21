@@ -1,4 +1,4 @@
-# Plot code extracted from 261208_figure4_components.Rmd, sections A–D.
+# Plot code extracted from 261208_figure3_components.Rmd, sections A–D.
 # The Rmd layers and summaries are retained; devices use the final slot sizes.
 suppressPackageStartupMessages({
   library(data.table)
@@ -6,7 +6,7 @@ suppressPackageStartupMessages({
   library(ggh4x)
 })
 supplement <- "--supplement" %in% commandArgs(trailingOnly = TRUE)
-out <- if (supplement) "figure/fig2S" else "figure/fig4"
+out <- if (supplement) "figure/fig2S" else "figure/fig3"
 inputs <- setNames(lapply(LETTERS[1:4], function(letter) {
   readRDS(file.path(out, paste0("panel", letter), "input_data.rds"))
 }), LETTERS[1:4])

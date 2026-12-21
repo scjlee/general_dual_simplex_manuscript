@@ -52,5 +52,5 @@ writeLines(c(
   "Marginal: uniform",
   "Scaled input: figure/fig1/panelD/input_data.rds, spectrum",
   "See figure/fig1/panelD/package_commit.txt for the scaled input's provenance.",
-  "Raw normalization: figure/fig4/extract_data.R, Figure 4C spectrum."
+  "Raw normalization: figure/fig3/extract_data.R, Figure 3C spectrum."
 ), file.path(folder, "package_commit.txt"))
