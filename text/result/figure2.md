@@ -84,3 +84,4 @@ Generalized DualSimplex (GDS) uses these relations to analyze an observed input 
 GDS first scales the input, then estimates both subspaces from the leading $k$ singular vectors of the marginal-weighted SVD.
 It fits linked simplex corners (vertices) and reconstructs the scaled factors using the relations in Fig. 2C.
 Finally, it reverses the scaling and sets the component scales to obtain estimates $\widehat W$ and $\widehat H$ (Methods).
+
