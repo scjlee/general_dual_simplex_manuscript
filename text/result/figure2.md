@@ -42,7 +42,7 @@ Z\sqrt{\mathbf c}=\sqrt{\mathbf r},
 $$
 
 which indcate $\sqrt{\mathbf c}$ and $\sqrt{\mathbf r}$ are the singular vectors of $Z$.
-Infact, Perron–Frobenius theorem guarantees $\sqrt{\mathbf c}$ and $\sqrt{\mathbf r}$ will always be the first singular vectors pair<sup>Meyer-2000-textbook</sup>.
+Infact, Perron–Frobenius theorem guarantees $\sqrt{\mathbf r/T}$ and $\sqrt{\mathbf c/T}$ will always be the first singular vectors pair<sup>Meyer-2000-textbook</sup>.
 We can therefore use a single SVD of $Z$ to obtain both projections (Fig. 2B).
 We call this the marginal-weighted SVD and write
 
@@ -51,25 +51,14 @@ Z=S^T\Sigma R,
 \qquad \Phi=S D_r^{-1/2},\quad \Psi=R D_c^{-1/2}.
 $$
 
-The rows of $S$ and $R$ are the left and right singular vectors corresponding to the $k$ nonzero singular values in $\Sigma$.
-For feature profiles, the expression $Z=D_r^{1/2}V_{\mathrm{ss}}D_c^{-1/2}$ distinguishes two roles for the marginals.
-The factor $D_c^{-1/2}$ rescales the sample axes in the same way for every feature and enters the projection $\Psi$.
-The factor $D_r^{1/2}$ multiplies feature profile $i$ by $\sqrt{r_i}$, weighting its squared contribution to $Z$ by $r_i$.
-We omit this factor when computing profile coordinates.
-For sample profiles, the roles of the marginals reverse, as seen from $Z=D_r^{-1/2}V_{\mathrm{fs}}D_c^{1/2}$.
-The resulting coordinates are $V_{\mathrm{ss}}\Psi^T$ for features and $\Phi V_{\mathrm{fs}}$ for samples.
+The rows of $S$ and $R$ are the left and right singular vectors corresponding to the $k$ nonzero singular values in $\Sigma$, and $\Phi$ and $\Psi$ are the bases of projections.
+The $D_r^{-1/2}$ and $D_c^{-1/2}$ turn every entry of the first rows of $\Phi$ and $\Psi$ to $1/\sqrt T$.
+These leading bases are perpendicular to the ($k-1$)-dimensional simplex planes as the constent SVD vectors used in the original DualSimplex pipeline (Fig. 2C).
 
-The two identities relating the square roots of the marginals, together with the non-negativity of $Z$, imply that the positive unit vectors $\sqrt{\mathbf r/T}$ and $\sqrt{\mathbf c/T}$ form a leading singular pair of $Z$ with singular value $\sigma_1=1$.
-We choose these vectors as the first rows of $S$ and $R$.
-The marginal factors then cancel in the first rows of $\Phi$ and $\Psi$, leaving every entry equal to $1/\sqrt T$.
-In each space, the first projection direction is perpendicular to the unit-sum plane (Fig. 2C).
-Every profile thus has first coordinate $1/\sqrt T$, and the remaining $k-1$ coordinates locate it within its simplex.
-
-Both Uniform and Expression scaling are instances of positive diagonal scaling, $\widetilde V=D_a V D_b$, where $\mathbf a$ and $\mathbf b$ contain positive row and column multipliers (Fig. 2A).
+Both uniform and expression scaling are special cases of positive diagonal scaling, $\widetilde V=D_a V D_b$, where both $\mathbf a$ and $\mathbf b$ have positive diagonal (Fig. 2A).
 To see how this scaling preserves the link between the simplices, we write $\widetilde V=(D_a W)(H D_b)$.
-We normalize the columns of $D_a W$ and the rows of $H D_b$ to sum to one, obtaining $\widetilde W$ and $\widetilde H$.
-For each component, we multiply its column sum in $D_a W$ by its row sum in $H D_b$ to obtain its mass.
-Collecting these masses in a diagonal matrix $M$ gives $\widetilde V=\widetilde W M\widetilde H$.
+By normalizing the columns of $D_a W$ and the rows of $H D_b$ to sum to one, we get $\widetilde W=(D_a W)D^{-1}_{(D_a W)^T\mathbf 1}$ and $\widetilde H=(D_a W)D^{-1}_{(HD_b)\mathbf 1}$.
+By writing mass diagonal $M=D_{(D_a W)^T\mathbf 1} D_{(HD_b)\mathbf 1}$, we get $\widetilde V=\widetilde W M\widetilde H$.
 Row normalization of $\widetilde V$ expresses each feature profile as a convex combination of rows of $\widetilde H$.
 Column normalization expresses each sample profile as a convex combination of columns of $\widetilde W$.
 The projections diagonalize $\widetilde V$, giving $\Phi\widetilde V\Psi^T=SZR^T=\Sigma$.
@@ -79,33 +68,17 @@ $$
 \Omega M X=\Phi\widetilde V\Psi^T=\Sigma.
 $$
 
-Because all vertices share the first coordinate $1/\sqrt T$, the link determines the sample vertices $\Omega$ and component masses $M$ from the feature vertices $X$ for a given SVD of $Z$ and total $T$ (Methods).
 Vertex positions, masses and nontrivial singular values can change with scaling, but the link holds for every positive diagonal scaling of $V$.
+Scaling therefore become tunable parameters.
 
-Scaling is therefore a tunable choice.
-For factorizable $V=WH$, $Z$ has rank $k$ under every positive diagonal scaling.
-The SVD therefore reconstructs $Z$ exactly using $k$ singular vectors on each side.
-The marginals control how strongly each profile contributes to the decomposition.
-On the rescaled sample axes, we measure each feature profile's squared distance from the marginal-weighted mean profile.
-Weighting each squared distance by $r_i$ and summing over features gives the sum of the squared nontrivial singular values of $Z$.
-Equivalently, we obtain the same total from the squared distances of sample profiles from their marginal-weighted mean on the rescaled feature axes, with weights $c_j$ (Methods).
-
-For a common total $T$, Uniform scaling gives every feature profile the same weight $T/m$.
-Expression scaling weights each feature in proportion to its total in $V$.
-Features with below-average totals therefore receive less weight under Expression scaling than under Uniform scaling.
-More generally, we can prescribe any positive row and column sums attainable by diagonal scaling.
+In general, we can prescribe any positive row and column sums attainable by diagonal scaling.
 These feasible sums set the profile weights directly.
 The resulting scaling multiplies each entry $V_{ij}$ by $a_i b_j/\sqrt{r_i c_j}$ to obtain $Z_{ij}$.
-The Sinkhorn–Knopp algorithm alternately rescales rows and columns and converges to the unique scaled matrix with those sums #ref:Idel& (Methods).
-In an illustrative, exactly factorizable rank-three example $V=WH$, both triangles remained recognizable in coordinates 2 and 3 under Uniform and Expression scaling and with randomly drawn feasible sums (Fig. 2D).
+The Sinkhorn–Knopp algorithm alternately rescales rows and columns and converges to the unique scaled matrix with those sums <sup>ref:Idel</sup> (Methods).
+As an example, we generate exactly factorizable rank-three data and scale it with different marginal targets.
+Both triangles remained recognizable in coordinates 2 and 3 under Uniform and Expression scaling and with randomly drawn feasible sums (Fig. 2D).
 
 Generalized DualSimplex (GDS) uses these relations to analyze an observed input matrix $V_{\mathrm{obs}}$, given a target rank $k$ and a scaling choice (Fig. 2E).
 GDS first scales the input, then estimates both subspaces from the leading $k$ singular vectors on each side of the marginal-weighted SVD.
 It fits linked simplex corners (vertices) and reconstructs the scaled factors using the relations in Fig. 2C.
 Finally, it reverses the scaling to obtain estimates $\widehat W$ and $\widehat H$ (Methods).
-
-The product $\widehat W\widehat H$ does not determine the scale of individual components.
-Multiplying a column of $\widehat W$ by a positive constant and dividing the corresponding row of $\widehat H$ by the same constant leaves the product unchanged.
-For deconvolution, we assume that each column of $H$ contains mixing proportions that sum to one.
-GDS then fits component scales by least squares to bring the column sums of $\widehat H$ close to one (Methods).
-We next compare how well different scaling choices recover component expression profiles and sample mixing proportions.
