@@ -75,13 +75,18 @@ def add(parent, kind, name, **attrs):
     return ET.SubElement(parent, tag(kind), {"id": name, **attrs})
 
 
-def label(parent, name, x, y, value, *, size=6, bold=False, center=False, color="#161616"):
+def label(parent, name, x, y, value, *, sub="", tail="", size=6, bold=False, center=False, color="#161616"):
     node = add(parent, "text", name, x=str(x), y=str(y), fill=color, **{
         "font-family": FONT, "font-size": str(size * PT_TO_MM),
         "font-weight": "bold" if bold else "normal",
         "text-anchor": "middle" if center else "start",
     })
     node.text = value
+    if sub:
+        script = add(node, "tspan", f"{name}-sub", **{
+            "font-size": str(5 * PT_TO_MM), "baseline-shift": "sub"})
+        script.text = sub
+        script.tail = tail
 
 
 def rectangle(parent, name, x, y, width, height, fill="none", *, rounded=False, dashed=False):
@@ -101,12 +106,12 @@ def arrow(parent, name, left, right, y):
         points=f"{right-1.5},{y-0.75} {right},{y} {right-1.5},{y+0.75}", fill="#333")
 
 
-def matrix(parent, name, title, center, values, colors):
+def matrix(parent, name, title, center, values, colors, **title_parts):
     tile = 1.7
     y = 12.55
     width = tile * len(values[0])
     left = center - width / 2
-    label(parent, f"{name}-label", center, 11.35, title, center=True)
+    label(parent, f"{name}-label", center, 11.35, title, center=True, **title_parts)
     group = add(parent, "g", name)
     for row, values_row in enumerate(values):
         for column, value in enumerate(values_row):
@@ -144,14 +149,14 @@ def workflow(parent):
     label(parent, "method-name", 115.5, 13.1, "DualSimplex", size=7, bold=True, center=True)
     label(parent, "method-description", 115.5, 16.0, "method", center=True)
     label(parent, "method-marginals", 115.5, 19.0, "uniform row & column sums", size=5, center=True)
-    label(parent, "method-credit", 115.5, 22.0, "Kleverov and Aladyeva (2026)",
+    label(parent, "method-credit", 115.5, 22.0, "Kleverov et al. (2026)",
           size=5, center=True, color="#666666")
 
     matrix(parent, "W", "W (profiles)", 8.5, w, orange)
     matrix(parent, "H", "H (proportions)", 25, h, blue)
-    matrix(parent, "true-signal", "V* (true signal)", 44, v_true, signal)
+    matrix(parent, "true-signal", "V (true signal)", 44, v_true, signal)
     matrix(parent, "noise", "ε (noise)", 61, noise, grey)
-    matrix(parent, "observed", "V (observed data)", 82, v, signal)
+    matrix(parent, "observed", "V", 82, v, signal, sub="obs", tail=" (perturbed)")
     w_hat = [row[:] for row in w]
     h_hat = [row[:] for row in h]
     w_hat[3][0] = 1

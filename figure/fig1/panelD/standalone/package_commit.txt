@@ -1,11 +1,10 @@
-Package checkout: 43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89
+Package checkout: 69f2b577787720e0595f7cd17d2318c22e84a67e
 git status --porcelain R src:
-Loaded reader version: 0.47.0
-Loaded reader location: /tmp/gds-mul-review-library/GeneralDualSimplex
-Loaded reader build commit: 337174d007a9205e0fc6368ead65c7e265eae340 (same library as recorded in figure/fig4/panelC/package_commit.txt)
+Loaded reader version: 0.49.0
+Loaded reader location: /workspace/dual_simplex_functional/general_dual_simplex_manuscript/renv/library/linux-ubuntu-noble/R-4.5/x86_64-pc-linux-gnu/GeneralDualSimplex
 Simulation archive: /data/k3_simulation_balanced-population.rds (generating commit unknown)
-Archive SHA-256: eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772
-Archive package version: 0.47.0
+Archive SHA-256: 1f68d68d4bbd4b267852ba4e992aa66ea9119a2d70eb79d3a8590a5570fe74ed
+Archive package version: 0.49.0
 Selected perturbed level: 1/10
 Marginal: uniform
 Scaled input: figure/fig1/panelD/input_data.rds, spectrum

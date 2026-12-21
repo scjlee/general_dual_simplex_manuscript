@@ -314,7 +314,7 @@
     },
     "GeneralDualSimplex": {
       "Package": "GeneralDualSimplex",
-      "Version": "0.38.0",
+      "Version": "0.49.0",
       "Source": "Local",
       "Type": "Package",
       "Title": "General Dual Simplex Optimization and Factorization",
@@ -352,10 +352,10 @@
       "Encoding": "UTF-8",
       "Config/roxygen2/version": "8.1.1",
       "Config/testthat/edition": "3",
-      "Collate": "'GeneralDualSimplex-package.R' 'RcppExports.R' 'benchmark.R' 'dso-clustering.R' 'dso-filtering.R' 'dso-helper.R' 'dso-initialization.R' 'dso-optimization.R' 'dso-reduction.R' 'dso-projection.R' 'dso-scaling.R' 'dso-object.R' 'dso-optimization-alignment.R' 'dso-optimization-positivity.R' 'dso-optimization-post-processing.R' 'dso-optimization-qp.R' 'dso-visualization.R' 'simulation.R'",
+      "Collate": "'GeneralDualSimplex-package.R' 'RcppExports.R' 'benchmark.R' 'dso-clustering.R' 'dso-filtering.R' 'dso-helper.R' 'dso-initialization.R' 'dso-optimization.R' 'dso-reduction.R' 'dso-projection.R' 'dso-scaling.R' 'dso-object.R' 'dso-optimization-alignment.R' 'dso-optimization-coordinate-descent.R' 'dso-optimization-positivity.R' 'dso-optimization-post-processing.R' 'dso-optimization-qp.R' 'dso-visualization.R' 'simulation.R'",
       "Author": "Chia-Jung Lee [aut, cre] (ORCID: <https://orcid.org/0000-0002-8394-7683>)",
       "RemoteType": "local",
-      "RemoteUrl": "/workspace/dual_simplex_functional/general_dual_simplex"
+      "RemoteUrl": "../general_dual_simplex"
     },
     "KernSmooth": {
       "Package": "KernSmooth",

@@ -3,8 +3,8 @@
 Active review target and editable master: `figure1.svg` (180 × 151 mm; promoted in `f314175`).
 
 The main figure is 180 × 151 mm. Panels D and E share one row. The
-nominal SNR values appear as powers of ten, with ∞ for the noiseless
-control. Panel A's matrix tiles are illustrative.
+SNR values appear as powers of ten from 10⁴ to 10², with 10 and 1 at the lower
+levels and ∞ for the noiseless control. Panel A's matrix tiles are illustrative.
 
 - [Editable SVG](figure1.svg)
 - [Vector PDF](figure1.pdf)
@@ -17,23 +17,23 @@ control. Panel A's matrix tiles are illustrative.
 
 The plots use uniform marginals from
 `/data/k3_simulation_balanced-population.rds`
-(SHA-256 `eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772`).
-The archive records GeneralDualSimplex 0.47.0. Its generating commit is
+(SHA-256 `1f68d68d4bbd4b267852ba4e992aa66ea9119a2d70eb79d3a8590a5570fe74ed`).
+The archive records GeneralDualSimplex 0.49.0. Its generating commit is
 unknown. Each panel directory holds the plotted data and records the
 package checkout, installed reader and version in the archive. The checkout
-was `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89` (0.47.0). Rendering used
-the installed version 0.38.0, whose source commit is unavailable in its metadata.
+was `69f2b577787720e0595f7cd17d2318c22e84a67e` (0.49.0), matching the installed
+version 0.49.0 in `renv.lock`.
 
 B, C and D-right show all five perturbed levels and the noiseless control.
-D-left, E and F use SNR 10¹ for the perturbed examples. SNR 10¹ is the reciprocal of the archived noise level
+D-left, E and F use SNR 10 for the perturbed examples. SNR 10 is the reciprocal of the archived noise level
 10⁻¹, which is closest to the former 1/16 on a log scale. D-left overlays the
 raw and scaled spectra.
-Nominal SNR divides signal variance by target noise variance. The archive
+Target SNR divides signal variance by target noise variance. The archive
 records the reciprocal, as defined under `FindGridPoint` in package
-`R/simulation.R` (0.47.0, `43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89`).
+`R/simulation.R` (0.49.0, `69f2b577787720e0595f7cd17d2318c22e84a67e`).
 
 The rank-plot cutoff and means above it were checked against
-`panelE/input_data.rds` (entry `rank`). At SNR 10¹, the paired
+`panelE/input_data.rds` (entry `rank`). At SNR 10, the paired
 variance-share filter excludes Normal seeds 2, 16, 19 and 20 from E and F
 because their post-scaling shares are missing. See the `rank` entry and
 `panelF/input_data.rds` (entry `by-bin`) for the plotted replicates.

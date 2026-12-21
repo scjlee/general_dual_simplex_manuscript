@@ -81,7 +81,7 @@ experiments[["NOISE"]] %<>% factor(levels = noise_model_to_plot)
 
 ```{r noise-levels}
 snr_labels <- c("0" = "∞", "1/10000" = "10⁴", "1/1000" = "10³",
-                "1/100" = "10²", "1/10" = "10¹", "1" = "10⁰")
+                "1/100" = "10²", "1/10" = "10", "1" = "1")
 all_noise_levels <- if (is.factor(experiments$NOISE_LEVEL)) {
   levels(droplevels(experiments$NOISE_LEVEL))
 } else {
@@ -425,7 +425,8 @@ p <- ggplot(
     alpha = 0.6,
     show.legend = FALSE
   ) +
-  facet_nested(cols = vars(NOISE, scaling))+
+  facet_nested(cols = vars(NOISE, scaling),
+    labeller = labeller(NOISE = noise_strip_labels)) +
   scale_y_continuous(expand = expansion(mult = c(0.01, 0.01))) +
   labs(
     x = "Raw expression bin",
