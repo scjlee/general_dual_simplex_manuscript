@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="fig1d-selected-models" width="91mm" height="62mm" viewBox="0 0 91 62"><title id="plot-title">Figure 1D — Raw and scaled spectra</title><desc id="plot-description">Curves show seed means for rank 3. Perturbed runs use SNR 10. Raw curves are dashed. Scaled curves use uniform marginals, with solid lines, markers and min–max ribbons.</desc><g id="layer-spectrum" inkscape:groupmode="layer" inkscape:label="Spectrum"><rect id="page-white" width="91" height="62" fill="white" /><g id="spectrum-spectrum-content" transform="scale(0.35277777777777775)"><g class="svglite" id="spectrum-g-0001">
+<defs id="spectrum-defs-0002">
+  <style type="text/css" id="spectrum-style-0003">
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  </style>
+</defs>
+<defs id="spectrum-defs-0004">
+  <clipPath id="spectrum-cpMC4wMHwyNTcuOTV8MC4wMHwxNzUuNzU=">
+    <rect x="0.00" y="0.00" width="257.95" height="175.75" id="spectrum-rect-0006" />
+  </clipPath>
+</defs>
+<g clip-path="url(#spectrum-cpMC4wMHwyNTcuOTV8MC4wMHwxNzUuNzU=)" id="spectrum-g-0007">
+<rect x="0.000000000000032" y="0.000000000000028" width="257.95" height="175.75" style="stroke-width: 0.68; stroke: #FFFFFF; fill: #FFFFFF;" id="spectrum-rect-0008" />
+</g>
+<defs id="spectrum-defs-0009">
+  <clipPath id="spectrum-cpMjEuOTh8MjUwLjk4fDIwLjEyfDExMC45NA==">
+    <rect x="21.98" y="20.12" width="229.00" height="90.83" id="spectrum-rect-0011" />
+  </clipPath>
+</defs>
+<g clip-path="url(#spectrum-cpMjEuOTh8MjUwLjk4fDIwLjEyfDExMC45NA==)" id="spectrum-g-0012">
+<rect x="21.98" y="20.12" width="229.00" height="90.83" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0013" />
+<line x1="58.41" y1="110.94" x2="58.41" y2="20.12" style="stroke-width: 0.43; stroke: #777777; stroke-dasharray: 1.00,3.00; stroke-linecap: butt;" id="spectrum-line-0014" />
+<polygon points="32.39,47.57 58.41,49.51 84.43,106.22 110.45,106.23 136.48,106.23 162.50,106.24 188.52,106.25 214.55,106.25 240.57,106.26 240.57,106.45 214.55,106.45 188.52,106.45 162.50,106.44 136.48,106.43 110.45,106.43 84.43,106.42 58.41,55.33 32.39,51.47 " style="stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #0072B2; fill-opacity: 0.16;" id="spectrum-polygon-0015" />
+<polyline points="32.39,47.57 58.41,49.51 84.43,106.22 110.45,106.23 136.48,106.23 162.50,106.24 188.52,106.25 214.55,106.25 240.57,106.26 " style="stroke-width: 0.68; stroke: none; stroke-linecap: butt;" id="spectrum-polyline-0016" />
+<polyline points="240.57,106.45 214.55,106.45 188.52,106.45 162.50,106.44 136.48,106.43 110.45,106.43 84.43,106.42 58.41,55.33 32.39,51.47 " style="stroke-width: 0.68; stroke: none; stroke-linecap: butt;" id="spectrum-polyline-0017" />
+<polygon points="32.39,43.88 58.41,45.97 84.43,107.58 110.45,107.58 136.48,107.58 162.50,107.58 188.52,107.58 214.55,107.58 240.57,107.58 240.57,107.58 214.55,107.58 188.52,107.58 162.50,107.58 136.48,107.58 110.45,107.58 84.43,107.58 58.41,52.61 32.39,48.56 " style="stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #000000; fill-opacity: 0.16;" id="spectrum-polygon-0018" />
+<polyline points="32.39,43.88 58.41,45.97 84.43,107.58 110.45,107.58 136.48,107.58 162.50,107.58 188.52,107.58 214.55,107.58 240.57,107.58 " style="stroke-width: 0.68; stroke: none; stroke-linecap: butt;" id="spectrum-polyline-0019" />
+<polyline points="240.57,107.58 214.55,107.58 188.52,107.58 162.50,107.58 136.48,107.58 110.45,107.58 84.43,107.58 58.41,52.61 32.39,48.56 " style="stroke-width: 0.68; stroke: none; stroke-linecap: butt;" id="spectrum-polyline-0020" />
+<polygon points="32.39,104.76 58.41,104.93 84.43,105.58 110.45,105.73 136.48,105.77 162.50,106.08 188.52,106.12 214.55,106.18 240.57,106.25 240.57,106.56 214.55,106.53 188.52,106.51 162.50,106.46 136.48,106.43 110.45,106.29 84.43,106.17 58.41,106.01 32.39,105.95 " style="stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #CC79A7; fill-opacity: 0.16;" id="spectrum-polygon-0021" />
+<polyline points="32.39,104.76 58.41,104.93 84.43,105.58 110.45,105.73 136.48,105.77 162.50,106.08 188.52,106.12 214.55,106.18 240.57,106.25 " style="stroke-width: 0.68; stroke: none; stroke-linecap: butt;" id="spectrum-polyline-0022" />
+<polyline points="240.57,106.56 214.55,106.53 188.52,106.51 162.50,106.46 136.48,106.43 110.45,106.29 84.43,106.17 58.41,106.01 32.39,105.95 " style="stroke-width: 0.68; stroke: none; stroke-linecap: butt;" id="spectrum-polyline-0023" />
+<polyline points="32.39,31.16 58.41,38.94 84.43,101.73 110.45,102.23 136.48,102.51 162.50,102.77 188.52,102.99 214.55,103.14 240.57,103.30 " style="stroke-width: 0.43; stroke: #0072B2; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;" id="spectrum-polyline-0024" />
+<polyline points="32.39,23.48 58.41,32.04 84.43,107.58 110.45,107.58 136.48,107.58 162.50,107.58 188.52,107.58 214.55,107.58 240.57,107.58 " style="stroke-width: 0.43; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;" id="spectrum-polyline-0025" />
+<polyline points="32.39,31.31 58.41,39.06 84.43,105.35 110.45,105.37 136.48,105.38 162.50,105.39 188.52,105.40 214.55,105.41 240.57,105.41 " style="stroke-width: 0.43; stroke: #CC79A7; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;" id="spectrum-polyline-0026" />
+<polyline points="32.39,49.63 58.41,51.93 84.43,106.31 110.45,106.32 136.48,106.32 162.50,106.33 188.52,106.33 214.55,106.33 240.57,106.34 " style="stroke-width: 0.43; stroke: #0072B2; stroke-linecap: butt;" id="spectrum-polyline-0027" />
+<polyline points="32.39,46.30 58.41,48.72 84.43,107.58 110.45,107.58 136.48,107.58 162.50,107.58 188.52,107.58 214.55,107.58 240.57,107.58 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0028" />
+<polyline points="32.39,105.36 58.41,105.62 84.43,105.92 110.45,106.07 136.48,106.18 162.50,106.27 188.52,106.31 214.55,106.37 240.57,106.41 " style="stroke-width: 0.43; stroke: #CC79A7; stroke-linecap: butt;" id="spectrum-polyline-0029" />
+<circle cx="32.39" cy="49.63" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0030" />
+<circle cx="58.41" cy="51.93" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0031" />
+<circle cx="84.43" cy="106.31" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0032" />
+<circle cx="110.45" cy="106.32" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0033" />
+<circle cx="136.48" cy="106.32" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0034" />
+<circle cx="162.50" cy="106.33" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0035" />
+<circle cx="188.52" cy="106.33" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0036" />
+<circle cx="214.55" cy="106.33" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0037" />
+<circle cx="240.57" cy="106.34" r="0.94" style="stroke-width: 0.45; stroke: #0072B2; fill: #0072B2;" id="spectrum-circle-0038" />
+<circle cx="32.39" cy="105.36" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0039" />
+<circle cx="58.41" cy="105.62" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0040" />
+<circle cx="84.43" cy="105.92" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0041" />
+<circle cx="110.45" cy="106.07" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0042" />
+<circle cx="136.48" cy="106.18" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0043" />
+<circle cx="162.50" cy="106.27" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0044" />
+<circle cx="188.52" cy="106.31" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0045" />
+<circle cx="214.55" cy="106.37" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0046" />
+<circle cx="240.57" cy="106.41" r="0.94" style="stroke-width: 0.45; stroke: #CC79A7; fill: #CC79A7;" id="spectrum-circle-0047" />
+<circle cx="32.39" cy="46.30" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0048" />
+<circle cx="58.41" cy="48.72" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0049" />
+<circle cx="84.43" cy="107.58" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0050" />
+<circle cx="110.45" cy="107.58" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0051" />
+<circle cx="136.48" cy="107.58" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0052" />
+<circle cx="162.50" cy="107.58" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0053" />
+<circle cx="188.52" cy="107.58" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0054" />
+<circle cx="214.55" cy="107.58" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0055" />
+<circle cx="240.57" cy="107.58" r="0.94" style="stroke-width: 0.45; fill: #000000;" id="spectrum-circle-0056" />
+</g>
+<g clip-path="url(#spectrum-cpMC4wMHwyNTcuOTV8MC4wMHwxNzUuNzU=)" id="spectrum-g-0057">
+<polyline points="21.98,110.94 21.98,20.12 " style="stroke-width: 0.43; stroke-linecap: square;" id="spectrum-polyline-0058" />
+<text x="18.60" y="109.82" text-anchor="end" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0059">0</text>
+<text x="18.60" y="80.22" text-anchor="end" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0060">2</text>
+<text x="18.60" y="50.62" text-anchor="end" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0061">4</text>
+<polyline points="19.99,107.58 21.98,107.58 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0062" />
+<polyline points="19.99,77.98 21.98,77.98 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0063" />
+<polyline points="19.99,48.38 21.98,48.38 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0064" />
+<polyline points="21.98,110.94 250.98,110.94 " style="stroke-width: 0.43; stroke-linecap: square;" id="spectrum-polyline-0065" />
+<polyline points="32.39,112.93 32.39,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0066" />
+<polyline points="58.41,112.93 58.41,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0067" />
+<polyline points="84.43,112.93 84.43,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0068" />
+<polyline points="110.45,112.93 110.45,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0069" />
+<polyline points="136.48,112.93 136.48,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0070" />
+<polyline points="162.50,112.93 162.50,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0071" />
+<polyline points="188.52,112.93 188.52,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0072" />
+<polyline points="214.55,112.93 214.55,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0073" />
+<polyline points="240.57,112.93 240.57,110.94 " style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-polyline-0074" />
+<text x="32.39" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0075">2</text>
+<text x="58.41" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0076">3</text>
+<text x="84.43" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0077">4</text>
+<text x="110.45" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0078">5</text>
+<text x="136.48" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0079">6</text>
+<text x="162.50" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0080">7</text>
+<text x="188.52" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0081">8</text>
+<text x="214.55" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="3.61px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0082">9</text>
+<text x="240.57" y="118.79" text-anchor="middle" style="font-size: 6.50px;fill: #222222; font-family: &quot;Liberation Sans&quot;;" textLength="7.22px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0083">10</text>
+<text x="136.48" y="126.70" text-anchor="middle" style="font-size: 7.00px; font-family: &quot;Liberation Sans&quot;;" textLength="1.56px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0084">i</text>
+<text transform="translate(11.79,65.53) rotate(-90)" text-anchor="middle" style="font-size: 7.00px; font-family: &quot;Liberation Sans&quot;;" textLength="87.89px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0085">Normalized singular value σᵢ</text>
+<rect x="57.25" y="135.13" width="158.45" height="16.61" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0086" />
+<text x="60.74" y="145.84" style="font-size: 7.00px; font-family: &quot;Liberation Sans&quot;;" textLength="38.91px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0087">Noise model</text>
+<rect x="103.13" y="138.62" width="14.17" height="9.64" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0088" />
+<line x1="104.55" y1="143.44" x2="115.89" y2="143.44" style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-line-0089" />
+<rect x="146.36" y="138.62" width="14.17" height="9.64" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0090" />
+<line x1="147.78" y1="143.44" x2="159.12" y2="143.44" style="stroke-width: 0.43; stroke: #CC79A7; stroke-linecap: butt;" id="spectrum-line-0091" />
+<rect x="185.54" y="138.62" width="14.17" height="9.64" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0092" />
+<line x1="186.96" y1="143.44" x2="198.29" y2="143.44" style="stroke-width: 0.43; stroke: #0072B2; stroke-linecap: butt;" id="spectrum-line-0093" />
+<text x="120.79" y="145.36" style="font-size: 5.60px; font-family: &quot;Liberation Sans&quot;;" textLength="22.08px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0094">No noise</text>
+<text x="164.02" y="145.36" style="font-size: 5.60px; font-family: &quot;Liberation Sans&quot;;" textLength="18.03px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0095">Normal</text>
+<text x="203.20" y="145.36" style="font-size: 5.60px; font-family: &quot;Liberation Sans&quot;;" textLength="9.02px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0096">Mul</text>
+<rect x="99.43" y="153.16" width="74.09" height="16.61" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0097" />
+<rect x="102.92" y="156.65" width="14.17" height="9.64" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0098" />
+<line x1="104.34" y1="161.46" x2="115.67" y2="161.46" style="stroke-width: 0.43; stroke-dasharray: 4.00,4.00; stroke-linecap: butt;" id="spectrum-line-0099" />
+<rect x="135.27" y="156.65" width="14.17" height="9.64" style="stroke-width: 0.68; stroke: none; fill: #FFFFFF;" id="spectrum-rect-0100" />
+<line x1="136.69" y1="161.46" x2="148.02" y2="161.46" style="stroke-width: 0.43; stroke-linecap: butt;" id="spectrum-line-0101" />
+<text x="120.58" y="163.39" style="font-size: 5.60px; font-family: &quot;Liberation Sans&quot;;" textLength="11.20px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0102">Raw</text>
+<text x="152.93" y="163.39" style="font-size: 5.60px; font-family: &quot;Liberation Sans&quot;;" textLength="17.11px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0103">Scaled</text>
+<text x="21.98" y="12.47" style="font-size: 8.00px; font-family: &quot;Liberation Sans&quot;;" textLength="84.09px" lengthAdjust="spacingAndGlyphs" id="spectrum-text-0104">Rank 3 signal (SNR 10)</text>
+</g>
+</g>
+</g></g></svg>
