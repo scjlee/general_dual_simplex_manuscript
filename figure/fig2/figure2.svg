@@ -5,36 +5,38 @@
 <rect id="paper" width="180" height="185" fill="white"/>
 <g id="layer_panelA" inkscape:groupmode="layer" inkscape:label="Panel A">
 <text id="panel_label_A" x="2.000" y="4.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:start;fill:#202b3a"><tspan id="panel_label_A_r1" style="font-weight:bold">A</tspan></text>
-<text id="A_V_lbl" x="8.600" y="14.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_V_lbl_r1" style="font-weight:bold">V = WH</tspan></text>
+<text id="A_V_lbl" x="10.200" y="14.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_V_lbl_r1" style="font-weight:bold">V = WH</tspan></text>
 <g id="data_A_V">
 <g id="A_V_mat">
 <g id="A_V_mat_cells">
-<rect id="A_V_mat_r1_c1" x="3.000" y="16.500" width="2.800" height="2.800" style="fill:#4cb2dc;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r1_c2" x="5.800" y="16.500" width="2.800" height="2.800" style="fill:#a79f1f;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r1_c3" x="8.600" y="16.500" width="2.800" height="2.800" style="fill:#17a492;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r1_c4" x="11.400" y="16.500" width="2.800" height="2.800" style="fill:#2aa9ad;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r2_c1" x="3.000" y="19.300" width="2.800" height="2.800" style="fill:#3cadc6;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r2_c2" x="5.800" y="19.300" width="2.800" height="2.800" style="fill:#e69f00;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r2_c3" x="8.600" y="19.300" width="2.800" height="2.800" style="fill:#06a07b;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r2_c4" x="11.400" y="19.300" width="2.800" height="2.800" style="fill:#08a07e;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r3_c1" x="3.000" y="22.100" width="2.800" height="2.800" style="fill:#2aa9ad;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r3_c2" x="5.800" y="22.100" width="2.800" height="2.800" style="fill:#43afce;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r3_c3" x="8.600" y="22.100" width="2.800" height="2.800" style="fill:#47b0d4;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r3_c4" x="11.400" y="22.100" width="2.800" height="2.800" style="fill:#0da185;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r4_c1" x="3.000" y="24.900" width="2.800" height="2.800" style="fill:#53b3e5;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r4_c2" x="5.800" y="24.900" width="2.800" height="2.800" style="fill:#19a496;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r4_c3" x="8.600" y="24.900" width="2.800" height="2.800" style="fill:#43afcf;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r4_c4" x="11.400" y="24.900" width="2.800" height="2.800" style="fill:#4eb2de;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r5_c1" x="3.000" y="27.700" width="2.800" height="2.800" style="fill:#53b3e5;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r5_c2" x="5.800" y="27.700" width="2.800" height="2.800" style="fill:#3eaec8;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r5_c3" x="8.600" y="27.700" width="2.800" height="2.800" style="fill:#43afcf;stroke:#ffffff;stroke-width:0.1411"/>
-<rect id="A_V_mat_r5_c4" x="11.400" y="27.700" width="2.800" height="2.800" style="fill:#43afce;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r1_c1" x="4.600" y="16.500" width="2.800" height="2.800" style="fill:#4cb2dc;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r1_c2" x="7.400" y="16.500" width="2.800" height="2.800" style="fill:#a79f1f;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r1_c3" x="10.200" y="16.500" width="2.800" height="2.800" style="fill:#17a492;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r1_c4" x="13.000" y="16.500" width="2.800" height="2.800" style="fill:#2aa9ad;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r2_c1" x="4.600" y="19.300" width="2.800" height="2.800" style="fill:#3cadc6;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r2_c2" x="7.400" y="19.300" width="2.800" height="2.800" style="fill:#e69f00;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r2_c3" x="10.200" y="19.300" width="2.800" height="2.800" style="fill:#06a07b;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r2_c4" x="13.000" y="19.300" width="2.800" height="2.800" style="fill:#08a07e;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r3_c1" x="4.600" y="22.100" width="2.800" height="2.800" style="fill:#2aa9ad;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r3_c2" x="7.400" y="22.100" width="2.800" height="2.800" style="fill:#43afce;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r3_c3" x="10.200" y="22.100" width="2.800" height="2.800" style="fill:#47b0d4;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r3_c4" x="13.000" y="22.100" width="2.800" height="2.800" style="fill:#0da185;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r4_c1" x="4.600" y="24.900" width="2.800" height="2.800" style="fill:#53b3e5;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r4_c2" x="7.400" y="24.900" width="2.800" height="2.800" style="fill:#19a496;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r4_c3" x="10.200" y="24.900" width="2.800" height="2.800" style="fill:#43afcf;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r4_c4" x="13.000" y="24.900" width="2.800" height="2.800" style="fill:#4eb2de;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r5_c1" x="4.600" y="27.700" width="2.800" height="2.800" style="fill:#53b3e5;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r5_c2" x="7.400" y="27.700" width="2.800" height="2.800" style="fill:#3eaec8;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r5_c3" x="10.200" y="27.700" width="2.800" height="2.800" style="fill:#43afcf;stroke:#ffffff;stroke-width:0.1411"/>
+<rect id="A_V_mat_r5_c4" x="13.000" y="27.700" width="2.800" height="2.800" style="fill:#43afce;stroke:#ffffff;stroke-width:0.1411"/>
 </g>
-<rect id="A_V_mat_frame" x="3.000" y="16.500" width="11.200" height="14.000" style="fill:none;stroke:#262626;stroke-width:0.1693"/>
+<rect id="A_V_mat_frame" x="4.600" y="16.500" width="11.200" height="14.000" style="fill:none;stroke:#262626;stroke-width:0.1693"/>
 </g>
 </g>
+<text id="A_V_dim_m" x="3.800" y="24.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:1.8500px;text-anchor:end;fill:#555555"><tspan id="A_V_dim_m_r1" style="font-weight:normal">m</tspan></text>
+<text id="A_V_dim_n" x="10.200" y="32.450" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:1.8500px;text-anchor:middle;fill:#555555"><tspan id="A_V_dim_n_r1" style="font-weight:normal">n</tspan></text>
 <g id="A_branch">
-<path id="A_stem" d="M 15.400,23.500 H 34.500" style="fill:none;stroke:#262626;stroke-width:0.1976"/>
+<path id="A_stem" d="M 17.000,23.500 H 34.500" style="fill:none;stroke:#262626;stroke-width:0.1976"/>
 <g id="A_to_unif">
 <path id="A_to_unif_line" d="M 34.500,23.500 L 40.330,12.687" style="fill:none;stroke:#262626;stroke-width:0.1976"/>
 <path id="A_to_unif_head" d="M 40.700,12.000 L 40.630,13.099 L 39.821,12.662 Z" style="fill:#262626;stroke:none"/>
@@ -44,9 +46,9 @@
 <path id="A_to_expr_head" d="M 40.700,35.000 L 39.821,34.338 L 40.630,33.901 Z" style="fill:#262626;stroke:none"/>
 </g>
 </g>
-<text id="A_scale_lbl1" x="24.950" y="15.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#555555"><tspan id="A_scale_lbl1_r1" style="font-weight:normal">Positive diagonal</tspan></text>
-<text id="A_scale_lbl2" x="24.950" y="18.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#555555"><tspan id="A_scale_lbl2_r1" style="font-weight:normal">scalings: </tspan><tspan id="A_scale_lbl2_r2" style="font-weight:normal">D</tspan><tspan id="A_scale_lbl2_r3" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan id="A_scale_lbl2_r4" style="font-weight:normal">, </tspan><tspan id="A_scale_lbl2_r5" style="font-weight:normal">D</tspan><tspan id="A_scale_lbl2_r6" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan></text>
-<text id="A_scale_eq" x="24.950" y="21.800" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_scale_eq_r1" style="font-weight:bold">Ṽ = </tspan><tspan id="A_scale_eq_r2" style="font-weight:bold">D</tspan><tspan id="A_scale_eq_r3" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">a</tspan><tspan id="A_scale_eq_r4" style="font-weight:bold"> V </tspan><tspan id="A_scale_eq_r5" style="font-weight:bold">D</tspan><tspan id="A_scale_eq_r6" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">b</tspan></text>
+<text id="A_scale_lbl1" x="25.750" y="15.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#555555"><tspan id="A_scale_lbl1_r1" style="font-weight:normal">Positive diagonal</tspan></text>
+<text id="A_scale_lbl2" x="25.750" y="18.000" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#555555"><tspan id="A_scale_lbl2_r1" style="font-weight:normal">scalings: </tspan><tspan id="A_scale_lbl2_r2" style="font-weight:normal">D</tspan><tspan id="A_scale_lbl2_r3" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">a</tspan><tspan id="A_scale_lbl2_r4" style="font-weight:normal">, </tspan><tspan id="A_scale_lbl2_r5" style="font-weight:normal">D</tspan><tspan id="A_scale_lbl2_r6" style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">b</tspan></text>
+<text id="A_scale_eq" x="25.750" y="21.800" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_scale_eq_r1" style="font-weight:bold">Ṽ = </tspan><tspan id="A_scale_eq_r2" style="font-weight:bold">D</tspan><tspan id="A_scale_eq_r3" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">a</tspan><tspan id="A_scale_eq_r4" style="font-weight:bold"> V </tspan><tspan id="A_scale_eq_r5" style="font-weight:bold">D</tspan><tspan id="A_scale_eq_r6" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">b</tspan></text>
 <rect id="A_unif_box" x="41.500" y="1.500" width="48.500" height="21.000" rx="1.00" style="fill:#f8f9fa;stroke:#b8bcc2;stroke-width:0.1693"/>
 <g id="data_A_unif">
 <g id="A_unif_mat">
@@ -88,7 +90,15 @@
 <text id="A_unif_c" x="59.500" y="5.800" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:start;fill:#1f5d8a"><tspan id="A_unif_c_r1" style="font-weight:bold">c</tspan></text>
 <text id="A_unif_lbl" x="54.100" y="21.100" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_unif_lbl_r1" style="font-weight:bold">Ṽ</tspan></text>
 <text id="A_unif_title" x="75.700" y="6.700" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_unif_title_r1" style="font-weight:bold">Uniform sums</tspan></text>
-<text id="A_unif_rel" x="75.700" y="13.300" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_unif_rel_r1" style="font-weight:bold">V</tspan><tspan id="A_unif_rel_r2" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">ss</tspan><tspan id="A_unif_rel_r3" style="font-weight:bold"> = (m/n) </tspan><tspan id="A_unif_rel_r4" style="font-weight:bold">V</tspan><tspan id="A_unif_rel_r5" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">fs</tspan></text>
+<g id="A_unif_rel">
+<text id="A_unif_rel_lhs" x="75.000" y="13.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:end;fill:#1a1a1a"><tspan id="A_unif_rel_r1" style="font-weight:bold">V</tspan><tspan id="A_unif_rel_r2" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">ss</tspan><tspan id="A_unif_rel_r3" style="font-weight:bold"> =</tspan></text>
+<g id="A_unif_rel_frac">
+<text id="A_unif_rel_frac_num" x="77.000" y="11.950" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_unif_rel_frac_num_r1" style="font-weight:bold">m</tspan></text>
+<path id="A_unif_rel_frac_bar" d="M 75.850,12.550 H 78.150" style="fill:none;stroke:#1a1a1a;stroke-width:0.1900"/>
+<text id="A_unif_rel_frac_den" x="77.000" y="14.250" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#1a1a1a"><tspan id="A_unif_rel_frac_den_r1" style="font-weight:bold">n</tspan></text>
+</g>
+<text id="A_unif_rel_rhs" x="79.000" y="13.200" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.4694px;text-anchor:start;fill:#1a1a1a"><tspan id="A_unif_rel_r4" style="font-weight:bold">V</tspan><tspan id="A_unif_rel_r5" style="font-weight:bold;font-size:1.9262px;baseline-shift:sub">fs</tspan></text>
+</g>
 <text id="A_unif_note" x="75.700" y="18.500" xml:space="preserve" style="font-family:'Liberation Sans',Arial,'DejaVu Sans',sans-serif;font-size:2.0461px;text-anchor:middle;fill:#555555"><tspan id="A_unif_note_r1" style="font-weight:normal">constant scalar relation</tspan></text>
 <rect id="A_expr_box" x="41.500" y="24.500" width="48.500" height="21.000" rx="1.00" style="fill:#f8f9fa;stroke:#b8bcc2;stroke-width:0.1693"/>
 <g id="data_A_expr">
