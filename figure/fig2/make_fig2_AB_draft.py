@@ -1,25 +1,31 @@
-"""Generate the Option A2 Panels 2A and 2B visual review prototype.
+"""Generate the lean Scope S1 Figure 2 (Panels A and B, flat 2D triangles, no unit total).
 
 Outputs (in figure/fig2/):
     figure2_AB_draft.svg
     fig2_AB_data.json
     package_commit.txt
 
-Design follows the 2026-12-18 committee-revised Option A2 layout
-(artifact/20261218_figure2_option_a2_layout.md), dropping the sum(V~) = 1
-requirement (arbitrary positive grand total T = sum_{ij} V~_{ij} > 0).
+Design follows the 2026-12-18 committee-reconciled Scope S1 specification
+(Claude Opus 5.5 + Codex GPT-6.3-Astra,
+artifact/handoff/20261218-2306_committee_fig2_scope_reduction_and_kleverov_box_response.md)
+and user choices:
+  1. Flat 2D triangles (no 3D cones, no tilted ambient-space sketches, no Panel A
+     bottom convex-combination strip row).
+  2. No unit-total requirement (arbitrary positive grand total T = sum_{ij} V~_{ij} > 0;
+     neither sum(V~) = 1 nor T / 1/sqrt(T) appears in the artwork).
 
-All synthetic values are illustrative. Panels A and B use:
-- Panel A: Fig. 1A Okabe-Ito matrix palette (teal/yellow data tiles, orange W,
-  blue H), 2 physical rows (Row 1: Uniform miniature | parent positive scaling |
-  Observed/Expression V~ = V* miniature; Row 2: normalized feature & sample
-  convex-combination lanes joined by D_r V_ss = V~ = V_fs D_c).
-- Panel B: Exact synthetic nonnegative rank-3 factorization (m = 360, n = 240,
-  arbitrary positive total T != 1) verifying Z = D_r^{-1/2} V~ D_c^{-1/2},
-  sigma_1 = 1, constant first coordinate 1/sqrt(T), Omega M X = Phi V~ Psi^T =
-  Sigma_3, conditional recovery M_{tt} = sqrt(T) (X^{-1})_{1,t}, and
-  nonnegative realizability (X X^T >= 0, Omega^T Omega >= 0) to machine
-  precision.
+All synthetic values are illustrative:
+- Panel A (1 physical row): Uniform totals (Fig. 1; Sinkhorn) and Original totals
+  (Expression, V~ = V*) flanking the parent general positive scaling box
+  (V~ = D_a V* D_b = W~ M H~, D_r V_ss = V~ = V_fs D_c). Marginal bar strips are
+  computed directly from the depicted matrices, and the center V~ icon uses a
+  distinct non-uniform positive scaling.
+- Panel B (Kleverov-style 2-equation centerpiece + enlarged flat 2D simplex planes):
+  Driven by one explicit noiseless nonnegative rank-3 factorization (m = 360, n = 240,
+  arbitrary positive total T != 1), verifying Z = D_r^{-1/2} V~ D_c^{-1/2} = S_k^T Sigma_k R_k,
+  constant first coordinate 1/sqrt(T) (separate per-entry check Phi_{1i} = Psi_{1j} = 1/sqrt(T)),
+  Omega M X = Phi V~ Psi^T = Sigma_k, conditional recovery M_{tt} = sqrt(T) (X^{-1})_{1,t},
+  and nonnegative realizability (X X^T >= 0, Omega^T Omega >= 0) to machine precision.
 
 Run from the repository root:
     python3 -B figure/fig2/make_fig2_AB_draft.py
@@ -37,23 +43,24 @@ HERE = Path(__file__).parent
 PACKAGE = Path("../general_dual_simplex")
 
 PT = 25.4 / 72.0
-T5, T51, T52, T54, T56, T58, T6, T62, T65, T68, T72, T8 = (
-    p * PT for p in (5.0, 5.1, 5.2, 5.4, 5.6, 5.8, 6.0, 6.2, 6.5, 6.8, 7.2, 8.0)
+T5, T51, T52, T53, T55, T56, T58, T6, T62, T65, T69, T71, T72, T8 = (
+    p * PT for p in (5.0, 5.1, 5.2, 5.3, 5.5, 5.6, 5.8, 6.0, 6.2, 6.5, 6.9, 7.1, 7.2, 8.0)
 )
 THIN = 0.40 * PT
 LINE = 0.48 * PT
 ARROW_W = 0.55 * PT
 FONT = "font-family:'Liberation Sans',Arial,sans-serif"
 
-# Colours matching Fig. 1A (schematic.py) and prior Fig. 2 sheets
+# Colours matching Fig. 1A (Okabe-Ito palette)
 SIGNAL_STOPS = ["#56B4E9", "#009E73", "#E69F00"]
 W_COLOUR = "#D55E00"
 H_COLOUR = "#0072B2"
-M_COLOUR = "#CC79A7"
 
 BOX_FILL = "#f4f5f7"
 BOX_LIGHT = "#f8f9fa"
+THEOREM_FILL = "#f7f8fa"
 BOX_STROKE = "#595959"
+BOX_INNER_STROKE = "#9aa0a6"
 BOX_LIGHT_STROKE = "#b8bcc2"
 ARROW = "#262626"
 GREY = "#4d4d4d"
@@ -68,7 +75,7 @@ BAR_ROW_FILL, BAR_COL_FILL = "#c98b49", "#5c9bc7"
 
 TILDE = "\u0303"
 WIDTH = 180.0
-HEIGHT = 128.0
+HEIGHT = 99.0
 
 
 # ---------------------------------------------------------------- Colour helpers
@@ -97,16 +104,6 @@ def mono_colours(mat, base_colour):
     stops = [blend("#ffffff", base_colour, 0.14), base_colour]
     denom = max(len(vals) - 1, 1)
     return [[gradient(stops, vals.index(x) / denom) for x in row] for row in mat]
-
-
-def strip_colours(vec, base_colour=None, vmin=None, vmax=None):
-    lo = min(vec) if vmin is None else vmin
-    hi = max(vec) if vmax is None else vmax
-    span = max(hi - lo, 1e-12)
-    if base_colour is None:
-        return [gradient(SIGNAL_STOPS, (x - lo) / span) for x in vec]
-    stops = [blend("#ffffff", base_colour, 0.15), base_colour]
-    return [gradient(stops, (x - lo) / span) for x in vec]
 
 
 # ---------------------------------------------------------------- Pure-Python LA (k = 3)
@@ -188,10 +185,10 @@ def svd_3x3(C):
     return U, sig, V
 
 
-# ---------------------------------------------------------------- Synthetic rank-3 model (T != 1)
+# ---------------------------------------------------------------- Synthetic rank-3 model (no unit total)
 def build_synthetic_model(seed=20261215):
-    """Exact nonnegative rank-3 factorization V* = W H and arbitrary positive
-    scaling V~ = D_a V* D_b = W~ M H~ WITHOUT enforcing sum(V~) = 1.
+    """Exact noiseless nonnegative rank-3 factorization V* = W H and arbitrary
+    positive scaling V~ = D_a V* D_b = W~ M H~ with arbitrary positive grand total T.
     """
     rng = random.Random(seed)
     m, n = 360, 240
@@ -237,7 +234,7 @@ def build_synthetic_model(seed=20261215):
         H_cols.append([sample_scale * v for v in col])
     H = [[H_cols[j][c] for j in range(n)] for c in range(3)]
 
-    # Arbitrary positive row and column scaling factors (NO sum(V~) = 1 constraint!)
+    # Arbitrary positive row and column scaling (no unit-total constraint)
     a = [rng.uniform(0.65, 1.55) for _ in range(m)]
     b = [rng.uniform(0.70, 1.45) for _ in range(n)]
 
@@ -245,7 +242,7 @@ def build_synthetic_model(seed=20261215):
     HDb = [[H[c][j] * b[j] for j in range(n)] for c in range(3)]
     w_sum = [sum(DaW[i][c] for i in range(m)) for c in range(3)]
     h_sum = [sum(HDb[c][j] for j in range(n)) for c in range(3)]
-    mu = [w_sum[c] * h_sum[c] for c in range(3)]  # diag(M): component totals summing to T
+    mu = [w_sum[c] * h_sum[c] for c in range(3)]
     T = sum(mu)
     inv_sqrt_T = 1.0 / math.sqrt(T)
 
@@ -258,25 +255,23 @@ def build_synthetic_model(seed=20261215):
     B_ss = [[mu[t] * W_tilde[i][t] / r[i] for t in range(3)] for i in range(m)]
     B_fs = [[mu[t] * H_tilde[t][j] / c_marg[j] for j in range(n)] for t in range(3)]
 
-    # Exact rank-3 SVD of Z = D_r^{-1/2} V~ D_c^{-1/2} = U0 V0^T
+    # Exact rank-3 SVD of Z = D_r^{-1/2} V~ D_c^{-1/2} = S_k^T Sigma_k R_k
     U0 = [[W_tilde[i][t] * mu[t] / math.sqrt(r[i]) for t in range(3)] for i in range(m)]
     V0 = [[H_tilde[t][j] / math.sqrt(c_marg[j]) for t in range(3)] for j in range(n)]
     Qu, Ru = thin_qr(U0)
     Qv, Rv = thin_qr(V0)
     Uc, sig, Vc = svd_3x3(matmul(Ru, transpose(Rv)))
 
-    S_k = transpose(matmul(Qu, Uc))  # 3 x m (unit-norm rows)
-    R_k = transpose(matmul(Qv, Vc))  # 3 x n (unit-norm rows)
+    S_k = transpose(matmul(Qu, Uc))  # 3 x m
+    R_k = transpose(matmul(Qv, Vc))  # 3 x n
 
     if sum(S_k[0][i] * math.sqrt(r[i]) for i in range(m)) < 0:
         S_k[0] = [-v for v in S_k[0]]
         R_k[0] = [-v for v in R_k[0]]
 
-    # Projection matrices Phi = S_{1..k,*} D_r^{-1/2}, Psi = R_{1..k,*} D_c^{-1/2}
     Phi = [[S_k[t][i] / math.sqrt(r[i]) for i in range(m)] for t in range(3)]
     Psi = [[R_k[t][j] / math.sqrt(c_marg[j]) for j in range(n)] for t in range(3)]
 
-    # Orient axes 2 and 3 consistently so corner 1 sits right (+dim2), corner 3 above corner 2
     X_tmp = matmul(H_tilde, transpose(Psi))
     sign2 = 1.0 if X_tmp[0][1] >= 0 else -1.0
     sign3 = 1.0 if X_tmp[2][2] >= X_tmp[1][2] else -1.0
@@ -313,14 +308,13 @@ def build_synthetic_model(seed=20261215):
     max_link_err = max(abs(OMX[t][u] - Sigma_mat[t][u]) for t in range(3) for u in range(3))
     max_proj_link_err = max(abs(PhiVPsi[t][u] - Sigma_mat[t][u]) for t in range(3) for u in range(3))
 
-    # Verify conditional recovery under arbitrary T: M_{tt} = sqrt(T) (X^{-1})_{1,t}, Omega = Sigma X^{-1} M^{-1}
     X_inv = inv_3x3(X)
     mu_rec = [math.sqrt(T) * X_inv[0][t] for t in range(3)]
     max_mu_rec_err = max(abs(mu_rec[t] - mu[t]) for t in range(3))
     Sigma_Xinv = matmul(Sigma_mat, X_inv)
-    Omega_rec = [[Sigma_Xinv[r_idx][c_idx] / mu_rec[c_idx] for c_idx in range(3)] for r_idx in range(3)]
-    max_omega_rec_err = max(abs(Omega_rec[r_idx][c_idx] - Omega[r_idx][c_idx])
-                            for r_idx in range(3) for c_idx in range(3))
+    Omega_rec = [[Sigma_Xinv[ri][ci] / mu_rec[ci] for ci in range(3)] for ri in range(3)]
+    max_omega_rec_err = max(abs(Omega_rec[ri][ci] - Omega[ri][ci])
+                            for ri in range(3) for ci in range(3))
 
     XXt = matmul(X, transpose(X))
     OmTOm = matmul(transpose(Omega), Omega)
@@ -350,8 +344,8 @@ def build_synthetic_model(seed=20261215):
             "max_S_proj_err": max_s_proj_err,
             "max_OMX_Sigma_err": max_link_err,
             "max_PhiVPsi_Sigma_err": max_proj_link_err,
-            "max_Phi1_const_err": max(abs(v - inv_sqrt_T) for v in Phi[0]),
-            "max_Psi1_const_err": max(abs(v - inv_sqrt_T) for v in Psi[0]),
+            "max_Phi1i_const_err": max(abs(v - inv_sqrt_T) for v in Phi[0]),
+            "max_Psi1j_const_err": max(abs(v - inv_sqrt_T) for v in Psi[0]),
             "max_X_col1_const_err": max(abs(X[t][0] - inv_sqrt_T) for t in range(3)),
             "max_Omega_row1_const_err": max(abs(Omega[0][t] - inv_sqrt_T) for t in range(3)),
             "max_cond_M_rec_err": max_mu_rec_err,
@@ -436,7 +430,7 @@ def text(id_, x, y, markup, size=T58, anchor="middle", bold=False, colour="#1a1a
         if run_muted:
             style += f";fill:{MUTED}"
         if kind:
-            style += f";font-size:{max(T5, 0.78 * size):.4f}px;baseline-shift:{'sub' if kind == 'sub' else 'super'}"
+            style += f";font-size:{max(T5, 0.76 * size):.4f}px;baseline-shift:{'sub' if kind == 'sub' else 'super'}"
         spans.append(f'<tspan id="{id_}_r{idx}" style="{style}">{escape(content)}</tspan>')
     return (f'<text id="{id_}" x="{x:.3f}" y="{y:.3f}" xml:space="preserve" '
             f'style="{FONT};font-size:{size:.4f}px;text-anchor:{anchor};fill:{colour}">'
@@ -457,379 +451,241 @@ def tile_grid(id_, colours, x, y, cw, ch=None, frame_w=LINE):
     return group(id_, [group(f"{id_}_cells", cells), frame])
 
 
-# ---------------------------------------------------------------- Illustrative Panel A matrices
+# ---------------------------------------------------------------- Panel A illustrative matrices
 def build_panel_a_matrices():
+    """Build one small illustrative rank-3 nonnegative 5x4 matrix V* = W H with
+    genuinely unequal row and column sums, plus:
+      - V_unif: Sinkhorn uniform-totals scaling (arbitrary total T = 20)
+      - V_gen:  a distinct non-uniform positive scaling D_a V* D_b for the center icon.
+    All marginal bars in Panel A are computed directly from these matrices.
+    """
     rng = random.Random(20261109)
     m, k, n = 5, 3, 4
-    W = [[rng.gammavariate(7 if j == i % 3 else 1.4, 1) for j in range(k)] for i in range(m)]
+    row_scales = [3.6, 2.3, 1.5, 0.95, 0.55]
+    W = [[row_scales[i] * rng.gammavariate(6 if j == i % 3 else 1.2, 1) for j in range(k)]
+         for i in range(m)]
+    col_scales = [0.65, 1.95, 1.05, 1.55]
     H_cols = []
-    for _ in range(n):
+    for j in range(n):
         d = [rng.gammavariate(0.85, 1) for _ in range(k)]
         s = sum(d)
-        H_cols.append([v / s for v in d])
+        H_cols.append([col_scales[j] * v / s for v in d])
     H = [[H_cols[j][c] for j in range(n)] for c in range(k)]
     V = matmul(W, H)
 
-    # Uniform Sinkhorn on tiny 5x4 illustrative matrix (arbitrary total T = 20)
+    # Uniform totals (arbitrary grand total T = 20: row sums = 4, col sums = 5)
     a_u, b_u = [1.0] * m, [1.0] * n
-    r_u = [4.0] * m
-    c_u = [5.0] * n
-    for _ in range(80):
+    r_u, c_u = [4.0] * m, [5.0] * n
+    for _ in range(120):
         a_u = [r_u[i] / sum(V[i][j] * b_u[j] for j in range(n)) for i in range(m)]
         b_u = [c_u[j] / sum(V[i][j] * a_u[i] for i in range(m)) for j in range(n)]
     V_unif = [[a_u[i] * V[i][j] * b_u[j] for j in range(n)] for i in range(m)]
 
-    # Convex-combination illustrative vectors (unit-sum 4-cell profiles)
-    h_bases = [
-        [0.62, 0.22, 0.10, 0.06],
-        [0.12, 0.58, 0.21, 0.09],
-        [0.08, 0.14, 0.26, 0.52],
-    ]
-    alpha_shares = [0.55, 0.30, 0.15]
-    row_mix = [sum(alpha_shares[t] * h_bases[t][j] for t in range(4 if False else 3)) for j in range(4)]
-
-    w_bases = [
-        [0.58, 0.24, 0.11, 0.07],
-        [0.10, 0.55, 0.25, 0.10],
-        [0.08, 0.13, 0.28, 0.51],
-    ]
-    beta_shares = [0.50, 0.35, 0.15]
-    col_mix = [sum(beta_shares[t] * w_bases[t][i] for t in range(3)) for i in range(4)]
+    # Distinct non-uniform general positive scaling for the center parent V~ icon
+    a_g = [0.45, 1.35, 0.80, 1.90, 2.60]
+    b_g = [1.60, 0.65, 1.30, 0.85]
+    V_gen = [[a_g[i] * V[i][j] * b_g[j] for j in range(n)] for i in range(m)]
 
     return {
-        "W": W, "H": H, "V": V, "V_unif": V_unif,
-        "h_bases": h_bases, "alpha_shares": alpha_shares, "row_mix": row_mix,
-        "w_bases": w_bases, "beta_shares": beta_shares, "col_mix": col_mix,
+        "W": W,
+        "H": H,
+        "V": V,
+        "V_unif": V_unif,
+        "V_gen": V_gen,
+        "V_r": [sum(row) for row in V],
+        "V_c": [sum(V[i][j] for i in range(m)) for j in range(n)],
+        "V_unif_r": [sum(row) for row in V_unif],
+        "V_unif_c": [sum(V_unif[i][j] for i in range(m)) for j in range(n)],
     }
 
 
-# ---------------------------------------------------------------- Panel A builder (strictly 2 rows)
+# ---------------------------------------------------------------- Panel A builder (1 sleek row)
 def build_panel_a(a_data):
     items = [
         text("panel_label_A", 2.0, 5.2, "A", T8, "start", bold=True, colour="#000000"),
         text("panel_title_A", 6.8, 5.2,
-             "Positive scaling preserves the two-simplex structure ~~(noiseless rank-k)~~",
+             "Any positive scaling preserves the two-simplex structure ~~(noiseless nonnegative rank-k)~~",
              T72, "start", bold=True, colour="#1a1a1a"),
     ]
 
-    # ---------- ROW 1: y = 8.2 .. 34.0 (height 25.8 mm) ----------
-    r1_y, r1_h = 8.2, 25.8
+    r1_y, r1_h = 8.4, 28.4
+    ucell = 1.72
+    bar_gap = 0.24
+    max_rbar = 5.0
+    max_cbar = 3.0
 
-    # 1a) Left box: Uniform totals (x = 2.0 .. 52.5, w = 50.5)
+    # ---------- Left box: Uniform totals (x = 2.0 .. 52.5, w = 50.5) ----------
     lx, lw = 2.0, 50.5
     items += [
         rect("A_unif_box", lx, r1_y, lw, r1_h, BOX_LIGHT, BOX_LIGHT_STROKE, LINE, rx=1.0),
-        text("A_unif_hdr", lx + lw / 2, r1_y + 3.6,
+        text("A_unif_hdr", lx + lw / 2, r1_y + 3.8,
              "**Uniform totals** ~~(Fig. 1; Sinkhorn)~~", T56),
     ]
-    # Uniform miniature V~ + flat bars (x = 9.5 .. 16.5, y = 16.6 .. 25.35)
-    ucell = 1.72
-    ux, uy = lx + 7.6, r1_y + 8.6
+    ux, uy = lx + 8.0, r1_y + 9.6
     items.append(tile_grid("A_unif_mat", signal_colours(a_data["V_unif"]), ux, uy, ucell))
-    # Flat top column bars (4 equal bars)
-    bar_gap = 0.25
-    for j in range(4):
+    u_rmax = max(a_data["V_unif_r"])
+    u_cmax = max(a_data["V_unif_c"])
+    for j, val in enumerate(a_data["V_unif_c"]):
+        bh = max_cbar * (val / u_cmax) * 0.80
         bx = ux + j * ucell + bar_gap / 2
-        items.append(rect(f"A_unif_cbar_{j + 1}", bx, uy - 3.0, ucell - bar_gap, 2.4,
+        items.append(rect(f"A_unif_cbar_{j + 1}", bx, uy - 0.55 - bh, ucell - bar_gap, bh,
                           BAR_COL_FILL, "none", 0))
-    # Flat left row bars (5 equal bars)
-    for i in range(5):
+    for i, val in enumerate(a_data["V_unif_r"]):
+        bw = max_rbar * (val / u_rmax) * 0.78
         by = uy + i * ucell + bar_gap / 2
-        items.append(rect(f"A_unif_rbar_{i + 1}", ux - 4.4, by, 3.8, ucell - bar_gap,
+        items.append(rect(f"A_unif_rbar_{i + 1}", ux - 0.55 - bw, by, bw, ucell - bar_gap,
                           BAR_ROW_FILL, "none", 0))
     items += [
-        text("A_unif_r_lbl", ux - 2.5, uy - 1.1, "**r**", T5, "middle", colour="#7a4c1d"),
-        text("A_unif_c_lbl", ux + 4 * ucell + 1.5, uy - 1.1, "**c**", T5, "start", colour="#1f5d8a"),
-        text("A_unif_eq1", lx + 34.4, r1_y + 10.6, "r_{i} = T/m,  c_{j} = T/n", T54, colour=MUTED),
-        text("A_unif_eq2", lx + 34.4, r1_y + 15.2, "**V_{ss} = (m/n) V_{fs}**", T58, colour="#1a1a1a"),
-        text("A_unif_eq3", lx + 34.4, r1_y + 18.8, "proportional views", T52, colour=MUTED, italic=True),
-        text("A_unif_foot", lx + lw / 2, r1_y + 23.6,
-             "special case: equal row & column totals", T51, colour=MUTED),
+        text("A_unif_r_lbl", ux - 2.6, uy - 1.2, "**r**", T5, "middle", colour="#7a4c1d"),
+        text("A_unif_c_lbl", ux + 4 * ucell + 1.4, uy - 1.2, "**c**", T5, "start", colour="#1f5d8a"),
+        text("A_unif_eq1", lx + 34.4, r1_y + 11.4, "equal within rows & cols", T51, colour=MUTED),
+        text("A_unif_eq2", lx + 34.4, r1_y + 16.0, "**V_{ss} = (m/n) V_{fs}**", T58, colour="#1a1a1a"),
+        text("A_unif_eq3", lx + 34.4, r1_y + 19.8, "proportional views", T52, colour=MUTED, italic=True),
+        text("A_unif_foot", lx + lw / 2, r1_y + 25.8,
+             "special case of positive scaling", T51, colour=MUTED),
     ]
 
-    # 1b) Center box: Parent scaling (x = 58.5 .. 121.5, w = 63.0)
-    cx, cw = 58.5, 63.0
+    # ---------- Center box: Any positive scaling + shared conversion (x = 58.0 .. 122.0, w = 64.0) ----------
+    cx, cw = 58.0, 64.0
     cmid = cx + cw / 2
     items += [
         rect("A_parent_box", cx, r1_y, cw, r1_h, BOX_FILL, BOX_STROKE, LINE, rx=1.0),
         text("A_parent_hdr", cmid, r1_y + 3.6, "**Any positive scaling**", T6),
     ]
-    # Compact Fig. 1A-style visual: W x H = V* --D_a, D_b--> V~ (strictly centered in cw=63.0)
-    mcell = 1.25
-    my = r1_y + 5.6
-    # Total strip width: W(3.75) + 3.8 + H(5.0) + 3.8 + V*(5.0) + 10.6 + V~(5.0) = 36.95 mm
-    strip_w = (3 + 4 + 4 + 4) * mcell + 3.8 + 3.8 + 10.6
+    mcell = 1.18
+    my = r1_y + 5.2
+    strip_w = (3 + 4 + 4 + 4) * mcell + 3.6 + 3.6 + 10.2
     wx = cx + (cw - strip_w) / 2
-    hx = wx + 3 * mcell + 3.8
-    vsx = hx + 4 * mcell + 3.8
-    vtx = vsx + 4 * mcell + 10.6
+    hx = wx + 3 * mcell + 3.6
+    vsx = hx + 4 * mcell + 3.6
+    vtx = vsx + 4 * mcell + 10.2
     mid_y = my + 2.5 * mcell
     items += [
         tile_grid("A_parent_W", mono_colours(a_data["W"], W_COLOUR), wx, my, mcell),
-        text("A_parent_times", wx + 3 * mcell + 1.9, middle(mid_y, T62), "×", T62, bold=True),
+        text("A_parent_times", wx + 3 * mcell + 1.8, middle(mid_y, T6), "×", T6, bold=True),
         tile_grid("A_parent_H", mono_colours(a_data["H"], H_COLOUR), hx, my + mcell, mcell),
-        text("A_parent_eq", hx + 4 * mcell + 1.9, middle(mid_y, T62), "=", T62, bold=True),
+        text("A_parent_eq", hx + 4 * mcell + 1.8, middle(mid_y, T6), "=", T6, bold=True),
         tile_grid("A_parent_Vstar", signal_colours(a_data["V"]), vsx, my, mcell),
-        arrow("A_parent_scale_arr", [(vsx + 4 * mcell + 1.0, mid_y), (vtx - 1.0, mid_y)], ARROW, LINE, 0.85),
-        text("A_parent_scale_lbl", (vsx + 4 * mcell + vtx) / 2, mid_y - 1.3,
-             "D_{a}, D_{b}", T5, colour=MUTED),
-        tile_grid("A_parent_Vtilde", signal_colours(a_data["V_unif"]), vtx, my, mcell),
-        text("A_parent_lbl_W", wx + 1.5 * mcell, my + 5 * mcell + 2.5, "W", T52, bold=True, colour=W_COLOUR),
-        text("A_parent_lbl_H", hx + 2.0 * mcell, my + 5 * mcell + 2.5, "H", T52, bold=True, colour=H_COLOUR),
-        text("A_parent_lbl_Vs", vsx + 2.0 * mcell, my + 5 * mcell + 2.5, "V^{*}", T52, bold=True),
-        text("A_parent_lbl_Vt", vtx + 2.0 * mcell, my + 5 * mcell + 2.5, "Ṽ", T52, bold=True),
-        text("A_parent_eq_main", cmid, r1_y + 19.3,
-             f"**Ṽ = D_{{a}} V^{{*}} D_{{b}} = W{TILDE} M H{TILDE}**", T65),
-        text("A_parent_note", cmid, r1_y + 23.6,
-             f"**a**, **b** > 0;  W{TILDE}^{{T}}**1** = **1**,  H{TILDE}**1** = **1**;  diag M (totals, sum T)",
-             T51, colour=MUTED),
+        arrow("A_parent_scale_arr", [(vsx + 4 * mcell + 0.9, mid_y), (vtx - 0.9, mid_y)], ARROW, LINE, 0.82),
+        text("A_parent_scale_lbl", (vsx + 4 * mcell + vtx) / 2, mid_y - 1.2, "D_{a}, D_{b}", T5, colour=MUTED),
+        tile_grid("A_parent_Vtilde", signal_colours(a_data["V_gen"]), vtx, my, mcell),
+        text("A_parent_lbl_W", wx + 1.5 * mcell, my + 5 * mcell + 2.2, "W", T5, bold=True, colour=W_COLOUR),
+        text("A_parent_lbl_H", hx + 2.0 * mcell, my + 5 * mcell + 2.2, "H", T5, bold=True, colour=H_COLOUR),
+        text("A_parent_lbl_Vs", vsx + 2.0 * mcell, my + 5 * mcell + 2.2, "V^{*}", T5, bold=True),
+        text("A_parent_lbl_Vt", vtx + 2.0 * mcell, my + 5 * mcell + 2.2, "Ṽ", T5, bold=True),
+        text("A_parent_eq1", cmid, r1_y + 17.6,
+             f"**Ṽ = D_{{a}} V^{{*}} D_{{b}} = W{TILDE} M H{TILDE}**", T62),
+        text("A_parent_eq2", cmid, r1_y + 22.0,
+             "**D_{r} V_{ss} = Ṽ = V_{fs} D_{c}**  ~~(**r** = Ṽ**1**, **c** = Ṽ^{T}**1**)~~", T58),
+        text("A_parent_note", cmid, r1_y + 26.0,
+             f"**a**, **b** > 0;   W{TILDE}^{{T}}**1** = **1**,  H{TILDE}**1** = **1**;   diag M (no unit-total constraint)",
+             T5, colour=MUTED),
     ]
 
-    # 1c) Right box: Observed / Expression totals (x = 127.5 .. 178.0, w = 50.5)
+    # ---------- Right box: Original totals / Expression (x = 127.5 .. 178.0, w = 50.5) ----------
     rx, rw = 127.5, 50.5
     items += [
         rect("A_expr_box", rx, r1_y, rw, r1_h, BOX_LIGHT, BOX_LIGHT_STROKE, LINE, rx=1.0),
-        text("A_expr_hdr", rx + rw / 2, r1_y + 3.6,
-             "**Observed / Expression** ~~(Ṽ = V^{*})~~", T56),
+        text("A_expr_hdr", rx + rw / 2, r1_y + 3.8,
+             "**Original totals (Expression)** ~~(Ṽ = V^{*})~~", T55),
     ]
-    ex, ey = rx + 8.0, r1_y + 8.6
+    ex, ey = rx + 8.2, r1_y + 9.6
     items.append(tile_grid("A_expr_mat", signal_colours(a_data["V"]), ex, ey, ucell))
-    col_bar_h = [1.0, 2.8, 1.6, 2.3]
-    row_bar_w = [4.9, 3.5, 2.3, 1.4, 0.8]
-    for j, bh in enumerate(col_bar_h):
+    v_rmax = max(a_data["V_r"])
+    v_cmax = max(a_data["V_c"])
+    for j, val in enumerate(a_data["V_c"]):
+        bh = max_cbar * (val / v_cmax)
         bx = ex + j * ucell + bar_gap / 2
-        items.append(rect(f"A_expr_cbar_{j + 1}", bx, ey - 0.6 - bh, ucell - bar_gap, bh,
+        items.append(rect(f"A_expr_cbar_{j + 1}", bx, ey - 0.55 - bh, ucell - bar_gap, bh,
                           BAR_COL_FILL, "none", 0))
-    for i, bw in enumerate(row_bar_w):
+    for i, val in enumerate(a_data["V_r"]):
+        bw = max_rbar * (val / v_rmax)
         by = ey + i * ucell + bar_gap / 2
-        items.append(rect(f"A_expr_rbar_{i + 1}", ex - 0.6 - bw, by, bw, ucell - bar_gap,
+        items.append(rect(f"A_expr_rbar_{i + 1}", ex - 0.55 - bw, by, bw, ucell - bar_gap,
                           BAR_ROW_FILL, "none", 0))
     items += [
-        text("A_expr_r_lbl", ex - 3.0, ey - 1.1, "**r**", T5, "middle", colour="#7a4c1d"),
-        text("A_expr_c_lbl", ex + 4 * ucell + 1.5, ey - 1.1, "**c**", T5, "start", colour="#1f5d8a"),
-        text("A_expr_eq1", rx + 34.4, r1_y + 10.6, "D_{a} = I,  D_{b} = I", T54, colour=MUTED),
-        text("A_expr_eq2", rx + 34.4, r1_y + 15.2, "**unequal r, c**", T58, colour="#1a1a1a"),
-        text("A_expr_eq3", rx + 34.4, r1_y + 18.8, "generally not proportional", T51, colour=MUTED, italic=True),
-        text("A_expr_foot", rx + rw / 2, r1_y + 23.6,
-             "illustrative unequal row & column totals", T51, colour=MUTED),
+        text("A_expr_r_lbl", ex - 3.0, ey - 1.2, "**r**", T5, "middle", colour="#7a4c1d"),
+        text("A_expr_c_lbl", ex + 4 * ucell + 1.4, ey - 1.2, "**c**", T5, "start", colour="#1f5d8a"),
+        text("A_expr_eq1", rx + 34.6, r1_y + 11.4, "D_{a} = I,  D_{b} = I", T53, colour=MUTED),
+        text("A_expr_eq2", rx + 34.6, r1_y + 16.0, "**generally unequal r, c**", T56, colour="#1a1a1a"),
+        text("A_expr_eq3", rx + 34.6, r1_y + 19.8, "generally not proportional", T51, colour=MUTED, italic=True),
+        text("A_expr_foot", rx + rw / 2, r1_y + 25.8,
+             "no scaling required (bars computed from V^{*})", T5, colour=MUTED),
     ]
 
-    # Outward connectors from Center parent to Uniform & Observed/Expression
+    # Outward connectors from Center parent box to left and right examples
+    arr_y = r1_y + r1_h / 2
     items += [
-        arrow("A_parent_to_unif", [(cx - 0.4, r1_y + 12.9), (lx + lw + 0.5, r1_y + 12.9)], ARROW, LINE, 0.9),
-        arrow("A_parent_to_expr", [(cx + cw + 0.4, r1_y + 12.9), (rx - 0.5, r1_y + 12.9)], ARROW, LINE, 0.9),
-    ]
-
-    # ---------- ROW 2: y = 37.5 .. 63.0 (height 25.5 mm) ----------
-    r2_y, r2_h = 37.5, 25.5
-
-    # Vertical connector from Row 1 Parent V~ down to Row 2 Center identity
-    items.append(arrow("A_r1_to_r2", [(cmid, r1_y + r1_h + 0.3), (cmid, r2_y + 1.3)], ARROW, LINE, 0.85))
-
-    # 2b) Center bridge: Shared identity D_r V_ss = V~ = V_fs D_c (x = 71.5 .. 108.5, w = 37.0)
-    bx, bw = 71.5, 37.0
-    by, bh = r2_y + 1.5, 22.5
-    items += [
-        rect("A_bridge_box", bx, by, bw, bh, BOX_FILL, BOX_STROKE, LINE, rx=0.9),
-        text("A_bridge_hdr", cmid, by + 4.4, "**Shared conversion**", T56),
-        text("A_bridge_eq", cmid, by + 10.0, "**D_{r} V_{ss} = Ṽ = V_{fs} D_{c}**", T62),
-        text("A_bridge_n1", cmid, by + 14.8, "holds for every positive scaling", T51, colour=MUTED),
-        text("A_bridge_n2", cmid, by + 19.0, "**r** = Ṽ**1**,  **c** = Ṽ^{T}**1**  (sum T)", T51, colour=MUTED),
-    ]
-
-    # 2a) Left pale orange lane: Row normalization (x = 2.0 .. 66.0, w = 64.0)
-    flx, flw = 2.0, 64.0
-    items += [
-        rect("A_feat_lane", flx, r2_y, flw, r2_h, FEATURE_FILL, FEATURE_STROKE, LINE, rx=1.0,
-             extra=";fill-opacity:0.07;stroke-opacity:0.65"),
-        text("A_feat_hdr", flx + 2.4, r2_y + 3.8,
-             "**Row normalization (features)**", T58, "start", colour=FEATURE_TEXT),
-        text("A_feat_eq", flx + 2.4, r2_y + 7.9,
-             f"**V_{{ss}} = D_{{r}}^{{−1}} Ṽ = B_{{ss}} H{TILDE}**  ~~(rows sum to 1)~~", T58, "start"),
-    ]
-    # Horizontal convex-combination strips (teal/yellow data row = a_i1 h~_1 + a_i2 h~_2 + a_i3 h~_3)
-    all_h_vals = a_data["row_mix"] + [v for row in a_data["h_bases"] for v in row]
-    h_lo, h_hi = min(all_h_vals), max(all_h_vals)
-    scw, sch = 1.65, 2.25  # 4 cells -> 6.60 x 2.25 mm
-    sy = r2_y + 13.0
-    x_row = flx + 2.6
-    items += [
-        text("A_feat_mix_lbl0", x_row + 2 * scw, sy - 1.3, "row i", T5, colour="#262626"),
-        tile_grid("A_feat_mix_row", [strip_colours(a_data["row_mix"], None, h_lo, h_hi)],
-                  x_row, sy, scw, sch, THIN),
-        text("A_feat_mix_eq", x_row + 4 * scw + 1.9, middle(sy + sch / 2, T58), "=", T58, bold=True),
-    ]
-    term_xs = [flx + 14.0, flx + 31.2, flx + 48.4]
-    for idx, (tx, sh, vec) in enumerate(zip(term_xs, a_data["alpha_shares"], a_data["h_bases"]), 1):
-        if idx > 1:
-            items.append(text(f"A_feat_mix_p{idx}", tx - 1.6, middle(sy + sch / 2, T56), "+", T56, bold=True))
-        items += [
-            text(f"A_feat_mix_a{idx}", tx + 2.6, middle(sy + 0.35 * sch, T52), f"α_{{i{idx}}}", T52, colour=MUTED),
-            text(f"A_feat_mix_v{idx}", tx + 2.6, sy + sch + 2.4, f"({sh:.2f})", T5, colour=MUTED),
-            text(f"A_feat_mix_h{idx}_lbl", tx + 6.4 + 2 * scw, sy - 1.3,
-                 f"**h{TILDE}_{{{idx}}}**", T51, colour=H_COLOUR),
-            tile_grid(f"A_feat_mix_h{idx}", [strip_colours(vec, H_COLOUR, h_lo, h_hi)],
-                      tx + 6.4, sy, scw, sch, THIN),
-        ]
-    items.append(text("A_feat_foot", flx + 2.4, r2_y + 23.4,
-                      "α_{iℓ} = (B_{ss})_{iℓ} ≥ 0, ∑_{ℓ} α_{iℓ} = 1  (illustrative scaled shares)",
-                      T5, "start", colour=MUTED))
-
-    # 2c) Right pale blue lane: Column normalization (x = 114.0 .. 178.0, w = 64.0)
-    slx, slw = 114.0, 64.0
-    items += [
-        rect("A_samp_lane", slx, r2_y, slw, r2_h, SAMPLE_FILL, SAMPLE_STROKE, LINE, rx=1.0,
-             extra=";fill-opacity:0.08;stroke-opacity:0.65"),
-        text("A_samp_hdr", slx + 2.4, r2_y + 3.8,
-             "**Column normalization (samples)**", T58, "start", colour=SAMPLE_TEXT),
-        text("A_samp_eq", slx + 2.4, r2_y + 7.9,
-             f"**V_{{fs}} = Ṽ D_{{c}}^{{−1}} = W{TILDE} B_{{fs}}**  ~~(cols sum to 1)~~", T58, "start"),
-    ]
-    # Vertical convex-combination strips (teal/yellow data col = b_1j w~_1 + b_2j w~_2 + b_3j w~_3)
-    all_w_vals = a_data["col_mix"] + [v for col in a_data["w_bases"] for v in col]
-    w_lo, w_hi = min(all_w_vals), max(all_w_vals)
-    vcw, vch = 2.35, 1.75  # 4 cells vertical -> 2.35 x 7.0 mm
-    vy = r2_y + 12.1
-    vx_col = slx + 8.5
-    col_mix_grid = [[c] for c in strip_colours(a_data["col_mix"], None, w_lo, w_hi)]
-    items += [
-        text("A_samp_mix_lbl0", vx_col + vcw / 2, vy - 1.0, "col j", T5, colour="#262626"),
-        tile_grid("A_samp_mix_col", col_mix_grid, vx_col, vy, vcw, vch, THIN),
-        text("A_samp_mix_eq", vx_col + vcw + 2.6, middle(vy + 2 * vch, T58), "=", T58, bold=True),
-    ]
-    vterm_xs = [slx + 17.8, slx + 33.3, slx + 48.8]
-    for idx, (tx, sh, vec) in enumerate(zip(vterm_xs, a_data["beta_shares"], a_data["w_bases"]), 1):
-        if idx > 1:
-            items.append(text(f"A_samp_mix_p{idx}", tx - 2.4, middle(vy + 2 * vch, T56), "+", T56, bold=True))
-        w_grid = [[c] for c in strip_colours(vec, W_COLOUR, w_lo, w_hi)]
-        items += [
-            text(f"A_samp_mix_b{idx}", tx + 2.2, middle(vy + 1.3 * vch, T52), f"β_{{{idx}j}}", T52, colour=MUTED),
-            text(f"A_samp_mix_v{idx}", tx + 2.2, middle(vy + 2.9 * vch, T5), f"({sh:.2f})", T5, colour=MUTED),
-            text(f"A_samp_mix_w{idx}_lbl", tx + 6.4 + vcw / 2, vy - 1.0,
-                 f"**w{TILDE}_{{{idx}}}**", T51, colour=W_COLOUR),
-            tile_grid(f"A_samp_mix_w{idx}", w_grid, tx + 6.4, vy, vcw, vch, THIN),
-        ]
-    items.append(text("A_samp_foot", slx + 2.4, r2_y + 23.4,
-                      "β_{ℓj} = (B_{fs})_{ℓj} ≥ 0, ∑_{ℓ} β_{ℓj} = 1  (scaled shares, not raw H_{·j})",
-                      T5, "start", colour=MUTED))
-
-    # Outward arrows from Center bridge to Left & Right normalization lanes
-    items += [
-        arrow("A_bridge_to_feat", [(bx - 0.4, by + 11.2), (flx + flw + 0.5, by + 11.2)], ARROW, LINE, 0.85),
-        text("A_bridge_to_feat_lbl", (bx + flx + flw) / 2, by + 9.5, "D_{r}^{−1}", T5, colour=MUTED),
-        arrow("A_bridge_to_samp", [(bx + bw + 0.4, by + 11.2), (slx - 0.5, by + 11.2)], ARROW, LINE, 0.85),
-        text("A_bridge_to_samp_lbl", (bx + bw + slx) / 2, by + 9.5, "D_{c}^{−1}", T5, colour=MUTED),
+        arrow("A_parent_to_unif", [(cx - 0.4, arr_y), (lx + lw + 0.5, arr_y)], ARROW, LINE, 0.9),
+        arrow("A_parent_to_expr", [(cx + cw + 0.4, arr_y), (rx - 0.5, arr_y)], ARROW, LINE, 0.9),
     ]
 
     return layer("layer_panelA", "Panel A", items)
 
 
-# ---------------------------------------------------------------- Panel B builder
+# ---------------------------------------------------------------- Panel B builder (S1 flat 2D + 2-eq box)
 def simplex_plane_card(prefix, x0, y0, w, h, title, subtitle, fill, stroke, opacity,
-                       title_colour, axis_char, vertex_char, verts_2d, pts_2d,
-                       cx, cy, scale, vertex_offsets, obs_label, corner_label):
+                       title_colour, vertex_char, verts_2d, pts_2d,
+                       cx, cy, scale, vertex_offsets, pt_label):
     vertices = [(cx + scale * u, cy - scale * v) for u, v in verts_2d]
     tri_d = "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in vertices) + " Z"
 
-    # Plot window inside the card (comfortable right margin for axis_x_lbl)
-    px0, px1 = x0 + 2.6, x0 + w - 6.0
-    py0, py1 = y0 + 11.2, y0 + h - 5.2
+    px0, px1 = x0 + 2.8, x0 + w - 9.0
+    py0, py1 = y0 + 11.4, y0 + h - 5.4
 
     axes_group = group(f"{prefix}_axes", [
-        arrow(f"{prefix}_axis_x", [(px0, cy), (px1 + 1.4, cy)], AXIS_GREY, THIN, 0.82),
+        arrow(f"{prefix}_axis_x", [(px0, cy), (px1 + 1.2, cy)], AXIS_GREY, THIN, 0.82),
         arrow(f"{prefix}_axis_y", [(cx, py1), (cx, py0 - 1.2)], AXIS_GREY, THIN, 0.82),
-        text(f"{prefix}_axis_x_lbl", px1 + 1.9, middle(cy, T52), f"{axis_char}_{{2}}", T52,
-             "start", colour=AXIS_TEXT),
-        text(f"{prefix}_axis_y_lbl", cx - 1.3, py0 + 0.8, f"{axis_char}_{{3}}", T52,
-             "end", colour=AXIS_TEXT),
+        text(f"{prefix}_axis_x_lbl", px1 + 1.8, middle(cy, T5), "Axis 2", T5, "start", colour=AXIS_TEXT),
+        text(f"{prefix}_axis_y_lbl", cx - 1.3, py0 + 0.6, "Axis 3", T5, "end", colour=AXIS_TEXT),
     ])
 
     dots = group(f"{prefix}_dots", [
         f'<circle id="{prefix}_dot_{i:03d}" cx="{cx + scale * u:.3f}" cy="{cy - scale * v:.3f}" '
-        f'r="0.17" style="fill:{GREY};stroke:none"/>'
+        f'r="0.18" style="fill:{GREY};stroke:none"/>'
         for i, (u, v) in enumerate(pts_2d, 1)
     ])
 
     v_bold = (vertex_char == "ω")
     corners = []
     for i, ((vx, vy), (dx, dy, anchor)) in enumerate(zip(vertices, vertex_offsets), 1):
-        corners.append(circle(f"{prefix}_corner_marker_{i}", vx, vy, 0.78,
+        corners.append(circle(f"{prefix}_corner_marker_{i}", vx, vy, 0.82,
                               "#ffffff", "#1a1a1a", ARROW_W))
         corners.append(text(f"{prefix}_corner_lbl_{i}", vx + dx, vy + dy,
-                            f"{vertex_char}_{{{i}}}", T58, anchor, bold=v_bold, colour="#1a1a1a"))
+                            f"{vertex_char}_{{{i}}}", T6, anchor, bold=v_bold, colour="#1a1a1a"))
 
     leg_y = y0 + h - 2.3
     return group(f"{prefix}_card", [
         rect(f"{prefix}_frame", x0, y0, w, h, fill, stroke, LINE, rx=1.0,
              extra=";fill-opacity:0.065;stroke-opacity:0.65"),
-        text(f"{prefix}_title", x0 + w / 2, y0 + 3.8, f"**{title}**", T58, colour=title_colour),
-        text(f"{prefix}_subtitle", x0 + w / 2, y0 + 7.2, subtitle, T51, colour=MUTED),
+        text(f"{prefix}_title", x0 + w / 2, y0 + 3.9, f"**{title}**", T6, colour=title_colour),
+        text(f"{prefix}_subtitle", x0 + w / 2, y0 + 7.4, subtitle, T52, colour=MUTED),
         axes_group,
         path(f"{prefix}_tri_fill", tri_d, "none", LINE, fill, f";fill-opacity:{opacity}"),
         dots,
         path(f"{prefix}_tri_outline", tri_d, "#1a1a1a", LINE, "none",
-             extra=";stroke-dasharray:1.05,0.60"),
+             extra=";stroke-dasharray:1.10,0.62"),
         group(f"{prefix}_corners", corners),
-        # Matched SVG circle markers in micro-legend
-        circle(f"{prefix}_leg_dot", x0 + 3.0, leg_y, 0.45, GREY, "none", 0),
-        text(f"{prefix}_leg_obs", x0 + 4.2, middle(leg_y, T5), obs_label, T5, "start", colour=MUTED),
-        circle(f"{prefix}_leg_open", x0 + 21.8, leg_y, 0.62, "#ffffff", "#1a1a1a", LINE),
-        text(f"{prefix}_leg_corner", x0 + 23.2, middle(leg_y, T5), corner_label, T5, "start", colour=MUTED),
+        circle(f"{prefix}_leg_dot", x0 + 2.6, leg_y, 0.45, GREY, "none", 0),
+        text(f"{prefix}_leg_obs", x0 + 3.7, middle(leg_y, T5), pt_label, T5, "start", colour=MUTED),
+        circle(f"{prefix}_leg_open", x0 + 20.4, leg_y, 0.62, "#ffffff", "#1a1a1a", LINE),
+        text(f"{prefix}_leg_corner", x0 + 21.7, middle(leg_y, T5), "corners (unknown in practice)",
+             T5, "start", colour=MUTED),
     ])
 
 
 def build_panel_b(model):
     items = [
-        text("panel_label_B", 2.0, 68.0, "B", T8, "start", bold=True, colour="#000000"),
-        text("panel_title_B", 6.8, 68.0,
-             "One marginal-weighted SVD gives paired simplex planes and links unknown corners",
+        text("panel_label_B", 2.0, 42.6, "B", T8, "start", bold=True, colour="#000000"),
+        text("panel_title_B", 6.8, 42.6,
+             "For any positive scaling, one marginal-weighted SVD identifies both simplex planes",
              T72, "start", bold=True, colour="#1a1a1a"),
     ]
 
-    # Center boxes: x = 55.5 .. 124.5 (w = 69.0 mm)
-    cx, cw = 55.5, 69.0
-    cmid = cx + cw / 2
-
-    # Top-center SVD box: y = 71.2 .. 100.4 (h = 29.2 mm)
-    svd_y, svd_h = 71.2, 29.2
-    items += [
-        rect("B_svd_box", cx, svd_y, cw, svd_h, BOX_FILL, BOX_STROKE, LINE, rx=0.9),
-        text("B_svd_l1", cmid, svd_y + 3.8,
-             "**Marginal-weighted SVD** ~~(CA SVD of Ṽ, first dim retained)~~", T56),
-        text("B_svd_l2", cmid, svd_y + 8.3,
-             "**Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2} = S^{T} Σ R**", T65),
-        text("B_svd_l3", cmid, svd_y + 12.2,
-             "Z_{ij} = √((V_{ss})_{ij} (V_{fs})_{ij});   Z √**c** = √**r**,  Z^{T} √**r** = √**c**  ⇒  σ_{1} = 1",
-             T52, colour=MUTED),
-        text("B_svd_l4", cmid, svd_y + 16.0,
-             "chosen unit pair:  S_{1,*} = (√**r**)^{T}/√T,   R_{1,*} = (√**c**)^{T}/√T",
-             T52, colour=MUTED),
-        text("B_svd_l5", cmid, svd_y + 20.8,
-             "**Φ = S_{1..k,*} D_{r}^{−1/2},    Ψ = R_{1..k,*} D_{c}^{−1/2}**", T6),
-        text("B_svd_l6", cmid, svd_y + 25.3,
-             "Φ_{1,*} = Ψ_{1,*} = (1/√T) **1**^{T}  ~~(constant 1st coord; = 1 if T = 1)~~",
-             T52, colour="#262626"),
-    ]
-
-    # Bottom-center Link box: y = 103.6 .. 121.6 (h = 18.0 mm)
-    lnk_y, lnk_h = 103.6, 18.0
-    items += [
-        rect("B_link_box", cx, lnk_y, cw, lnk_h, BOX_FILL, BOX_STROKE, LINE, rx=0.9),
-        text("B_link_l1", cmid, lnk_y + 3.7, "**Linked unknown vertices**", T58),
-        text("B_link_l2", cmid, lnk_y + 8.3, "**Ω M X = Φ Ṽ Ψ^{T} = Σ_{k}**", T68),
-        text("B_link_l3", cmid, lnk_y + 12.2,
-             "X_{*,1} = (1/√T) **1**,   Ω_{1,*} = (1/√T) **1**^{T}   (Σ_{k}: top-k singular values)",
-             T51, colour=MUTED),
-        text("B_link_l4", cmid, lnk_y + 16.0,
-             "In these coordinates, either valid vertex set determines the other",
-             T52, colour="#1a1a1a", italic=True),
-    ]
-
-    # Left & Right 2D simplex plane cards: w = 42.5, h = 47.0 (y = 74.6 .. 121.6)
-    card_y, card_h, card_w = 74.6, 47.0, 42.5
+    # Enlarged flat 2D plane cards: w = 47.5, h = 47.0 (y = 45.8 .. 92.8)
+    card_y, card_h, card_w = 45.8, 47.0, 47.5
     lx0, rx0 = 2.0, WIDTH - 2.0 - card_w
 
-    # Scale coordinates isotropically across both clouds (independent of T because both scale by 1/sqrt(T))
     f_verts = [(row[1], row[2]) for row in model["X"]]
     s_verts = [(model["Omega"][1][c], model["Omega"][2][c]) for c in range(3)]
     f_pts = [(row[1], row[2]) for row in model["F_proj"]]
@@ -837,73 +693,106 @@ def build_panel_b(model):
 
     all_u = [u for u, _ in f_verts + s_verts]
     all_v = [v for _, v in f_verts + s_verts]
-    scale = min(24.5 / (max(all_u) - min(all_u)), 21.0 / (max(all_v) - min(all_v)))
+    scale = min(26.5 / (max(all_u) - min(all_u)), 21.8 / (max(all_v) - min(all_v)))
 
     def card_origin(x0, verts):
         us = [u for u, _ in verts]
         vs = [v for _, v in verts]
-        cx_p = x0 + 0.47 * card_w - scale * 0.5 * (min(us) + max(us))
-        cy_p = card_y + 11.2 + 0.52 * (card_h - 16.4) + scale * 0.5 * (min(vs) + max(vs))
+        cx_p = x0 + 0.45 * card_w - scale * 0.5 * (min(us) + max(us))
+        cy_p = card_y + 11.4 + 0.52 * (card_h - 16.8) + scale * 0.5 * (min(vs) + max(vs))
         return cx_p, cy_p
 
     cx_f, cy_f = card_origin(lx0, f_verts)
     cx_s, cy_s = card_origin(rx0, s_verts)
 
-    f_offsets = [(1.6, -1.0, "start"), (-1.5, 2.5, "end"), (-1.5, -1.2, "end")]
-    s_offsets = [(1.6, -1.0, "start"), (-1.5, 2.5, "end"), (-1.5, -1.2, "end")]
+    f_offsets = [(1.7, -1.0, "start"), (-1.6, 2.6, "end"), (-1.6, -1.2, "end")]
+    s_offsets = [(1.7, -1.0, "start"), (-1.6, 2.6, "end"), (-1.6, -1.2, "end")]
 
     items += [
         simplex_plane_card(
             "B_feat", lx0, card_y, card_w, card_h,
-            "Feature simplex plane", f"data: V_{{ss}} Ψ^{{T}};   unknown: X = H{TILDE} Ψ^{{T}}",
+            "Feature simplex plane", f"V_{{ss}} Ψ^{{T}}   (corners: X = H{TILDE} Ψ^{{T}})",
             FEATURE_FILL, FEATURE_STROKE, FEATURE_OPACITY, FEATURE_TEXT,
-            "ψ", "x", f_verts, f_pts, cx_f, cy_f, scale, f_offsets,
-            "observed features", "unknown corners (X)",
+            "x", f_verts, f_pts, cx_f, cy_f, scale, f_offsets,
+            "noiseless features",
         ),
         simplex_plane_card(
             "B_samp", rx0, card_y, card_w, card_h,
-            "Sample simplex plane", f"data: Φ V_{{fs}};   unknown: Ω = Φ W{TILDE}",
+            "Sample simplex plane", f"Φ V_{{fs}}   (corners: Ω = Φ W{TILDE})",
             SAMPLE_FILL, SAMPLE_STROKE, SAMPLE_OPACITY, SAMPLE_TEXT,
-            "φ", "ω", s_verts, s_pts, cx_s, cy_s, scale, s_offsets,
-            "observed samples", "unknown corners (Ω)",
+            "ω", s_verts, s_pts, cx_s, cy_s, scale, s_offsets,
+            "noiseless samples",
         ),
     ]
 
-    # Directed projection arrows: SVD -> Feature plane (Psi) and SVD -> Sample plane (Phi)
-    proj_y = 87.6
+    # Center Kleverov-inspired double-bordered 2-equation theorem box: x = 63.5 .. 116.5 (w = 53.0)
+    tx, tw = 63.5, 53.0
+    tmid = tx + tw / 2
+    ty, th = 48.2, 42.2
+    eq1_y = ty + 12.6
+    eq2_y = ty + 27.2
     items += [
-        arrow("B_svd_to_feat", [(cx - 0.4, proj_y), (lx0 + card_w + 0.5, proj_y)], ARROW, ARROW_W, 0.95),
-        text("B_svd_to_feat_t1", (cx + lx0 + card_w) / 2, proj_y - 1.6, "**Ψ**", T58),
-        text("B_svd_to_feat_t2", (cx + lx0 + card_w) / 2, proj_y + 3.0, "axes 2..k", T5, colour=MUTED),
-        arrow("B_svd_to_samp", [(cx + cw + 0.4, proj_y), (rx0 - 0.5, proj_y)], ARROW, ARROW_W, 0.95),
-        text("B_svd_to_samp_t1", (cx + cw + rx0) / 2, proj_y - 1.6, "**Φ**", T58),
-        text("B_svd_to_samp_t2", (cx + cw + rx0) / 2, proj_y + 3.0, "axes 2..k", T5, colour=MUTED),
+        rect("B_thm_outer", tx, ty, tw, th, THEOREM_FILL, BOX_STROKE, LINE, rx=1.0),
+        rect("B_thm_inner", tx + 0.9, ty + 0.9, tw - 1.8, th - 1.8,
+             "none", BOX_INNER_STROKE, THIN, rx=0.6),
+        text("B_thm_hdr", tmid, ty + 4.8, "**Generalized Dual Simplex** ~~(rank-k)~~", T6),
+        # Equation 1 dead-centered with "SVD" neatly placed above the second "=" sign (Kleverov style)
+        text("B_thm_eq1_lhs", tmid + 1.0, eq1_y, "**Z = D_{r}^{−1/2} Ṽ D_{c}^{−1/2}**", T65, "end"),
+        text("B_thm_eq1_eq", tmid + 4.5, eq1_y, "**=**", T69, "middle"),
+        text("B_thm_eq1_svd", tmid + 4.5, eq1_y - 2.6, "SVD", T5, "middle", colour=MUTED),
+        text("B_thm_eq1_rhs", tmid + 7.9, eq1_y, "**S_{k}^{T} Σ_{k} R_{k}**", T65, "start"),
+        text("B_thm_eq1_note", tmid, ty + 17.6,
+             "S_{k} = S_{1..k,*},  R_{k} = R_{1..k,*}  (top-k singular rows)", T5, colour=MUTED),
+        path("B_thm_div", f"M {tx + 4.0:.3f},{ty + 20.6:.3f} H {tx + tw - 4.0:.3f}",
+             "#d0d4da", THIN),
+        # Equation 2: linked unknown vertices
+        text("B_thm_eq2", tmid, eq2_y, "**Ω M X = Φ Ṽ Ψ^{T} = Σ_{k}**", T71),
+        text("B_thm_cap1", tmid, ty + 33.4,
+             "1st coord is constant; axes 2..k give both (k − 1)-D planes",
+             T51, colour="#262626", italic=True),
+        text("B_thm_cap2", tmid, ty + 37.8,
+             "Unknown corners (X, Ω) are linked and remain to be fitted",
+             T51, colour="#262626", italic=True),
     ]
 
-    # UNDIRECTED coupling connectors (no arrowheads!) between Link box and X / Omega
-    coup_y = 112.4
+    # Left & Right directed projection arrows (gap 50.5 .. 64.5 and 115.5 .. 129.5 = 14.0 mm)
+    proj_y = eq1_y - 0.5
+    lmid = (lx0 + card_w + tx) / 2
+    rmid = (tx + tw + rx0) / 2
     items += [
-        path("B_couple_feat_line", f"M {lx0 + card_w + 0.4:.3f},{coup_y:.3f} L {cx - 0.4:.3f},{coup_y:.3f}",
-             ARROW, ARROW_W),
-        circle("B_couple_feat_l", lx0 + card_w + 0.6, coup_y, 0.55, "#ffffff", ARROW, LINE),
-        circle("B_couple_feat_r", cx - 0.6, coup_y, 0.55, "#ffffff", ARROW, LINE),
-        text("B_couple_feat_t1", (cx + lx0 + card_w) / 2, coup_y - 1.6, "couples", T5, colour=MUTED),
-        text("B_couple_feat_t2", (cx + lx0 + card_w) / 2, coup_y + 3.2, "**X**", T56),
+        arrow("B_svd_to_feat", [(tx - 0.4, proj_y), (lx0 + card_w + 0.5, proj_y)], ARROW, ARROW_W, 0.95),
+        text("B_svd_to_feat_t1", lmid, proj_y - 1.9, "**Ψ = R_{k} D_{c}^{−1/2}**", T53),
+        text("B_svd_to_feat_t2", lmid, proj_y + 3.0, "projects V_{ss}", T5, colour=MUTED),
 
-        path("B_couple_samp_line", f"M {cx + cw + 0.4:.3f},{coup_y:.3f} L {rx0 - 0.4:.3f},{coup_y:.3f}",
-             ARROW, ARROW_W),
-        circle("B_couple_samp_l", cx + cw + 0.6, coup_y, 0.55, "#ffffff", ARROW, LINE),
-        circle("B_couple_samp_r", rx0 - 0.6, coup_y, 0.55, "#ffffff", ARROW, LINE),
-        text("B_couple_samp_t1", (cx + cw + rx0) / 2, coup_y - 1.6, "couples", T5, colour=MUTED),
-        text("B_couple_samp_t2", (cx + cw + rx0) / 2, coup_y + 3.2, "**Ω**", T56),
+        arrow("B_svd_to_samp", [(tx + tw + 0.4, proj_y), (rx0 - 0.5, proj_y)], ARROW, ARROW_W, 0.95),
+        text("B_svd_to_samp_t1", rmid, proj_y - 1.9, "**Φ = S_{k} D_{r}^{−1/2}**", T53),
+        text("B_svd_to_samp_t2", rmid, proj_y + 3.0, "projects V_{fs}", T5, colour=MUTED),
     ]
 
-    # Bottom key line
+    # Left & Right UNDIRECTED coupling connectors (no arrowheads)
+    coup_y = eq2_y - 0.6
+    items += [
+        path("B_couple_feat_line", f"M {lx0 + card_w + 0.5:.3f},{coup_y:.3f} L {tx - 0.5:.3f},{coup_y:.3f}",
+             ARROW, ARROW_W),
+        circle("B_couple_feat_l", lx0 + card_w + 0.65, coup_y, 0.55, "#ffffff", ARROW, LINE),
+        circle("B_couple_feat_r", tx - 0.65, coup_y, 0.55, "#ffffff", ARROW, LINE),
+        text("B_couple_feat_t1", lmid, coup_y - 1.6, "links", T5, colour=MUTED),
+        text("B_couple_feat_t2", lmid, coup_y + 3.2, "**X**", T56),
+
+        path("B_couple_samp_line", f"M {tx + tw + 0.5:.3f},{coup_y:.3f} L {rx0 - 0.5:.3f},{coup_y:.3f}",
+             ARROW, ARROW_W),
+        circle("B_couple_samp_l", tx + tw + 0.65, coup_y, 0.55, "#ffffff", ARROW, LINE),
+        circle("B_couple_samp_r", rx0 - 0.65, coup_y, 0.55, "#ffffff", ARROW, LINE),
+        text("B_couple_samp_t1", rmid, coup_y - 1.6, "links", T5, colour=MUTED),
+        text("B_couple_samp_t2", rmid, coup_y + 3.2, "**Ω**", T56),
+    ]
+
+    # Single compact footer line carrying V_ss / V_fs definitions
     items.append(
-        text("B_bottom_key", WIDTH / 2, 125.8,
-             "**Key:**  V_{ss} = row-normalized features (sample space);   "
-             "V_{fs} = column-normalized samples (feature space);   "
-             "T = ∑_{ij} Ṽ_{ij} > 0 (arbitrary positive total).",
+        text("B_bottom_key", WIDTH / 2, 96.8,
+             f"V_{{ss}} = D_{{r}}^{{−1}} Ṽ = B_{{ss}} H{TILDE} (rows sum 1);   "
+             f"V_{{fs}} = Ṽ D_{{c}}^{{−1}} = W{TILDE} B_{{fs}} (cols sum 1);   "
+             "illustrative noiseless rank-3 example.",
              T51, colour=MUTED)
     )
 
@@ -934,7 +823,7 @@ def main():
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
-<title id="figure2_AB_draft_title">Figure 2 Option A2 draft (Panels A and B)</title>
+<title id="figure2_AB_draft_title">Figure 2 Scope S1 draft (Panels A and B, flat 2D, no unit total)</title>
 <sodipodi:namedview id="figure2_AB_draft_namedview" inkscape:document-units="mm" pagecolor="#ffffff"
    inkscape:pageopacity="1" inkscape:current-layer="layer_panelA"/>
 <rect id="canvas_bg" x="0" y="0" width="{WIDTH}" height="{HEIGHT}" style="fill:#ffffff;stroke:none"/>
@@ -949,6 +838,8 @@ def main():
         "n": model["n"],
         "mu": model["mu"],
         "sigma": model["sigma"],
+        "panelA_V_row_sums": [round(x, 4) for x in a_data["V_r"]],
+        "panelA_V_col_sums": [round(x, 4) for x in a_data["V_c"]],
         "invariants": model["invariants"],
     }
     (HERE / "fig2_AB_data.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -956,15 +847,16 @@ def main():
 
     inv = model["invariants"]
     print(f"Wrote {out_svg} ({WIDTH} x {HEIGHT} mm)")
+    print(f"Panel A V* row sums = {summary['panelA_V_row_sums']}  col sums = {summary['panelA_V_col_sums']}")
     print(f"Synthetic noiseless rank-3 model (m={model['m']}, n={model['n']}, seed={model['seed']}):")
-    print(f"  Grand total T = {inv['T_grand_total']:.6f} (NOT forced to 1); 1/sqrt(T) = {inv['inv_sqrt_T']:.8f}")
+    print(f"  Grand total T = {inv['T_grand_total']:.6f} (no unit total); 1/sqrt(T) = {inv['inv_sqrt_T']:.8f}")
     print(f"  diag(M) = {[round(x, 4) for x in model['mu']]} (sum = {inv['sum_M']:.6f})")
     print(f"  sigma   = {[round(x, 6) for x in model['sigma']]}")
-    print(f"  max |Z - S_3^T Sigma_3 R_3|     = {inv['max_Z_svd_err']:.3e}")
-    print(f"  max |Omega M X - Sigma_3|       = {inv['max_OMX_Sigma_err']:.3e}")
-    print(f"  max |Phi V~ Psi^T - Sigma_3|    = {inv['max_PhiVPsi_Sigma_err']:.3e}")
-    print(f"  max |Phi_1 - 1/sqrt(T)|         = {inv['max_Phi1_const_err']:.3e}")
-    print(f"  max |Psi_1 - 1/sqrt(T)|         = {inv['max_Psi1_const_err']:.3e}")
+    print(f"  max |Z - S_k^T Sigma_k R_k|     = {inv['max_Z_svd_err']:.3e}")
+    print(f"  max |Omega M X - Sigma_k|       = {inv['max_OMX_Sigma_err']:.3e}")
+    print(f"  max |Phi V~ Psi^T - Sigma_k|    = {inv['max_PhiVPsi_Sigma_err']:.3e}")
+    print(f"  max |Phi_{'{1i}'} - 1/sqrt(T)|      = {inv['max_Phi1i_const_err']:.3e}")
+    print(f"  max |Psi_{'{1j}'} - 1/sqrt(T)|      = {inv['max_Psi1j_const_err']:.3e}")
     print(f"  max |X_{'{*,1}'} - 1/sqrt(T)|       = {inv['max_X_col1_const_err']:.3e}")
     print(f"  max |Omega_{'{1,*}'} - 1/sqrt(T)|   = {inv['max_Omega_row1_const_err']:.3e}")
     print(f"  max |cond M_rec - M|            = {inv['max_cond_M_rec_err']:.3e}")

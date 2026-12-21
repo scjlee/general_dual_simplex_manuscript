@@ -3,8 +3,8 @@
    id="figure2_AB_draft"
    version="1.1"
    width="180.0mm"
-   height="99.0mm"
-   viewBox="0 0 180.0 99.0"
+   height="95.0mm"
+   viewBox="0 0 180.0 95.0"
    sodipodi:docname="figure2_AB_draft.svg"
    inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -39,7 +39,7 @@
      x="0"
      y="0"
      width="180.0"
-     height="99.0"
+     height="95.0"
      style="fill:#ffffff;stroke:none" />
   <g
      id="layer_panelA"
@@ -3707,28 +3707,28 @@
       </g>
       <circle
          id="B_feat_leg_dot"
-         cx="4.600"
+         cx="15.200"
          cy="90.500"
          r="0.450"
          style="fill:#4d4d4d;stroke:none;stroke-width:0.0000" />
       <text
          id="B_feat_leg_obs"
-         x="5.6999998"
-         y="91.116997"
+         x="16.300"
+         y="91.117"
          xml:space="preserve"
          style="font-size:1.7639px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:start;fill:#555555"><tspan
            id="B_feat_leg_obs_r1"
            style="font-weight:normal">features</tspan></text>
       <circle
          id="B_feat_leg_open"
-         cx="22.400"
+         cx="29.700"
          cy="90.500"
          r="0.620"
          style="fill:#ffffff;stroke:#1a1a1a;stroke-width:0.1693" />
       <text
          id="B_feat_leg_corner"
-         x="23.700001"
-         y="91.116997"
+         x="31.000"
+         y="91.117"
          xml:space="preserve"
          style="font-size:1.7639px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:start;fill:#555555"><tspan
            id="B_feat_leg_corner_r1"
@@ -5271,9 +5271,9 @@
            xml:space="preserve"
            style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:start;fill:#1a1a1a"><tspan
              id="B_samp_corner_lbl_1_r1"
-             style="font-weight:bold">ω</tspan><tspan
+             style="font-weight:normal">ω</tspan><tspan
              id="B_samp_corner_lbl_1_r2"
-             style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
+             style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">1</tspan></text>
         <circle
            id="B_samp_corner_marker_2"
            cx="149.267"
@@ -5287,9 +5287,9 @@
            xml:space="preserve"
            style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#1a1a1a"><tspan
              id="B_samp_corner_lbl_2_r1"
-             style="font-weight:bold">ω</tspan><tspan
+             style="font-weight:normal">ω</tspan><tspan
              id="B_samp_corner_lbl_2_r2"
-             style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
+             style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">2</tspan></text>
         <circle
            id="B_samp_corner_marker_3"
            cx="143.478"
@@ -5303,194 +5303,186 @@
            xml:space="preserve"
            style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.1167px;text-anchor:end;fill:#1a1a1a"><tspan
              id="B_samp_corner_lbl_3_r1"
-             style="font-weight:bold">ω</tspan><tspan
+             style="font-weight:normal">ω</tspan><tspan
              id="B_samp_corner_lbl_3_r2"
-             style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
+             style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">3</tspan></text>
       </g>
       <circle
          id="B_samp_leg_dot"
-         cx="133.100"
+         cx="143.610"
          cy="90.500"
          r="0.450"
          style="fill:#4d4d4d;stroke:none;stroke-width:0.0000" />
       <text
          id="B_samp_leg_obs"
-         x="134.2"
-         y="91.116997"
+         x="144.710"
+         y="91.117"
          xml:space="preserve"
          style="font-size:1.7639px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:start;fill:#555555"><tspan
            id="B_samp_leg_obs_r1"
            style="font-weight:normal">samples</tspan></text>
       <circle
          id="B_samp_leg_open"
-         cx="150.900"
+         cx="158.290"
          cy="90.500"
          r="0.620"
          style="fill:#ffffff;stroke:#1a1a1a;stroke-width:0.1693" />
       <text
          id="B_samp_leg_corner"
-         x="152.2"
-         y="91.116997"
+         x="159.590"
+         y="91.117"
          xml:space="preserve"
          style="font-size:1.7639px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:start;fill:#555555"><tspan
            id="B_samp_leg_corner_r1"
            style="font-weight:normal">corners</tspan></text>
     </g>
-    <rect
-       id="B_thm_outer"
-       x="63.467594"
-       y="74.26239"
-       width="53.064808"
-       height="16.055561"
-       rx="1.0012228"
-       style="fill:#f7f8fa;stroke:#595959;stroke-width:0.104491" />
-    <rect
-       id="B_thm_inner"
-       x="64.368698"
-       y="74.604813"
-       width="51.262608"
-       height="15.370728"
-       rx="0.6007337"
-       style="fill:none;stroke:#9aa0a6;stroke-width:0.0870861" />
-    <rect
-       id="B_thm_outer-2"
-       x="63.554943"
-       y="49.497669"
-       width="53.064808"
-       height="16.055561"
-       rx="1.0012228"
-       style="fill:#f7f8fa;stroke:#595959;stroke-width:0.104491" />
-    <rect
-       id="B_thm_inner-7"
-       x="64.456047"
-       y="49.840084"
-       width="51.262608"
-       height="15.370728"
-       rx="0.6007337"
-       style="fill:none;stroke:#9aa0a6;stroke-width:0.0870861" />
-    <text
-       id="B_thm_hdr"
-       x="90"
-       y="77.835838"
-       xml:space="preserve"
-       style="font-size:2.1167px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
-         id="B_thm_hdr_r1"
-         style="font-weight:bold">Generalized Dual Simplex Formulation</tspan></text>
-    <text
-       id="B_thm_hdr-3"
-       x="90.08181"
-       y="54.678661"
-       xml:space="preserve"
-       style="font-size:2.1167px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
-         id="B_thm_hdr_r1-6"
-         style="font-weight:bold">Marginal-weighted SVD identify projections</tspan></text>
-    <text
-       id="B_thm_eq1_lhs"
-       x="91"
-       y="60.799999"
-       xml:space="preserve"
-       style="font-size:2.2931px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:end;fill:#1a1a1a"><tspan
-         id="B_thm_eq1_lhs_r1"
-         style="font-weight:bold">D</tspan><tspan
-         id="B_thm_eq1_lhs_r2"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">r</tspan><tspan
-         id="B_thm_eq1_lhs_r3"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:super">−1/2</tspan><tspan
-         id="B_thm_eq1_lhs_r4"
-         style="font-weight:bold"> Ṽ D</tspan><tspan
-         id="B_thm_eq1_lhs_r5"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">c</tspan><tspan
-         id="B_thm_eq1_lhs_r6"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
-    <text
-       id="B_thm_eq1_eq"
-       x="94.500"
-       y="60.800"
-       xml:space="preserve"
-       style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.4342px;text-anchor:middle;fill:#1a1a1a"><tspan
-         id="B_thm_eq1_eq_r1"
-         style="font-weight:bold">=</tspan></text>
-    <text
-       id="B_thm_eq1_svd"
-       x="94.500"
-       y="58.200"
-       xml:space="preserve"
-       style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#555555"><tspan
-         id="B_thm_eq1_svd_r1"
-         style="font-weight:normal">SVD</tspan></text>
-    <text
-       id="B_thm_eq1_rhs"
-       x="97.900"
-       y="60.800"
-       xml:space="preserve"
-       style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.2931px;text-anchor:start;fill:#1a1a1a"><tspan
-         id="B_thm_eq1_rhs_r1"
-         style="font-weight:bold">S</tspan><tspan
-         id="B_thm_eq1_rhs_r2"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">k</tspan><tspan
-         id="B_thm_eq1_rhs_r3"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan><tspan
-         id="B_thm_eq1_rhs_r4"
-         style="font-weight:bold"> Σ</tspan><tspan
-         id="B_thm_eq1_rhs_r5"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">k</tspan><tspan
-         id="B_thm_eq1_rhs_r6"
-         style="font-weight:bold"> R</tspan><tspan
-         id="B_thm_eq1_rhs_r7"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">k</tspan></text>
-    <text
-       id="B_thm_eq2"
-       x="90"
-       y="82.83931"
-       xml:space="preserve"
-       style="font-size:2.5047px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
-         id="B_thm_eq2_r1"
-         style="font-weight:bold">Ω M X = Φ Ṽ Ψ</tspan><tspan
-         id="B_thm_eq2_r2"
-         style="font-weight:bold;font-size:1.9036px;baseline-shift:super">T</tspan><tspan
-         id="B_thm_eq2_r3"
-         style="font-weight:bold"> = Σ</tspan><tspan
-         id="B_thm_eq2_r4"
-         style="font-weight:bold;font-size:1.9036px;baseline-shift:sub">k</tspan></text>
-    <text
-       id="B_thm_cap1"
-       x="90"
-       y="63.860111"
-       xml:space="preserve"
-       style="font-size:1.7992px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#262626"><tspan
-         id="B_thm_cap1_r1"
-         style="font-style:italic;font-weight:normal">1st coord is constant; axes 2..k give both (k − 1)-D planes</tspan></text>
+    <g
+       id="B_svd_box">
+      <rect
+         id="B_svd_outer"
+         x="63.500"
+         y="48.200"
+         width="53.000"
+         height="19.800"
+         rx="1.00"
+         style="fill:#f7f8fa;stroke:#595959;stroke-width:0.1693" />
+      <rect
+         id="B_svd_inner"
+         x="64.350"
+         y="49.050"
+         width="51.300"
+         height="18.100"
+         rx="0.55"
+         style="fill:none;stroke:#9aa0a6;stroke-width:0.1411" />
+      <text
+         id="B_svd_hdr"
+         x="90.000"
+         y="53.000"
+         xml:space="preserve"
+         style="font-size:2.1167px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
+           id="B_svd_hdr_r1"
+           style="font-weight:bold">Marginal-weighted SVD identifies projections</tspan></text>
+      <text
+         id="B_svd_eq1_lhs"
+         x="90.250"
+         y="60.100"
+         xml:space="preserve"
+         style="font-size:2.2931px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:end;fill:#1a1a1a"><tspan
+           id="B_svd_eq1_lhs_r1"
+           style="font-weight:bold">D</tspan><tspan
+           id="B_svd_eq1_lhs_r2"
+           style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">r</tspan><tspan
+           id="B_svd_eq1_lhs_r3"
+           style="font-weight:bold;font-size:1.7639px;baseline-shift:super">−1/2</tspan><tspan
+           id="B_svd_eq1_lhs_r4"
+           style="font-weight:bold"> Ṽ D</tspan><tspan
+           id="B_svd_eq1_lhs_r5"
+           style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">c</tspan><tspan
+           id="B_svd_eq1_lhs_r6"
+           style="font-weight:bold;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
+      <text
+         id="B_svd_eq1_eq"
+         x="93.650"
+         y="60.100"
+         xml:space="preserve"
+         style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.4342px;text-anchor:middle;fill:#1a1a1a"><tspan
+           id="B_svd_eq1_eq_r1"
+           style="font-weight:bold">=</tspan></text>
+      <text
+         id="B_svd_eq1_svd"
+         x="93.650"
+         y="57.400"
+         xml:space="preserve"
+         style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#555555"><tspan
+           id="B_svd_eq1_svd_r1"
+           style="font-weight:normal">SVD</tspan></text>
+      <text
+         id="B_svd_eq1_rhs"
+         x="97.050"
+         y="60.100"
+         xml:space="preserve"
+         style="font-family:'Liberation Sans',Arial,sans-serif;font-size:2.2931px;text-anchor:start;fill:#1a1a1a"><tspan
+           id="B_svd_eq1_rhs_r1"
+           style="font-weight:bold">S</tspan><tspan
+           id="B_svd_eq1_rhs_r2"
+           style="font-weight:bold;font-size:1.7639px;baseline-shift:super">T</tspan><tspan
+           id="B_svd_eq1_rhs_r3"
+           style="font-weight:bold"> Σ R</tspan></text>
+      <text
+         id="B_svd_cap1"
+         x="90.000"
+         y="64.600"
+         xml:space="preserve"
+         style="font-size:1.7992px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#262626"><tspan
+           id="B_svd_cap1_r1"
+           style="font-style:italic;font-weight:normal">1st coord is constant; axes 2..k give both (k − 1)-D planes</tspan></text>
+    </g>
+    <g
+       id="B_gds_box">
+      <rect
+         id="B_gds_outer"
+         x="63.500"
+         y="75.000"
+         width="53.000"
+         height="15.400"
+         rx="1.00"
+         style="fill:#f7f8fa;stroke:#595959;stroke-width:0.1693" />
+      <rect
+         id="B_gds_inner"
+         x="64.350"
+         y="75.850"
+         width="51.300"
+         height="13.700"
+         rx="0.55"
+         style="fill:none;stroke:#9aa0a6;stroke-width:0.1411" />
+      <text
+         id="B_gds_hdr"
+         x="90.000"
+         y="80.100"
+         xml:space="preserve"
+         style="font-size:2.1167px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
+           id="B_gds_hdr_r1"
+           style="font-weight:bold">Generalized Dual Simplex Formulation</tspan></text>
+      <text
+         id="B_gds_eq2"
+         x="90.000"
+         y="86.500"
+         xml:space="preserve"
+         style="font-size:2.5047px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
+           id="B_gds_eq2_r1"
+           style="font-weight:bold">Ω M X = Φ Ṽ Ψ</tspan><tspan
+           id="B_gds_eq2_r2"
+           style="font-weight:bold;font-size:1.9036px;baseline-shift:super">T</tspan><tspan
+           id="B_gds_eq2_r3"
+           style="font-weight:bold"> = Σ</tspan></text>
+    </g>
     <g
        id="B_svd_to_feat">
       <path
          id="B_svd_to_feat_line"
-         d="M 63.100,60.300 L 50.741,60.300"
+         d="M 63.100,58.100 L 50.741,58.100"
          style="fill:none;stroke:#262626;stroke-width:0.1940" />
       <path
          id="B_svd_to_feat_head"
-         d="M 50.000,60.300 L 50.950,59.863 L 50.950,60.737 Z"
+         d="M 50.000,58.100 L 50.950,57.663 L 50.950,58.537 Z"
          style="fill:#262626;stroke:none" />
     </g>
     <text
        id="B_svd_to_feat_t1"
        x="56.500"
-       y="58.400"
+       y="56.200"
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.8697px;text-anchor:middle;fill:#1a1a1a"><tspan
          id="B_svd_to_feat_t1_r1"
-         style="font-weight:bold">Ψ = R</tspan><tspan
+         style="font-weight:bold">Ψ = R D</tspan><tspan
          id="B_svd_to_feat_t1_r2"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">k</tspan><tspan
-         id="B_svd_to_feat_t1_r3"
-         style="font-weight:bold"> D</tspan><tspan
-         id="B_svd_to_feat_t1_r4"
          style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">c</tspan><tspan
-         id="B_svd_to_feat_t1_r5"
+         id="B_svd_to_feat_t1_r3"
          style="font-weight:bold;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
     <text
        id="B_svd_to_feat_t2"
        x="56.500"
-       y="63.300"
+       y="61.100"
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#555555"><tspan
          id="B_svd_to_feat_t2_r1"
@@ -5501,33 +5493,29 @@
        id="B_svd_to_samp">
       <path
          id="B_svd_to_samp_line"
-         d="M 116.900,60.300 L 129.259,60.300"
+         d="M 116.900,58.100 L 129.259,58.100"
          style="fill:none;stroke:#262626;stroke-width:0.1940" />
       <path
          id="B_svd_to_samp_head"
-         d="M 130.000,60.300 L 129.050,60.737 L 129.050,59.863 Z"
+         d="M 130.000,58.100 L 129.050,58.537 L 129.050,57.663 Z"
          style="fill:#262626;stroke:none" />
     </g>
     <text
        id="B_svd_to_samp_t1"
        x="123.500"
-       y="58.400"
+       y="56.200"
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.8697px;text-anchor:middle;fill:#1a1a1a"><tspan
          id="B_svd_to_samp_t1_r1"
-         style="font-weight:bold">Φ = S</tspan><tspan
+         style="font-weight:bold">Φ = S D</tspan><tspan
          id="B_svd_to_samp_t1_r2"
-         style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">k</tspan><tspan
-         id="B_svd_to_samp_t1_r3"
-         style="font-weight:bold"> D</tspan><tspan
-         id="B_svd_to_samp_t1_r4"
          style="font-weight:bold;font-size:1.7639px;baseline-shift:sub">r</tspan><tspan
-         id="B_svd_to_samp_t1_r5"
+         id="B_svd_to_samp_t1_r3"
          style="font-weight:bold;font-size:1.7639px;baseline-shift:super">−1/2</tspan></text>
     <text
        id="B_svd_to_samp_t2"
        x="123.500"
-       y="63.300"
+       y="61.100"
        xml:space="preserve"
        style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.7639px;text-anchor:middle;fill:#555555"><tspan
          id="B_svd_to_samp_t2_r1"
@@ -5536,64 +5524,64 @@
          style="font-weight:normal;font-size:1.7639px;baseline-shift:sub">fs</tspan></text>
     <path
        id="B_couple_feat_line"
-       d="M 50,82.737505 H 63"
-       style="fill:none;stroke:#262626;stroke-width:0.194" />
+       d="M 50.000,82.700 L 63.000,82.700"
+       style="fill:none;stroke:#262626;stroke-width:0.1940" />
     <circle
        id="B_couple_feat_l"
-       cx="50.150002"
-       cy="82.737511"
-       r="0.55000001"
+       cx="50.150"
+       cy="82.700"
+       r="0.550"
        style="fill:#ffffff;stroke:#262626;stroke-width:0.1693" />
     <circle
        id="B_couple_feat_r"
-       cx="62.849998"
-       cy="82.737511"
-       r="0.55000001"
+       cx="62.850"
+       cy="82.700"
+       r="0.550"
        style="fill:#ffffff;stroke:#262626;stroke-width:0.1693" />
     <text
        id="B_couple_feat_t1"
-       x="56.5"
-       y="81.137505"
+       x="56.500"
+       y="81.100"
        xml:space="preserve"
        style="font-size:1.7639px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#555555"><tspan
          id="B_couple_feat_t1_r1"
          style="font-weight:normal">links</tspan></text>
     <text
        id="B_couple_feat_t2"
-       x="56.5"
-       y="85.937508"
+       x="56.500"
+       y="85.900"
        xml:space="preserve"
        style="font-size:1.9756px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
          id="B_couple_feat_t2_r1"
          style="font-weight:bold">X</tspan></text>
     <path
        id="B_couple_samp_line"
-       d="m 117,82.737505 h 13"
-       style="fill:none;stroke:#262626;stroke-width:0.194" />
+       d="M 117.000,82.700 L 130.000,82.700"
+       style="fill:none;stroke:#262626;stroke-width:0.1940" />
     <circle
        id="B_couple_samp_l"
-       cx="117.15"
-       cy="82.737511"
-       r="0.55000001"
+       cx="117.150"
+       cy="82.700"
+       r="0.550"
        style="fill:#ffffff;stroke:#262626;stroke-width:0.1693" />
     <circle
        id="B_couple_samp_r"
-       cx="129.85001"
-       cy="82.737511"
-       r="0.55000001"
+       cx="129.850"
+       cy="82.700"
+       r="0.550"
        style="fill:#ffffff;stroke:#262626;stroke-width:0.1693" />
     <text
        id="B_couple_samp_t1"
-       x="123.5"
-       y="81.137505"
+       x="123.500"
+       y="81.100"
        xml:space="preserve"
        style="font-size:1.7639px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#555555"><tspan
          id="B_couple_samp_t1_r1"
          style="font-weight:normal">links</tspan></text>
     <text
        id="B_couple_samp_t2"
-       x="123.5"
-       y="85.937508"
+       x="123.500"
+       y="85.900"
        xml:space="preserve"
        style="font-size:1.9756px;font-family:'Liberation Sans', Arial, sans-serif;text-anchor:middle;fill:#1a1a1a"><tspan
          id="B_couple_samp_t2_r1"
