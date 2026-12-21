@@ -1,0 +1,15 @@
+input-files:
+  - text/result/figure1.md
+  - text/result/figure2.md
+  - text/result/figure3.md
+  - figure/figures.md
+  - text/method/method.md
+output-file: combined.pdf
+pdf-engine: pdflatex
+# toc: true
+variables:
+  geometry: margin=1in
+  fontfamily: mathpazo
+resource-path:
+  - .
+  - figure
