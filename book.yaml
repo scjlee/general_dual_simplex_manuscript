@@ -2,14 +2,18 @@ input-files:
   - text/result/figure1.md
   - text/result/figure2.md
   - text/result/figure3.md
+  - text/result/figure4.md
   - figure/figures.md
+  # - figure/supp_figures.md
   - text/method/method.md
-output-file: combined.pdf
+output-file: GDS_paper.pdf
 pdf-engine: pdflatex
 # toc: true
 variables:
   geometry: margin=1in
   fontfamily: mathpazo
+  fontsize: 12pt
+  linestretch: 2
 resource-path:
   - .
   - figure
