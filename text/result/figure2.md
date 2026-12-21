@@ -1,5 +1,13 @@
 ## Positive diagonal scaling preserves the link between feature and sample simplices
 
+Under three tested noise models, the Uniform Sinkhron-Knopp scaling upweighted low-expresison features causing their noise dominated observed variance after scaing (Fig. 1E).
+Such variance redistribution coinside with the poor projeciton and deconvolution performance (Fig. 1B, 1C).
+Instead of enforcing uniform row- and column-sums, we can target row- and column-sums which reflect the importance their relative importance.
+For example, if the scaled matrix has the same relative row and column sums, it should keep the original property as the original data.
+
+
+## 
+
 For a factorizable non-negative matrix $V=WH$ of rank $k$ with $m$ features, $n$ samples and $k$ non-negative components, DualSimplex<sup>ref:Kleverov</sup> finds positive row and column scalings $D_a$ and $D_b$ that give a uniformly scaled matrix $\widetilde V=D_a V D_b$.
 Under this Uniform scaling, every row of $\widetilde V$ sums to $T/m$ and every column to $T/n$, where $T=\sum_{ij}\widetilde V_{ij}$ (Fig. 2A, top).
 Dividing each row of $\widetilde V$ by its sum gives feature profiles in sample space ($V_{\mathrm{ss}}$), and dividing each column by its sum gives sample profiles in feature space ($V_{\mathrm{fs}}$).
