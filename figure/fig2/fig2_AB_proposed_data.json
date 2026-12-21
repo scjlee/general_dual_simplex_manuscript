@@ -1,0 +1,62 @@
+{
+  "panelA_checks": {
+    "unif_max_prop_err": 1.1102230246251565e-16,
+    "unif_max_relmax_diff": 2.220446049250313e-16,
+    "orig_max_relmax_diff": 0.7217525445175842,
+    "unif_max_geom_mean_err": 2.7755575615628914e-17,
+    "orig_max_geom_mean_err": 5.551115123125783e-17,
+    "unif_row_sums": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "unif_col_sums": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "orig_row_sums": [
+      35.8916,
+      48.1647,
+      20.4597,
+      12.3073,
+      8.9058
+    ],
+    "orig_col_sums": [
+      11.5838,
+      57.5405,
+      26.5388,
+      30.0661
+    ]
+  },
+  "panelB_seed": 20261215,
+  "panelB_m": 360,
+  "panelB_n": 240,
+  "panelB_mu": [
+    26556.968234211054,
+    9321.800179901502,
+    20331.033240519195
+  ],
+  "panelB_sigma": [
+    1.0,
+    0.3876347928449753,
+    0.2899139335963163
+  ],
+  "panelB_invariants": {
+    "T_grand_total": 56209.80165463175,
+    "inv_sqrt_T": 0.004217877609146039,
+    "max_Z_svd_err": 1.734723475976807e-17,
+    "max_F_proj_err": 8.673617379884035e-19,
+    "max_S_proj_err": 8.673617379884035e-19,
+    "max_OMX_Sigma_err": 2.5673907444456745e-16,
+    "max_PhiVPsi_Sigma_err": 2.241520228978e-16,
+    "max_Phi1i_const_err": 2.6020852139652106e-18,
+    "max_Psi1j_const_err": 2.6020852139652106e-18,
+    "max_X_col1_const_err": 8.673617379884035e-19,
+    "max_Omega_row1_const_err": 8.673617379884035e-19,
+    "max_cond_M_rec_err": 3.637978807091713e-12
+  }
+}
