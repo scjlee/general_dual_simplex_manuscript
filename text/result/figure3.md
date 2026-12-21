@@ -1,6 +1,7 @@
 ## Expression and Landa scaling improve deconvolution accuracy under Poisson and NB noise.
 
-We next asked whether changing the scalings improves subspace estimation and deconvolution under noise with the same rank-3 simulation benchmark from Fig. 1 under uniform and expression scalings.
+We next asked whether changing scalings improves subspace estimation and deconvolution.
+We analysie the same noise perturbed rank-3 simulations from figure 1 under Uniform and Expression scalings.
 Because biological count noise is heteroskedastic and bi-whitening can improve spectral recovery under heteroskedastic noise <sup>ref:Landa-2022,2025</sup>, we also included a third scaling which reproduces Landa's Poisson bi-whitening (Landa scaling; Method).
 
 To see how scaling redistributes observed variance across features, we first compared the share of observed variance in high-, middle-, and low-expression bins of both the scaled matrix $\widetilde V$ and the marginal-weighted matrix $Z$ at SNR 10 and in the noiseless control (Fig. 3A; Methods).
