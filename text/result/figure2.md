@@ -20,21 +20,13 @@ Because both operations are multiplicative, we might use the geometric mean to c
 
 $$
 Z_{ij}=\sqrt{(V_{\mathrm{ss}})_{ij}(V_{\mathrm{fs}})_{ij}}
-=\frac{\widetilde V_{ij}}{\sqrt{r_i c_j}}.
+=\frac{\widetilde V_{ij}}{\sqrt{r_i c_j}} \qquad Z=D_r^{-1/2}\widetilde V D_c^{-1/2}.
 $$
 
-Equivalently, multiplying each expression in $\widetilde V=D_r V_{\mathrm{ss}}=V_{\mathrm{fs}}D_c$ on the left by $D_r^{-1/2}$ and on the right by $D_c^{-1/2}$ gives
-
-$$
-Z=D_r^{-1/2}\widetilde V D_c^{-1/2}
-=D_r^{1/2}V_{\mathrm{ss}}D_c^{-1/2}
-=D_r^{-1/2}V_{\mathrm{fs}}D_c^{1/2}.
-$$
-
-This positive rescaling preserves rank $k$ and a non-negative factorization with $k$ components.
+This positive scaling preserves rank $k$ and a non-negative factorization with $k$ components.
 Under uniform marginals, $Z$ reduces to a scalar multiple of $\widetilde V$ used in the original DualSimplex pipeline.
-Under Uniform scaling, $\widetilde V$ and its transpose map constant vectors to constant vectors.
-For $Z$ and its transpose, the square roots of the marginals play the corresponding role,
+
+For $Z$ and its transpose, the square roots of the marginals have the property,
 
 $$
 Z\sqrt{\mathbf c}=\sqrt{\mathbf r},

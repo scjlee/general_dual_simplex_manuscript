@@ -42,21 +42,6 @@ $$
 
 We compute the leading $k$ singular triplets of $Z$, written $Z_k = S^T \Sigma R$, where $S \in \mathbb R^{k \times m}$ and $R \in \mathbb R^{k \times n}$ have orthonormal rows ($S S^T = R R^T = I_k$) and $\Sigma = \operatorname{diag}(\sigma_1, \dots, \sigma_k)$ contains the leading $k$ singular values in descending order. For factorizable $V = WH$ of rank $k$, $Z$ has rank $k$ and $Z = S^T \Sigma R$ exactly. The paired projection matrices are $\Phi = S D_r^{-1/2}$ and $\Psi = R D_c^{-1/2}$, which are orthonormal under the marginal-weighted inner products ($\Phi D_r \Phi^T = I_k$, $\Psi D_c \Psi^T = I_k$) and map feature and sample profiles to $V_{\mathrm{ss}} \Psi^T$ and $\Phi V_{\mathrm{fs}}$.
 
-**Leading singular pair and connected-support requirement.** Because $\widetilde V \mathbf 1_n = \mathbf r$ and $\widetilde V^T \mathbf 1_m = \mathbf c$, the positive unit vectors $S_{1,\ast}^T = \sqrt{\mathbf r / T}$ and $R_{1,\ast}^T = \sqrt{\mathbf c / T}$ satisfy $Z R_{1,\ast}^T = S_{1,\ast}^T$ and $Z^T S_{1,\ast}^T = R_{1,\ast}^T$ (with square roots taken entrywise). For any vectors $\mathbf x \in \mathbb R^m$ and $\mathbf y \in \mathbb R^n$, Cauchy–Schwarz gives
-
-$$
-|\mathbf x^T Z \mathbf y|
-= \left| \sum_{i,j} \left(x_i \sqrt{\frac{\widetilde V_{ij}}{r_i}}\right)\left(y_j \sqrt{\frac{\widetilde V_{ij}}{c_j}}\right) \right|
-\le \left(\sum_{i,j} x_i^2 \frac{\widetilde V_{ij}}{r_i}\right)^{1/2} \left(\sum_{i,j} y_j^2 \frac{\widetilde V_{ij}}{c_j}\right)^{1/2}
-= \|\mathbf x\|_2 \|\mathbf y\|_2,
-$$
-
-so $\sigma_1 = 1$ is the largest singular value of $Z$ and $(\sqrt{\mathbf r/T}, \sqrt{\mathbf c/T})$ is a leading singular pair. When the feature–sample bipartite graph of nonzero entries of $\widetilde V$ is connected, $\sigma_1 = 1$ is simple ($\sigma_2 < 1$) and this leading singular pair is unique up to simultaneous sign flip. Taking the positive pair as the first rows of $S$ and $R$ yields $\Phi_{1,\ast} = T^{-1/2}\mathbf 1_m^T$ and $\Psi_{1,\ast} = T^{-1/2}\mathbf 1_n^T$, giving every unit-sum profile first coordinate $1/\sqrt T$. At $T = 1$, this coordinate equals one.
-
-The marginal-weighted mean feature profile is $\sum_{i=1}^m (r_i/T)(V_{\mathrm{ss}})_{i,\ast} = \mathbf c^T/T$, and the marginal-weighted mean sample profile is $\sum_{j=1}^n (c_j/T)(V_{\mathrm{fs}})_{\ast,j} = \mathbf r/T$.
-
-Mathematically, the centered matrix $Z - \sqrt{\mathbf r}\sqrt{\mathbf c}^T / T$ is the standardized residual matrix of classical correspondence analysis <sup>ref:Greenacre</sup> applied to the scaled matrix $\widetilde V$ (coinciding with classical correspondence analysis of $V$ under Expression scaling).
-
 ### Vertex identification
 
 For factorizable $V = WH$ of rank $k$ under positive diagonal scaling $\widetilde V = D_a V D_b = (D_a W)(H D_b)$, let $\mathbf w = (D_a W)^T \mathbf 1_m = W^T \mathbf a$ and $\mathbf h = (H D_b)\mathbf 1_n = H \mathbf b$ denote the positive column sums of $D_a W$ and row sums of $H D_b$. Normalizing the columns of $D_a W$ and the rows of $H D_b$ to sum to one gives $\widetilde W = D_a W D_w^{-1}$ ($\mathbf 1_m^T \widetilde W = \mathbf 1_k^T$) and $\widetilde H = D_h^{-1} H D_b$ ($\widetilde H \mathbf 1_n = \mathbf 1_k$). Defining the diagonal component-mass matrix $M = D_w D_h$ (with $\sum_{t=1}^k M_{tt} = T$) yields $\widetilde V = \widetilde W M \widetilde H$. The normalized profiles then satisfy $V_{\mathrm{ss}} = B_{\mathrm{ss}}\widetilde H$ with $B_{\mathrm{ss}} = D_r^{-1}\widetilde W M$ ($B_{\mathrm{ss}}\mathbf 1_k = \mathbf 1_m$) and $V_{\mathrm{fs}} = \widetilde W B_{\mathrm{fs}}$ with $B_{\mathrm{fs}} = M\widetilde H D_c^{-1}$ ($\mathbf 1_k^T B_{\mathrm{fs}} = \mathbf 1_n^T$), so every feature profile is a convex combination of rows of $\widetilde H$ and every sample profile is a convex combination of columns of $\widetilde W$.
@@ -152,16 +137,6 @@ $$
 We set negative entries of $\widehat W$ and $\widehat H$ to zero and normalized each column of each matrix to sum to one. Because the order of the fitted components is arbitrary, we matched the rows of the processed $\widehat H$ to those of $H$ by minimizing the total squared difference over all one-to-one assignments. We applied the same permutation to the columns of the processed $\widehat W$. We then calculated RMSE against $W^\ast$ and $H$, respectively.
 
 ### Projection error
-
-To assess subspace estimation independently of vertex fitting, we projected the true factors onto the estimated rank-$k$ subspaces after reversing the scaling. Let $Q_W$ and $Q_H$ have orthonormal columns spanning the column spaces of $D_a^{-1}D_r\Phi^T$ and $D_b^{-1}D_c\Psi^T$, respectively. The orthogonal projections are
-
-$$
-W_{\mathrm{proj}} = Q_W Q_W^T W^\ast,
-\qquad
-H_{\mathrm{proj}} = H Q_H Q_H^T.
-$$
-
-We calculated RMSE between each projected factor and its reference without clipping or renormalizing the projection. This measures the smallest error attainable within each estimated linear subspace before imposing non-negativity or sum constraints.
 
 ### Singular value separation
 
