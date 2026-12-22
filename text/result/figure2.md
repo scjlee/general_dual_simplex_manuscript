@@ -1,7 +1,6 @@
 ## Positive diagonal scaling preserves the link between feature and sample simplices
 
-Under three tested noise models, the Uniform Sinkhron-Knopp scaling upweighted low-expresison features causing their noise dominated observed variance after scaing (Fig. 1E).
-Such variance redistribution coinside with the poor projeciton and deconvolution performance (Fig. 1B, 1C).
+The Uniform Sinkhron-Knopp scaling upweighted low-expression features, which could lead to their noise dominating observed variance after scaling and poor deconvolution performance (Fig. 1B, 1E).
 Instead of enforcing uniform row- and column-sums, we can target row- and column-sums which reflect the importance their relative importance.
 For example, if the scaled matrix has the same relative row and column sums, it should keep the original property as the original data.
 
