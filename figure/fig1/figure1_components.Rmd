@@ -241,7 +241,7 @@ fdata <- pmap(experiments, function(..., result) {
 
 fdata[, `:=`(SEED = factor(SEED), NOISE = factor(NOISE, levels = noise_model_to_plot))]
 
-fdata[, `:=`(var_sum = sum(var), scaled_var_sum = sum(scaled_var)),
+fdata[, `:=`(var_sum = sum(var), scaled_var_sum = sum(scaled_var, na.rm = TRUE)),
   by = .(SEED, NOISE, NOISE_LEVEL)]
 
 fdata[, `:=`(
@@ -254,15 +254,8 @@ fdata[, `:=`(
   bin = factor(ceiling(rank / ceiling(max(rank) / 3)))
 )]
 
-# Use the same seeds for Before and After. Some saved runs have no scaled shares.
-variance_data <- fdata[NOISE_LEVEL %in% c("0", example_level)]
-variance_runs <- variance_data[, .(
-  complete = all(is.finite(var_share) & is.finite(scaled_var_share) &
-    is.finite(signal_var_share) & is.finite(noise_var_share) &
-    is.finite(scaled_signal_var_share) & is.finite(scaled_noise_var_share))
-), by = .(NOISE, NOISE_LEVEL, SEED)]
-variance_data <- variance_data[variance_runs[complete == TRUE],
-  on = .(NOISE, NOISE_LEVEL, SEED)]
+# Scaling drops features observed as all zero. Omit them from both stages.
+variance_data <- fdata[NOISE_LEVEL %in% c("0", example_level) & !is.na(scaling)]
 
 n_seed <- length(unique(experiments$SEED))
 ```
@@ -289,7 +282,7 @@ plot_dt_long <- variance_data[
     value.name = "var_share"
   )
 
-setattr(plot_dt_long[["scaling"]], "levels", c("Before", "After"))
+setattr(plot_dt_long[["scaling"]], "levels", c("Unscaled", "Uniformly scaled"))
 ```
 
 ```{r rank}
@@ -309,9 +302,9 @@ p <- ggplot(
     alpha = 0.25,
     color = NA
   ) +
-  scale_fill_manual(values = c("Before" = "#009E73", "After" = '#D55E00')) +
+  scale_fill_manual(values = c("Unscaled" = "#009E73", "Uniformly scaled" = '#D55E00')) +
   stat_summary(geom = "point", fun = mean, size = 0.05 / 3) +
-  scale_color_manual(values = c("Before" = "#009E73", "After" = '#D55E00')) +
+  scale_color_manual(values = c("Unscaled" = "#009E73", "Uniformly scaled" = '#D55E00')) +
   facet_grid(cols = vars(NOISE), labeller = labeller(NOISE = noise_strip_labels)) +
   scale_y_continuous(expand = expansion(mult = c(0.01, 0))) +
   coord_cartesian(
@@ -343,7 +336,7 @@ plot_data <- plot_dt_long[, .(var_share = sum(var_share)),
   ]
 
 
-fill_keys <- c(paste0("Before-", 1:3), paste0("After-", 1:3))
+fill_keys <- c(paste0("Unscaled-", 1:3), paste0("Uniformly scaled-", 1:3))
 p <- ggplot(plot_data, aes(NOISE, var_share,
   fill = interaction(scaling, bin, sep = "-"), group = bin)) +
   geom_col() +
@@ -385,7 +378,7 @@ plot_dt_long <- variance_data[
     value.name = "var_share"
   )
 
-setattr(plot_dt_long[["scaling"]], "levels", c("Before", "After"))
+setattr(plot_dt_long[["scaling"]], "levels", c("Unscaled", "Uniformly scaled"))
 setattr(plot_dt_long[["type"]], "levels", c("Noise", "Signal"))
 ```
 
@@ -426,7 +419,8 @@ p <- ggplot(
     show.legend = FALSE
   ) +
   facet_nested(cols = vars(NOISE, scaling),
-    labeller = labeller(NOISE = noise_strip_labels)) +
+    labeller = labeller(NOISE = noise_strip_labels,
+      scaling = c("Unscaled" = "Unscaled", "Uniformly scaled" = "Scaled"))) +
   scale_y_continuous(expand = expansion(mult = c(0.01, 0.01))) +
   labs(
     x = "Raw expression bin",
@@ -489,7 +483,7 @@ write_provenance(simulation_archive, figure_dir, generator = "render_plots.R",
   table_panel = NULL, archive_versions = archive_versions)
 cat("Retained simulations:", nrow(experiments), "\n")
 cat("Seeds:", n_seed, "\n")
-cat("Excluded paired variance-share runs:\n")
-print(variance_runs[complete == FALSE])
+cat("Runs per condition in E and F, and features dropped as all zero:\n")
+print(variance_data[, .(runs = uniqueN(SEED), dropped = uniqueN(SEED) * 2153L - .N), by = .(NOISE, NOISE_LEVEL)])
 ```
 

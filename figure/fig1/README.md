@@ -33,23 +33,25 @@ records the reciprocal, as defined under `FindGridPoint` in package
 `R/simulation.R` (0.49.0, `69f2b577787720e0595f7cd17d2318c22e84a67e`).
 
 The rank-plot cutoff and means above it were checked against
-`panelE/input_data.rds` (entry `rank`). At SNR 10, the paired
-variance-share filter excludes Normal seeds 2, 16, 19 and 20 from E and F
-because their post-scaling shares are missing. See the `rank` entry and
-`panelF/input_data.rds` (entry `by-bin`) for the plotted replicates.
+`panelE/input_data.rds` (entry `rank`). E and F use all
+20 seeds per condition. In Normal seeds 2, 16, 19 and 20, clipping set one
+feature to zero in every sample. Scaling drops that feature, and E and F omit it.
+Figure 3 treats these features the same way.
 
 ## Render from the repository root
 
 ```sh
 OPENBLAS_NUM_THREADS=1 Rscript figure/fig1/render_plots.R
-python figure/fig1/assemble_layout.py
+python figure/fig1/assemble_layout.py E F
 inkscape figure/fig1/figure1.svg --export-type=pdf
 inkscape figure/fig1/figure1.svg --export-type=png --export-dpi=600
 ```
 
 [The R Markdown source](figure1_components.Rmd) defines the plots and renders
 D-left from [the saved raw and scaled spectra](panelD/standalone/spectra.rds).
-The assembler refreshes only the named plot groups in the editable master.
+The assembler refreshes only the named plot groups in the editable master, limited
+to the panels given as arguments. Panel D holds hand-placed legends ("Unscaled",
+"Uniformly scaled") that refreshing D would overwrite.
 Save a numbered backup before refreshing a hand-edited SVG.
 
 ## Previous versions

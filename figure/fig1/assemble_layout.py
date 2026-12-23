@@ -4,6 +4,7 @@ import csv
 from copy import deepcopy
 from pathlib import Path
 import re
+import sys
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
@@ -212,13 +213,16 @@ def initialize(slots):
     return ET.ElementTree(root)
 
 
-def assemble():
+def assemble(panels=()):
+    """Refresh every plot group, or only those of the given panel letters."""
     with SLOTS.open() as stream:
         slots = list(csv.DictReader(stream))
     tree = ET.parse(MASTER) if MASTER.exists() else initialize(slots)
     root = tree.getroot()
     primitives = {tag(t) for t in ("line", "polyline", "polygon", "path", "rect")}
     for slot in slots:
+        if panels and slot["panel"] not in panels:
+            continue
         key = f"panel{slot['panel']}-{slot['plot']}"
         path = HERE / f"panel{slot['panel']}/generated/{slot['plot']}.svg"
         plot = import_art(path, key)
@@ -238,4 +242,4 @@ def assemble():
 
 
 if __name__ == "__main__":
-    assemble()
+    assemble(sys.argv[1:])

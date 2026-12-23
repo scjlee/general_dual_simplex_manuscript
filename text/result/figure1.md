@@ -12,10 +12,10 @@ We tested signal-to-noise ratios (SNRs) from $10^4$ to $1$ with a noiseless cont
 At each SNR, we set model parameters to match the same target pooled-variance SNR #ref:Hastie;Hu&, while allowing the noise distribution to vary with expression levels (Methods).
 
 On noiseless data ($\varnothing$), DualSimplex recovered both factor matrices with negligible root-mean-square error (RMSE).
-Median RMSE was $7.35 \times 10^{-9}$ for column-normalized $\widehat{W}$ and $6.56 \times 10^{-6}$ for $\widehat{H}$ (Fig. 1B).
+Median RMSE was $7.82 \times 10^{-9}$ for column-normalized $\widehat{W}$ and $6.09 \times 10^{-6}$ for $\widehat{H}$ (Fig. 1B).
 Under noise perturbation, deconvolution error generally increased as SNR fell, but failure began at different SNRs across models (Fig. 1B).
 Clipped normal noise increased errors even at SNR $10^4$, where target noise variance is only $0.01\%$ of signal variance.
-At SNR $10^4$, its median RMSEs were $1.25 \times 10^{-5}$ for $\widehat{W}$ and $2.63 \times 10^{-2}$ for $\widehat{H}$, which were 81- and 345-fold higher than under multiplicative noise.
+At SNR $10^4$, its median RMSEs were $1.25 \times 10^{-5}$ for $\widehat{W}$ and $2.63 \times 10^{-2}$ for $\widehat{H}$, which were 82- and 354-fold higher than under multiplicative noise.
 Clipped normal errors reached a high-error plateau by SNR $10^2$ (median $\widehat{H}$ RMSE $0.464$).
 Under Poisson and NB noise, large errors appeared at lower SNRs with wide spread across replicates at the transition.
 At SNR $10$, median $\widehat{H}$ RMSE jumped to $0.283$ for Poisson and $0.0449$ for NB.
@@ -47,8 +47,8 @@ Under multiplicative noise, Sinkhorn scaling had the opposite effect: it lowered
 
 Sinkhorn scaling enforces uniform row and column sums, which upweights low-expression features and downweights high-expression ones.
 To see how this reweighting affects total observed variance, we measured each feature's share before and after scaling at SNR $10$ and in the noiseless control (Fig. 1E; Methods).
-Within each run, we ranked features by observed row total before scaling and split them into three fixed bins: high, middle, and low expression (718, 718, and 717 features).
-Before scaling, the high-expression bin had over $92\%$ of observed variance in every condition (Fig. 1E).
+Within each run, we ranked features by observed row total before scaling and split them into three nearly equal, fixed bins: high, middle, and low expression.
+Before scaling, the mean share of observed variance in the high-expression bin exceeded $92\%$ in every condition (Fig. 1E).
 After scaling, variance shifted toward lower-expression features even without noise, spreading across all three bins ($25.4\%$ high, $36.1\%$ middle, and $38.4\%$ low; Fig. 1E, right).
 Multiplicative noise kept a nearly identical balanced post-scaling split to the noiseless control while maintaining low recovery errors (Fig. 1B, E).
 Variance redistribution alone therefore need not harm recovery.
@@ -59,12 +59,13 @@ At SNR $10$, we decomposed each entry into its scale-aligned signal and noise re
 This comparison omits the signal–noise covariance term, whose mean contribution stayed within $0.2$ percentage points of zero in every condition (Supplementary Fig. 2).
 Before scaling, all four models had nearly the same total noise share—about $9\%$ noise and $91\%$ signal—reflecting the matched target SNR (Fig. 1F, right).
 However, their noise was distributed very differently across expression bins (Fig. 1F, left).
-Because high-expression features carried over $90\%$ of raw variance, matching pooled SNR left low-expression features with more noise than signal before scaling under clipped normal ($1.45\%$ noise vs. $0.05\%$ signal), Poisson ($0.14\%$ vs. $0.05\%$), and NB ($0.07\%$ vs. $0.05\%$) noise.
+High-expression features carried over $90\%$ of raw variance, and at the matched pooled SNR, low-expression features had more noise than signal before scaling under clipped normal ($1.44\%$ noise vs. $0.05\%$ signal), Poisson ($0.14\%$ vs. $0.05\%$), and NB ($0.07\%$ vs. $0.05\%$) noise.
 Under multiplicative noise, noise stayed far below signal even in the low-expression bin ($0.003\%$ noise vs. $0.05\%$ signal; Fig. 1F, left).
 
 Row scaling alone multiplies a feature's signal and noise by the same constant, leaving its signal-to-noise variance ratio unchanged while changing its weight in total variance.
-Sinkhorn scaling also applies column scaling that can alter the variance ratio within each feature, but its main effect here is upweighting low-expression features.
-Because low-expression features were already noise-dominated before scaling under clipped normal, Poisson, and NB noise, upweighting them made low-bin noise dominate total observed variance after Sinkhorn scaling: $97.2\%$ under clipped normal, $86.3\%$ under Poisson, and $77.7\%$ under NB noise (Fig. 1F, left).
+Sinkhorn scaling also applies column scaling that can alter the variance ratio within each feature.
+Together, row and column scaling raised the variance share of low-expression features here.
+Low-expression features were already noise-dominated before scaling under clipped normal, Poisson, and NB noise, and their noise dominated total observed variance after Sinkhorn scaling: $97.2\%$ under clipped normal, $86.3\%$ under Poisson, and $77.7\%$ under NB noise (Fig. 1F, left).
 Under multiplicative noise, signal stayed dominant in every bin and total noise share dropped from $9.1\%$ to $5.5\%$ (Fig. 1F, right).
 In these rank-3 simulations, the DualSimplex pipeline therefore kept high accuracy and stronger spectral separation under multiplicative noise.
 Under the other three models, poor recovery coincided with narrowed spectral separation and noise-dominated low-expression variance after scaling.

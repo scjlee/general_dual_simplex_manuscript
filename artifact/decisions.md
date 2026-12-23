@@ -1980,3 +1980,27 @@ Decision. Option 3: 10-fold larger row sums for the 50 markers of component 3 an
 Evidence. On the 2D data the largest difference in coordinate values from Expression was 0.015 for Landa, 0.069 for Uniform and 0.065 for Random; each scaling has its own axes, so this only measures how similar the plots look (`out/20261223_fig2D_redesign/explore.R`, scratch). In one negative binomial draw, Uniform and Expression looked the same as without noise at SNR 10^4 and 100, and nearly so at SNR 10 (`explore_noise.R`, same folder). Plotted data: `figure/fig2/panelD/project_arbitrary.R`. Committee: `artifact/handoff/20261223-1955_committee_fig2_story_response.md` (Codex GPT-6.3-Astra and Gemini 4 Neon).
 
 Revisit if. Readers take the marker-weighted example for a recommended scaling.
+
+## 2026-12-23 — Refresh Figure 3 from the Figure 1 archive and match its SNR labels
+
+Context. Figure 3 used the 0.47.0 version of `/data/k3_simulation_balanced-population.rds` (SHA-256 `eea9198b…`), whereas Figure 1 uses the 0.49.0 version (`1f68d68d…`). The two figures also labelled SNR differently.
+
+Options. Keep the saved Figure 3 inputs, or extract them again from the archive used for Figure 1.
+
+Decision. The user asked to re-render Figure 3 with the Figure 1 data and SNR format. SNR now reads ∞, 10⁴, 10³, 10², 10 and 1. At the user's request, noise models follow Figure 1's order (Normal, Poisson, NB, Mul) and "Before" and "Raw" became "Unscaled". Layout, colours and expression bins are unchanged; Figure 3 still ranks features across all runs, Figure 1 within each run.
+
+Evidence. Panels A–D match the previous inputs to rounding. In panel E, only the Uniform fits changed, by at most 7.5e-4 in RMSE for `H` and 3.7e-7 for `W`. Expression now has lower `W` deconvolution RMSE than Uniform in 270 of 300 matched runs (Normal, Poisson and NB, five SNRs, 20 seeds), previously 269. The affected numbers in `text/result/figure1.md` and `text/result/figure3.md` were updated. Review: `artifact/handoff/20261223-2150_astra_fig3_refresh_review_response.md` (Codex GPT-6.3-Astra). Data: `figure/fig3/panel{A,B,C,D}/input_data.rds`; comparison scripts: `out/20261223_fig3_refresh/` (scratch).
+
+Revisit if. The simulation archive is replaced again. (`figure/fig2S/` was refreshed later the same day; see the next entry.)
+
+## 2026-12-23 — Use all 20 runs in Figure 1E–F and refresh Figure 2S
+
+Context. Figure 1E–F dropped four Normal runs (seeds 2, 16, 19 and 20) because clipping set one feature to zero in every sample, and the script turned that feature's missing scaled variance into a missing total. Figure 3 and `text/method/method.md` keep every run and omit only such features. Figure 2S still used the 0.47.0 archives.
+
+Options. Keep 16 paired runs in Figure 1E–F, or keep all 20 and omit the four all-zero features.
+
+Decision. The user asked for 20 runs everywhere and for Figure 2S to be refreshed. Figure 1E–F now uses all runs. Figure 2S uses the 0.49.0 archives and follows Figure 1's SNR labels, noise-model order and "Unscaled" label. Figure 1 still ranks features within each run and Figure 3 pools ranks across runs.
+
+Evidence. In Figure 1, only Normal in E and F changed: mean bin shares and totals by at most 0.15 percentage points, and mean shares at single ranks in E by at most 0.45. The four added runs also widen the range at some ranks. One number in the text changed (1.45% to 1.44%, `text/result/figure1.md`). At SNR 10 and in the noiseless control, the mean shares under the two ranking rules differ by less than 0.02 percentage points (`figure/fig1/panel{E,F}/input_data.rds` against `figure/fig3/panel{A,B}/input_data.rds`). All plotted Figure 2S values are identical to the previous ones. Comparison: `cmp.R` and `verify_review.R` in `out/20261223_fig1_fig2S_20runs/` (scratch). Review: `artifact/handoff/20261223-2255_astra_20runs_fig2S_review_response.md` (Codex GPT-6.3-Astra).
+
+Revisit if. A noise setting sets many features to zero, so that omitting them changes the bins.

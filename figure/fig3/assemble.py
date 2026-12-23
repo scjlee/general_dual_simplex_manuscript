@@ -13,9 +13,9 @@ from assemble_layout import INK, PT_TO_MM, SOD, add, find, import_art, label, la
 HEIGHT = 180
 PANEL_OFFSETS = {"C": 85, "D": 134, "E": 134}
 ERROR_HEADINGS = {"D": "Projection error", "E": "Deconvolution error"}
-SCALING = (("Raw", "#595959"), ("Uniform", "#D55E00"),
+SCALING = (("Unscaled", "#595959"), ("Uniform", "#D55E00"),
            ("Expression", "#009E73"), ("Landa", "#0072B2"))
-SUPPLEMENT_SCALING = (("Raw", "#595959"), ("Expression", "#009E73"),
+SUPPLEMENT_SCALING = (("Unscaled", "#595959"), ("Expression", "#009E73"),
                       ("Homoskedastic", "#AA3377"), ("QVF", "#997700"))
 
 
@@ -34,7 +34,7 @@ def legend(parent, name, x, y, entries, *, style="fill", row_step=0, dashed=None
                 y1=str(y - 0.6), y2=str(y - 0.6), stroke="#222222" if box else color,
                 **{"stroke-width": str(0.5 * PT_TO_MM),
                    **({"stroke-dasharray": dash} if dash else {})})
-            open_point = style == "line" and value in ("Raw", "QVF") and dash
+            open_point = style == "line" and value in ("Unscaled", "QVF") and dash
             add(group, "circle", f"{key}-point", cx=str(x + 0.98), cy=str(y - 0.6),
                 r="0.26", fill="none" if open_point else color,
                 stroke=color if open_point else "none", **{"stroke-width": str(0.45 * PT_TO_MM)})
@@ -69,7 +69,7 @@ def initialize(slots, figure):
     add(page, "rect", "page-white", x="0", y="0", width="180", height=str(height), fill="white")
 
     scaling = SUPPLEMENT_SCALING if supplement else SCALING
-    scree_widths = (8, 13, 17, 7) if supplement else (8, 11, 13, 9)
+    scree_widths = (12, 13, 17, 7) if supplement else (12, 11, 13, 9)
     error_widths = (13, 17, 7) if supplement else (12, 14, 9)
     for letter in "ABCDE":
         panel = layer(root, letter)
@@ -94,11 +94,11 @@ def initialize(slots, figure):
         if letter == "B":
             source_legend(panel, panel_slots[-1])
         if letter == "C":
-            legend(panel, "scree-key", 28, y + 35,
+            legend(panel, "scree-key", 26, y + 35,
                    tuple((name, color, width) for (name, color), width
                          in zip(scaling, scree_widths)), style="line",
-                   dashed="Raw" if supplement else "Landa")
-            legend(panel, "ratio-key", 115, y + 35,
+                   dashed="Unscaled" if supplement else "Landa")
+            legend(panel, "ratio-key", 113, y + 35,
                    tuple((name, color, width) for (name, color), width
                          in zip(scaling, scree_widths)), style="box")
         if letter in ERROR_HEADINGS:

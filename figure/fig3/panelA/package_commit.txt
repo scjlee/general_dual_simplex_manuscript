@@ -1,9 +1,9 @@
-Package checkout at render time: 43ce1b89a9ae1005db2f5f5bd376feecb0ec0e89
+Package checkout at render time: 69f2b577787720e0595f7cd17d2318c22e84a67e
 git status --porcelain R src:
-Loaded GeneralDualSimplex: 0.47.0
-Loaded library: /tmp/gds-mul-review-library
-Loaded package build commit: 337174d007a9205e0fc6368ead65c7e265eae340
+Loaded GeneralDualSimplex: 0.49.0
+Loaded library: /workspace/dual_simplex_functional/general_dual_simplex_manuscript/renv/library/linux-ubuntu-noble/R-4.5/x86_64-pc-linux-gnu
+Loaded package build commit: 69f2b577787720e0595f7cd17d2318c22e84a67e
 Selected noise level (A, B, C spectra): 1/10
 Supplied archives (generating commits unknown):
-/data/k3_simulation_balanced-population.rds 0.47.0 eea9198b1edd53ddbb947f3bd37aa5671a054843b1e96a4974c4b90ddc67f772
+/data/k3_simulation_balanced-population.rds 0.49.0 1f68d68d4bbd4b267852ba4e992aa66ea9119a2d70eb79d3a8590a5570fe74ed
 Generator: figure/fig3/extract_data.R, from 261208_figure3_components.Rmd

@@ -38,5 +38,6 @@ negative binomial noise and Mul denotes multiplicative gamma noise. Target SNR
 is the ratio of signal variance to target noise variance. The perturbed runs
 span SNR 10⁴, 10³, 10², 10 and 1. The noiseless control has SNR ∞. D left, E
 and F use SNR 10 for the perturbed examples. Each condition uses 20
-replicates, except Normal in E and F, where both stages use the same 16 runs
-without an all-zero clipped feature.
+replicates. In E and F, one feature that clipping set entirely to zero is
+omitted from each of four Normal runs, leaving 716 features in their low bin and
+16 runs at the last Normal rank.

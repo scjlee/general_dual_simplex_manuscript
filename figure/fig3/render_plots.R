@@ -12,18 +12,31 @@ inputs <- setNames(lapply(LETTERS[1:4], function(letter) {
 }), LETTERS[1:4])
 slots <- fread(file.path(out, "plot-slots.csv"))
 
-noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "Gamma" = "Mul", "NB" = "NB")
+noise_labels <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "NB" = "NB", "Gamma" = "Mul")
+# Match Figure 1: its noise-model order, and one name for the data before scaling.
+match_figure1 <- function(dt) {
+  dt <- copy(dt)
+  dt[, NOISE := factor(NOISE, names(noise_labels))]
+  if ("scaling" %in% names(dt)) {
+    dt[, scaling := factor(scaling, levels(scaling), sub("^(Before|Raw)$", "Unscaled", levels(scaling)))]
+  }
+  dt[]
+}
+inputs <- lapply(inputs, function(x) {
+  if (is.data.table(x)) match_figure1(x) else
+    lapply(x, function(y) if (is.data.table(y)) match_figure1(y) else y)
+})
 snr_labels <- c("0" = "∞", "1/10000" = "10⁴", "1/1000" = "10³",
-                "1/100" = "10²", "1/10" = "10¹", "1" = "10⁰")
+                "1/100" = "10²", "1/10" = "10", "1" = "1")
 example_snr <- snr_labels[[inputs$C$representation_level]]
 source_colors <- c("Signal" = "#0072B2", "Noise" = "#CC79A7")
 scaling_colors <- if (supplement) {
-  c(Raw = "#595959", Expression = "#009E73", Homoskedastic = "#AA3377", QVF = "#997700")
+  c(Unscaled = "#595959", Expression = "#009E73", Homoskedastic = "#AA3377", QVF = "#997700")
 } else {
-  c(Raw = "#595959", Uniform = "#D55E00", Expression = "#009E73", Landa = "#0072B2")
+  c(Unscaled = "#595959", Uniform = "#D55E00", Expression = "#009E73", Landa = "#0072B2")
 }
 scree_linetypes <- setNames(rep("solid", length(scaling_colors)), names(scaling_colors))
-dashed_scree <- if (supplement) "Raw" else "Landa"
+dashed_scree <- if (supplement) "Unscaled" else "Landa"
 scree_linetypes[dashed_scree] <- "dashed"
 if (supplement) scree_linetypes["QVF"] <- "dotted"
 line_width <- 0.18
@@ -49,10 +62,10 @@ angled_levels <- theme(axis.text.x = element_text(angle = 77, hjust = 1, vjust =
 percent_axis <- scale_y_continuous(breaks = seq(0, 100, 25), expand = expansion(mult = c(0.012, 0.04)))
 
 # A: shade represents raw expression bin (high, middle, low), hue represents scaling.
-bin_colors <- unlist(lapply(c("Before" = "#595959", scaling_colors[-1]), function(color) {
+bin_colors <- unlist(lapply(c("Unscaled" = "#595959", scaling_colors[-1]), function(color) {
   colorRampPalette(c(colorspace::darken(color, 0.2), colorspace::lighten(color, 0.75)))(3)
 }), use.names = FALSE)
-keys <- as.vector(outer(1:3, c("Before", names(scaling_colors)[-1]), paste, sep = "-"))
+keys <- as.vector(outer(1:3, c("Unscaled", names(scaling_colors)[-1]), paste, sep = "-"))
 share_plot <- function(dt, title) {
   ggplot(dt, aes(NOISE, var_share, group = bin, fill = paste(bin, scaling, sep = "-"))) +
     geom_col(width = 0.87) +
@@ -102,8 +115,8 @@ spectrum_plot <- function(noise) {
     scale_linetype_manual(values = scree_linetypes)
   if (supplement) {
     p <- p +
-      stat_summary(data = dt[!scaling %in% c("Raw", "QVF")], geom = "point", fun = mean, size = 0.73, stroke = 0) +
-      stat_summary(data = dt[scaling %in% c("Raw", "QVF")], geom = "point", fun = mean,
+      stat_summary(data = dt[!scaling %in% c("Unscaled", "QVF")], geom = "point", fun = mean, size = 0.73, stroke = 0) +
+      stat_summary(data = dt[scaling %in% c("Unscaled", "QVF")], geom = "point", fun = mean,
                    shape = 1, size = 1.02, stroke = 0.22)
   } else {
     p <- p + stat_summary(geom = "point", fun = mean, size = 0.73, stroke = 0)
