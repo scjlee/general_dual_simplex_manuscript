@@ -6,12 +6,12 @@ illustrative. **B** Deconvolution RMSE for W and H. **C** Oracle subspace
 projection RMSE for W and H. Each factor uses the same RMSE scale in B and C,
 with W RMSE shown in units of 10⁻⁴.
 **D** Mean normalized singular values for the four perturbed models before
-scaling (Raw, dashed) and after uniform scaling and marginal weighting (Scaled,
-solid; left). In both cases, singular values are divided by the first singular
+scaling (Unscaled, dashed) and after uniform scaling and marginal weighting
+(Uniformly scaled, solid; left). In both cases, singular values are divided by the first singular
 value (σ₁ = 1 for the marginal-weighted matrix) and then by the sum of squares
 of those ratios from component 2 onward (equivalently, one less than the
-squared Frobenius norm of the marginal-weighted matrix). Raw curves nearly
-coincide at components 2 and 3. Bands span replicate minima and maxima for the
+squared Frobenius norm of the marginal-weighted matrix). Unscaled curves
+nearly coincide at components 2 and 3. Bands span replicate minima and maxima for the
 scaled curves, and the vertical guide marks rank 3. The right plot shows the
 fourth-to-third singular-value ratio (σ₄ / σ₃) before and after scaling.
 In B–D, points in boxplots denote replicates. Boxes span the interquartile
@@ -27,7 +27,8 @@ shares (2.29%). After scaling, mean variance shares at several low-expression
 ranks exceed that limit for Normal, Poisson and NB.
 **F** Signal and noise shares of total observed variance by expression bin,
 with bars showing replicate means and points showing individual runs (left).
-Labels h, m and l denote high, middle and low expression. Shares on the right
+Labels h, m and l denote high, middle and low expression, and Scaled denotes
+uniformly scaled data. Shares on the right
 are summed over bins and then averaged across runs. Signal and noise shares use
 total observed variance as the denominator; the contribution of twice the
 signal–noise covariance is omitted, so displayed shares need not sum to 100%.

@@ -1956,3 +1956,27 @@ Decision. Adopt option (c). Move `figure/fig4/` back to `figure/fig3/` (active r
 Evidence. Both Lead (`artifact/handoff/20261220-2005_lead_fig3_fig4_narrative_feedback.md`) and independent Codex GPT-6.3-Astra review (`artifact/handoff/20261220-2005_astra_fig3_fig4_narrative_review_response.md`) confirmed that `text/result/figure2.md` hands off directly to the simulation comparison, that the stale Figure 3 draft inverted the multiplicative-noise result (Uniform beats Expression and Landa in 100/100 matched `H` runs in `figure/fig3/panelD/input_data.rds`), and that the five-figure sequence is coherent provided Figure 4 demonstrates a clear GDS contribution beyond classical CA.
 
 Revisit if. The chosen education contingency table fails to yield stable, interpretable GDS simplices beyond classical CA, or if Figure 3 artwork is refreshed to expose the multiplicative-noise reversal and reconcile archive/binning differences with Figure 1.
+
+## 2026-12-23 — Redesign Figure 2A–C around the choice of row and column sums
+
+Context. A figure-only reader could take the old Panel 2A to mean that Uniform and Expression are the only two choices, and could not see why the sums are changed. Panel 2C drew geometry that holds only for uniform sums, and its central box did not define `M`, `Ω` or `X`.
+
+Options. (1) Add a motivation panel to Figure 1 or 2, or merge the motivation into 2A. (2) In 2C, note that the arrows are drawn for uniform sums, or rescale the ambient axes. (3) In 2C, show `Ṽ = W̃ M H̃`, derive it from `V = WH`, or only define `M`.
+
+Decision. The user selected `figure/fig2/figure2.png` (review target) and `figure/fig2/figure2.svg` (editable master) with: 2A "Row and column sums need not be uniform", with three examples and original sums as dashed outlines; 2B "One SVD serves both simplices for any feasible sums"; 2C "Geometry of generalized DualSimplex" with axes scaled by `1/√c_j` and `1/√r_i`, and `M` defined as the component totals in `Ṽ`. `D_a`, `D_b`, `V_ss = c V_fs` and `T` leave the artwork; the factorization stays in the caption and text. "Marginal-weighted SVD" names `Ṽ = D_r Φᵀ Σ Ψ D_c`, not the ordinary SVD of `Z`. In Figure 1A, `W` is now blue and `H` orange to match the simplex colours in 2C.
+
+Evidence. `artifact/handoff/20261223-1445_committee_fig2A_what_vs_why_response.md`, `artifact/handoff/20261223-1530_committee_new_motivation_panel_response.md` and `artifact/handoff/20261223-1720_committee_fig2_ABC_mock_response.md` (Codex GPT-6.3-Astra and Gemini 4 Neon). The committee did not see the rescaled axes or the final wording for `M`.
+
+Revisit if. A new reader still cannot say why the sums are changed, or takes "scaled" axes to mean the scaled data `Ṽ`.
+
+## 2026-12-23 — Make the three scalings in Figure 2D distinguishable
+
+Context. The user could not tell the three 2D examples apart. Independent random sums average out and give nearly the Uniform simplices, so the 2026-12-19 test ("both simplices still recognizable") did not show what the sums change.
+
+Options. (1) Keep Random. (2) Use Landa scaling. (3) Use sums that differ between groups of features.
+
+Decision. Option 3: 10-fold larger row sums for the 50 markers of component 3 and equal column sums, with numbered vertices. A first version also raised the sums of every feature and sample dominated by component 3; the user found "10× for component 3" unclear, because the algorithm sees rows and columns, not components. The title stays "Both simplices remain recognizable under different scalings". Strips showing the sums were tried and dropped because the user found them unclear. An outline of the Expression simplex over the other plots was also dropped: each scaling has its own `Φ` and `Ψ`, so the overlay compared different coordinate systems. The headers now point to Figure 1 (Uniform is the original DualSimplex) and to correspondence analysis (reproduced by Expression), without citing Figure 4 by number. This adds an early CA pointer to the Figure 2 artwork, which the 2026-12-21 entry had left out of the text. Noisy data were also considered and not used. This replaces the archived Random pair. Landa stays in Figure 3. The third example keeps the user's name "Arbitrary feasible sums", with the line "For example, 10× row sums for markers of component 3", because both reviewers found "Arbitrary" alone misleading.
+
+Evidence. On the 2D data the largest difference in coordinate values from Expression was 0.015 for Landa, 0.069 for Uniform and 0.065 for Random; each scaling has its own axes, so this only measures how similar the plots look (`out/20261223_fig2D_redesign/explore.R`, scratch). In one negative binomial draw, Uniform and Expression looked the same as without noise at SNR 10^4 and 100, and nearly so at SNR 10 (`explore_noise.R`, same folder). Plotted data: `figure/fig2/panelD/project_arbitrary.R`. Committee: `artifact/handoff/20261223-1955_committee_fig2_story_response.md` (Codex GPT-6.3-Astra and Gemini 4 Neon).
+
+Revisit if. Readers take the marker-weighted example for a recommended scaling.
