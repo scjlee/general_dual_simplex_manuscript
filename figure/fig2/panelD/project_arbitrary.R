@@ -1,10 +1,11 @@
 # Figure 2D, third example: one arbitrary feasible pair of row and column sums.
 # Run from the manuscript root with base R:  Rscript figure/fig2/panelD/project_arbitrary.R
-# Input: archived Expression coordinates and sums in backup_20261218/panelC/. They determine the
+# Input: archived Expression coordinates and sums in panelD/source_panelC/ (copied from commit
+# 3a434f8eba7fca2a5d2e31ce939b04efd6a75ea5, backup_20261218/panelC/). They determine the
 # exactly rank-3 matrix V / sum(V); no simulation archive is read. No random numbers are used.
 # Target sums: row sums are 10 for the 50 simulated markers of component 3 (ids marker3.*) and 1 for
 # every other feature; column sums are equal. Each set is then normalized to total 1.
-src <- "figure/fig2/backup_20261218/panelC"; out <- "figure/fig2/panelD"
+src <- "figure/fig2/panelD/source_panelC"; out <- "figure/fig2/panelD"
 k <- 3L; fold <- 10
 co <- read.csv(file.path(src, "coordinates.csv")); ma <- read.csv(file.path(src, "marginals.csv"))
 coords <- function(choice, space) {

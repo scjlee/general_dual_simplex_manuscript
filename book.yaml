@@ -6,7 +6,7 @@ input-files:
   - figure/figures.md
   # - figure/supp_figures.md
   - text/method/method.md
-output-file: GDS_paper.pdf
+output-file: out/GDS_paper.pdf
 pdf-engine: pdflatex
 # toc: true
 variables:

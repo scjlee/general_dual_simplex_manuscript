@@ -42,7 +42,7 @@ Keep research code simple and self-explanatory (comment only for intent or conte
 
 ## Final artwork constraints
 
-Nature Branded Research Journals, *Guide to Preparing Final Artwork* (`figure/fig1/reference/artwork-guide.pdf`, identical to `data/NRJs-guide-to-preparing-final-artwork.pdf`), original research content:
+Nature Branded Research Journals, *Guide to Preparing Final Artwork* (`data/NRJs-guide-to-preparing-final-artwork.pdf`, identical to `/data/NRJs-guide-to-preparing-final-artwork.pdf`), original research content:
 
 - **Dimensions:** width 88 mm (1-col) or 180 mm (2-col); max height by caption length — `<300` words ~130 / ~185 mm, `<150` words ~180 / ~210 mm, `<50` words ~220 / ~225 mm (1-col / 2-col).
 - **Text and colour:** sans-serif Helvetica or Arial (house substitute: metric-compatible Liberation Sans), 5–7 pt (no 8 pt exception in the guide); RGB colour mode.
