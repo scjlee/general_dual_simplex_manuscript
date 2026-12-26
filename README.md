@@ -13,11 +13,13 @@ Manuscript drafts, figures and the research record for the general dual simplex 
 ## Layout
 
 - `text/`: manuscript drafts (`result/`, `method/`).
-- `artifact/`: decision log (`decisions.md`), long notes (`YYYYMMDD_<topic>.md`), and agent tasks (`handoff/`).
+- `analysis/<topic>/`: new exploratory analyses — track `.R`/`.Rmd` scripts, plans, and curated aggregate CSVs; write disposable caches and intermediate outputs to `out/<topic>/` (or ignored `analysis/<topic>/out/`). Knitted `.html` reports and diagnostic `.png` plots are gitignored.
+- `artifact/`: decision log (`decisions.md`), long notes (`YYYYMMDD_<topic>.md`), and agent tasks (`handoff/`). Existing Figure 5 exploratory folders (`20261224_fig5_tcga_hnsc/`, `20261225_fig5_dream/`) remain here to preserve script/note links, with their `.html` reports, diagnostic `.png` plots, and sample-level TCGA tables gitignored.
 - `figure/<figN>/`: master SVG, exports and README; panel folders hold input data, generated SVGs, and `package_commit.txt`.
+- `reference/`: ignored folder for external or licensed reference PDFs (except `README.md`).
 - `script/`: local tools (`decision-log.py`, `extract-report.py`, `git-hooks/pre-push`; MIT notice in `script/LICENSE`, copied from pilot commit `fe436483d4f394d3312d4bf02cd9938ab534fe3b`).
-- `data/` and `/data/`: `data/` holds ignored local inputs and guides; active simulation archives live at `/data/`.
-- `out/`: ignored scratch output (report extracts, temporary SVG backups).
+- `data/`, `/data/`, and `~/data/`: `data/` holds ignored repo-local inputs and guides; `/data/` holds active simulation archives; `~/data/` holds external public cohort and reference datasets (TCGA-HNSC, CPTAC, GSE181919, GTEx, MSigDB, Kleverov 2026) used by real-data analyses.
+- `out/`: ignored scratch output (report extracts, analysis caches, temporary SVG backups).
 
 ## Environment and tools
 

@@ -2,6 +2,34 @@
 /out/
 __pycache__/
 
+# Local data and external/licensed reference PDFs.
+/data/
+/reference/*
+!/reference/README.md
+
+# Knitted reports, R Markdown caches, and exploratory diagnostic outputs.
+*.html
+*_files/
+*_cache/
+.knit.md
+*.utf8.md
+analysis/**/out/
+analysis/**/*.png
+artifact/**/*.png
+
+# Sample-level TCGA tables (excluded pending redistribution review).
+artifact/20261224_fig5_tcga_hnsc/sample_meta.csv
+artifact/20261224_fig5_tcga_hnsc/dropped_tumours.csv
+
+# LaTeX build intermediates (avoid blanket *.log so cited run logs stay visible).
+*.aux
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
 # Local configuration and credentials.
 .env
 .env.*
@@ -18,9 +46,11 @@ __pycache__/
 .vscode/
 .idea/
 
-# R session files.
+# R session and local files.
 .Rhistory
+.Rapp.history
 .RData
+.Ruserdata
 .Rproj.user/
-
-/data/
+*.Rproj
+.Renviron
