@@ -1,16 +1,22 @@
-<!-- Lead's draft for reference, 2026-12-27, for figure/fig5/figure5.svg (draft v13, layout approved by the author). Not the author's text. Revised after two committee reviews (v11 and v13; gpt-6.3-astra and gemini-4-neon). The proliferation sentences on the HPV-associated corner were reviewed separately (gpt-6.3-astra) and reworded. -->
+<!-- Lead's draft for reference, 2026-12-27, for figure/fig5/figure5.svg (draft v13, layout approved by the author). Not the author's text. Revised after two committee reviews (v11 and v13; gpt-6.3-astra and gemini-4-neon) and a story review of Figures 1-5 (2026-12-27), and a review of the resulting changes (same day, same two models). The proliferation sentences on the HPV-associated corner were reviewed separately (gpt-6.3-astra) and reworded. -->
 
 ## GDS resolves stromal, immune and malignant programs in bulk head and neck tumors
 
 We next asked what GDS can learn from real tumors, where the true components are unknown.
 We applied it to 502 primary head and neck squamous cell carcinomas from TCGA, a cohort previously analyzed with DualSimplex<sup>ref:Kleverov</sup>.
-We used Expression sums, which keep the relative gene and sample totals of the expression matrix (TPM), and did not rank the choices of sums on these data.
+We used Expression sums, which keep the relative gene and sample totals of the expression matrix (TPM), and present them as one informative choice, not as the best one.
 We compared fits with $k=9$ to $13$ and chose $k=12$ after inspecting them.
 At this $k$, an HPV-associated and an NRF2 corner were separate, and every corner explained part of the data, whereas one corner of the $k=13$ fit stayed empty.
 No $k$ met all criteria that we had set beforehand, and 3 of 8 random starts agreed with the best fit at $k=12$ (Methods).
 To test stability, we fitted balanced halves of the cohort in five random splits, using genes filtered on the full cohort.
 Of the 12 corners of the full fit, 11 were found in both halves in every split, and the gland/airway corner in none.
 Compared directly with each other, the two halves shared 8 to 11 corners.
+
+To see what depends on the choice of sums, we also fitted Uniform sums and compared both on the same genes at $k=12$, which we had chosen on fits with Expression sums (Supplementary Table 1).
+Of 15 tumor measurements, Uniform sums followed six more closely, most clearly leukocyte content, *NSD1* mutations and the hypomethylated subtype.
+Expression sums followed one more closely, mutations of the NRF2 pathway.
+Each choice also found a reproducible corner without a close match in the other: a mucosal corner with Expression sums, and with Uniform sums a corner linked to *NSD1* mutations and hypomethylation.
+These comparisons are exploratory and do not include the uncertainty of the fits.
 
 We named the corners by their marker genes and by measurements that were not used in the fit (Fig. 5A,B).
 Four corners pointed to non-malignant tissue: an immune, a fibroblast, a muscle and a gland/airway corner.
@@ -52,19 +58,18 @@ Thus, GDS finds interpretable programs in bulk tumors without a reference, and t
 ## Caption
 
 **Figure 5 | GDS resolves stromal, immune and malignant programs in head and neck cancer.**
-**A** UMAPs of genes (left) and TCGA tumors (right) from GDS coordinates 2–12 (Expression sums, $k=12$), computed with the fitted corners (diamonds).
+**A** UMAPs of genes (left) and tumors (right) from GDS coordinates 2–12, computed with fitted corners (diamonds).
 Markers, at least twofold higher in one corner than in any other (at most 100 per corner).
-**B** Top marker genes, and Spearman correlation of corner shares with measurements of the same tumors.
+**B** Top marker genes, and Spearman correlation of corner shares with measurements (readouts) of the same tumors.
 The last three columns could not be tested in CPTAC.
 **C** Markers in single cells of GSE181919 (37 normal, premalignant, tumor and lymph-node samples).
 Left, published cell types; coordinates from ref. Kleverov.
-Middle, mean marker score relative to control genes of similar expression.
-Colors are scaled per row; rows near zero carry little signal.
-Right, HPV status and marker scores, each score map scaled separately.
-**D** Share of the HPV-associated corner in TCGA tumors (left) and mean marker score of malignant cells per sample (right; samples with at least 20 malignant cells; 6 HPV+ and 13 HPV− patients).
+Middle, mean marker score relative to control genes of similar expression, colored per row. The HPV-associated row is near zero when samples are pooled; D compares malignant cells by HPV status.
+Right, HPV status and marker scores, each map scaled separately.
+**D** Share of the HPV-associated corner in TCGA tumors (left) and mean marker score per single-cell sample (right; at least 20 malignant cells; 9 HPV+ and 14 HPV− samples from 6 and 13 patients).
 Boxes, median and interquartile range (IQR); whiskers, furthest point within 1.5 IQR.
-**E** Shares of 109 CPTAC tumors estimated with fixed TCGA corner profiles.
-Left, correlation with clinical and genetic measurements.
+**E** Shares of 109 CPTAC tumors, estimated with fixed TCGA profiles.
+Left, correlation with clinical and genetic measurements (colors as in B).
 Right, correlation of a corner's mean standardized marker protein level with the share of the same corner (filled) and the best other corner (open).
 
 Shares are contributions to expression, with negative estimates set to zero, rescaled to sum to one.
@@ -88,7 +93,7 @@ For Methods (not written yet)
 - False discovery rate: Benjamini-Hochberg over all corner-measurement pairs of a cohort (TCGA 180, CPTAC 132).
 - Marker score: mean of the markers minus the mean over markers of 100 control genes from the same of 24 expression bins; unlike in Seurat, a control gene drawn for several markers is counted each time.
 - Half splits: stratified and balanced; the distance filter was computed on all 502 tumors, not within each half. Corners count as found at r >= 0.5. Direct comparison of halves: 8, 9, 9, 11, 8 of 12 (own_k_half_pairs.csv).
-- Proliferation and the HPV-associated corner: 46_hpv_proliferation.R, hpv_proliferation.log (20 genes, none on 17q12-q21; share of the corner in each cohort's own fit). The leading genes of the matching CPTAC corner alone are not proof of proliferation: ERBB2, PGAP3, PSMD3, CASC3, CDC6, TOP2A and SMARCE1 are neighbors on chromosome 17, and the tumor with the largest share (C3N-01756) has a high-level ERBB2 amplification. Without this tumor rho = 0.48, without the five largest shares 0.45 (same fit, not refitted). Adjusted for grade and purity: TCGA 0.50 to 0.39 (n = 466), HPV-negative 0.39 to 0.31 (n = 399); CPTAC adjusted for grade 0.49 to 0.50 (n = 108). Among HPV-negative TCGA tumors the basal edge corner correlates more (0.45). Limits: the genes were chosen after the match was seen, are part of both fits and come from the same RNA; the correlation does not explain why the two profiles match.
+- Proliferation and the HPV-associated corner: 46_hpv_proliferation.R, hpv_proliferation.log (20 genes, none on 17q12-q21; share of the corner in each cohort's own fit). The leading genes of the matching CPTAC corner alone are not proof of proliferation: ERBB2, PGAP3, PSMD3, CASC3, CDC6, TOP2A and SMARCE1 are neighbors on chromosome 17, and the tumor with the largest share has a high-level ERBB2 amplification. Without this tumor rho = 0.48, without the five largest shares 0.45 (same fit, not refitted). Adjusted for grade and purity: TCGA 0.50 to 0.39 (n = 466), HPV-negative 0.39 to 0.31 (n = 399); CPTAC adjusted for grade 0.49 to 0.50 (n = 108). Among HPV-negative TCGA tumors the basal edge corner correlates more (0.45). Limits: the genes were chosen after the match was seen, are part of both fits and come from the same RNA; the correlation does not explain why the two profiles match.
 - Agreement with the best fit: every matched corner has a Spearman correlation of shares above 0.95.
 - Corner match between cohorts: greedy one-to-one Pearson correlation of log2 profiles centered per gene, 13,843 shared genes.
 - TCR reads come from the same RNA sequencing. Score maps in C are clipped at the 1st and 99.8th percentiles; coordinates are from Kleverov et al.
@@ -106,6 +111,7 @@ Limits to keep in mind
 - HPV and late epidermal markers are weakly detected in single cells; the HPV claim rests on panel D, not on the heatmap in C, where the row is near zero for every cell type.
 - The mucosal and late epidermal scores in C are driven partly by single samples (mucosal: C57 in malignant, N38 in epithelial cells).
 - The Uniform fit on the published gene list separates HPV better (AUC 0.95 against 0.90). No advantage of Expression sums is claimed for HPV.
+- Expression against Uniform sums: 47_sums_comparison.R, sums_measurements.csv, sums_tests.csv, sums_corners.csv; stored fits on 13,934 common genes, k = 12 (chosen on Expression fits). Bootstrap intervals hold the fits fixed and are not corrected for 15 measurements. On single measurements Uniform is ahead: do not claim that Expression sums improve results on real tumors. The two unmatched corners hold for k = 12: with Uniform sums a related squamous corner (KRT24, DYNAP) appears at k = 13 and 14 (261226_TCGA-HNSC_common-genes.Rmd).
 - Don't credit GDS for the larger number of components: the original method can also run at k = 12.
 - Removed from the older draft, because no panel shows it now: the match of the keratinizing and late epidermal corners to the single published cornified component (r = 0.79 and 0.64, claim_checks/match.log).
 -->

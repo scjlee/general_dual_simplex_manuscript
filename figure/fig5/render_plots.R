@@ -25,11 +25,11 @@ repel <- \(d, size) ggrepel::geom_text_repel(data = d, aes(x, y, label = label),
 g <- read_in("A_genes.csv"); t <- read_in("A_tumors.csv"); fitted <- read_in("A_corners.csv")[, label := NAMES[corner]]; set.seed(1)
 solution <- \(m) list(geom_point(data = fitted[map == m], aes(x, y, fill = factor(corner)), shape = 23, size = 1.5, stroke = 0.3, colour = "black", inherit.aes = F), scale_fill_manual(values = setNames(CCOL, 1:12), guide = "none"))
 pA1 <- ggplot(g[is.na(corner)], aes(x, y)) + rast(size = 0.12, colour = "#D3D3D3") + rast(data = g[!is.na(corner)][sample(.N)], aes(colour = factor(corner)), size = 0.42) +
-  scale_colour_manual(values = setNames(CCOL, 1:12), guide = "none") + solution("genes") + halo(fitted[map == "genes"]) + scale_x_continuous(expand = expansion(mult = c(0.04, 0.06))) + map + labs(title = f("{format(nrow(g), big.mark = ',')} genes"), subtitle = "Colored: marker genes; ◆ fitted corner")
+  scale_colour_manual(values = setNames(CCOL, 1:12), guide = "none") + solution("genes") + halo(fitted[map == "genes"]) + scale_x_continuous(expand = expansion(mult = c(0.04, 0.06))) + map + labs(title = f("{format(nrow(g), big.mark = ',')} genes, UMAP"), subtitle = "Colored: marker genes; ◆ fitted corner")
 HCOL <- c("HPV+" = "#D62728", "HPV-" = "#9A9FA5", unknown = "#DFE2E5")
 n <- t[, .N, by = hpv]; hl <- setNames(paste0(minus(n$hpv), " (", n$N, ")"), n$hpv)
 pA2 <- ggplot(t[order(factor(hpv, c("unknown", "HPV-", "HPV+")))], aes(x, y)) + geom_point(aes(colour = hpv), size = 0.85, stroke = 0) +
-  scale_colour_manual(values = HCOL, breaks = names(HCOL), labels = hl[names(HCOL)], name = NULL) + solution("tumors") + halo(fitted[map == "tumors"]) + scale_x_continuous(expand = expansion(mult = c(0.04, 0.08))) + map + labs(title = f("{nrow(t)} tumors"), subtitle = "HPV status; ◆ fitted corner") +
+  scale_colour_manual(values = HCOL, breaks = names(HCOL), labels = hl[names(HCOL)], name = NULL) + solution("tumors") + halo(fitted[map == "tumors"]) + scale_x_continuous(expand = expansion(mult = c(0.04, 0.08))) + map + labs(title = f("{nrow(t)} tumors, UMAP"), subtitle = "HPV status; ◆ fitted corner") +
   guides(colour = guide_legend(override.aes = list(size = 1.4))) +
   theme(legend.position = "bottom", legend.key.size = unit(2, "mm"), legend.margin = margin(0, 0, 0, 0), legend.box.margin = margin(-1, 0, 0, 0), legend.key.spacing.x = unit(1, "mm"))
 
@@ -50,7 +50,7 @@ ar[, side := factor(fifelse(readout %in% SHARED, "a", "b"))]; ar[, `:=`(readout 
 readout_map <- function(d, tcell, title) ggplot(d, aes(readout, yf(corner), fill = rho)) + geom_tile(colour = "white", linewidth = 0.25) + geom_text(data = d[show == T], aes(label = minus(sprintf("%.2f", rho)), colour = abs(rho) > 0.45), size = mm(5), family = FONT) +
   scale_colour_manual(values = c(INK, "white"), guide = "none") + scale_x_discrete(labels = c("T cells" = tcell)) + scale_fill_gradient2(low = "#4A3A8C", mid = "#F7F7F7", high = "#A3262A", limits = c(-0.7, 0.7), oob = scales::squish, breaks = c(-0.6, 0, 0.6), labels = minus, name = "Spearman ρ") + bare +
   facet_grid(rows = vars(block), cols = vars(side), scales = "free", space = "free") + theme(panel.spacing.x = unit(0.9, "mm")) + labs(title = title)
-pB2 <- readout_map(ar[set == "TCGA"], "TCR reads", "TCGA readouts")
+pB2 <- readout_map(ar[set == "TCGA"], "TCR reads", "Correlation of readouts with corner share")
 pB <- names_col(T) + facet_grid(rows = vars(block), scales = "free_y", space = "free_y", switch = "y") + strips + labs(title = "Corner and top marker genes") + pB2 + plot_layout(widths = c(1.12, 1))
 
 # C: GSE181919 on the maps of Kleverov et al.: t-SNE of all cells, UMAP of the malignant cells (both after Harmony)
@@ -92,7 +92,7 @@ two <- function(s, p, labs2, title, ylab, col, low = "#8A8A8A", unit = "") {
     scale_colour_manual(values = c(low, col), guide = "none") + scale_y_continuous(labels = \(x) minus(format(x))) + labs(title = title, subtitle = f("AUC {sprintf('%.2f', auc(d$s, d$p))}"), x = NULL, y = ylab)
 }
 pD <- two(t1$share, t1$hpv, c("HPV−", "HPV+"), "TCGA tumors", "Share of HPV-assoc. corner", CCOL[2], "#8A8F95") + two(t3$score, t3$hpv == "HPV+", c("HPV−", "HPV+"), "Single-cell samples", "Mean score of malignant cells", CCOL[2], "#8A8F95")
-pE1 <- readout_map(ar[set == "CPTAC, TCGA-reference"], "CD3 staining", "Clinical and genetic readouts") + labs(subtitle = "Colors as in B") + theme(legend.position = "none")
+pE1 <- readout_map(ar[set == "CPTAC, TCGA-reference"], "CD3 staining", "Clinical and genetic readouts") + labs(subtitle = "Chosen for agreement with B") + theme(legend.position = "none")
 pr <- read_in("E_proteins.csv") %>% merge(blocks, by = "corner"); stopifnot(nrow(pr) == 12, uniqueN(pr$corner) == 12)
 pE2 <- ggplot(pr, aes(y = yf(corner))) + geom_vline(xintercept = 0, linewidth = LW, colour = "#AAAAAA") + geom_segment(aes(x = next_best, xend = rho, yend = yf(corner)), linewidth = 0.25, colour = "#BBBBBB") +
   geom_point(aes(x = next_best, shape = "Best other corner"), size = 1.1, stroke = 0.3, colour = "#777777", fill = "white") + geom_point(aes(x = rho, colour = factor(corner), shape = "Same corner"), size = 1.6, stroke = 0) +
@@ -104,7 +104,7 @@ pE2 <- ggplot(pr, aes(y = yf(corner))) + geom_vline(xintercept = 0, linewidth = 
 
 pE <- names_col(F, F) + pE1 + plot_spacer() + pE2 + plot_layout(widths = c(17, 25, 1.5, 52))
 row <- \(p, h) wrap_elements(full = p + plot_annotation(title = h, theme = theme(plot.title = element_text(size = 7, face = "bold", family = FONT, margin = margin(b = 1.5)), plot.margin = margin(1, 1, 1, 1))))
-top <- (row(pA1 + pA2, "A   UMAPs of genes and tumors") | row(pB, "B   Twelve corners in TCGA")) + plot_layout(widths = c(84, 96))
+top <- (row(pA1 + pA2, "A   GDS of TCGA head and neck tumors (Expression sums, k = 12)") | row(pB, "B   Twelve corners in TCGA")) + plot_layout(widths = c(84, 96))
 bottom <- (row(pD, "D   HPV status") | row(pE, "E   Reference-based deconvolution of CPTAC with the TCGA corners")) + plot_layout(widths = c(72, 108))
 fig <- top / row(pC, "C   Corner markers in single cells of head and neck cancer (GSE181919)") / bottom + plot_layout(heights = c(64, 62, 60))
 dir.create(dirname(RAW), showWarnings = F, recursive = T); svglite::svglite(RAW, width = 180 / 25.4, height = 185 / 25.4, fix_text_size = F, bg = "white"); print(fig); invisible(dev.off())

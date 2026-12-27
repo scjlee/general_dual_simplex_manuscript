@@ -1,0 +1,25 @@
+sums,corner,markers,splits_found,lowest_r,with_2_starts,best_type,verdict,stable_and_supported
+Expression,1,LAMA3 TTPAL MYO1B PRNP CAV1 ITGA3,5,0.780743856076601,5,Malignant cells,supported tumour programme,TRUE
+Expression,2,MAP7D2 TCP11 ANKRD34B TAF7L TBL1Y RIPPLY3,5,0.558533709344413,5,Dendritic cells,not supported,FALSE
+Expression,3,NAA10 UCHL3 CCDC85B ROMO1 TMEM256 AURKAIP1,4,-0.422884676106309,4,Malignant cells,not supported,FALSE
+Expression,4,KRT16 KRT6B POU3F1 IGFL1 KRT14 KRT75,5,0.535146610881772,5,Malignant cells,supported tumour programme,TRUE
+Expression,5,IFNG CXCL9 CXCL10 GBP5 IL12RB1 CCL4,5,0.695947281004203,5,Macrophages,supported cell type,TRUE
+Expression,6,CCDC33 S100A7 PDZK1IP1 TNIP3 CXCL1 VNN1,5,0.567721934187945,4,Malignant cells,not supported,FALSE
+Expression,7,COL1A2 COL1A1 POSTN SPARC COL3A1 COL6A1,5,0.858886975127756,5,Fibroblasts,supported cell type,TRUE
+Expression,8,CYP4F11 AKR1C3 AKR1C1 CES1 GSTM3 JAKMIP3,4,0.488757272194475,5,Malignant cells,not supported,FALSE
+Expression,9,KLK14 IL36B IL1F10 ALOXE3 CYP4F2 KLK5,4,0.48352841158089,4,Malignant cells,supported tumour programme,TRUE
+Expression,10,B3GNT6 SCGB3A1 DMBT1 PROM1 PIGR KLHDC7A,0,-0.404268858817775,0,Epithelial cells,not supported,FALSE
+Expression,11,MUC21 KRT13 DYNAP MAL CRNN HCG22,5,0.707689489078214,5,Malignant cells,supported tumour programme,TRUE
+Expression,12,CSRP3 APOBEC2 KLHL41 HHATL LDB3 ATP1A2,5,0.757474759091863,5,Myocytes,supported cell type,TRUE
+Uniform,1,TNS4 LPAR3 BNC1 F3 LDHA ANXA3,5,0.854172541054716,5,Malignant cells,supported tumour programme,TRUE
+Uniform,2,HRAS IFI27L2 S100A2 PYCARD BRMS1 CLTB,5,0.879600727862462,5,Malignant cells,supported tumour programme,TRUE
+Uniform,3,COL5A2 COL1A1 COL5A1 COL1A2 SPARC POSTN,5,0.734523638601172,5,Fibroblasts,supported cell type,TRUE
+Uniform,4,SCN9A CLDN20 CYP4F11 SOST ADAM23 UGT1A1,5,0.857728268566437,5,Malignant cells,not supported,FALSE
+Uniform,5,KLRD1 SCIMP ZBP1 SIGLEC8 SLAMF7 CCL8,5,0.763656604384794,5,Macrophages,supported cell type,TRUE
+Uniform,6,CLDN17 KRT6C RNF222 SPRR2G EPGN SPRR2B,5,0.896337956387951,5,Malignant cells,supported tumour programme,TRUE
+Uniform,7,NR5A1 BTBD16 NOBOX LGALS4 PHYHIP SFTA2,5,0.633884313344729,5,Malignant cells,not supported,FALSE
+Uniform,8,BTNL9 KEL C8G CEND1 PAX1 ABCA3,5,0.773647178303579,5,Dendritic cells,not supported,FALSE
+Uniform,9,CYP2F1 KLHDC7A SLC13A2 CEACAM5 SLC34A2 TFF1,3,-0.0150946511559561,3,Epithelial cells,not supported,FALSE
+Uniform,10,SYP SFRP5 HBQ1 GUCY2C SLC10A4 CT45A10,1,0.146301928279804,1,Mast cells,not supported,FALSE
+Uniform,11,SMYD1 CSRP3 APOBEC2 LMOD2 TMOD4 CKM,5,0.788203064104803,5,Myocytes,supported cell type,TRUE
+Uniform,12,SUSD2 MUCL1 WNT6 CD24 EFHD1 CAMP,0,-0.279858821374741,0,Mast cells,supported cell type,FALSE

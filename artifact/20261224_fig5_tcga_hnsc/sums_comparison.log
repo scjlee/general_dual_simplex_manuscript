@@ -1,0 +1,134 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Expression corners of the main fit on the common genes:
+              name corner match         r
+            <char>  <int> <int>     <num>
+ 1:     Basal edge      1     1 0.9969525
+ 2: HPV-associated      2     2 0.9920304
+ 3:   Keratinizing      3     4 0.9989526
+ 4:      Technical      4     3 0.9935994
+ 5: Immune (IFN-γ)      5     5 0.9963021
+ 6:         S100A7      6     6 0.9989204
+ 7:     Fibroblast      7     7 0.9995708
+ 8:           NRF2      8     8 0.9945546
+ 9: Late epidermal      9     9 0.9992151
+10:   Gland/airway     10    10 0.9311660
+11:        Mucosal     11    11 0.9958499
+12:         Muscle     12    12 0.9931930
+        measurement     n expression_corner expression_rho uniform_corner
+             <char> <int>            <char>          <num>          <num>
+ 1:         T cells   502    Immune (IFN-γ)           0.74              5
+ 2:           Grade   477      Keratinizing          -0.42              6
+ 3: NRF2 path. mut.   495              NRF2           0.38              4
+ 4:       TP53 mut.   495        Basal edge           0.24              3
+ 5:       NSD1 mut.   495      Gland/airway           0.24              7
+ 6:      CASP8 mut.   495    HPV-associated          -0.30              5
+ 7:       SOX2 amp.   491              NRF2           0.30              4
+ 8:      CCND1 amp.   491              NRF2           0.15              4
+ 9:       EGFR amp.   491    Immune (IFN-γ)          -0.20              5
+10:          Larynx   502              NRF2           0.27              4
+11:     Oral cavity   502    HPV-associated          -0.36             11
+12:            HPV+   483    HPV-associated           0.49              8
+13:      Leukocytes   502    Immune (IFN-γ)           0.45              5
+14:          Purity   490    HPV-associated           0.36              5
+15:  Hypomethylated   278    Immune (IFN-γ)          -0.32              7
+    uniform_rho difference   low  high
+          <num>      <num> <num> <num>
+ 1:        0.79       0.05  0.01  0.09
+ 2:       -0.48       0.05  0.00  0.11
+ 3:        0.27      -0.11 -0.16 -0.06
+ 4:        0.26       0.02 -0.06  0.08
+ 5:        0.45       0.20  0.10  0.25
+ 6:        0.24      -0.06 -0.11  0.01
+ 7:        0.36       0.05  0.00  0.10
+ 8:        0.14      -0.01 -0.07  0.04
+ 9:       -0.15      -0.05 -0.09  0.03
+10:        0.25      -0.02 -0.08  0.03
+11:        0.28      -0.09 -0.13  0.03
+12:        0.54       0.04  0.00  0.08
+13:        0.64       0.19  0.14  0.24
+14:       -0.42       0.06 -0.04  0.14
+15:        0.55       0.23  0.13  0.28
+          sums corner           name                           markers
+        <char>  <int>         <char>                            <char>
+ 1: Expression      1     Basal edge         LAMA3, TTPAL, MYO1B, PRNP
+ 2: Expression      2 HPV-associated    MAP7D2, TCP11, ANKRD34B, TAF7L
+ 3: Expression      3      Technical      NAA10, UCHL3, CCDC85B, ROMO1
+ 4: Expression      4   Keratinizing       KRT16, KRT6B, POU3F1, IGFL1
+ 5: Expression      5 Immune (IFN-γ)         IFNG, CXCL9, CXCL10, GBP5
+ 6: Expression      6         S100A7   CCDC33, S100A7, PDZK1IP1, TNIP3
+ 7: Expression      7     Fibroblast      COL1A2, COL1A1, POSTN, SPARC
+ 8: Expression      8           NRF2     CYP4F11, AKR1C3, AKR1C1, CES1
+ 9: Expression      9 Late epidermal      KLK14, IL36B, IL1F10, ALOXE3
+10: Expression     10   Gland/airway     B3GNT6, SCGB3A1, DMBT1, PROM1
+11: Expression     11        Mucosal          MUC21, KRT13, DYNAP, MAL
+12: Expression     12         Muscle     CSRP3, APOBEC2, KLHL41, HHATL
+13:    Uniform      1     Basal edge             TNS4, LPAR3, BNC1, F3
+14:    Uniform      2      Technical     HRAS, IFI27L2, S100A2, PYCARD
+15:    Uniform      3     Fibroblast    COL5A2, COL1A1, COL5A1, COL1A2
+16:    Uniform      4           NRF2      SCN9A, CLDN20, CYP4F11, SOST
+17:    Uniform      5 Immune (IFN-γ)       KLRD1, SCIMP, ZBP1, SIGLEC8
+18:    Uniform      6   Keratinizing     CLDN17, KRT6C, RNF222, SPRR2G
+19:    Uniform      7                     NR5A1, BTBD16, NOBOX, LGALS4
+20:    Uniform      8 HPV-associated            BTNL9, KEL, C8G, CEND1
+21:    Uniform      9                CYP2F1, KLHDC7A, SLC13A2, CEACAM5
+22:    Uniform     10                         SYP, SFRP5, HBQ1, GUCY2C
+23:    Uniform     11         Muscle      SMYD1, CSRP3, APOBEC2, LMOD2
+24:    Uniform     12                         SUSD2, MUCL1, WNT6, CD24
+          sums corner           name                           markers
+        <char>  <int>         <char>                            <char>
+    n_markers splits_found closest     r reciprocal
+        <int>        <int>   <int> <num>     <lgcl>
+ 1:        25            5       1  0.83       TRUE
+ 2:       100            5       8  0.66       TRUE
+ 3:       100            4       2  0.84       TRUE
+ 4:         9            5       6  0.76       TRUE
+ 5:       100            5       5  0.78       TRUE
+ 6:        10            5       6  0.41      FALSE
+ 7:       100            5       3  0.89       TRUE
+ 8:       100            4       4  0.75       TRUE
+ 9:        66            4       6  0.57      FALSE
+10:        68            0       9  0.42      FALSE
+11:        33            5       9  0.44       TRUE
+12:       100            5      11  0.79       TRUE
+13:         4            5       1  0.83       TRUE
+14:         4            5       3  0.84       TRUE
+15:       100            5       7  0.89       TRUE
+16:       100            5       8  0.75       TRUE
+17:       100            5       5  0.78       TRUE
+18:        70            5       4  0.76       TRUE
+19:       100            5       9  0.36      FALSE
+20:       100            5       2  0.66       TRUE
+21:        95            3      11  0.44       TRUE
+22:       100            1       2  0.54      FALSE
+23:       100            5      12  0.79       TRUE
+24:       100            0       7  0.24      FALSE
+    n_markers splits_found closest     r reciprocal
+        <int>        <int>   <int> <num>     <lgcl>
+                                                             test Expression
+                                                           <char>      <num>
+1:                     Starts (of 8) that agree with the best fit  4.0000000
+2: Corners (of 12) found in both halves in at least 4 of 5 splits 11.0000000
+3:        Corners shared by two halves directly, mean of 5 splits  9.4000000
+4:                            HPV+ against HPV-, TCGA tumors, AUC  0.9037357
+5:                    HPV+ against HPV-, single-cell samples, AUC  0.9603175
+6:                       NRF2 pathway mutation, CPTAC tumors, AUC  0.7817869
+7:                               NSD1 mutation, CPTAC tumors, AUC  0.6383838
+8:                       CD3 staining, CPTAC tumors, Spearman rho  0.4435084
+     Uniform
+       <num>
+1: 5.0000000
+2: 9.0000000
+3: 8.8000000
+4: 0.9397440
+5: 0.7777778
+6: 0.7929553
+7: 0.7171717
+8: 0.5210024
+     Expression Uniform
+[1,]          8       9
+[2,]          9       8
+[3,]         10       9
+[4,]         11       9
+[5,]          9       9
+genes 13934  CPTAC genes 13929  mutated 12 of 109  NSD1 mutated 10 
+Uniform corners used: HPV 8  NRF2 4  T cells 5 

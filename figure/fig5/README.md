@@ -10,6 +10,8 @@ Message: GDS resolves stromal, immune and malignant programs in head and neck ca
 - **D:** HPV-associated corner against HPV status, TCGA tumors and single-cell samples.
 - **E:** CPTAC tumors with shares estimated from the fixed TCGA profiles: measurements shared with B, and marker proteins.
 
+Labels changed after the story review of 2026-12-27: the title of A names GDS, Expression sums and k = 12; B says what is correlated; E says that the readouts were chosen for agreement. Expression against Uniform sums: `text/result/supplementary_table1_draft.md`.
+
 ## Files
 
 - `data/`: plotted values only, without tumor or cell identifiers. `D_tumors.csv` and `A_tumors.csv` hold one row per TCGA tumor without identifiers; the user approved committing them on 2026-12-27. Tables with tumor barcodes stay out of Git.

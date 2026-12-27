@@ -2004,3 +2004,139 @@ Decision. The user asked for 20 runs everywhere and for Figure 2S to be refreshe
 Evidence. In Figure 1, only Normal in E and F changed: mean bin shares and totals by at most 0.15 percentage points, and mean shares at single ranks in E by at most 0.45. The four added runs also widen the range at some ranks. One number in the text changed (1.45% to 1.44%, `text/result/figure1.md`). At SNR 10 and in the noiseless control, the mean shares under the two ranking rules differ by less than 0.02 percentage points (`figure/fig1/panel{E,F}/input_data.rds` against `figure/fig3/panel{A,B}/input_data.rds`). All plotted Figure 2S values are identical to the previous ones. Comparison: `cmp.R` and `verify_review.R` in `out/20261223_fig1_fig2S_20runs/` (scratch). Review: `artifact/handoff/20261223-2255_astra_20runs_fig2S_review_response.md` (Codex GPT-6.3-Astra).
 
 Revisit if. A noise setting sets many features to zero, so that omitting them changes the bins.
+
+## 2026-12-23 — Fix the story outline and align Figures 1 and 3
+
+Context. The Lead's figure-only review proposed rebuilding Figure 3 around matching the scaling to the noise model and replacing Landa with Homoskedastic. Figures 1 and 3 also used different colours and labels for the same things.
+
+Options. (1) Rebuild Figure 3 as proposed. (2) Keep the outline and align only colours and wording.
+
+Decision. Option 2. The user's outline is: problem; solution and concept; validation; why Expression and Landa look the same (correspondence analysis, Poisson noise of count data); real data; optionally a single-cell case with another optimization algorithm. The main message is the generalized DualSimplex workflow. Landa stays in Figure 3 as a hint towards Figure 4. The link between noise and scaling goes to the Discussion as a future direction.
+
+Colours: Unscaled is grey in both figures, Landa is purple (#4B2E83) instead of the Signal blue, and the noise models in 1D have their own colours. Wording: "W (profiles)", "H (proportions)", "Subspace projection error", "Normalized singular value σᵢ" against i, and High, Middle, Low. "Uniformly scaled" (and "Scaled" in the narrow 1F strips) stays in Figure 1 by the user's choice, because row and column sums are not introduced until Figure 2; Figure 3 keeps "Uniform".
+
+Evidence. No plotted mark moved, and all Figure 1 panel data are identical after a full re-render (`out/review_20261223/verify.R`, scratch). Committee on the story: `artifact/handoff/20261223-2219_committee_fig1-3_story_response.md` (Codex GPT-6.3-Astra and Gemini 4 Neon). The user then accepted its proposals for 2A (third choice of sums now reads "Tailor to a goal, e.g. Poisson bi-whitening (Landa)"), 3A–B (Z is the "Marginal-weighted matrix", as in 2B), 3C (open Landa points), 3D (W before H) and SNR 10 labels in 1E, 1F and 3B. The user declined a heading saying that Expression and Landa give similar errors. The marker example stays in 2D. How to show the subspace step in 1A is open; the user wants few words (mock-ups: `out/20261223_edits2/mock1A_sheet.png`, scratch).
+
+Revisit if. Figure 4 does not explain the Expression–Landa similarity, or the Discussion needs the noise comparison in a main figure.
+
+## 2026-12-23 — Put real data in Figure 4 and correspondence analysis in Figure 5
+
+Context. The outline fixed earlier the same day placed correspondence analysis (CA) at Figure 4 and real data at Figure 5.
+
+Options. Keep that order, or finish the method's story with real data before explaining the CA link.
+
+Decision. The user swapped them. Figure 4 is the real-data test. Figure 5 is the CA link and why Expression and Landa scaling look the same, told as a side story. Figure 5 is worked on first, because it is largely independent and the user already has an idea for it. The CA draft text moved from `text/result/figure4.md` to `text/result/figure5.md`. Entries before this one use the old numbers. Figure 1 also has an alternative Panel A, `figure/fig1/figure1_alt1A.svg`; `figure1.svg` stays the review target until the user chooses.
+
+Evidence. In the figure-only review, both committee members expected real data after Figure 3 (`artifact/handoff/20261223-2219_committee_fig1-3_story_response.md`).
+
+Revisit if. Readers of Figure 3 need the Expression–Landa explanation before they can follow the real-data figure.
+
+## 2026-12-23 — Limit the Expression–Landa similarity to balanced simulations
+
+Context. Figure 3 shows Expression and Landa performing almost the same. The Lead predicted that stronger markers would separate them; the user recalled that they do not, and asked for a small simulation.
+
+Options. (1) Treat the two as interchangeable for count data. (2) State the similarity only for the simulations shown and test more conditions.
+
+Decision. The user asked to record the finding and to add further conditions to `todo.md` (higher `k`, unbalanced and rare components, and others). Until those are tested, the Lead recommends option 2, and Expression as the default for count data. The manuscript text is unchanged.
+
+Evidence. `artifact/20261223_expression_landa_unbalanced.md`, with script and CSV of the same name (exploratory, no independent review). With balanced components the scalings stay nearly identical at every marker strength, so the Lead's prediction failed there. With unbalanced marker number, abundance or RNA content they separate, at most by a median 7.6% in H and 5.7% in W projection error (Poisson, SNR 1, 5 seeds), with Expression usually the better. Uniform was worse than Expression in all 120 unbalanced runs.
+
+Revisit if. The wider simulations change the ranking, or show a condition where Landa is clearly better.
+
+## 2026-12-23 — Make "CA draws the map; GDS finds its corners" the message of Figure 5
+
+Context. Figure 5 exists to acknowledge correspondence analysis (CA). The data and the first two panels (counts; expected counts and Pearson residuals) were planned, but not the message.
+
+Options. (1) CA draws the map; GDS finds its corners. (2) The independence part that CA removes is the constant coordinate that GDS keeps. (3) Every choice of sums is CA of a rebalanced table.
+
+Decision. The user chose option 1 and the `housetasks` table, which replaces the planned education table: Bourdieu's table has no extreme rows or columns, and the user found its fits changed with the starting point. Options 2 and 3 can support the text. Mixtures in CA space are not claimed as new; latent budget analysis is the closest precedent (`artifact/20261210_correspondence_analysis_simplex_literature.md`).
+
+Evidence. On housetasks, GDS coordinates under Expression equal CA standard coordinates to 4e-15, as the algebra requires. At `k = 3`, the positivity solver (used for the simulations) gave the same solution from 50 random starts, with corners at Wife, Husband and Jointly. The alignment solver gave similar corners; coordinate descent did not agree across all of 20 starts (`solvers.R`). Some tasks lie slightly outside the fitted triangle (Repairs has a share of −0.11). The tasks nearest the corners were Laundry, Repairs and Holidays in 189 of 200 multinomial resamples; Main meal replaced Laundry in the other 11. Limits: the third CA axis (11.4% of inertia) is not shown and holds 89% of the squared distance of Alternating and 88% of that of Official; Expression and Landa differ visibly on this table, so it cannot illustrate their similarity. Scripts: `out/20261223_fig5_ca/housetasks.R` and `check.R` (scratch, no independent review).
+
+Revisit if. Readers see the corners as only restating the column names, or a reviewer sees the figure as claiming CA geometry as new.
+
+## 2026-12-24 — Return correspondence analysis to Figure 4, with four panels
+
+Context. On 2026-12-23 real data became Figure 4 and correspondence analysis (CA) Figure 5. After the unbalanced-data finding, the user considered moving CA back and using it, with Poisson noise, to support Expression as the default for real data.
+
+Options. (1) Real data, then CA. (2) CA, then real data, with a new Poisson panel. (3) As 2, with panels A–D only and no argument for a default. (4) CA in the supplement and a sentence in the Figure 2 text.
+
+Decision. The user chose option 3 and wants the figure short: counts; expected counts and residuals; CA map; GDS corners. Figure 4 says what Expression sums mean, not that they are best. Poisson noise appears as one line in Panel B. Figure 5 uses Expression as a starting point and compares it with other sums. This replaces the order in the entry "Put real data in Figure 4 and correspondence analysis in Figure 5". The draft text is again `text/result/figure4.md`. The first draft is `figure/fig4/figure4.png` (review target) and `figure/fig4/figure4.svg` (editable master).
+
+Evidence. `artifact/handoff/20261224-0025_committee_story_order_response.md`. Codex GPT-6.3-Astra preferred CA before real data with a narrower Figure 4; Gemini 4 Neon preferred option 4. Both rejected the Poisson panel, which repeats Figure 3B, and the use of CA to justify a default.
+
+Revisit if. The real-data result follows directly from Figure 3 or favours other sums; the same figure can then move to the supplement.
+
+## 2026-12-24 — Promote the subspace version of Figure 1A and revise Figure 4
+
+Context. A committee read Figures 1–4 before any text. It found the story mostly linear, with a break from Figure 3 to Figure 4, and could not see the subspace step behind Figure 1C–D.
+
+Options. Figure 1: keep the DualSimplex text box, or use the pictures of the scaled matrix and the subspace. Figure 4: (1) name the CA weighting in A; (2) link the residuals to `Z` in B; (3) add a note in D that the fit is approximate.
+
+Decision. The user promoted the picture version: it is now `figure/fig1/figure1.svg` (master) and `figure1.png` (review target). The former main figure is `figure/fig1/figure1_alt1A.svg`; the two swapped names, so earlier entries that mention `figure1_alt1A` mean the current main figure. In Figure 4 the user accepted (1) and (2) and declined (3), because real data are noisy and points outside the triangle are acceptable. A uses row and column masses instead of sums. C no longer draws CA points, which coincide with the GDS points; a line of text says so. D has smaller corner circles below the data points.
+
+Evidence. `artifact/handoff/20261224-0300_committee_fig1-4_flow_response.md` (Codex GPT-6.3-Astra and Gemini 4 Neon). The committee saw the text-box version of Figure 1A and the first draft of Figure 4.
+
+Revisit if. Readers take points outside the triangle in 4D for an error, or Alternating for a true mixture.
+
+## 2026-12-24 — Link Figure 3 to Figure 4 through labels
+
+Context. Two committees found the step from Figure 3 to Figure 4 the weakest in the story. The user asked whether the figures alone could make the link.
+
+Options. (1) A correspondence analysis (CA) title in 4A plus linking sentences in the text. (2) Expression in the 4A title, with matching labels in 4B and 2D. (3) A closing panel in Figure 3, or the simulated data of Figure 3 in Figure 4.
+
+Decision. The user chose option 2. 4A is titled "Expression sums in a textbook CA example"; its two lines give the question, N and the citation, then define CA by the masses drawn below. The 4B subtitle names "Marginal-weighted matrix (Z)", as in Figure 3B. The 2D subtitle for Expression is "Classical correspondence analysis (Fig. 4)", which reverses the 2026-12-23 choice not to cite Figure 4 there. The user also liked linking sentences in the text; they are not written yet. Also approved earlier the same day: "Subspace (SVD)" in 1A, "Generalized DualSimplex (GDS) workflow" in 2E, "Unscaled (V_obs)" in 3A–B, and the citation in 4A.
+
+Evidence. `artifact/handoff/20261224-0520_committee_step34_brainstorm_response.md`. Both advisers preferred a CA-first title, together with a bridge in the text. The new labels have not been tested on fresh readers.
+
+Revisit if. Fresh readers of the figures alone still see a break, or Figure 4 is renumbered. The figures cannot explain why Expression rather than Landa is followed.
+
+## 2026-12-25 — Add an equation panel to Figure 4 and remove two notes
+
+Context. A figures-only committee checked Figure 4 and still found a small jump or break from Figure 3. The user then revised Figure 4.
+
+Options. (1) Only reword the notes in 4A–C. (2) Remove the unclear notes and show the decomposition of `Z` in its own panel.
+
+Decision. The user chose option 2. New Panel C shows `Z = SᵀΣR = √r √cᵀ + Σ_{i=2}^{k} σ_i s_i r_iᵀ` and reads the first term as independence and the sum as association; the maps become D and E, so Figure 4 has five panels. The Poisson note under 4B and the note on linked corners were removed as unclear. 4A now says "House task vs. performer, 1,744 responses; Kroonenberg & Lombardo (1999)" and "Expression sums (Fig. 3) are the masses of correspondence analysis (CA)". The sentences on why the paper follows Expression and not Landa open the Figure 4 text (`text/result/figure4_draft.md`).
+
+Evidence. `artifact/handoff/20261224-0600_committee_fig1-4_flow3_response.md`. Both reviewers verified `Z = √r √cᵀ + P/√N` and the CA match; the form with the sum has not been reviewed. It is exact when `k` is the rank of `Z`; this table has rank 4 and is fitted with `k = 3`.
+
+Revisit if. Readers take `r_i` in the sum for a row mass, or the original publication shows that the counts are not responses.
+
+## 2026-12-25 — Use n, P and "performer" in Figure 4 and plan new SVD notation
+
+Context. In Figure 4, `r` meant both row masses and right singular vectors, N was no longer defined, 4B repeated the equation of 4C, and the columns had two names.
+
+Options. For the SVD: keep `S, R`; use `U, V`; or choose new letters. For the total count: `N` or `n`.
+
+Decision. The user rejected `U, V` because `V` is the data matrix, and deferred new SVD letters to `todo.md`. The total count is `n`, because capitals are for matrices. The 4B subtitle is "CA analyzes standardized residuals: (P − expectation) / √expectation, where P = counts / n" (user's wording; the Lead added the definition of P). The columns are "performers" in all panels.
+
+Evidence. With `P = V/n`, these residuals are the Pearson residuals divided by `√n`, which 4C now says.
+
+Revisit if. The SVD notation is chosen: `n` is also the number of samples in Figure 2.
+
+## 2026-12-27 — Approve Figure 5 and stop promising a comparison of sums
+
+Context. Figure 5 (TCGA-HNSC) went through 13 drafts and two committee reviews. The last sentence of the Figure 4 draft promised a comparison of row and column sums on biological data, which Figure 5 does not show.
+
+Options. For the figure: keep the layout of version 13, or make the diamonds in 5A smaller. For the text: add a comparison to Figure 5, or change the ending of Figure 4.
+
+Decision. The user approved version 13. It is now `figure/fig5/figure5.svg` (editable master) with `figure5.png` as review target. Expression sums, k = 12, 502 primary tumors; five panels: UMAPs, corners with TCGA measurements, single cells, HPV status, and reference-based deconvolution of CPTAC. The Figure 4 draft now ends: "Because of this link, we used Expression sums for the tumor data that follow; it does not show that they are the best choice for every dataset."
+
+Evidence. `artifact/handoff/20261227-0230_committee_fig5_review2_response.md` (GPT-6.3-Astra and Gemini 4 Neon: minor changes, no wrong numbers) and `20261227-0251_astra_hpv_proliferation_review_response.md` (GPT-6.3-Astra). Limits: no k passed every criterion set beforehand, 3 of 8 starts agree with the best fit, and the gland/airway corner was not found in the half splits. Uniform sums at k = 9 on the published genes separate HPV status slightly better (AUC 0.95 against 0.90).
+
+Revisit if. A comparison of sums on real data is added, or reviewers ask for refits without the ERBB2-amplified CPTAC tumor.
+
+## 2026-12-27 — Name the method in Figure 5 and report the comparison of sums
+
+Context. Two new reviewers read Figures 1–5 from the images first. Both rated the step from Figure 4 to Figure 5 a break, because Figure 5 named neither GDS nor Expression sums. Both raised as main objection that no result shows a benefit of other sums than Uniform on real tumors.
+
+Options. For the objection: leave it open, scope Figure 5 as one example, or report the stored fits of both sums. No new fits.
+
+Decision. The user approved all proposed changes: labels in 5A, 5B and 5E, a corrected sentence on the HPV row of 5C, captions for Figures 3 and 4, and a supplementary table that compares Expression and Uniform sums. This replaces the decision of the same day not to compare sums. The text presents Expression sums as one informative choice, not as the best one.
+
+Evidence. `artifact/handoff/20261227-0320_committee_fig1-5_story_response.md`; `artifact/20261224_fig5_tcga_hnsc/47_sums_comparison.R` with `sums_*.csv` (stored fits on 13,934 common genes, k = 12). Uniform follows 6 of 15 tumor measurements more closely, Expression 1; HPV in single cells is clearer with Expression (AUC 0.96 against 0.78, 6 HPV+ patients); only Expression resolves a reproducible mucosal corner, only Uniform an NR5A1 corner tied to NSD1 mutations and hypomethylation.
+
+Review. gpt-6.3-astra and gemini-4-neon, same day (`artifact/handoff/20261227-0345_committee_fig1-5_story_round2_response.md`): story works, minor changes, no error in the comparison. The text now also names the corner found only with Uniform sums; the omitted CPTAC test of NSD1 mutations was added (AUC 0.64 Expression, 0.72 Uniform).
+
+Revisit if. Reviewers ask why the main figure does not use Uniform sums, or the intervals change with refits.
