@@ -16,6 +16,7 @@ To see what depends on the choice of sums, we also fitted Uniform sums and compa
 Of 15 tumor measurements, Uniform sums followed six more closely, most clearly leukocyte content, *NSD1* mutations and the hypomethylated subtype.
 Expression sums followed one more closely, mutations of the NRF2 pathway.
 Each choice also found a reproducible corner without a close match in the other: a mucosal corner with Expression sums, and with Uniform sums a corner linked to *NSD1* mutations and hypomethylation.
+Thus, the failure of Uniform scaling in the simulations (Figs. 1 and 3) was not apparent in these tumors; here, the choice of sums mainly changed which programs were resolved.
 These comparisons are exploratory and do not include the uncertainty of the fits.
 
 We named the corners by their marker genes and by measurements that were not used in the fit (Fig. 5A,B).
@@ -112,6 +113,7 @@ Limits to keep in mind
 - The mucosal and late epidermal scores in C are driven partly by single samples (mucosal: C57 in malignant, N38 in epithelial cells).
 - The Uniform fit on the published gene list separates HPV better (AUC 0.95 against 0.90). No advantage of Expression sums is claimed for HPV.
 - Expression against Uniform sums: 47_sums_comparison.R, sums_measurements.csv, sums_tests.csv, sums_corners.csv; stored fits on 13,934 common genes, k = 12 (chosen on Expression fits). Bootstrap intervals hold the fits fixed and are not corrected for 15 measurements. On single measurements Uniform is ahead: do not claim that Expression sums improve results on real tumors. The two unmatched corners hold for k = 12: with Uniform sums a related squamous corner (KRT24, DYNAP) appears at k = 13 and 14 (261226_TCGA-HNSC_common-genes.Rmd).
+- The true components of the tumors are unknown. "Not apparent" means that Uniform sums kept clear, stable associations, not that they lost no signal. Why they did well was not tested.
 - Don't credit GDS for the larger number of components: the original method can also run at k = 12.
 - Removed from the older draft, because no panel shows it now: the match of the keratinizing and late epidermal corners to the single published cornified component (r = 0.79 and 0.64, claim_checks/match.log).
 -->

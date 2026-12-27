@@ -2139,4 +2139,6 @@ Evidence. `artifact/handoff/20261227-0320_committee_fig1-5_story_response.md`; `
 
 Review. gpt-6.3-astra and gemini-4-neon, same day (`artifact/handoff/20261227-0345_committee_fig1-5_story_round2_response.md`): story works, minor changes, no error in the comparison. The text now also names the corner found only with Uniform sums; the omitted CPTAC test of NSD1 mutations was added (AUC 0.64 Expression, 0.72 Uniform).
 
+The user then approved a sentence in the Figure 5 text that the failure of Uniform scaling in the simulations was not apparent in these tumors, and a caption for Figure 1 under 300 words; the titles in Figure 3A and 3B wait in `todo.md`.
+
 Revisit if. Reviewers ask why the main figure does not use Uniform sums, or the intervals change with refits.

@@ -12,7 +12,7 @@ Fixed
 - Supplementary Table 1b: TCGA HPV row marked as not independent; CPTAC test of NSD1 mutations added (AUC 0.64 Expression, 0.72 Uniform; stored fits, added after the results were known); share and weight definitions.
 - Caption 3: title, unscaled data in B, pooled bins, normalization, vertical lines. Caption 4: neutral wording of counts, weighting in C, contradiction between D and E on Alternating and Official. Caption 5: HPV row in C, samples and patients in D.
 
-Open, for the author
+Open, for the author (answered the same day: caption 1 shortened and corrected; sentence on Uniform added to text 5; the Figure 3 titles and the Discussion are in `todo.md`)
 
 - Caption 1: 529 words; the parenthesis on the squared Frobenius norm in D holds only for the marginal-weighted matrix.
 - Figure 3A (bottom) and 3B: the title says Z, but the first facet is the unscaled matrix.

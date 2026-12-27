@@ -17,7 +17,7 @@ Context: `figure/fig1/README.md`, `artifact/20261217_figure1_verified_numbers.md
   - ~~**Line 50:** Restore the paired exclusion of 4 clipped Normal runs.~~ Obsolete since 2026-12-23: E–F now use all 20 runs.
   - **Line 59 (covariance citation):** Create the planned covariance supplementary figure/table (currently cited `Supplementary Fig. 2` does not exist yet; `figure/fig2S/` shows a different comparison and will be renumbered), and scope *"every condition"* to *"every noise model at SNR 10, before and after scaling"* (largest mean below `0.19` percentage points with all 20 runs, `figure/fig1/panelF/input_data.rds`).
   - **Line 71 (closing bridge to Fig. 2):** Do **not** claim uniform totals are *"a key source of noise sensitivity"* (Fig. 1 never compares scalings and Uniform beats Expression 80/80 on `H` under Mul) and do **not** claim unequal totals break single-SVD subspace estimation. Instead, motivate asking whether alternative totals could help when low-expression features are noise-dominated, note unequal totals *generally* break proportionality, and ask whether linked dual simplices and simultaneous constant-first-coordinate + diagonal-link SVD coordinates persist under arbitrary positive scalings (Fig. 2).
-  - **`figure/fig1/caption.md:8–11`:** Restrict the `‖Z‖²_F - 1` equivalence strictly to the standardized/scaled curves (not Raw).
+  - ~~**`figure/fig1/caption.md`:** Restrict the `‖Z‖²_F - 1` equivalence to the scaled curves.~~ Done 2026-12-27; the caption is now under 300 words, and the details moved to a comment for Methods.
 - [ ] **Minor SVG label polish.** Update `Kleverov et al. (2026)` in Panel 1A
   and `i` / `σ_i` axis labeling in Panel 1D left (flagged in session `46c64061`).
 - [ ] **Standalone 1D plots.** Decide whether untracked
@@ -53,6 +53,8 @@ Context: `figure/fig2/README.md`, `artifact/20261218_figure2_option_a2_layout.md
 Context: `figure/fig3/README.md`, `figure/fig2S/README.md`, `text/result/figure3.md`, `artifact/handoff/20261220-2005_astra_fig3_fig4_narrative_review_response.md`.
 
 - [ ] **Refresh restored Figure 3 artwork before submission (optional polish).** Expose the multiplicative-noise reversal in Panels D–E (e.g., log-ratio or magnified inset; separate noiseless `∅` if using log axes), harmonize `W`/`H` order (currently swapped between D and E; noise-model order and SNR labels done 2026-12-23), and label Panel B explicitly as raw vs. `Z` at SNR 10.
+- [ ] **Correct two titles in Figure 3.** Lower plot of 3A and 3B: the title says "Marginal-weighted matrix (Z), SNR 10", but the first facet is unscaled data (V_obs). Proposed: "Unscaled (V_obs) and marginal-weighted (Z) matrices, SNR 10". Found by the story review of 2026-12-27; the caption already says it correctly.
+- [ ] **Replace the old Figure 3 stub in `figure/figures.md`** with `figure/fig3/caption.md` once the author approves it.
 - [ ] **Test the scalings under more simulation conditions.** Pilot: `artifact/20261223_expression_landa_unbalanced.md` (Expression and Landa separate when components are unbalanced). Compare Uniform, Expression, Landa, Homoskedastic and QVF with all four noise models, all SNRs, 20 seeds, and both projection and deconvolution error. Decide first which conditions go to a supplementary figure. Simulations belong in `../general_dual_simplex_experiment` (read only here). Conditions:
   - higher `k` (e.g. 5, 8, 12), and a fitted `k` that is too low or too high;
   - unbalanced components: marker number, abundance and RNA content, alone and combined, including combinations that add up instead of cancelling;
@@ -72,6 +74,10 @@ Order since 2026-12-24: Figure 4 is correspondence analysis (`text/result/figure
 - [ ] **Choose new notation for the singular value decomposition.** In `Z = SᵀΣR`, a right singular vector `r_i` (row of `R`) looks like the row sum `r_i` in `√r √cᵀ`; both appear in Figure 4C. `U`, `V` do not work either, because `V` is the data matrix. Pick letters that clash with none of `V, W, H, X, Ω, M, Z, P, D_r, D_c, r, c, Φ, Ψ`, then change them together in Figure 2B, Figure 4C, `text/result/figure2.md`, `text/result/figure4_draft.md` and `text/method/method.md`. `S` and `R` come from the original DualSimplex, so say so where the new letters are defined. Settle `n` at the same time: it is the number of samples in Figure 2 and the total count in Figure 4.
 - [ ] **Finish Figure 5 (TCGA-HNSC).** Layout approved 2026-12-27 (`figure/fig5/`, `artifact/decisions.md`); plain 99.9% distance filter, k = 12. Next: write the Methods (facts are in the comment of `text/result/figure5_TCGA_draft.md`), build and number the two supplementary figures (now X and Y), then hand edits in `figure/fig5/figure5.svg`. The comparison of Expression and Uniform sums is drafted as Supplementary Table 1 (`text/result/supplementary_table1_draft.md`, stored fits). Not planned: more solver starts, new fits.
 - [ ] **Link the text to Figure 4.** Mention CA once in the Figure 2 text and caption (Panel 2D already does), and say in the Figure 3 text that Expression and Landa nearly coincide here because the simulated components are balanced (`artifact/20261223_expression_landa_unbalanced.md`).
+
+## Discussion
+
+- [ ] **Say how to choose the sums and k for new data.** Strongest objection of the 2026-12-27 review. Idea, as advice and not a tested rule: choose sums by the expected noise; choose k by split halves and agreement of random starts before looking at clinical data; fit a second choice of sums and report which corners depend on it. Say openly that k = 12 was chosen after inspecting fits and met no full set of preset criteria.
 
 ## Repository and workflow
 
