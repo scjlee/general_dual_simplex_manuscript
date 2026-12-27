@@ -1,0 +1,2 @@
+GeneralDualSimplex 0.49.0
+commit 69f2b577787720e0595f7cd17d2318c22e84a67e
