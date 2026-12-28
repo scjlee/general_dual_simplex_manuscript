@@ -4,7 +4,7 @@
 
 **Supplementary Table 1 | Expression and Uniform sums on the same tumors and genes.**
 Both choices of sums were fitted to 502 TCGA tumors and the same 13,934 genes at $k=12$; for each, we used the best of 8 random starts.
-$k=12$ had been chosen on fits with Expression sums. The Expression fit differs slightly from that of Figure 5, which used 13,943 genes (Spearman correlation of matched shares 0.93 to 1.00).
+$k=12$ had been chosen on fits with Expression sums. Figure 5 uses a different fit, with 44 normal tissues and a stricter gene filter. Eleven of the 12 Expression corners here have a counterpart there (each other's closest match; Spearman correlation of proportions in the 502 tumors 0.79 to 0.99); the gland/airway corner has none. Counterparts of the corners named here but not in Figure 5: basal edge, C1; keratinizing, C2; S100A7, C3; late epidermal, C4; mucosal, C6.
 
 **a, Measurements of the same tumors.** For each measurement we took the corner with the largest absolute Spearman correlation. Difference, absolute correlation with Uniform minus Expression sums, with a 95% bootstrap interval (2,000 resamples of tumors; the corner is picked again in each; fits held fixed; not corrected for 15 measurements). Bold, interval excludes zero. T cells, T-cell receptor reads from the same RNA data.
 

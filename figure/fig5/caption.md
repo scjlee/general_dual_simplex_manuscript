@@ -3,7 +3,7 @@
 Markers, at least twofold higher in one corner than in any other (at most 100 per corner).
 C1–C6, corners without a clear identity.
 **B** Top marker genes, and Spearman correlation of corner proportions with measurements (readouts) of the same tumors (normal tissues excluded).
-HPV status, leukocytes and purity have no counterpart in F: all CPTAC tumors are recorded as HPV-negative, and comparable leukocyte and purity estimates were not available.
+HPV status, leukocytes and purity have no counterpart in F: all 108 CPTAC tumors with known status are HPV-negative, and comparable leukocyte and purity estimates were not available.
 The Technical corner is named for its association with RNA integrity number (RIN), read depth and sequencing plate.
 Plates have no order, so the last column gives the adjusted $R^2$ of ranked proportions explained by plate (498 tumors on 17 plates with at least eight tumors; negative values shown as 0).
 **C** Mean marker score per cell type in single cells of GSE181919 (54,239 cells from 37 normal, premalignant, tumor and lymph-node samples), relative to control genes of similar expression, colored per row.

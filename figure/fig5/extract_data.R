@@ -17,6 +17,10 @@ save(read_in("readouts.csv")[main == T, .(set, corner, readout, n, rho, fdr)], "
 save(read_in("plate.csv"), "B_plate.csv")
 save(read_in("proteins.csv")[, .(corner, rho, next_best)], "F_proteins.csv")
 
+# Supplementary Figure X: all measurements, and the match of CPTAC's own corners
+SX <- "figure/fig5S2/data"; dir.create(SX, showWarnings = F, recursive = T)
+fwrite(read_in("readouts_all.csv"), file.path(SX, "readouts.csv")); fwrite(read_in("cptac_own_match.csv")[, .(corner, own, r_profile)], file.path(SX, "own_match.csv"))
+
 # C, D and Supplementary Figure X5: published coordinates (Kleverov et al.) and marker scores of all corners
 cell <- read_in("cells.csv"); key <- \(v) gsub("-", ".", v, fixed = T)
 all_map <- fread(file.path(MAPS, "kleverov_cells.csv"))[, .(cell = key(cell), x = tsne_1, y = tsne_2)]; mal_map <- fread(file.path(MAPS, "kleverov_malignant.csv"))[, .(cell = key(cell), x = umap_1, y = umap_2)]

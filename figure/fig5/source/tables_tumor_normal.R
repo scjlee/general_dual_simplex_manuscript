@@ -199,6 +199,18 @@ cat("agreement of all", nrow(wide), "pairs: r =", wide[, cor(tcga, cptac)], " sh
 all_dt[["main"]] <- all_dt$readout %in% c(pick$readout, "SOX2 amp.", "HPV+", "Leukocytes", "Purity", "RIN", "Read depth")
 save(all_dt, "readouts.csv")
 
+# ---- Supplementary Figure X: the same measurements against the corners of CPTAC's own stored fit (tumors only, 99.9% filter) ----
+# One-to-one match of the gene profiles (Pearson correlation of centered log2 profiles), as in 43_corner_correlation.R
+own_fit <- best_fit(lapply(f("out/261226_CPTAC-HNSC_k12/fits/cptac_12_{1:8}.rds"), readRDS))
+stopifnot(all(is_kept(own_fit)))
+own_genes <- intersect(genes, rownames(own_fit$profile))
+own_match <- match_corners(centred_log(profile[own_genes, ]), centred_log(own_fit$profile[own_genes, ]), method = "pearson")
+own_share <- nonneg(get_share(own_fit))[, id]
+save(data.table(sample = id, t(own_share)), "shares_cptac_own.csv")
+matched <- own_share[own_match$match, ]
+save(data.table(corner = 1:K, own = own_match$match, r_profile = own_match$r, rho_share = sapply(1:K, \(j) cor(placed[j, ], matched[j, ], method = "spearman")), genes = length(own_genes)), "cptac_own_match.csv")
+save(rbind(all_dt[, .(corner, readout, set, n, rho, fdr)], correlate(matched, cptac_readouts, "CPTAC, own fit")), "readouts_all.csv")
+
 # Plate has no order: adjusted R2 of the ranked shares on plate, plates with at least 8 tumors
 in_plate <- qc$plate %in% names(which(table(qc$plate) >= 8))
 plate <- apply(share[, tumors], 1, \(y) summary(lm(rank(y[in_plate]) ~ factor(qc$plate[in_plate])))$adj.r.squared)
