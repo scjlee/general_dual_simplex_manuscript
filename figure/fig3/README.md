@@ -2,6 +2,8 @@
 
 Active review target: `figure3.png` (600 dpi). Editable master: `figure3.svg` (180 × 180 mm; restored from Figure 4 on 2026-12-21; data, SNR labels, noise-model order and Unscaled label matched to Figure 1 on 2026-12-23).
 
+Caption draft (2026-12-27): `caption.md`.
+
 The 180 mm-wide row layout is the current figure. Its [Inkscape master](figure3.svg)
 has editable text, vector plot marks and one layer per panel. The current
 exports are the [vector PDF](figure3.pdf) and [600 dpi PNG](figure3.png).
@@ -34,7 +36,7 @@ and reader build. Panels D and E share the inputs and provenance in
   the singular values by the largest one, then divides components 2–10 by
   the sum of squares of all first-normalized values except the first.
   Standardized curves divide each singular value by ‖Z‖²_F − 1. The dashed
-  Landa curve nearly overlaps Expression in both scree plots. The ratio plot shows σ₄ / σ₃ for the same four series across the noise sweep.
+  Landa curve with open points nearly overlaps Expression in both scree plots. The ratio plot shows σ₄ / σ₃ for the same four series across the noise sweep.
 - **D** shows projection RMSE for Uniform, Expression and Landa.
 - **E** shows deconvolution RMSE for the same marginals as D.
 

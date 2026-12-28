@@ -33,11 +33,11 @@ source_colors <- c("Signal" = "#0072B2", "Noise" = "#CC79A7")
 scaling_colors <- if (supplement) {
   c(Unscaled = "#595959", Expression = "#009E73", Homoskedastic = "#AA3377", QVF = "#997700")
 } else {
-  c(Unscaled = "#595959", Uniform = "#D55E00", Expression = "#009E73", Landa = "#0072B2")
+  c(Unscaled = "#595959", Uniform = "#D55E00", Expression = "#009E73", Landa = "#4B2E83")
 }
 scree_linetypes <- setNames(rep("solid", length(scaling_colors)), names(scaling_colors))
 dashed_scree <- if (supplement) "Unscaled" else "Landa"
-scree_linetypes[dashed_scree] <- "dashed"
+scree_linetypes[dashed_scree] <- if (supplement) "dashed" else "55"
 if (supplement) scree_linetypes["QVF"] <- "dotted"
 line_width <- 0.18
 theme_set(theme_classic(base_size = 6, base_family = "Liberation Sans") +
@@ -113,21 +113,19 @@ spectrum_plot <- function(noise) {
     stat_summary(geom = "ribbon", fun.min = min, fun.max = max, alpha = 0.25, colour = NA) +
     stat_summary(aes(linetype = scaling), geom = "line", fun = mean, linewidth = line_width) +
     scale_linetype_manual(values = scree_linetypes)
-  if (supplement) {
-    p <- p +
-      stat_summary(data = dt[!scaling %in% c("Unscaled", "QVF")], geom = "point", fun = mean, size = 0.73, stroke = 0) +
-      stat_summary(data = dt[scaling %in% c("Unscaled", "QVF")], geom = "point", fun = mean,
-                   shape = 1, size = 1.02, stroke = 0.22)
-  } else {
-    p <- p + stat_summary(geom = "point", fun = mean, size = 0.73, stroke = 0)
-  }
+  # Open points keep the filled points of the overlapped curve visible.
+  open_points <- if (supplement) c("Unscaled", "QVF") else "Landa"
+  p <- p +
+    stat_summary(data = dt[!scaling %in% open_points], geom = "point", fun = mean, size = 0.73, stroke = 0) +
+    stat_summary(data = dt[scaling %in% open_points], geom = "point", fun = mean,
+                 shape = 1, size = 1.02, stroke = 0.22)
   noise_title <- if (noise == "Gamma") "Multiplicative" else noise
   p +
     scale_x_continuous(breaks = 2:10) +
     scale_fill_manual(values = scaling_colors) +
     scale_color_manual(values = scaling_colors) +
     labs(title = paste0(noise_title, " noise (SNR ", example_snr, ")"),
-         x = "k", y = "Normalized singular value σₖ")
+         x = "i", y = "Normalized singular value σᵢ")
 }
 
 # C ratio and D/E error panels use the same boxplot and noise-model facets.
@@ -173,7 +171,7 @@ error_plot <- function(factor_side, error_metric) {
 
 plots <- list(
   A = list(scaled = share_plot(inputs$A$scaled, paste("Scaled matrix (Ṽ), SNR", example_snr)),
-           standardized = share_plot(inputs$A$standardized, paste("Standardized matrix (Z), SNR", example_snr))),
+           standardized = share_plot(inputs$A$standardized, paste("Marginal-weighted matrix (Z), SNR", example_snr))),
   B = list(bins = b_bins, total = b_total),
   C = list(nb = spectrum_plot("NB"), ratios = c_ratios),
   D = list(

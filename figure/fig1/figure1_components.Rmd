@@ -128,7 +128,7 @@ for (which.side in c("W", "H")) {
       scale_y_continuous(limits = rmse_limits[[which.side]],
         labels = if (which.side == "W") scales::label_number(scale = 1e4) else waiver()) +
       scale_x_discrete(labels = snr_labels) +
-      labs(title = which.side, x = "SNR",
+      labs(title = c(W = "W (profiles)", H = "H (proportions)")[[which.side]], x = "SNR",
         y = if (which.side == "W") "RMSE (×10⁻⁴)" else "RMSE") +
       theme(axis.text.x = element_text(angle = 77, hjust = 1, vjust = 1),
         axis.title.x = element_text(margin = margin(t = 4)),
@@ -204,8 +204,9 @@ p <- ggplot(ratio_data, aes(NOISE_LEVEL, value, group = interaction(NOISE_LEVEL,
   geom_point(aes(colour = scaling), position = dodge, size = 0.22, show.legend = FALSE) +
   facet_grid(cols = vars(NOISE), space = "free", scales = "free_x",
     labeller = labeller(NOISE = noise_strip_labels)) +
-  scale_colour_manual(values = c(Before = "black", After = "#D55E00")) +
-  scale_fill_manual(values = c(Before = "white", After = "#F7D7BF")) +
+  scale_colour_manual(values = c(Before = "#595959", After = "#D55E00")) +
+  scale_fill_manual(values = c(Before = "#D2D2D2", After = "#F7D7BF"),
+    labels = c(Before = "Unscaled", After = "Uniformly scaled")) +
   scale_x_discrete(labels = snr_labels) +
   labs(x = "SNR",
     y = "σ<sub><span style='font-size:5pt'>4</span></sub> / σ<sub><span style='font-size:5pt'>3</span></sub>") +
@@ -261,14 +262,15 @@ n_seed <- length(unique(experiments$SEED))
 ```
 
 ```{r expression-colours}
-before_pal <- make_gradient("#009E73", n = 3)
+# Scaling colours match Figure 3: Unscaled grey, Uniform orange.
+before_pal <- make_gradient("#595959", n = 3, lighten.by = 0.75)
 after_pal <- make_gradient("#D55E00", n = 3, lighten.by = 0.75)
 
 
 bin_labels <- c(
-  "high",
-  "mid",
-  "low"
+  "High",
+  "Middle",
+  "Low"
 )
 ```
 
@@ -302,9 +304,9 @@ p <- ggplot(
     alpha = 0.25,
     color = NA
   ) +
-  scale_fill_manual(values = c("Unscaled" = "#009E73", "Uniformly scaled" = '#D55E00')) +
+  scale_fill_manual(values = c("Unscaled" = "#595959", "Uniformly scaled" = '#D55E00')) +
   stat_summary(geom = "point", fun = mean, size = 0.05 / 3) +
-  scale_color_manual(values = c("Unscaled" = "#009E73", "Uniformly scaled" = '#D55E00')) +
+  scale_color_manual(values = c("Unscaled" = "#595959", "Uniformly scaled" = '#D55E00')) +
   facet_grid(cols = vars(NOISE), labeller = labeller(NOISE = noise_strip_labels)) +
   scale_y_continuous(expand = expansion(mult = c(0.01, 0))) +
   coord_cartesian(
@@ -423,7 +425,7 @@ p <- ggplot(
       scaling = c("Unscaled" = "Unscaled", "Uniformly scaled" = "Scaled"))) +
   scale_y_continuous(expand = expansion(mult = c(0.01, 0.01))) +
   labs(
-    x = "Raw expression bin",
+    x = "Raw expression bin (high, middle, low)",
     y = "% observed variance",
     fill = "Source"
   ) +
@@ -459,7 +461,7 @@ p <- ggplot(
   labs(
     x = NULL,
     y = "% observed variance",
-    fill = "Source"
+    fill = NULL
   ) +
   facet_grid(cols = vars(scaling)) +
   scale_x_discrete(labels = noise_strip_labels) +

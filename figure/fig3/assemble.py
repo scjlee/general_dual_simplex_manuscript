@@ -12,9 +12,9 @@ from assemble_layout import INK, PT_TO_MM, SOD, add, find, import_art, label, la
 
 HEIGHT = 180
 PANEL_OFFSETS = {"C": 85, "D": 134, "E": 134}
-ERROR_HEADINGS = {"D": "Projection error", "E": "Deconvolution error"}
+ERROR_HEADINGS = {"D": "Subspace projection error", "E": "Deconvolution error"}
 SCALING = (("Unscaled", "#595959"), ("Uniform", "#D55E00"),
-           ("Expression", "#009E73"), ("Landa", "#0072B2"))
+           ("Expression", "#009E73"), ("Landa", "#4B2E83"))
 SUPPLEMENT_SCALING = (("Unscaled", "#595959"), ("Expression", "#009E73"),
                       ("Homoskedastic", "#AA3377"), ("QVF", "#997700"))
 
@@ -34,7 +34,7 @@ def legend(parent, name, x, y, entries, *, style="fill", row_step=0, dashed=None
                 y1=str(y - 0.6), y2=str(y - 0.6), stroke="#222222" if box else color,
                 **{"stroke-width": str(0.5 * PT_TO_MM),
                    **({"stroke-dasharray": dash} if dash else {})})
-            open_point = style == "line" and value in ("Unscaled", "QVF") and dash
+            open_point = style == "line" and value in ("Unscaled", "QVF", "Landa") and dash
             add(group, "circle", f"{key}-point", cx=str(x + 0.98), cy=str(y - 0.6),
                 r="0.26", fill="none" if open_point else color,
                 stroke=color if open_point else "none", **{"stroke-width": str(0.45 * PT_TO_MM)})
@@ -108,6 +108,18 @@ def initialize(slots, figure):
     return ET.ElementTree(root)
 
 
+def name_unscaled(plot):
+    """Strip label "Unscaled (V_obs)": the original data, although the heading names a scaled matrix."""
+    for text in plot.iter(tag("text")):
+        if text.text == "Unscaled":
+            text.attrib.pop("textLength", None), text.attrib.pop("lengthAdjust", None)
+            text.text = "Unscaled (V"
+            sub = ET.SubElement(text, tag("tspan"), dy="1.1", style="font-size: 3.60px")
+            sub.text = "obs"
+            end = ET.SubElement(text, tag("tspan"), dy="-1.1")
+            end.text = ")"
+
+
 def assemble(slots, target):
     tree = ET.parse(target) if target.exists() else initialize(slots, target.stem)
     root = tree.getroot()
@@ -123,6 +135,8 @@ def assemble(slots, target):
                 element.set("style", re.sub(r"stroke-width: ([0-9.]+)",
                     lambda match: f"stroke-width: {min(0.6, max(0.4, float(match[1])))}",
                     style))
+        if slot["panel"] in "AB":
+            name_unscaled(plot)
         find(root, f"data-{key}")[:] = [plot]
     tree.write(target, encoding="utf-8", xml_declaration=True)
 

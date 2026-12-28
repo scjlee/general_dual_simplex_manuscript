@@ -6,8 +6,9 @@ suppressPackageStartupMessages({
 
 folder <- "figure/fig1/panelD/standalone"
 spectra <- readRDS(file.path(folder, "spectra.rds"))
-noise_colors <- c(none = "#000000", Normal = "#CC79A7", Poisson = "#D55E00",
-  NB = "#009E73", Gamma = "#0072B2")
+# Kept apart from the scaling and signal/noise colours in Figures 1 and 3.
+noise_colors <- c(none = "#999999", Normal = "#1B1B1B", Poisson = "#E6AB02",
+  NB = "#7F4F24", Gamma = "#56B4E9")
 noise_labels <- c(none = "No noise", Normal = "Normal", Poisson = "Poisson",
   NB = "NB", Gamma = "Mul")
 summaries <- spectra[, .(mean = mean(value), low = min(value), high = max(value)),
@@ -30,7 +31,8 @@ render <- function(models, name, colour_legend_position = "bottom", in_figure = 
     geom_point(data = scaled[NOISE %in% models], size = 0.67, show.legend = FALSE) +
     scale_colour_manual(values = noise_colors, breaks = models, labels = noise_labels[models]) +
     scale_fill_manual(values = noise_colors) +
-    scale_linetype_manual(values = c(Raw = "dashed", Scaled = "solid")) +
+    scale_linetype_manual(values = c(Raw = "dashed", Scaled = "solid"),
+      labels = c(Raw = "Unscaled", Scaled = "Uniformly scaled")) +
     scale_x_continuous(breaks = 2:10) +
     scale_y_continuous(limits = extent, expand = expansion(mult = c(0.04, 0.04))) +
     labs(title = "Rank 3 signal (SNR 10)", x = "i",
@@ -64,14 +66,13 @@ render <- function(models, name, colour_legend_position = "bottom", in_figure = 
     dimensions <- c(slot$width, slot$height)
     output_dir <- "figure/fig1/panelD/generated"
     p <- p +
-      labs(y = "Normalized σ<sub><span style='font-size:5pt'>i</span></sub>", colour = NULL) +
+      labs(colour = NULL) +
       guides(colour = guide_legend(position = "inside", ncol = 1,
         override.aes = list(linetype = "solid"),
         theme = theme(legend.key.width = grid::unit(2, "mm")))) +
       theme(
         plot.title = element_text(size = 6, margin = margin(b = 2)),
         axis.title = element_text(size = 5.5),
-        axis.title.y = ggtext::element_markdown(size = 6.5),
         axis.text = element_text(size = 5),
         axis.ticks.length = grid::unit(0.6, "mm"),
         legend.text = element_text(size = 5),

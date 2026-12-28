@@ -698,7 +698,7 @@
 <polyline points='15.35,18.80 17.05,18.80 ' style='stroke-width: 0.32; stroke-linecap: butt;' />
 <text x='67.55' y='97.07' text-anchor='middle' style='font-size: 5.50px; font-family: "Liberation Sans";' textLength='11.61px' lengthAdjust='spacingAndGlyphs'>SNR</text>
 <text transform='translate(4.78,46.50) rotate(-90)' text-anchor='middle' style='font-size: 5.50px; font-family: "Liberation Sans";' textLength='15.89px' lengthAdjust='spacingAndGlyphs'>RMSE</text>
-<text x='17.05' y='5.12' style='font-size: 6.00px; font-family: "Liberation Sans";' textLength='4.33px' lengthAdjust='spacingAndGlyphs'>H</text>
+<text x='17.05' y='5.12' style='font-size: 6.00px; font-family: "Liberation Sans";' textLength='40.06px' lengthAdjust='spacingAndGlyphs'>H (proportions)</text>
 </g>
 </g>
 </svg>
