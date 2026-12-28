@@ -15,9 +15,9 @@ for prefix, uri in (("", SVG), ("inkscape", INK), ("xlink", XL), ("sodipodi", SO
 MM, W, H = 25.4 / 72, 180, 185
 FONT = ImageFont.truetype("LiberationSans-Regular.ttf", 1000)
 # panel, group, right edge, lower edge in mm; the first region that holds the center of an element is used
-REGIONS = [("A", "genes", 41.5, 61), ("A", "tumors", 83.8, 61), ("A", "tumors-key", 83.8, 63.2), ("B", "corners", 135, 63.2), ("B", "readouts", 180, 58.4), ("B", "readouts-key", 180, 63.2),
-           ("C", "cell-types", 43.5, 124.6), ("C", "means", 112.5, 119), ("C", "means-key", 112.5, 124.6), ("C", "scores-all", 180, 90.6), ("C", "scores-malignant", 180, 119.4), ("C", "scores-key", 180, 124.6),
-           ("D", "tumors", 34.4, 185), ("D", "samples", 72, 185), ("E", "readouts", 121.2, 185), ("E", "proteins", 180, 182), ("E", "proteins-key", 180, 185)]
+REGIONS = [("A", "genes", 37, 61), ("A", "tumors", 75.2, 58.5), ("A", "tumors-key", 75.2, 63.2), ("B", "corners", 122.5, 63.2), ("B", "readouts", 180, 58.4), ("B", "readouts-key", 180, 63.2),
+           ("C", "means", 72.5, 119), ("C", "means-key", 72.5, 124.6), ("D", "maps", 180, 119), ("D", "maps-key", 180, 124.6),
+           ("E", "tumors", 34.4, 185), ("E", "samples", 72, 185), ("F", "readouts", 121.2, 185), ("F", "proteins", 180, 182), ("F", "proteins-key", 180, 185)]
 q = lambda t: f"{{{SVG}}}{t}"
 num = lambda v: f"{v:.3f}".rstrip("0").rstrip(".") if abs(v) > 5e-4 else "0"
 
@@ -88,11 +88,11 @@ def build():
             done = convert(child)
             if done is None: continue
             n, x, y = done
-            if n.tag == q("text") and (m := re.fullmatch(r"([A-E])\s{2,}(.+)", n.text)): heads[m[1]] = (n, m[2]); continue
+            if n.tag == q("text") and (m := re.fullmatch(r"([A-F])\s{2,}(.+)", n.text)): heads[m[1]] = (n, m[2]); continue
             top = 0 if y < 63.2 else 63.2 if y < 124.6 else 124.6; bottom = {0: 63.2, 63.2: 124.6, 124.6: 185.1}[top]
             key = next(f"data-panel{p}-{g}" for p, g, right, low in REGIONS if x <= right and y <= low and top < low <= bottom)
             groups[key] += diamond_note(n) if n.tag == q("text") and "◆" in n.text else [n]
-    walk(ET.parse(RAW).getroot()); assert set(heads) == set("ABCDE") and all(groups.values()), [k for k, v in groups.items() if not v]
+    walk(ET.parse(RAW).getroot()); assert set(heads) == set("ABCDEF") and all(groups.values()), [k for k, v in groups.items() if not v]
     out = {}
     for key, items in groups.items():
         out[key] = g = ET.Element(q("g"), {"id": key, f"{{{INK}}}label": key.split("-", 2)[2] if key.count("-") > 1 else key}); count = {}
@@ -104,22 +104,24 @@ def build():
 def write(root, path): ET.indent(root, " "); ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
-heads, groups = build()
-if sys.argv[1] == "--refresh":
-    root = ET.parse(MASTER).getroot(); old = {e.get("id"): e for e in root.iter(q("g"))}
-    for key in sys.argv[2:]: old[key][:] = list(groups[key])
-    write(root, MASTER)
-else:
-    path = Path(sys.argv[1])
-    if path.exists(): sys.exit(f"{path} exists; pass another path or use --refresh")
-    root = ET.Element(q("svg"), {"id": "figure5", "width": f"{W}mm", "height": f"{H}mm", "viewBox": f"0 0 {W} {H}", "font-family": "Liberation Sans, Arial, sans-serif"})
-    ET.SubElement(root, f"{{{SOD}}}namedview", {"id": "figure5-view", f"{{{INK}}}document-units": "mm"})
-    page = ET.SubElement(root, q("g"), {"id": "layer-background", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": "Page", f"{{{SOD}}}insensitive": "true"})
-    ET.SubElement(page, q("rect"), {"id": "page-white", "width": str(W), "height": str(H), "fill": "#ffffff"})
-    for p in "ABCDE":
-        layer = ET.SubElement(root, q("g"), {"id": f"Panel_{p}", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": f"Panel {p}"}); n, title = heads[p]
-        for id_, x, s in ((f"panel-letter-{p}", float(n.get("x")), p), (f"panel-heading-{p}", float(n.get("x")) + 3.8, title)):
-            ET.SubElement(layer, q("text"), {**n.attrib, "id": id_, "x": num(x)}).text = s
-        for key, g in groups.items():
-            if key.startswith(f"data-panel{p}-"): layer.append(g)
-    write(root, path)
+if __name__ == "__main__":
+    heads, groups = build()
+    if sys.argv[1] == "--refresh":
+        root = ET.parse(MASTER).getroot(); old = {e.get("id"): e for e in root.iter(q("g"))}
+        for key in sys.argv[2:]: old[key][:] = list(groups[key])
+        write(root, MASTER)
+    else:
+        path = Path(sys.argv[1])
+        if path.exists(): sys.exit(f"{path} exists; pass another path or use --refresh")
+        root = ET.Element(q("svg"), {"id": "figure5", "width": f"{W}mm", "height": f"{H}mm", "viewBox": f"0 0 {W} {H}", "font-family": "Liberation Sans, Arial, sans-serif"})
+        ET.SubElement(root, f"{{{SOD}}}namedview", {"id": "figure5-view", f"{{{INK}}}document-units": "mm"})
+        page = ET.SubElement(root, q("g"), {"id": "layer-background", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": "Page", f"{{{SOD}}}insensitive": "true"})
+        ET.SubElement(page, q("rect"), {"id": "page-white", "width": str(W), "height": str(H), "fill": "#ffffff"})
+        for p in "ABCDEF":
+            layer = ET.SubElement(root, q("g"), {"id": f"Panel_{p}", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": f"Panel {p}"}); n, title = heads[p]
+            if p in "CE": n.set("x", heads["A"][0].get("x"))  # the headings of the left column start at the same position
+            for id_, x, s in ((f"panel-letter-{p}", float(n.get("x")), p), (f"panel-heading-{p}", float(n.get("x")) + 3.8, title)):
+                ET.SubElement(layer, q("text"), {**n.attrib, "id": id_, "x": num(x)}).text = s
+            for key, g in groups.items():
+                if key.startswith(f"data-panel{p}-"): layer.append(g)
+        write(root, path)
