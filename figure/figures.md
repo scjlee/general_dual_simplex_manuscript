@@ -17,8 +17,8 @@
 ![](figure/fig2/figure2.png)
 
 **Figure 2. Positive diagonal scaling preserves the link between feature and sample simplices.**
-(A) Schematics of different marginal choices. Uniform marginals reproduce uniform scaling used in original DualSimplex pipeline tested in figure 1. Expression marginals keep relative row and column sums of the observed data. Beyond Uniform and Expression marginals, user can choose any feasible marginals with desired properties, for example, bi-wightening of Poisson noise.
-(B) Core mathematical engines of proposed method. Prescribed marginal Sinkhorn-Knopp algorithm iteratively scales input matrix to have row sums $\mathbf r$ and column sums $\mathbf c$ until convergence. At convergence, scaled matrix $\widetilde V$ will simultaneously has row sums $\mathbf r$ and column sums $\mathbf c$. Projection basis $\Phi$  and $\Psi$ can be further constructed from a SVD on marginal-weighed matrix ($Z = D_r^{-\frac 1 2} \widetilde V D_c^{-\frac 1 2}$). $D_x$ is the diagonal matrix of $\mathbf x$. Superscript (1) marks the cumulative multipliers after round 1 of Sinkhorn-Knopp iteration. 
+(A) Schematics of different marginal choices.
+(B) Core mathematical engines of proposed method. $D_x$ is the diagonal matrix of $\mathbf x$. Superscript (1) marks the cumulative multipliers after round 1 of Sinkhorn-Knopp iteration. 
 (C) Geometry of generalized DualSimplex form.
 (D) Feature and sample simplices survive after feasible marginal scalings.
 (E) Generalized DualSimplex workflow.
@@ -39,18 +39,24 @@
 
 ![](figure/fig4/figure4.png)
 
-**Figure 4. **
-(A) Variance shares in scaled ($\widetilde V$) and standardized (Z) data.
-(B) 
+**Figure 4. GDS recapitulates classical correspondence analysis (CA) under Expression marginals**
+(A) Textbook house task data of correspondence analysis (CA).
+(B) CA analyze standardized Pearson residual.
+(C) Marginal-weighted matrix Z from GDS contains both expectation and association terms in CA.
+(D) GDS finds hidden components in the CA principle coordinates.
 
 
 \newpage
 
 ![](figure/fig5/figure5.png)
 
-**Figure 5. **
-(A) Variance shares in scaled ($\widetilde V$) and standardized (Z) data.
-(B) 
+**Figure 5. GDS resolves stromal, immune and malignant programs in head and neck cancer data (bulk TCGA-HNSC).**
+(A) UMAPs of 13,702 genes (left) and 546 samples (right; 502 tumors and 44 normal tissues) from GDS coordinates 2–12 (Expression marginals). Diamonds indicated GDS solution projected on to the UMAPs. Colored marker genes are selected by log-fold change similar to Kleverov 2026 (Method). Samples are colored by TCGA meta data.
+(B) Characteristics of GDS solutions.
+(C) Mean marker score of corner markers in single cells of head and neck cancer single-cell data (GSE181919). Marker score is calculated as in Seurat's `AddModuleScore`. Cell type annotations are from the original publication.
+(D) Tumor related marker score in subcluster of malignant cells. We use the same UMAP coordinate from Kleverov 2026.
+(E) Correlation between predicted HPV-associated cell proportion and clinical annotation.
+(F) Biological validation on independent cohort (CPTAC-HNSCC, 109 tumors). We estimate cell type proportions in CPTAC through NNLS using signatures obtained from deconvolution of TCGA-HNSC. Spearman correlation between estimated proportion clinical features (left) or matched protein abundance (right).fs
 
 
 \newpage
