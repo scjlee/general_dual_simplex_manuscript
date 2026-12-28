@@ -43,7 +43,7 @@ Last review (gpt-6.3-astra, gemini-4-neon, 2026-12-27): the story works; Figure 
 4. Two titles in Figure 3 (lower plot of A, and B) say Z for unscaled data (`todo.md`).
 5. `text/result/figure1.md`: open fixes in `todo.md`. Keep in agreement with the new caption.
 6. Figure 4: check the counts, and what one count means, in the original publication; new letters for the singular vectors (user deferred it).
-7. Author's approval of captions 1, 3, 4 and 5. Caption 3 then replaces the stub in `figure/figures.md`.
+7. Author's approval of captions 1, 3, 4 and 5 (each in `figure/figN/caption.md`). Caption 3 then replaces the stub in `figure/figures.md`.
 
 Separate project: TCGA breast cancer, starting prompt in `artifact/handoff/20261226-2251_astra_tcga-brca_start.md`.
 

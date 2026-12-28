@@ -56,27 +56,7 @@ The correlation remained in HPV-negative TCGA tumors ($\rho=0.40$), which sugges
 None of the four squamous corners had a match with a similar gene profile in this smaller cohort, although the shares of the basal edge, keratinizing and mucosal corners still correlated with those of their closest matches ($\rho=0.63$ to $0.77$).
 Thus, GDS finds interpretable programs in bulk tumors without a reference, and the resulting profiles can be used to compare tumors in a new cohort.
 
-## Caption
-
-**Figure 5 | GDS resolves stromal, immune and malignant programs in head and neck cancer.**
-**A** UMAPs of genes (left) and tumors (right) from GDS coordinates 2–12, computed with fitted corners (diamonds).
-Markers, at least twofold higher in one corner than in any other (at most 100 per corner).
-**B** Top marker genes, and Spearman correlation of corner shares with measurements (readouts) of the same tumors.
-The last three columns could not be tested in CPTAC.
-**C** Markers in single cells of GSE181919 (37 normal, premalignant, tumor and lymph-node samples).
-Left, published cell types; coordinates from ref. Kleverov.
-Middle, mean marker score relative to control genes of similar expression, colored per row. The HPV-associated row is near zero when samples are pooled; D compares malignant cells by HPV status.
-Right, HPV status and marker scores, each map scaled separately.
-**D** Share of the HPV-associated corner in TCGA tumors (left) and mean marker score per single-cell sample (right; at least 20 malignant cells; 9 HPV+ and 14 HPV− samples from 6 and 13 patients).
-Boxes, median and interquartile range (IQR); whiskers, furthest point within 1.5 IQR.
-**E** Shares of 109 CPTAC tumors, estimated with fixed TCGA profiles.
-Left, correlation with clinical and genetic measurements (colors as in B).
-Right, correlation of a corner's mean standardized marker protein level with the share of the same corner (filled) and the best other corner (open).
-
-Shares are contributions to expression, with negative estimates set to zero, rescaled to sum to one.
-In B and E, numbers mark $|\rho|\geq0.3$ with false discovery rate below 0.05 (Benjamini–Hochberg, per cohort).
-Measurements shown for both cohorts were selected for agreement ($|\rho|\geq0.3$, same corner and sign); Supplementary Fig. X shows all.
-NRF2 path. mut., mutation in *NFE2L2*, *KEAP1* or *CUL3*; amp., amplification; AUC, area under the ROC curve.
+Caption: `figure/fig5/caption.md`.
 
 <!--
 Sources. Files are in artifact/20261224_fig5_tcga_hnsc/ (uncommitted) unless a path is given; GeneralDualSimplex 0.49.0, 69f2b577787720e0595f7cd17d2318c22e84a67e.

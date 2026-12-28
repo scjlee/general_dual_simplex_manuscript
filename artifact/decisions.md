@@ -2142,3 +2142,72 @@ Review. gpt-6.3-astra and gemini-4-neon, same day (`artifact/handoff/20261227-03
 The user then approved a sentence in the Figure 5 text that the failure of Uniform scaling in the simulations was not apparent in these tumors, and a caption for Figure 1 under 300 words; the titles in Figure 3A and 3B wait in `todo.md`.
 
 Revisit if. Reviewers ask why the main figure does not use Uniform sums, or the intervals change with refits.
+
+## 2026-12-27 — Keep the current figure order after four editor rounds
+
+Context. The user asked for a trial in which a fresh agent judges the figures as a journal editor, the Lead changes order and story on copies, and a fresh agent of another provider judges the result. Four rounds were run, with the DREAM mock (Figure 4A) included. No new fits; no change to the real figures.
+
+Options. Numbers are the current figure names; 4 is correspondence analysis.
+
+| Round | Editor | Order judged | Order proposed |
+|---|---|---|---|
+| 1 | Claude Opus 5.6 | 1, 2, 4, 3, 4A, 5 | 1, 2, 3, 4A, 4, 5 |
+| 2 | GPT-6.3-Astra | 1, 2, 3, 4A, 4, 5 | 1, 2, 3, 4A, 5; 4 to the supplement |
+| 3 | Claude Opus 5.6 (another agent) | 1, 2, 3, 4A, 5, 4 | 1, 2, 4, 3, 4A, 5 |
+| 4 | Gemini 4 Neon | 1, 2, 4, 3, 4A, 5 | 1, 2, 3, 4A, 5; 4 to the supplement |
+
+The Lead recommended the order of rounds 2 and 4.
+
+Decision. The user keeps the baseline order for now: Figures 1, 2, 3, 4 (correspondence analysis), 5. Figure 4A stays a candidate outside this order. None of the changes made on the copies is adopted, including Homoskedastic and QVF in the main simulation figure, so the decisions of 2026-12-21 and 2026-12-23 stand.
+
+Evidence. `artifact/20261227_editor_round1.md` to `artifact/20261227_editor_round4.md` (the last compares all rounds); briefs in `artifact/handoff/20261227-0530…0547_*_editor-round*.md`; copies in `out/20261227_editor_rounds/` (not tracked by Git; `baseline/` holds the six figures at the start). In every main-text place tested, at least one step next to Figure 4 was rated "weak" or "breaks"; no editor accepted it as the ending. The recurring objection: after gene filtering, the benefit of sums other than Uniform is unclear. Limits: these are opinions of language models, one per round, on versions that also differed in content. The baseline order itself was not judged in these rounds, and neither was the last version (`final4/`).
+
+Revisit if. The user decides whether Figure 4A enters the main text, or a co-author or reviewer finds that correspondence analysis interrupts the story.
+
+## 2026-12-27 — Use coordinate descent in all main figures
+
+Context. Figure 4E was fitted with the positivity solver, described in `figure/fig4/extract_data.R` and in the entry of 2026-12-23 as the solver of the simulations. That was wrong: all 2,100 stored fits in `/data/k3_simulation_balanced-population.rds` and `/data/k3_simulation_balanced-population_homo_QVF.rds` (Figures 1, 3 and 2S) used `coordinate_descent`, and so did Figure 5 (`artifact/20261224_fig5_tcga_hnsc/hnsc_functions.R`).
+
+Options. Keep the positivity solver in Figure 4, or use coordinate descent everywhere.
+
+Decision. The user asked for coordinate descent in Figure 4 and no positivity solver in any main figure. Figure 4E was the only place to change. The Lead raised the update limit from 10,000 to 100,000 for this figure, because no start reaches the stopping rule at the default.
+
+Evidence. GeneralDualSimplex 0.49.0, `69f2b577787720e0595f7cd17d2318c22e84a67e`; `figure/fig4/figure4_components.Rmd`. Seed 1 stops after 35,570 updates; 49 of 50 starts give the same corners in both maps (within 0.001); the other has a loss of 1.90 against 0.0056. Corners move by at most 0.04 (tasks) and 0.14 (performers) from the former ones, and keep their order and meaning. New: Wife and Husband lie slightly outside the performer triangle, and the link `Omega M X = Sigma` holds only approximately (largest error 0.056). The simulations keep the default limit: none of the 2,100 fits reached the stopping rule. Reviewed by gpt-6.3-astra, which found the refit correct; its corrections (a rounded share, the scope of the start check) are applied (`artifact/handoff/20261227-1847_astra_fig4_coordinate-descent_review_response.md`).
+
+Revisit if. Figure 4A enters the main text: its Panel D uses stored positivity fits (`artifact/20261225_fig5_dream/fun.R`) and would need new ones.
+
+## 2026-12-27 — Show the scaling of CA maps in a supplementary figure
+
+Context. The user noticed that Holidays and Jointly lie apart in the symmetric map of correspondence analysis (CA), although GDS places both at corner 3, and asked whether this shows that overlaid principal coordinates mismatch related components.
+
+Options. (1) Overlay the two maps in Figure 4D. (2) A supplementary figure with both asymmetric maps and the symmetric map.
+
+Decision. The user chose option 2, because the comparison is too complicated for a main figure. Message: positions in CA depend on the scaling, while GDS finds shared components that link both sets. The draft is `figure/fig4S/figure4S.png` (review target) and `figure/fig4S/figure4S.svg` (editable master). It is called Supplementary Figure X4 until all supplementary figures are decided, and the Figure 4 text refers to it. In Figure 4A the user also chose "1,744 counts" instead of "responses", because what one count means has not been checked in the original publication.
+
+Evidence. `figure/fig4S/figure4S_components.Rmd`: the task nearest to Wife is Laundry, Dinner or Main meal, depending on the map; the corner weights of the single GDS fit are the same in all maps, as the algebra requires. The wording "CA mismatches components" was dropped, because the asymmetric map with performers in standard coordinates places Holidays next to Jointly (`artifact/handoff/20261227-1847_astra_fig4_coordinate-descent_review_response.md`).
+
+Revisit if. Readers take the figure as a claim that CA is wrong.
+
+## 2026-12-28 — Show the Sinkhorn–Knopp steps in Figure 2B and use descriptive titles for 2A and 2B
+
+Context. The user's supervisor suggested explaining the Sinkhorn–Knopp procedure in Figure 2, where it was only an arrow label in 2A.
+
+Options. (1) A new panel between A and B. (2) A line of formulas at the top of 2B, as in Kleverov et al. For the titles: a claim that gives the reason for leaving uniform marginals, or a description.
+
+Decision. The user chose option 2: `V → D_a^(1) V → D_a^(1) V D_b^(1) → … → Ṽ = D_a V D_b`. This brings `D_a` and `D_b`, removed on 2026-12-23, back into the artwork. Titles (user's wording): 2A "From uniform scaling to any feasible marginals"; 2B "Prescribed marginal scaling & finding projection bases". The user also asked for "marginals" instead of "sums" in the artwork, only `Ṽ` in the "Scale data" box of 2E, and no panel references in 2E. The reason for leaving uniform marginals stays in the grey note under Uniform. The review target remains `figure/fig2/figure2.png` and the editable master `figure/fig2/figure2.svg`.
+
+Evidence. gpt-6.3-astra found the steps mathematically correct for feasible positive marginals of equal total and consistent with the update order in `../general_dual_simplex/R/dso-scaling.R` (0.49.0, `69f2b577787720e0595f7cd17d2318c22e84a67e`); its point on convergence is applied in the artwork. Gemini 4 Neon checked the final figure, caption and text; its four wording corrections are applied (both reviews: `artifact/handoff/20261228_fig2_sinkhorn_reviews.md`). Titles: `artifact/handoff/20261228-0512_committee_fig2A_title_response.md` and `artifact/handoff/20261228-0530_committee_fig2AB_titles_response.md` (GPT-6.3-Astra and Gemini 4 Neon). The committees did not see the final 2B title. They preferred a descriptive title for 2D as well; it is unchanged.
+
+Revisit if. A reader takes the steps as the way every scaling is computed, or cannot say why uniform marginals are not always used.
+
+## 2026-12-28 — Use marginals, standardized Pearson residuals and row notation in Figure 4
+
+Context. Figure 4 still said "sums" and "masses" where Figure 2 now says "marginals". It used two names for the residuals of correspondence analysis (CA), and the singular vector `r_i` in 4C looked like an entry of the row marginals `r`.
+
+Options. For the notation: new letters for the singular vectors, or rows of `S` and `R`. For the residuals: "Pearson residuals", "standardized Pearson residuals", or "scaled Pearson residuals" (preferred by the Lead and gpt-6.3-astra, because R's `chisq.test()$stdres` uses "standardized" for another quantity).
+
+Decision. The user chose the rows `S_{i·}` and `R_{i·}`, so 4C reads `Z = SᵀΣR = √r √cᵀ + Σ_{i=2}^{k} σ_i S_{i·}ᵀ R_{i·}`, and "standardized Pearson residual" = Pearson residual / `√n`, defined in the grey note of 4B. "Standardized" follows Greenacre's textbook, which the user will cite; according to the user the book never says "Pearson residuals", so the combined term is presented as ours. "Marginals" replaces "sums" (4A keeps one sentence that links them to the masses of CA). Titles: 4B "CA analyzes standardized Pearson residuals", 4C "Marginal-weighted Z separates independence from association". The user also asked for a larger equation (10 pt, above the 7 pt maximum of the artwork guide), a black independence term, and shared row names between the matrices of 4B. The review target remains `figure/fig4/figure4.png` and the editable master `figure/fig4/figure4.svg`.
+
+Evidence. Recalculated from `figure/fig4/data/counts.csv`: with all four components the equation reproduces `Z`, and the sum equals the Pearson residuals / `√n` (differences below 1e-15). gpt-6.3-astra found no mathematical errors in the figure and caption (two reviews on 2026-12-28; not saved as handoff files). The Results text and the `README.md` notation were checked by the Lead only. Committed in `18ccaf5550638321baaff3506dc6993ed25c28f0`.
+
+Revisit if. A reviewer confuses the residuals with R's `stdres`, or the journal rejects the size of the equation.

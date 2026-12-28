@@ -1,6 +1,6 @@
 # Figure 5
 
-Active review target: `figure5.png` (600 dpi). Editable master: `figure5.svg` (180 × 185 mm). Vector export: `figure5.pdf`. Layout approved by the user on 2026-12-27 (draft version 13). Text and caption: `text/result/figure5_TCGA_draft.md`.
+Active review target: `figure5.png` (600 dpi). Editable master: `figure5.svg` (180 × 185 mm). Vector export: `figure5.pdf`. Layout approved by the user on 2026-12-27 (draft version 13). Caption: `caption.md`. Text: `text/result/figure5_TCGA_draft.md`.
 
 Message: GDS resolves stromal, immune and malignant programs in head and neck cancer. The figure does not argue that Expression sums are the best choice.
 
@@ -27,6 +27,8 @@ python3 -B figure/fig5/assemble.py --refresh data-panelB-readouts   # after hand
 inkscape figure/fig5/figure5.svg --export-type=png --export-dpi=600
 inkscape figure/fig5/figure5.svg --export-type=pdf
 ```
+
+`figure5_reproduce.Rmd` is a separate, standalone route: it downloads the public data, refits all models, draws Panels A to E and lists every number of the text next to its recomputed value. It does not write to `data/` or to the figure.
 
 `assemble.py` never overwrites an existing file unless `--refresh` is used. Each panel is an Inkscape layer; data groups are named `data-panel<letter>-<plot>`.
 

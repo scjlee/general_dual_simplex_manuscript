@@ -43,9 +43,5 @@ Result first, then evidence and limits. Put a blank line before every Markdown l
 
 One line per lesson, dated.
 
-- 2026-10-09: Never print process command lines; they can hold tokens.
-- 2026-10-26: "Small" does not exempt a change from review. A change is exempt only if it cannot alter a formula, a claim or a cited number.
-- 2026-10-29: Do not name a cause for a failure without a test that could show otherwise; a broken file link was blamed on the link format, then on message age, and the evidence ruled out both.
-- 2026-10-29: Use LaTeX formulas freely, but a `\( \)` formula breaks every file link in the same message. In a message with a formula, give file paths in inline code instead of links; elsewhere, follow each link with its path.
 - 2026-12-08: Never label a paper's notation or matrix form as "explicit" unless inspected in the primary text; distinguish a paper's stated equation (e.g., scalar or rank-1 sum) from an algebraically equivalent rewrite.
 - 2026-12-18: When several versions of a figure coexist, name the user-selected review target and the editable master separately before reviewing or regenerating.
