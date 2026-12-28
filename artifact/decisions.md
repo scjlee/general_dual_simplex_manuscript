@@ -2225,3 +2225,15 @@ Evidence. GeneralDualSimplex 0.49.0, `69f2b577787720e0595f7cd17d2318c22e84a67e`;
 Later the same day the Results draft was rewritten for this fit and Supplementary Figure X built (`figure/fig5S2/`; it also replaces the planned Figure Y). The text makes no claim on split halves. Third review by gpt-6.3-astra: numbers correct; its changes to wording and captions are applied, except one (`artifact/handoff/20261228-1513_astra_fig5_results_review_response.md`).
 
 Revisit if. The Results text needs a claim that this fit does not support, or a reviewer asks for the stability of the corners.
+
+## 2026-12-28 — Reduce Figure 4 to four panels and give the CA coordinates in Panel C
+
+Context. The map without corners (4D) nearly repeated the map with corners (4E), and only its subtitle said that CA and GDS share coordinates. The user wanted readers to see that coordinates 2 to `k` of GDS are the principal coordinates of CA.
+
+Options. (1) Replace 4D with the equations and a table of GDS and CA coordinates side by side; drawn as a mock, and rejected by the user because it repeats 4C. (2) Drop 4D, add the coordinates to 4C and name both methods on the map axes. (3) A new message for 4D: a 3D sketch of the constant coordinate, or a comparison with Uniform marginals, where the match fails.
+
+Decision. The user chose option 2 after seeing the mock. 4C now lists the coordinates of tasks and performers: 1 for the independent part, `σ_i D_r^{-1/2} S_i·ᵀ` and `σ_i D_c^{-1/2} R_i·ᵀ` for the association. The map with corners becomes 4D, "GDS finds the corners of the CA map", with axes such as "GDS coordinate 2 = CA axis 1" and all tasks labelled. The figure is 180 × 174 mm, so the caption has to stay under 300 words. The review target remains `figure/fig4/figure4.png` and the editable master `figure/fig4/figure4.svg`. This replaces the five panels of 2026-12-25; data and fitted corners are unchanged.
+
+Evidence. Coordinates recalculated from `figure/fig4/data/counts.csv` with the two formulas match the stored GDS and CA coordinates within 5e-15, ignoring signs. It is an identity under Expression marginals, not a test. gpt-6.3-astra found no mathematical or plotting errors (`artifact/handoff/20261228-1745_astra_fig4_four-panel_review_response.md`). The CA formula has not been compared with Greenacre's textbook.
+
+Revisit if. Readers find 4C too dense, or take the sum to `k` in 4C as exact for `k = 3`.

@@ -21,11 +21,11 @@ where $\mathbf r$ and $\mathbf c$ are the row and column marginals, $S_{i\cdot}$
 The first term is the independent part.
 CA removes it, whereas GDS keeps it as the constant first coordinate of both simplices.
 The sum holds the association: it equals the Pearson residuals divided by $\sqrt n$, where $n$ is the total count; these are the standardized residuals that CA analyzes, which we call standardized Pearson residuals.
-Its components are those of CA, so the two methods place every task and performer at the same position (Fig. 4D).
+Its components are those of CA, so coordinates 2 to $k$ of GDS are the principal coordinates of CA, and the two methods place every task and performer at the same position (Fig. 4C).
 This table has rank 4; we kept the first three components, which hold 89% of the association (inertia).
 
 CA describes associations through these positions.
-GDS further asks whether all positions can be explained as mixtures of a few components, and fits their corners in both maps together (Fig. 4E).
+GDS further asks whether all positions can be explained as mixtures of a few components, and fits their corners in both maps together (Fig. 4D).
 With three components, the corners lay close to the wife, the husband and jointly in the performer map, and to laundry, repairs and holidays in the task map.
 Most other tasks fell between these corners; tidying, for example, lay about halfway between laundry and holidays.
 Positions of tasks relative to performers depend on the scaling chosen for the CA map, whereas GDS pairs the corners of both sets (Supplementary Fig. X4).
@@ -39,7 +39,7 @@ Facts and limits to keep in mind
 - Numbers: figure/fig4/data/*.csv, made by figure/fig4/extract_data.R (GeneralDualSimplex 0.49.0, 69f2b577787720e0595f7cd17d2318c22e84a67e).
 - "Balanced" rests on a pilot without independent review (artifact/20261223_expression_landa_unbalanced.md).
 - In 4C, the sum to k equals Z only if k is the rank of Z. With k = 3 on this table it is an approximation (the fourth component holds 11.4% of the inertia).
-- Agreement in 4D (2e-15) follows from the algebra. Call it an illustration, not a validation.
+- The agreement of CA and GDS coordinates (4C, axes of 4D; 2e-15) follows from the algebra and needs Expression marginals. Call it an illustration, not a validation.
 - The maps show 88.6% of the inertia (48.7% + 39.9%). The hidden third axis (11.4%) holds 89% of the squared distance of Alternating from the average, and 88% of that of Official. Avoid interpreting either as a mixture.
 - The fit is approximate: Repairs lies outside the triangle (share -0.11 for corner 1).
 - Solver: coordinate descent, as in Figures 1, 3 and 5. 49 of 50 random starts gave the same corners when run until the solver stopped (figure/fig4/README.md). Wife and Husband lie slightly outside the performer triangle.

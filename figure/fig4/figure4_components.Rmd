@@ -264,7 +264,7 @@ sum(association_k^2) / sum(standardized^2)
 ```
 
 
-# D: CA and GDS give the same map
+# C and D: CA and GDS give the same coordinates
 
 ## CA
 SVD of the standardized residuals, then principal coordinates.
@@ -356,7 +356,7 @@ c(get_hidden_part(ca_task), get_hidden_part(ca_performer)) %>%
 ```
 
 
-# E: GDS finds the corners
+# D: GDS finds the corners
 The rows of `X` are the corners of the task map, and the columns of `Omega` those of the performer map.
 
 ```{r}
@@ -467,7 +467,7 @@ all_ca_points <- rbind(ca_task_map, ca_performer_map)
 all_corners <- rbind(task_corner, performer_corner)[, MAP_DIMS]
 
 compare_dt <- data.table(
-  panel = c("A", "A", "B", "B", "D", "D", "E"),
+  panel = c("A", "A", "B", "B", "D", "D", "D"),
   value = c("counts", "masses", "expected counts", "Pearson residuals", "GDS coordinates", "CA coordinates", "corners"),
   largest_gap = c(
     max_gap(stored_counts$count, as.vector(V)),

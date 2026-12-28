@@ -6,7 +6,7 @@ D = "figure/fig4/"; OUT = sys.argv[1] if len(sys.argv) > 1 else D + "figure4.svg
 if os.path.exists(OUT): sys.exit(OUT + " exists; pass another output path")
 rd = lambda f: list(csv.DictReader(open(D + "data/" + f)))
 counts, coords, corners = rd("counts.csv"), rd("coordinates.csv"), rd("corners.csv")
-W, H = 180, 153
+W, H = 180, 174
 PT = 25.4 / 72; INK, GREY = "#202b3a", "#555555"
 ROW = dict(bar="#c98b49", text="#804b13", line="#a85f12", fill="#fbeed3"); COL = dict(bar="#5c9bc7", text="#205677", line="#2a78a8", fill="#dcedf9")
 o = []; add = o.append
@@ -79,19 +79,27 @@ xs = x3 - 7.5; group("C-association"); text(xs, yq + .7, "∑", 14, anchor="midd
 # S_i. and R_i. are rows, so the outer product is S_i.^T R_i.; dx puts the T above the subscript
 math("C-association-term", xs + 3.6, yq, [("σ", "", INK), ("i", "_", INK), ("\u00a0S", "", INK), ("i", "_", INK), ("·", "_b", INK), ("T", "^", INK, -1.55), ("\u00a0R", "", INK), ("i", "_", INK), ("·", "_b", INK)], "start"); end()
 for x, w, t, lines in ((x1, 18, "SVD on Z", ("S|_i·|\u00a0and R|_i·|\u00a0are rows i of S and R (Fig. 2B)",)),
-                       (x2, 18, "Independence", ("Expected from the row and column marginals alone", "CA removes it; GDS keeps it as a constant coordinate")),
-                       (x3, 24, "Association", ("Leading components of standardized Pearson residuals", "Components 2 and 3 are the axes of the maps (D, E)"))):
+                       (x2, 18, "Independence", ("Expected from the row and column marginals alone",)),
+                       (x3, 24, "Association", ("Leading components of standardized Pearson residuals",))):
     line(x - w/2, yq + 5.4, x + w/2, yq + 5.4, "#758090", .5)
     text(x, yq + 8.4, t, 6, bold=True, anchor="middle")
     for k, l in enumerate(lines): text(x, yq + 11.3 + 2.8*k, l, 5.5, GREY, "middle")
+group("C-coordinates")
+for y, t, st, side, vec, back in ((103.4, "Coordinates of tasks", ROW, "r", "S", -.69), (108.4, "Coordinates of performers", COL, "c", "R", -1.02)):
+    text(x1, y, t, 6, st["text"], "middle", True); text(x2, y, "1", 8, anchor="middle")
+    math(f"C-coordinate-{side}", x3, y, [("σ", "", INK), ("i", "_", INK), ("\u00a0D", "", INK), (side, "_", INK), ("−1/2", "^", INK, back),
+         ("\u00a0" + vec, "", INK), ("i", "_", INK), ("·", "_b", INK), ("T", "^", INK, -1.24)], size=8)
+text(x2, 112.4, "Coordinate 1 is constant: CA removes it, GDS keeps it", 5.5, GREY, "middle")
+text(x3, 112.4, "Coordinates 2 to k are the principal coordinates of CA", 5.5, GREY, "middle"); end()
 end()
 
-U = 10.6; yc = 132.4                                                       # mm per coordinate unit; y of the origin
-nT = {"Laundry": (0, 3, "middle"), "Main meal": (.6, -1.9, "end"), "Dinner": (.3, -1.5, "start"), "Breakfast": (1.2, 1.7, "start"), "Tidying": (-1.6, .7, "end"),
-      "Dishes": (0, -1.7, "middle"), "Shopping": (0, 2.9, "middle"), "Official": (1.6, .7, "start"), "Driving": (0, -1.7, "middle"), "Finances": (0, -1.7, "middle"),
-      "Insurance": (1.6, .7, "start"), "Repairs": (0, 3.1, "middle"), "Holidays": (1.9, .7, "start")}
+U = 14; yc = 150                                                       # mm per coordinate unit; y of the origin
+nT = {"Laundry": (0, 4, "middle"), "Main meal": (2.6, 4, "start"), "Dinner": (1.2, .3, "start"), "Breakfast": (1.2, .7, "start"), "Tidying": (-1.6, .7, "end"),
+      "Dishes": (-2.6, -3.3, "end"), "Shopping": (0, 2.9, "middle"), "Official": (1.6, .7, "start"), "Driving": (0, -1.7, "middle"), "Finances": (0, 2.7, "middle"),
+      "Insurance": (1.6, .7, "start"), "Repairs": (0, 2.7, "middle"), "Holidays": (1.9, .7, "start")}
+LEAD = {"Main meal": (2.5, 3), "Dishes": (-2.4, -3.4)}                     # leader lines to labels outside the triangle
 nA = {"Wife": (0, 3.1, "middle"), "Alternating": (0, -1.7, "middle"), "Husband": (0, 3.1, "middle"), "Jointly": (1.9, .7, "start")}
-def cmap(id, x0, which, st, title, sym, fitted):
+def cmap(id, x0, which, st, title):
     X, Y = (lambda v: x0 + v*U), (lambda v: yc - v*U); group(id)
     l, r, b, t = X(-1.6), X(1.85), Y(-1.2), Y(1.8)
     text((l + r)/2, t - 1.6, title, 6, st["text"], "middle", True)
@@ -99,24 +107,21 @@ def cmap(id, x0, which, st, title, sym, fitted):
     line(l, b, r, b); line(l, b, l, t)
     for v in (-1, 0, 1):
         line(X(v), b, X(v), b + .7); text(X(v), b + 2.7, minus(str(v)), 5, GREY, "middle"); line(l - .7, Y(v), l, Y(v)); text(l - 1.1, Y(v) + .65, minus(str(v)), 5, GREY, "end")
-    text((l + r)/2, b + 5.6, f"{sym}|_2|\u00a0(49% of inertia)", 5.5, INK, "middle"); text(l - 3.6, (b + t)/2, f"{sym}|_3|\u00a0(40%)", 5.5, INK, "middle", rot=-90)
+    text((l + r)/2, b + 5.6, "GDS coordinate 2 = CA axis 1 (49% of inertia)", 5.5, INK, "middle"); text(l - 3.6, (b + t)/2, "GDS coordinate 3 = CA axis 2 (40%)", 5.5, INK, "middle", rot=-90)
     pts = [c for c in coords if c["set"] == which]; cs = [(float(c["x"]), float(c["y"])) for c in corners if c["set"] == which]
-    if fitted: add(f'<polygon id="{id}-triangle" points="{" ".join(f"{X(a):.3f},{Y(c):.3f}" for a, c in cs)}" fill="{st["fill"]}" fill-opacity=".8" stroke="{INK}" stroke-width="{.6*PT:.3f}" stroke-dasharray="1 .7"/>')
+    add(f'<polygon id="{id}-triangle" points="{" ".join(f"{X(a):.3f},{Y(c):.3f}" for a, c in cs)}" fill="{st["fill"]}" fill-opacity=".8" stroke="{INK}" stroke-width="{.6*PT:.3f}" stroke-dasharray="1 .7"/>')
     for c in pts:
-        if fitted and c["id"] not in ("Laundry", "Repairs", "Holidays", *arr): continue
         dx, dy, an = (nT if which == "task" else nA)[c["id"]]
-        text(X(float(c["gds2"])) + dx, Y(float(c["gds3"])) + dy, c["id"], 5, INK if not fitted else GREY, an)
-    if fitted:
-        for k, (a, c) in enumerate(cs):
-            circle(X(a), Y(c), .65, "#ffffff", st["line"], .6); ox, oy = ((-1.7, -1.1), (.5, -1.6), (-1.6, -.9))[k]
-            text(X(a) + ox, Y(c) + oy, str(k + 1), 6.5, st["text"], "middle", True)
+        text(X(float(c["gds2"])) + dx, Y(float(c["gds3"])) + dy, c["id"], 5, GREY, an)
+        if c["id"] in LEAD: a, q = X(float(c["gds2"])), Y(float(c["gds3"])); line(a, q, a + LEAD[c["id"]][0], q + LEAD[c["id"]][1], "#8a8f96", .4)
+    for k, (a, c) in enumerate(cs):
+        circle(X(a), Y(c), .65, "#ffffff", st["line"], .6); ox, oy = ((-1.7, -1.1), (.5, -1.6), (-1.6, -.9))[k]
+        if which == "task" and k == 0: ox, oy = -2.3, .3
+        text(X(a) + ox, Y(c) + oy, str(k + 1), 6.5, st["text"], "middle", True)
     for c in pts: circle(X(float(c["gds2"])), Y(float(c["gds3"])), .5, "#4d4d4d")      # data points stay above the fitted corners
     end()
-layer("Panel D"); head("D", 2, 104.5, "CA draws the map")
-cmap("D-tasks", 25.5, "task", ROW, "Tasks", "ψ", False); cmap("D-performers", 70.5, "arrangement", COL, "Performers", "φ", False)
-text(7, 107.9, "Same coordinates from CA and GDS with Expression marginals", 5.5, GREY, id="D-note"); end()
-layer("Panel E"); head("E", 93, 104.5, "GDS finds its corners")
-cmap("E-tasks", 115.5, "task", ROW, "Tasks", "ψ", True); cmap("E-performers", 159.8, "arrangement", COL, "Performers", "φ", True)
+layer("Panel D"); head("D", 2, 118.5, "GDS finds the corners of the CA map")
+cmap("D-tasks", 59.4, "task", ROW, "Tasks"); cmap("D-performers", 133.4, "arrangement", COL, "Performers")
 end()
 open(OUT, "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}" font-family="Liberation Sans, Arial, sans-serif">

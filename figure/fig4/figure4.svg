@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="180mm" height="153mm" viewBox="0 0 180 153" font-family="Liberation Sans, Arial, sans-serif">
-<rect id="page-background" width="180" height="153" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="180mm" height="174mm" viewBox="0 0 180 174" font-family="Liberation Sans, Arial, sans-serif">
+<rect id="page-background" width="180" height="174" fill="#ffffff"/>
 <g inkscape:groupmode="layer" inkscape:label="Panel A" id="Panel_A">
 <text id="panel-letter-A" x="2.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">A</text>
 <text id="panel-heading-A" x="7.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">Expression marginals in a textbook CA example</text>
@@ -433,175 +433,114 @@
 <line x1="75.000" y1="90.800" x2="93.000" y2="90.800" stroke="#758090" stroke-width="0.176"/>
 <text x="84.000" y="93.800" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Independence</text>
 <text x="84.000" y="96.700" font-size="1.940" fill="#555555" text-anchor="middle">Expected from the row and column marginals alone</text>
-<text x="84.000" y="99.500" font-size="1.940" fill="#555555" text-anchor="middle">CA removes it; GDS keeps it as a constant coordinate</text>
 <line x1="131.000" y1="90.800" x2="155.000" y2="90.800" stroke="#758090" stroke-width="0.176"/>
 <text x="143.000" y="93.800" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Association</text>
 <text x="143.000" y="96.700" font-size="1.940" fill="#555555" text-anchor="middle">Leading components of standardized Pearson residuals</text>
-<text x="143.000" y="99.500" font-size="1.940" fill="#555555" text-anchor="middle">Components 2 and 3 are the axes of the maps (D, E)</text>
+<g id="C-coordinates">
+<text x="29.000" y="103.400" font-size="2.117" fill="#804b13" text-anchor="middle" font-weight="bold">Coordinates of tasks</text>
+<text x="84.000" y="103.400" font-size="2.822" fill="#202b3a" text-anchor="middle">1</text>
+<text id="C-coordinate-r" x="143.000" y="103.400" text-anchor="middle"><tspan dy="0.000" font-size="2.822" fill="#202b3a">σ</tspan><tspan dy="0.734" font-size="2.032" fill="#202b3a">i</tspan><tspan dy="-0.734" font-size="2.822" fill="#202b3a"> D</tspan><tspan dy="0.734" font-size="2.032" fill="#202b3a">r</tspan><tspan dy="-1.947" font-size="2.032" fill="#202b3a" dx="-0.69">−1/2</tspan><tspan dy="1.214" font-size="2.822" fill="#202b3a"> S</tspan><tspan dy="0.734" font-size="2.032" fill="#202b3a">i</tspan><tspan dy="0.000" font-size="2.032" fill="#202b3a" font-weight="bold">·</tspan><tspan dy="-1.947" font-size="2.032" fill="#202b3a" dx="-1.24">T</tspan></text>
+<text x="29.000" y="108.400" font-size="2.117" fill="#205677" text-anchor="middle" font-weight="bold">Coordinates of performers</text>
+<text x="84.000" y="108.400" font-size="2.822" fill="#202b3a" text-anchor="middle">1</text>
+<text id="C-coordinate-c" x="143.000" y="108.400" text-anchor="middle"><tspan dy="0.000" font-size="2.822" fill="#202b3a">σ</tspan><tspan dy="0.734" font-size="2.032" fill="#202b3a">i</tspan><tspan dy="-0.734" font-size="2.822" fill="#202b3a"> D</tspan><tspan dy="0.734" font-size="2.032" fill="#202b3a">c</tspan><tspan dy="-1.947" font-size="2.032" fill="#202b3a" dx="-1.02">−1/2</tspan><tspan dy="1.214" font-size="2.822" fill="#202b3a"> R</tspan><tspan dy="0.734" font-size="2.032" fill="#202b3a">i</tspan><tspan dy="0.000" font-size="2.032" fill="#202b3a" font-weight="bold">·</tspan><tspan dy="-1.947" font-size="2.032" fill="#202b3a" dx="-1.24">T</tspan></text>
+<text x="84.000" y="112.400" font-size="1.940" fill="#555555" text-anchor="middle">Coordinate 1 is constant: CA removes it, GDS keeps it</text>
+<text x="143.000" y="112.400" font-size="1.940" fill="#555555" text-anchor="middle">Coordinates 2 to k are the principal coordinates of CA</text>
+</g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="Panel D" id="Panel_D">
-<text id="panel-letter-D" x="2.000" y="104.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">D</text>
-<text id="panel-heading-D" x="7.000" y="104.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">CA draws the map</text>
+<text id="panel-letter-D" x="2.000" y="118.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">D</text>
+<text id="panel-heading-D" x="7.000" y="118.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">GDS finds the corners of the CA map</text>
 <g id="D-tasks">
-<text x="26.825" y="111.720" font-size="2.117" fill="#804b13" text-anchor="middle" font-weight="bold">Tasks</text>
-<line x1="25.500" y1="145.120" x2="25.500" y2="113.320" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="8.540" y1="132.400" x2="45.110" y2="132.400" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="8.540" y1="145.120" x2="45.110" y2="145.120" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="8.540" y1="145.120" x2="8.540" y2="113.320" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="14.900" y1="145.120" x2="14.900" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="14.900" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">−1</text>
-<line x1="7.840" y1="143.000" x2="8.540" y2="143.000" stroke="#202b3a" stroke-width="0.176"/>
-<text x="7.440" y="143.650" font-size="1.764" fill="#555555" text-anchor="end">−1</text>
-<line x1="25.500" y1="145.120" x2="25.500" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="25.500" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">0</text>
-<line x1="7.840" y1="132.400" x2="8.540" y2="132.400" stroke="#202b3a" stroke-width="0.176"/>
-<text x="7.440" y="133.050" font-size="1.764" fill="#555555" text-anchor="end">0</text>
-<line x1="36.100" y1="145.120" x2="36.100" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="36.100" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">1</text>
-<line x1="7.840" y1="121.800" x2="8.540" y2="121.800" stroke="#202b3a" stroke-width="0.176"/>
-<text x="7.440" y="122.450" font-size="1.764" fill="#555555" text-anchor="end">1</text>
-<text x="26.825" y="150.720" font-size="1.940" fill="#202b3a" text-anchor="middle"><tspan>ψ</tspan><tspan font-size="1.397" dy="0.427">2</tspan><tspan dy="-0.427"> (49% of inertia)</tspan></text>
-<text x="4.940" y="129.220" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 4.940 129.220)"><tspan>ψ</tspan><tspan font-size="1.397" dy="0.427">3</tspan><tspan dy="-0.427"> (40%)</tspan></text>
-<text x="14.987" y="140.650" font-size="1.764" fill="#202b3a" text-anchor="middle">Laundry</text>
-<text x="16.819" y="135.695" font-size="1.764" fill="#202b3a" text-anchor="end">Main meal</text>
-<text x="18.459" y="134.166" font-size="1.764" fill="#202b3a" text-anchor="start">Dinner</text>
-<text x="21.309" y="138.900" font-size="1.764" fill="#202b3a" text-anchor="start">Breakfast</text>
-<text x="19.726" y="128.496" font-size="1.764" fill="#202b3a" text-anchor="end">Tidying</text>
-<text x="23.497" y="126.015" font-size="1.764" fill="#202b3a" text-anchor="middle">Dishes</text>
-<text x="24.253" y="131.025" font-size="1.764" fill="#202b3a" text-anchor="middle">Shopping</text>
-<text x="29.502" y="135.788" font-size="1.764" fill="#202b3a" text-anchor="start">Official</text>
-<text x="33.363" y="137.626" font-size="1.764" fill="#202b3a" text-anchor="middle">Driving</text>
-<text x="28.370" y="124.151" font-size="1.764" fill="#202b3a" text-anchor="middle">Finances</text>
-<text x="33.959" y="128.078" font-size="1.764" fill="#202b3a" text-anchor="start">Insurance</text>
-<text x="41.705" y="144.661" font-size="1.764" fill="#202b3a" text-anchor="middle">Repairs</text>
-<text x="30.076" y="117.889" font-size="1.764" fill="#202b3a" text-anchor="start">Holidays</text>
-<circle cx="14.987" cy="137.650" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="16.219" cy="137.595" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="18.159" cy="135.666" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="20.109" cy="137.200" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="21.326" cy="127.796" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="23.497" cy="127.715" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="24.253" cy="128.125" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="27.902" cy="135.088" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="33.363" cy="139.326" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="28.370" cy="125.851" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="32.359" cy="127.378" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="41.705" cy="141.561" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="28.176" cy="117.189" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<text x="61.150" y="123.200" font-size="2.117" fill="#804b13" text-anchor="middle" font-weight="bold">Tasks</text>
+<line x1="59.400" y1="166.800" x2="59.400" y2="124.800" stroke="#d5d9de" stroke-width="0.141"/>
+<line x1="37.000" y1="150.000" x2="85.300" y2="150.000" stroke="#d5d9de" stroke-width="0.141"/>
+<line x1="37.000" y1="166.800" x2="85.300" y2="166.800" stroke="#202b3a" stroke-width="0.176"/>
+<line x1="37.000" y1="166.800" x2="37.000" y2="124.800" stroke="#202b3a" stroke-width="0.176"/>
+<line x1="45.400" y1="166.800" x2="45.400" y2="167.500" stroke="#202b3a" stroke-width="0.176"/>
+<text x="45.400" y="169.500" font-size="1.764" fill="#555555" text-anchor="middle">−1</text>
+<line x1="36.300" y1="164.000" x2="37.000" y2="164.000" stroke="#202b3a" stroke-width="0.176"/>
+<text x="35.900" y="164.650" font-size="1.764" fill="#555555" text-anchor="end">−1</text>
+<line x1="59.400" y1="166.800" x2="59.400" y2="167.500" stroke="#202b3a" stroke-width="0.176"/>
+<text x="59.400" y="169.500" font-size="1.764" fill="#555555" text-anchor="middle">0</text>
+<line x1="36.300" y1="150.000" x2="37.000" y2="150.000" stroke="#202b3a" stroke-width="0.176"/>
+<text x="35.900" y="150.650" font-size="1.764" fill="#555555" text-anchor="end">0</text>
+<line x1="73.400" y1="166.800" x2="73.400" y2="167.500" stroke="#202b3a" stroke-width="0.176"/>
+<text x="73.400" y="169.500" font-size="1.764" fill="#555555" text-anchor="middle">1</text>
+<line x1="36.300" y1="136.000" x2="37.000" y2="136.000" stroke="#202b3a" stroke-width="0.176"/>
+<text x="35.900" y="136.650" font-size="1.764" fill="#555555" text-anchor="end">1</text>
+<text x="61.150" y="172.400" font-size="1.940" fill="#202b3a" text-anchor="middle">GDS coordinate 2 = CA axis 1 (49% of inertia)</text>
+<text x="33.400" y="145.800" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 33.400 145.800)">GDS coordinate 3 = CA axis 2 (40%)</text>
+<polygon id="D-tasks-triangle" points="46.294,157.370 77.228,161.447 62.249,130.343" fill="#fbeed3" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
+<text x="45.514" y="160.935" font-size="1.764" fill="#555555" text-anchor="middle">Laundry</text>
+<text x="49.742" y="160.862" font-size="1.764" fill="#555555" text-anchor="start">Main meal</text>
+<line x1="47.142" y1="156.862" x2="49.642" y2="159.862" stroke="#8a8f96" stroke-width="0.141"/>
+<text x="50.904" y="154.613" font-size="1.764" fill="#555555" text-anchor="start">Dinner</text>
+<text x="53.480" y="157.039" font-size="1.764" fill="#555555" text-anchor="start">Breakfast</text>
+<text x="52.287" y="144.619" font-size="1.764" fill="#555555" text-anchor="end">Tidying</text>
+<text x="54.155" y="140.512" font-size="1.764" fill="#555555" text-anchor="end">Dishes</text>
+<line x1="56.755" y1="143.812" x2="54.355" y2="140.412" stroke="#8a8f96" stroke-width="0.141"/>
+<text x="57.752" y="147.254" font-size="1.764" fill="#555555" text-anchor="middle">Shopping</text>
+<text x="64.173" y="154.251" font-size="1.764" fill="#555555" text-anchor="start">Official</text>
+<text x="69.785" y="157.448" font-size="1.764" fill="#555555" text-anchor="middle">Driving</text>
+<text x="63.191" y="144.050" font-size="1.764" fill="#555555" text-anchor="middle">Finances</text>
+<text x="70.059" y="144.067" font-size="1.764" fill="#555555" text-anchor="start">Insurance</text>
+<text x="80.803" y="164.800" font-size="1.764" fill="#555555" text-anchor="middle">Repairs</text>
+<text x="64.835" y="130.610" font-size="1.764" fill="#555555" text-anchor="start">Holidays</text>
+<circle cx="46.294" cy="157.370" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
+<text x="43.994" y="157.670" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="77.228" cy="161.447" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
+<text x="77.728" y="159.847" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="62.249" cy="130.343" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
+<text x="60.649" y="129.443" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="45.514" cy="156.935" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="47.142" cy="156.862" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="49.704" cy="154.313" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="52.280" cy="156.339" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="53.887" cy="143.919" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="56.755" cy="143.812" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="57.752" cy="144.354" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="62.573" cy="153.551" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="69.785" cy="159.148" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="63.191" cy="141.350" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="68.459" cy="143.367" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="80.803" cy="162.100" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="62.935" cy="129.910" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 </g>
 <g id="D-performers">
-<text x="71.825" y="111.720" font-size="2.117" fill="#205677" text-anchor="middle" font-weight="bold">Performers</text>
-<line x1="70.500" y1="145.120" x2="70.500" y2="113.320" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="53.540" y1="132.400" x2="90.110" y2="132.400" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="53.540" y1="145.120" x2="90.110" y2="145.120" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="53.540" y1="145.120" x2="53.540" y2="113.320" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="59.900" y1="145.120" x2="59.900" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="59.900" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">−1</text>
-<line x1="52.840" y1="143.000" x2="53.540" y2="143.000" stroke="#202b3a" stroke-width="0.176"/>
-<text x="52.440" y="143.650" font-size="1.764" fill="#555555" text-anchor="end">−1</text>
-<line x1="70.500" y1="145.120" x2="70.500" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="70.500" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">0</text>
-<line x1="52.840" y1="132.400" x2="53.540" y2="132.400" stroke="#202b3a" stroke-width="0.176"/>
-<text x="52.440" y="133.050" font-size="1.764" fill="#555555" text-anchor="end">0</text>
-<line x1="81.100" y1="145.120" x2="81.100" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="81.100" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">1</text>
-<line x1="52.840" y1="121.800" x2="53.540" y2="121.800" stroke="#202b3a" stroke-width="0.176"/>
-<text x="52.440" y="122.450" font-size="1.764" fill="#555555" text-anchor="end">1</text>
-<text x="71.825" y="150.720" font-size="1.940" fill="#202b3a" text-anchor="middle"><tspan>φ</tspan><tspan font-size="1.397" dy="0.427">2</tspan><tspan dy="-0.427"> (49% of inertia)</tspan></text>
-<text x="49.940" y="129.220" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 49.940 129.220)"><tspan>φ</tspan><tspan font-size="1.397" dy="0.427">3</tspan><tspan dy="-0.427"> (40%)</tspan></text>
-<text x="61.621" y="139.371" font-size="1.764" fill="#202b3a" text-anchor="middle">Wife</text>
-<text x="69.841" y="133.791" font-size="1.764" fill="#202b3a" text-anchor="middle">Alternating</text>
-<text x="82.806" y="141.880" font-size="1.764" fill="#202b3a" text-anchor="middle">Husband</text>
-<text x="73.984" y="122.218" font-size="1.764" fill="#202b3a" text-anchor="start">Jointly</text>
-<circle cx="61.621" cy="136.271" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="69.841" cy="135.491" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="82.806" cy="138.780" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="72.084" cy="121.518" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-</g>
-<text id="D-note" x="7.000" y="107.900" font-size="1.940" fill="#555555" text-anchor="start">Same coordinates from CA and GDS with Expression marginals</text>
-</g>
-<g inkscape:groupmode="layer" inkscape:label="Panel E" id="Panel_E">
-<text id="panel-letter-E" x="93.000" y="104.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">E</text>
-<text id="panel-heading-E" x="98.000" y="104.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">GDS finds its corners</text>
-<g id="E-tasks">
-<text x="116.825" y="111.720" font-size="2.117" fill="#804b13" text-anchor="middle" font-weight="bold">Tasks</text>
-<line x1="115.500" y1="145.120" x2="115.500" y2="113.320" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="98.540" y1="132.400" x2="135.110" y2="132.400" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="98.540" y1="145.120" x2="135.110" y2="145.120" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="98.540" y1="145.120" x2="98.540" y2="113.320" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="104.900" y1="145.120" x2="104.900" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="104.900" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">−1</text>
-<line x1="97.840" y1="143.000" x2="98.540" y2="143.000" stroke="#202b3a" stroke-width="0.176"/>
-<text x="97.440" y="143.650" font-size="1.764" fill="#555555" text-anchor="end">−1</text>
-<line x1="115.500" y1="145.120" x2="115.500" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="115.500" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">0</text>
-<line x1="97.840" y1="132.400" x2="98.540" y2="132.400" stroke="#202b3a" stroke-width="0.176"/>
-<text x="97.440" y="133.050" font-size="1.764" fill="#555555" text-anchor="end">0</text>
-<line x1="126.100" y1="145.120" x2="126.100" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="126.100" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">1</text>
-<line x1="97.840" y1="121.800" x2="98.540" y2="121.800" stroke="#202b3a" stroke-width="0.176"/>
-<text x="97.440" y="122.450" font-size="1.764" fill="#555555" text-anchor="end">1</text>
-<text x="116.825" y="150.720" font-size="1.940" fill="#202b3a" text-anchor="middle"><tspan>ψ</tspan><tspan font-size="1.397" dy="0.427">2</tspan><tspan dy="-0.427"> (49% of inertia)</tspan></text>
-<text x="94.940" y="129.220" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 94.940 129.220)"><tspan>ψ</tspan><tspan font-size="1.397" dy="0.427">3</tspan><tspan dy="-0.427"> (40%)</tspan></text>
-<polygon id="E-tasks-triangle" points="105.577,137.980 128.998,141.067 117.657,117.517" fill="#fbeed3" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
-<text x="104.987" y="140.650" font-size="1.764" fill="#555555" text-anchor="middle">Laundry</text>
-<text x="131.705" y="144.661" font-size="1.764" fill="#555555" text-anchor="middle">Repairs</text>
-<text x="120.076" y="117.889" font-size="1.764" fill="#555555" text-anchor="start">Holidays</text>
-<circle cx="105.577" cy="137.980" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
-<text x="103.877" y="136.880" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">1</text>
-<circle cx="128.998" cy="141.067" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
-<text x="129.498" y="139.467" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">2</text>
-<circle cx="117.657" cy="117.517" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
-<text x="116.057" y="116.617" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">3</text>
-<circle cx="104.987" cy="137.650" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="106.219" cy="137.595" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="108.159" cy="135.666" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="110.109" cy="137.200" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="111.326" cy="127.796" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="113.497" cy="127.715" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="114.253" cy="128.125" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="117.902" cy="135.088" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="123.363" cy="139.326" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="118.370" cy="125.851" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="122.359" cy="127.378" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="131.705" cy="141.561" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="118.176" cy="117.189" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-</g>
-<g id="E-performers">
-<text x="161.125" y="111.720" font-size="2.117" fill="#205677" text-anchor="middle" font-weight="bold">Performers</text>
-<line x1="159.800" y1="145.120" x2="159.800" y2="113.320" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="142.840" y1="132.400" x2="179.410" y2="132.400" stroke="#d5d9de" stroke-width="0.141"/>
-<line x1="142.840" y1="145.120" x2="179.410" y2="145.120" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="142.840" y1="145.120" x2="142.840" y2="113.320" stroke="#202b3a" stroke-width="0.176"/>
-<line x1="149.200" y1="145.120" x2="149.200" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="149.200" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">−1</text>
-<line x1="142.140" y1="143.000" x2="142.840" y2="143.000" stroke="#202b3a" stroke-width="0.176"/>
-<text x="141.740" y="143.650" font-size="1.764" fill="#555555" text-anchor="end">−1</text>
-<line x1="159.800" y1="145.120" x2="159.800" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="159.800" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">0</text>
-<line x1="142.140" y1="132.400" x2="142.840" y2="132.400" stroke="#202b3a" stroke-width="0.176"/>
-<text x="141.740" y="133.050" font-size="1.764" fill="#555555" text-anchor="end">0</text>
-<line x1="170.400" y1="145.120" x2="170.400" y2="145.820" stroke="#202b3a" stroke-width="0.176"/>
-<text x="170.400" y="147.820" font-size="1.764" fill="#555555" text-anchor="middle">1</text>
-<line x1="142.140" y1="121.800" x2="142.840" y2="121.800" stroke="#202b3a" stroke-width="0.176"/>
-<text x="141.740" y="122.450" font-size="1.764" fill="#555555" text-anchor="end">1</text>
-<text x="161.125" y="150.720" font-size="1.940" fill="#202b3a" text-anchor="middle"><tspan>φ</tspan><tspan font-size="1.397" dy="0.427">2</tspan><tspan dy="-0.427"> (49% of inertia)</tspan></text>
-<text x="139.240" y="129.220" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 139.240 129.220)"><tspan>φ</tspan><tspan font-size="1.397" dy="0.427">3</tspan><tspan dy="-0.427"> (40%)</tspan></text>
-<polygon id="E-performers-triangle" points="152.355,136.142 171.401,139.157 161.437,121.597" fill="#dcedf9" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
-<text x="150.921" y="139.371" font-size="1.764" fill="#555555" text-anchor="middle">Wife</text>
-<text x="159.141" y="133.791" font-size="1.764" fill="#555555" text-anchor="middle">Alternating</text>
-<text x="172.106" y="141.880" font-size="1.764" fill="#555555" text-anchor="middle">Husband</text>
-<text x="163.284" y="122.218" font-size="1.764" fill="#555555" text-anchor="start">Jointly</text>
-<circle cx="152.355" cy="136.142" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
-<text x="150.655" y="135.042" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">1</text>
-<circle cx="171.401" cy="139.157" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
-<text x="171.901" y="137.557" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">2</text>
-<circle cx="161.437" cy="121.597" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
-<text x="159.837" y="120.697" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">3</text>
-<circle cx="150.921" cy="136.271" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="159.141" cy="135.491" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="172.106" cy="138.780" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
-<circle cx="161.384" cy="121.518" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<text x="135.150" y="123.200" font-size="2.117" fill="#205677" text-anchor="middle" font-weight="bold">Performers</text>
+<line x1="133.400" y1="166.800" x2="133.400" y2="124.800" stroke="#d5d9de" stroke-width="0.141"/>
+<line x1="111.000" y1="150.000" x2="159.300" y2="150.000" stroke="#d5d9de" stroke-width="0.141"/>
+<line x1="111.000" y1="166.800" x2="159.300" y2="166.800" stroke="#202b3a" stroke-width="0.176"/>
+<line x1="111.000" y1="166.800" x2="111.000" y2="124.800" stroke="#202b3a" stroke-width="0.176"/>
+<line x1="119.400" y1="166.800" x2="119.400" y2="167.500" stroke="#202b3a" stroke-width="0.176"/>
+<text x="119.400" y="169.500" font-size="1.764" fill="#555555" text-anchor="middle">−1</text>
+<line x1="110.300" y1="164.000" x2="111.000" y2="164.000" stroke="#202b3a" stroke-width="0.176"/>
+<text x="109.900" y="164.650" font-size="1.764" fill="#555555" text-anchor="end">−1</text>
+<line x1="133.400" y1="166.800" x2="133.400" y2="167.500" stroke="#202b3a" stroke-width="0.176"/>
+<text x="133.400" y="169.500" font-size="1.764" fill="#555555" text-anchor="middle">0</text>
+<line x1="110.300" y1="150.000" x2="111.000" y2="150.000" stroke="#202b3a" stroke-width="0.176"/>
+<text x="109.900" y="150.650" font-size="1.764" fill="#555555" text-anchor="end">0</text>
+<line x1="147.400" y1="166.800" x2="147.400" y2="167.500" stroke="#202b3a" stroke-width="0.176"/>
+<text x="147.400" y="169.500" font-size="1.764" fill="#555555" text-anchor="middle">1</text>
+<line x1="110.300" y1="136.000" x2="111.000" y2="136.000" stroke="#202b3a" stroke-width="0.176"/>
+<text x="109.900" y="136.650" font-size="1.764" fill="#555555" text-anchor="end">1</text>
+<text x="135.150" y="172.400" font-size="1.940" fill="#202b3a" text-anchor="middle">GDS coordinate 2 = CA axis 1 (49% of inertia)</text>
+<text x="107.400" y="145.800" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 107.400 145.800)">GDS coordinate 3 = CA axis 2 (40%)</text>
+<polygon id="D-performers-triangle" points="123.567,154.942 148.723,158.924 135.562,135.732" fill="#dcedf9" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
+<text x="121.673" y="158.213" font-size="1.764" fill="#555555" text-anchor="middle">Wife</text>
+<text x="132.529" y="152.382" font-size="1.764" fill="#555555" text-anchor="middle">Alternating</text>
+<text x="149.653" y="161.527" font-size="1.764" fill="#555555" text-anchor="middle">Husband</text>
+<text x="137.392" y="136.328" font-size="1.764" fill="#555555" text-anchor="start">Jointly</text>
+<circle cx="123.567" cy="154.942" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
+<text x="121.867" y="153.842" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="148.723" cy="158.924" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
+<text x="149.223" y="157.324" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="135.562" cy="135.732" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
+<text x="133.962" y="134.832" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="121.673" cy="155.113" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="132.529" cy="154.082" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="149.653" cy="158.427" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
+<circle cx="135.492" cy="135.628" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 </g>
 </g>
 </svg>
