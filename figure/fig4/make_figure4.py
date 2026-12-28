@@ -41,46 +41,49 @@ def matrix(id, x, key, color, fmt, dark):
     end()
 minus = lambda s: s.replace("-", "\u2212")
 xA, xE, xR = 20, 86, 137
-layer("Panel A"); head("A", 2, 5, "Expression sums in a textbook CA example")
-text(7, 8.4, "House task vs. performer, n = 1,744 responses; Kroonenberg & Lombardo (1999)", 5.5, GREY, id="A-source-note")
-text(7, 11.2, "Expression sums (Fig. 3) are the masses of correspondence analysis (CA)", 5.5, GREY, id="A-ca-note")
+layer("Panel A"); head("A", 2, 5, "Expression marginals in a textbook CA example")
+text(7, 8.4, "House task vs. performer, n = 1,744 counts; Kroonenberg & Lombardo (1999)", 5.5, GREY, id="A-source-note")
+text(7, 11.2, "Expression marginals (Fig. 3) are the masses of correspondence analysis (CA)", 5.5, GREY, id="A-ca-note")
 for i, t in enumerate(tasks): text(xA - 1, y0 + i*rh + 2.2, t, 5, GREY, "end")
 matrix("A-counts", xA, "count", grey, lambda v: f"{v:.0f}", lambda v: v > 100)
-group("A-column-masses"); text(xA + 2*cw, 14.6, "Column masses (c)", 5.5, COL["text"], "middle")
+group("A-column-marginals"); text(xA + 2*cw, 14.6, "Column marginals (c)", 5.5, COL["text"], "middle")
 for j, a in enumerate(arr):
     h = S[a] * 20; rect(xA + j*cw + 1.2, y0 - 1 - h, cw - 2.65, h, COL["bar"]); text(xA + j*cw + cw/2 - .12, y0 - 1.6 - h, f"{100*S[a]:.0f}%", 5, INK, "middle")
-end(); group("A-row-masses"); xb = xA + 4*cw + .8; text(xb, y0 - 1.2, "Row masses (r)", 5.5, ROW["text"])
+end(); group("A-row-marginals"); xb = xA + 4*cw + .8; text(xb, y0 - 1.2, "Row marginals (r)", 5.5, ROW["text"])
 for i, t in enumerate(tasks):
     w = S[t] * 80; rect(xb, y0 + i*rh + .3, w, rh - .85, ROW["bar"]); text(xb + w + .6, y0 + i*rh + 2.2, f"{100*S[t]:.0f}%", 5)
 end(); end()
-layer("Panel B"); head("B", 80, 5, "Association beyond the row and column sums")
-text(85, 8.4, "CA analyzes standardized residuals: (P − expectation) / √expectation, where P = counts / n", 5.5, GREY, id="B-residual-note")
-for x, t, s in ((xE, "Expected if independent", "n × row mass × column mass"), (xR, "Pearson residual", "(observed − expected) / √expected")):
+layer("Panel B"); head("B", 80, 5, "CA analyzes standardized Pearson residuals")
+text(85, 8.4, "Standardized Pearson residual = Pearson residual / √n", 5.5, GREY, id="B-residual-note")
+for x, t, s in ((xE, "Expected if independent", "n × row marginal × column marginal"), (xR, "Pearson residual", "(observed − expected) / √expected")):
     text(x + 2*cw, y0 - 5.2, t, 6, bold=True, anchor="middle"); text(x + 2*cw, y0 - 2, s, 5.5, GREY, "middle")
 matrix("B-expected", xE, "expected", grey, lambda v: f"{v:.0f}", lambda v: v > 100)
 matrix("B-residual", xR, "residual", div, lambda v: minus(f"{v:.1f}"), lambda v: abs(v) > 14)
-end()
+group("B-row-names")                                                       # shared by both matrices, centred between them
+for i, t in enumerate(tasks): text((xE + 4*cw - .25 + xR)/2, y0 + i*rh + 2.2, t, 5, GREY, "middle")
+end(); end()
 
-layer("Panel C"); head("C", 2, 77, "Z separates independence from association")
-def math(id, x, y, runs, anchor="middle", size=7):
-    """runs: (string, kind, colour); kind is any of b(old), _ (subscript), ^ (superscript)"""
+layer("Panel C"); head("C", 2, 77, "Marginal-weighted Z separates independence from association")
+def math(id, x, y, runs, anchor="middle", size=10):
+    """runs: (string, kind, colour[, dx in mm]); kind is any of b(old), _ (subscript), ^ (superscript)"""
     out, shift = [], 0
-    for s, k, c in runs:
-        want = .22 if "_" in k else -.35 if "^" in k else 0
-        out.append(f'<tspan dy="{(want - shift)*size*PT:.3f}" font-size="{size*PT*(.72 if want else 1):.3f}" fill="{c}"{" font-weight=%sbold%s" % (chr(34), chr(34)) if "b" in k else ""}>{s}</tspan>'); shift = want
+    for s, k, c, *dx in runs:
+        want = .26 if "_" in k else -.43 if "^" in k else 0
+        out.append(f'<tspan dy="{(want - shift)*size*PT:.3f}" font-size="{size*PT*(.72 if want else 1):.3f}" fill="{c}"{f' dx="{dx[0]}"' if dx else ""}{" font-weight=%sbold%s" % (chr(34), chr(34)) if "b" in k else ""}>{s}</tspan>'); shift = want
     add(f'<text id="{id}" x="{x:.3f}" y="{y:.3f}" text-anchor="{anchor}">{"".join(out)}</text>')
-yq, x1, x2, x3 = 85.5, 29, 84, 143                                       # equation baseline; centres of the three columns
+yq, x1, x2, x3 = 85.4, 29, 84, 143                                       # equation baseline; centres of the three columns
 math("C-svd", x1, yq, [("Z = S", "", INK), ("T", "^", INK), ("\u00a0Σ\u00a0R", "", INK)])
-text((x1 + x2)/2 - 1, yq, "=", 7, anchor="middle"); text((x2 + x3)/2 - 1, yq, "+", 7, anchor="middle")
-math("C-independence", x2, yq, [("√", "", ROW["text"]), ("r", "b", ROW["text"]), ("\u00a0√", "", COL["text"]), ("c", "b", COL["text"]), ("T", "^", COL["text"])])
-group("C-association"); text(x3 - 5.5, yq + .5, "∑", 10, anchor="middle"); text(x3 - 5.5, yq - 3.4, "k", 5, anchor="middle"); text(x3 - 5.5, yq + 3.2, "i = 2", 5, anchor="middle")
-math("C-association-term", x3 - 2.6, yq, [("σ", "", INK), ("i", "_", INK), ("\u00a0s", "b", INK), ("i", "_", INK), ("\u00a0r", "b", INK), ("i", "_", INK), ("T", "^", INK)], "start"); end()
-for x, w, t, lines in ((x1, 18, "Marginal-weighted SVD (Fig. 2B)", ("s|_i|\u00a0and r|_i|\u00a0are rows i of S and R",)),
-                       (x2, 18, "Independence", ("Expected from the row and column masses alone", "CA removes it; GDS keeps it as a constant coordinate")),
-                       (x3, 24, "Association", ("Leading components of standardized residuals (Pearson / √n)", "Components 2 and 3 are the axes of the maps (D, E)"))):
-    line(x - w/2, yq + 4.4, x + w/2, yq + 4.4, "#758090", .5)
-    text(x, yq + 7.6, t, 6, bold=True, anchor="middle")
-    for k, l in enumerate(lines): text(x, yq + 10.6 + 2.8*k, l, 5.5, GREY, "middle")
+text((x1 + x2)/2 - 1, yq, "=", 10, anchor="middle"); text((x2 + x3)/2 - 1, yq, "+", 10, anchor="middle")
+math("C-independence", x2, yq, [("√", "", INK), ("r", "b", INK), ("\u00a0√", "", INK), ("c", "b", INK), ("T", "^", INK)])
+xs = x3 - 7.5; group("C-association"); text(xs, yq + .7, "∑", 14, anchor="middle"); text(xs, yq - 4.1, "k", 5.5, anchor="middle"); text(xs, yq + 4, "i = 2", 5.5, anchor="middle")
+# S_i. and R_i. are rows, so the outer product is S_i.^T R_i.; dx puts the T above the subscript
+math("C-association-term", xs + 3.6, yq, [("σ", "", INK), ("i", "_", INK), ("\u00a0S", "", INK), ("i", "_", INK), ("·", "_b", INK), ("T", "^", INK, -1.55), ("\u00a0R", "", INK), ("i", "_", INK), ("·", "_b", INK)], "start"); end()
+for x, w, t, lines in ((x1, 18, "SVD on Z", ("S|_i·|\u00a0and R|_i·|\u00a0are rows i of S and R (Fig. 2B)",)),
+                       (x2, 18, "Independence", ("Expected from the row and column marginals alone", "CA removes it; GDS keeps it as a constant coordinate")),
+                       (x3, 24, "Association", ("Leading components of standardized Pearson residuals", "Components 2 and 3 are the axes of the maps (D, E)"))):
+    line(x - w/2, yq + 5.4, x + w/2, yq + 5.4, "#758090", .5)
+    text(x, yq + 8.4, t, 6, bold=True, anchor="middle")
+    for k, l in enumerate(lines): text(x, yq + 11.3 + 2.8*k, l, 5.5, GREY, "middle")
 end()
 
 U = 10.6; yc = 132.4                                                       # mm per coordinate unit; y of the origin
@@ -111,7 +114,7 @@ def cmap(id, x0, which, st, title, sym, fitted):
     end()
 layer("Panel D"); head("D", 2, 104.5, "CA draws the map")
 cmap("D-tasks", 25.5, "task", ROW, "Tasks", "ψ", False); cmap("D-performers", 70.5, "arrangement", COL, "Performers", "φ", False)
-text(7, 107.9, "Same coordinates from CA and GDS with Expression sums", 5.5, GREY, id="D-note"); end()
+text(7, 107.9, "Same coordinates from CA and GDS with Expression marginals", 5.5, GREY, id="D-note"); end()
 layer("Panel E"); head("E", 93, 104.5, "GDS finds its corners")
 cmap("E-tasks", 115.5, "task", ROW, "Tasks", "ψ", True); cmap("E-performers", 159.8, "arrangement", COL, "Performers", "φ", True)
 end()

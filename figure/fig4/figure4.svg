@@ -3,9 +3,9 @@
 <rect id="page-background" width="180" height="153" fill="#ffffff"/>
 <g inkscape:groupmode="layer" inkscape:label="Panel A" id="Panel_A">
 <text id="panel-letter-A" x="2.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">A</text>
-<text id="panel-heading-A" x="7.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">Expression sums in a textbook CA example</text>
-<text id="A-source-note" x="7.000" y="8.400" font-size="1.940" fill="#555555" text-anchor="start">House task vs. performer, n = 1,744 responses; Kroonenberg &amp; Lombardo (1999)</text>
-<text id="A-ca-note" x="7.000" y="11.200" font-size="1.940" fill="#555555" text-anchor="start">Expression sums (Fig. 3) are the masses of correspondence analysis (CA)</text>
+<text id="panel-heading-A" x="7.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">Expression marginals in a textbook CA example</text>
+<text id="A-source-note" x="7.000" y="8.400" font-size="1.940" fill="#555555" text-anchor="start">House task vs. performer, n = 1,744 counts; Kroonenberg &amp; Lombardo (1999)</text>
+<text id="A-ca-note" x="7.000" y="11.200" font-size="1.940" fill="#555555" text-anchor="start">Expression marginals (Fig. 3) are the masses of correspondence analysis (CA)</text>
 <text x="19.000" y="26.200" font-size="1.764" fill="#555555" text-anchor="end">Laundry</text>
 <text x="19.000" y="29.500" font-size="1.764" fill="#555555" text-anchor="end">Main meal</text>
 <text x="19.000" y="32.800" font-size="1.764" fill="#555555" text-anchor="end">Dinner</text>
@@ -129,8 +129,8 @@
 <text x="42.880" y="69.200" font-size="1.764" fill="#555555" text-anchor="middle">Husband</text>
 <text x="52.080" y="69.200" font-size="1.764" fill="#555555" text-anchor="middle">Jointly</text>
 </g>
-<g id="A-column-masses">
-<text x="38.400" y="14.600" font-size="1.940" fill="#205677" text-anchor="middle">Column masses (c)</text>
+<g id="A-column-marginals">
+<text x="38.400" y="14.600" font-size="1.940" fill="#205677" text-anchor="middle">Column marginals (c)</text>
 <rect x="21.200" y="16.119" width="6.550" height="6.881" fill="#5c9bc7"/>
 <text x="24.480" y="15.519" font-size="1.764" fill="#202b3a" text-anchor="middle">34%</text>
 <rect x="30.400" y="20.087" width="6.550" height="2.913" fill="#5c9bc7"/>
@@ -140,8 +140,8 @@
 <rect x="48.800" y="17.163" width="6.550" height="5.837" fill="#5c9bc7"/>
 <text x="52.080" y="16.563" font-size="1.764" fill="#202b3a" text-anchor="middle">29%</text>
 </g>
-<g id="A-row-masses">
-<text x="57.600" y="22.800" font-size="1.940" fill="#804b13" text-anchor="start">Row masses (r)</text>
+<g id="A-row-marginals">
+<text x="57.600" y="22.800" font-size="1.940" fill="#804b13" text-anchor="start">Row marginals (r)</text>
 <rect x="57.600" y="24.300" width="8.073" height="2.450" fill="#c98b49"/>
 <text x="66.273" y="26.200" font-size="1.764" fill="#202b3a" text-anchor="start">10%</text>
 <rect x="57.600" y="27.600" width="7.018" height="2.450" fill="#c98b49"/>
@@ -172,10 +172,10 @@
 </g>
 <g inkscape:groupmode="layer" inkscape:label="Panel B" id="Panel_B">
 <text id="panel-letter-B" x="80.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">B</text>
-<text id="panel-heading-B" x="85.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">Association beyond the row and column sums</text>
-<text id="B-residual-note" x="85.000" y="8.400" font-size="1.940" fill="#555555" text-anchor="start">CA analyzes standardized residuals: (P − expectation) / √expectation, where P = counts / n</text>
+<text id="panel-heading-B" x="85.000" y="5.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">CA analyzes standardized Pearson residuals</text>
+<text id="B-residual-note" x="85.000" y="8.400" font-size="1.940" fill="#555555" text-anchor="start">Standardized Pearson residual = Pearson residual / √n</text>
 <text x="104.400" y="18.800" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Expected if independent</text>
-<text x="104.400" y="22.000" font-size="1.940" fill="#555555" text-anchor="middle">n × row mass × column mass</text>
+<text x="104.400" y="22.000" font-size="1.940" fill="#555555" text-anchor="middle">n × row marginal × column marginal</text>
 <text x="155.400" y="18.800" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Pearson residual</text>
 <text x="155.400" y="22.000" font-size="1.940" fill="#555555" text-anchor="middle">(observed − expected) / √expected</text>
 <g id="B-expected">
@@ -398,31 +398,46 @@
 <text x="159.880" y="69.200" font-size="1.764" fill="#555555" text-anchor="middle">Husband</text>
 <text x="169.080" y="69.200" font-size="1.764" fill="#555555" text-anchor="middle">Jointly</text>
 </g>
+<g id="B-row-names">
+<text x="129.775" y="26.200" font-size="1.764" fill="#555555" text-anchor="middle">Laundry</text>
+<text x="129.775" y="29.500" font-size="1.764" fill="#555555" text-anchor="middle">Main meal</text>
+<text x="129.775" y="32.800" font-size="1.764" fill="#555555" text-anchor="middle">Dinner</text>
+<text x="129.775" y="36.100" font-size="1.764" fill="#555555" text-anchor="middle">Breakfast</text>
+<text x="129.775" y="39.400" font-size="1.764" fill="#555555" text-anchor="middle">Tidying</text>
+<text x="129.775" y="42.700" font-size="1.764" fill="#555555" text-anchor="middle">Dishes</text>
+<text x="129.775" y="46.000" font-size="1.764" fill="#555555" text-anchor="middle">Shopping</text>
+<text x="129.775" y="49.300" font-size="1.764" fill="#555555" text-anchor="middle">Official</text>
+<text x="129.775" y="52.600" font-size="1.764" fill="#555555" text-anchor="middle">Driving</text>
+<text x="129.775" y="55.900" font-size="1.764" fill="#555555" text-anchor="middle">Finances</text>
+<text x="129.775" y="59.200" font-size="1.764" fill="#555555" text-anchor="middle">Insurance</text>
+<text x="129.775" y="62.500" font-size="1.764" fill="#555555" text-anchor="middle">Repairs</text>
+<text x="129.775" y="65.800" font-size="1.764" fill="#555555" text-anchor="middle">Holidays</text>
+</g>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="Panel C" id="Panel_C">
 <text id="panel-letter-C" x="2.000" y="77.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">C</text>
-<text id="panel-heading-C" x="7.000" y="77.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">Z separates independence from association</text>
-<text id="C-svd" x="29.000" y="85.500" text-anchor="middle"><tspan dy="0.000" font-size="2.469" fill="#202b3a">Z = S</tspan><tspan dy="-0.864" font-size="1.778" fill="#202b3a">T</tspan><tspan dy="0.864" font-size="2.469" fill="#202b3a"> Σ R</tspan></text>
-<text x="55.500" y="85.500" font-size="2.469" fill="#202b3a" text-anchor="middle">=</text>
-<text x="112.500" y="85.500" font-size="2.469" fill="#202b3a" text-anchor="middle">+</text>
-<text id="C-independence" x="84.000" y="85.500" text-anchor="middle"><tspan dy="0.000" font-size="2.469" fill="#804b13">√</tspan><tspan dy="0.000" font-size="2.469" fill="#804b13" font-weight="bold">r</tspan><tspan dy="0.000" font-size="2.469" fill="#205677"> √</tspan><tspan dy="0.000" font-size="2.469" fill="#205677" font-weight="bold">c</tspan><tspan dy="-0.864" font-size="1.778" fill="#205677">T</tspan></text>
+<text id="panel-heading-C" x="7.000" y="77.000" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">Marginal-weighted Z separates independence from association</text>
+<text id="C-svd" x="29.000" y="85.400" text-anchor="middle"><tspan dy="0.000" font-size="3.528" fill="#202b3a">Z = S</tspan><tspan dy="-1.517" font-size="2.540" fill="#202b3a">T</tspan><tspan dy="1.517" font-size="3.528" fill="#202b3a"> Σ R</tspan></text>
+<text x="55.500" y="85.400" font-size="3.528" fill="#202b3a" text-anchor="middle">=</text>
+<text x="112.500" y="85.400" font-size="3.528" fill="#202b3a" text-anchor="middle">+</text>
+<text id="C-independence" x="84.000" y="85.400" text-anchor="middle"><tspan dy="0.000" font-size="3.528" fill="#202b3a">√</tspan><tspan dy="0.000" font-size="3.528" fill="#202b3a" font-weight="bold">r</tspan><tspan dy="0.000" font-size="3.528" fill="#202b3a"> √</tspan><tspan dy="0.000" font-size="3.528" fill="#202b3a" font-weight="bold">c</tspan><tspan dy="-1.517" font-size="2.540" fill="#202b3a">T</tspan></text>
 <g id="C-association">
-<text x="137.500" y="86.000" font-size="3.528" fill="#202b3a" text-anchor="middle">∑</text>
-<text x="137.500" y="82.100" font-size="1.764" fill="#202b3a" text-anchor="middle">k</text>
-<text x="137.500" y="88.700" font-size="1.764" fill="#202b3a" text-anchor="middle">i = 2</text>
-<text id="C-association-term" x="140.400" y="85.500" text-anchor="start"><tspan dy="0.000" font-size="2.469" fill="#202b3a">σ</tspan><tspan dy="0.543" font-size="1.778" fill="#202b3a">i</tspan><tspan dy="-0.543" font-size="2.469" fill="#202b3a" font-weight="bold"> s</tspan><tspan dy="0.543" font-size="1.778" fill="#202b3a">i</tspan><tspan dy="-0.543" font-size="2.469" fill="#202b3a" font-weight="bold"> r</tspan><tspan dy="0.543" font-size="1.778" fill="#202b3a">i</tspan><tspan dy="-1.408" font-size="1.778" fill="#202b3a">T</tspan></text>
+<text x="135.500" y="86.100" font-size="4.939" fill="#202b3a" text-anchor="middle">∑</text>
+<text x="135.500" y="81.300" font-size="1.940" fill="#202b3a" text-anchor="middle">k</text>
+<text x="135.500" y="89.400" font-size="1.940" fill="#202b3a" text-anchor="middle">i = 2</text>
+<text id="C-association-term" x="139.100" y="85.400" text-anchor="start"><tspan dy="0.000" font-size="3.528" fill="#202b3a">σ</tspan><tspan dy="0.917" font-size="2.540" fill="#202b3a">i</tspan><tspan dy="-0.917" font-size="3.528" fill="#202b3a"> S</tspan><tspan dy="0.917" font-size="2.540" fill="#202b3a">i</tspan><tspan dy="0.000" font-size="2.540" fill="#202b3a" font-weight="bold">·</tspan><tspan dy="-2.434" font-size="2.540" fill="#202b3a" dx="-1.55">T</tspan><tspan dy="1.517" font-size="3.528" fill="#202b3a"> R</tspan><tspan dy="0.917" font-size="2.540" fill="#202b3a">i</tspan><tspan dy="0.000" font-size="2.540" fill="#202b3a" font-weight="bold">·</tspan></text>
 </g>
-<line x1="20.000" y1="89.900" x2="38.000" y2="89.900" stroke="#758090" stroke-width="0.176"/>
-<text x="29.000" y="93.100" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Marginal-weighted SVD (Fig. 2B)</text>
-<text x="29.000" y="96.100" font-size="1.940" fill="#555555" text-anchor="middle"><tspan>s</tspan><tspan font-size="1.397" dy="0.427">i</tspan><tspan dy="-0.427"> and r</tspan><tspan font-size="1.397" dy="0.427">i</tspan><tspan dy="-0.427"> are rows i of S and R</tspan></text>
-<line x1="75.000" y1="89.900" x2="93.000" y2="89.900" stroke="#758090" stroke-width="0.176"/>
-<text x="84.000" y="93.100" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Independence</text>
-<text x="84.000" y="96.100" font-size="1.940" fill="#555555" text-anchor="middle">Expected from the row and column masses alone</text>
-<text x="84.000" y="98.900" font-size="1.940" fill="#555555" text-anchor="middle">CA removes it; GDS keeps it as a constant coordinate</text>
-<line x1="131.000" y1="89.900" x2="155.000" y2="89.900" stroke="#758090" stroke-width="0.176"/>
-<text x="143.000" y="93.100" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Association</text>
-<text x="143.000" y="96.100" font-size="1.940" fill="#555555" text-anchor="middle">Leading components of standardized residuals (Pearson / √n)</text>
-<text x="143.000" y="98.900" font-size="1.940" fill="#555555" text-anchor="middle">Components 2 and 3 are the axes of the maps (D, E)</text>
+<line x1="20.000" y1="90.800" x2="38.000" y2="90.800" stroke="#758090" stroke-width="0.176"/>
+<text x="29.000" y="93.800" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">SVD on Z</text>
+<text x="29.000" y="96.700" font-size="1.940" fill="#555555" text-anchor="middle"><tspan>S</tspan><tspan font-size="1.397" dy="0.427">i·</tspan><tspan dy="-0.427"> and R</tspan><tspan font-size="1.397" dy="0.427">i·</tspan><tspan dy="-0.427"> are rows i of S and R (Fig. 2B)</tspan></text>
+<line x1="75.000" y1="90.800" x2="93.000" y2="90.800" stroke="#758090" stroke-width="0.176"/>
+<text x="84.000" y="93.800" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Independence</text>
+<text x="84.000" y="96.700" font-size="1.940" fill="#555555" text-anchor="middle">Expected from the row and column marginals alone</text>
+<text x="84.000" y="99.500" font-size="1.940" fill="#555555" text-anchor="middle">CA removes it; GDS keeps it as a constant coordinate</text>
+<line x1="131.000" y1="90.800" x2="155.000" y2="90.800" stroke="#758090" stroke-width="0.176"/>
+<text x="143.000" y="93.800" font-size="2.117" fill="#202b3a" text-anchor="middle" font-weight="bold">Association</text>
+<text x="143.000" y="96.700" font-size="1.940" fill="#555555" text-anchor="middle">Leading components of standardized Pearson residuals</text>
+<text x="143.000" y="99.500" font-size="1.940" fill="#555555" text-anchor="middle">Components 2 and 3 are the axes of the maps (D, E)</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="Panel D" id="Panel_D">
 <text id="panel-letter-D" x="2.000" y="104.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">D</text>
@@ -503,7 +518,7 @@
 <circle cx="82.806" cy="138.780" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 <circle cx="72.084" cy="121.518" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 </g>
-<text id="D-note" x="7.000" y="107.900" font-size="1.940" fill="#555555" text-anchor="start">Same coordinates from CA and GDS with Expression sums</text>
+<text id="D-note" x="7.000" y="107.900" font-size="1.940" fill="#555555" text-anchor="start">Same coordinates from CA and GDS with Expression marginals</text>
 </g>
 <g inkscape:groupmode="layer" inkscape:label="Panel E" id="Panel_E">
 <text id="panel-letter-E" x="93.000" y="104.500" font-size="2.469" fill="#202b3a" text-anchor="start" font-weight="bold">E</text>
@@ -528,16 +543,16 @@
 <text x="97.440" y="122.450" font-size="1.764" fill="#555555" text-anchor="end">1</text>
 <text x="116.825" y="150.720" font-size="1.940" fill="#202b3a" text-anchor="middle"><tspan>ψ</tspan><tspan font-size="1.397" dy="0.427">2</tspan><tspan dy="-0.427"> (49% of inertia)</tspan></text>
 <text x="94.940" y="129.220" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 94.940 129.220)"><tspan>ψ</tspan><tspan font-size="1.397" dy="0.427">3</tspan><tspan dy="-0.427"> (40%)</tspan></text>
-<polygon id="E-tasks-triangle" points="105.707,137.753 128.998,141.067 117.492,117.175" fill="#fbeed3" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
+<polygon id="E-tasks-triangle" points="105.577,137.980 128.998,141.067 117.657,117.517" fill="#fbeed3" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
 <text x="104.987" y="140.650" font-size="1.764" fill="#555555" text-anchor="middle">Laundry</text>
 <text x="131.705" y="144.661" font-size="1.764" fill="#555555" text-anchor="middle">Repairs</text>
 <text x="120.076" y="117.889" font-size="1.764" fill="#555555" text-anchor="start">Holidays</text>
-<circle cx="105.707" cy="137.753" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
-<text x="104.007" y="136.653" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="105.577" cy="137.980" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
+<text x="103.877" y="136.880" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">1</text>
 <circle cx="128.998" cy="141.067" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
 <text x="129.498" y="139.467" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">2</text>
-<circle cx="117.492" cy="117.175" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
-<text x="115.892" y="116.275" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="117.657" cy="117.517" r="0.65" fill="#ffffff" stroke="#a85f12" stroke-width="0.212"/>
+<text x="116.057" y="116.617" font-size="2.293" fill="#804b13" text-anchor="middle" font-weight="bold">3</text>
 <circle cx="104.987" cy="137.650" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 <circle cx="106.219" cy="137.595" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 <circle cx="108.159" cy="135.666" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
@@ -572,17 +587,17 @@
 <text x="141.740" y="122.450" font-size="1.764" fill="#555555" text-anchor="end">1</text>
 <text x="161.125" y="150.720" font-size="1.940" fill="#202b3a" text-anchor="middle"><tspan>φ</tspan><tspan font-size="1.397" dy="0.427">2</tspan><tspan dy="-0.427"> (49% of inertia)</tspan></text>
 <text x="139.240" y="129.220" font-size="1.940" fill="#202b3a" text-anchor="middle" transform="rotate(-90 139.240 129.220)"><tspan>φ</tspan><tspan font-size="1.397" dy="0.427">3</tspan><tspan dy="-0.427"> (40%)</tspan></text>
-<polygon id="E-performers-triangle" points="150.921,136.271 172.106,138.780 161.546,121.290" fill="#dcedf9" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
+<polygon id="E-performers-triangle" points="152.355,136.142 171.401,139.157 161.437,121.597" fill="#dcedf9" fill-opacity=".8" stroke="#202b3a" stroke-width="0.212" stroke-dasharray="1 .7"/>
 <text x="150.921" y="139.371" font-size="1.764" fill="#555555" text-anchor="middle">Wife</text>
 <text x="159.141" y="133.791" font-size="1.764" fill="#555555" text-anchor="middle">Alternating</text>
 <text x="172.106" y="141.880" font-size="1.764" fill="#555555" text-anchor="middle">Husband</text>
 <text x="163.284" y="122.218" font-size="1.764" fill="#555555" text-anchor="start">Jointly</text>
-<circle cx="150.921" cy="136.271" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
-<text x="149.221" y="135.171" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">1</text>
-<circle cx="172.106" cy="138.780" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
-<text x="172.606" y="137.180" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">2</text>
-<circle cx="161.546" cy="121.290" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
-<text x="159.946" y="120.390" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="152.355" cy="136.142" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
+<text x="150.655" y="135.042" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="171.401" cy="139.157" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
+<text x="171.901" y="137.557" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="161.437" cy="121.597" r="0.65" fill="#ffffff" stroke="#2a78a8" stroke-width="0.212"/>
+<text x="159.837" y="120.697" font-size="2.293" fill="#205677" text-anchor="middle" font-weight="bold">3</text>
 <circle cx="150.921" cy="136.271" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 <circle cx="159.141" cy="135.491" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>
 <circle cx="172.106" cy="138.780" r="0.5" fill="#4d4d4d" stroke="none" stroke-width="0.176"/>

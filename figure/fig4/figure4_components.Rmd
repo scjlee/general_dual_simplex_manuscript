@@ -1,0 +1,545 @@
+---
+title: "Figure 4: correspondence analysis and GDS on the housetasks table"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-27"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    self_contained: true
+---
+
+
+Recomputes every number in Figure 4 from the count table, one panel at a time, and compares the results with the stored values in `figure/fig4/data/`. It writes no files except the HTML report, so `figure4.svg` and `data/` stay as they are.
+
+Run the chunks in order, or render from the repository root (about 15 seconds):
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript -e 'rmarkdown::render("figure/fig4/figure4_components.Rmd")'
+```
+
+The plots show the same values as the figure. Fonts, sizes and label positions differ, because the final artwork is the hand-editable `figure4.svg` (first drawn by `make_figure4.py`).
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+DATA_DIR <- file.path(PROJ_DIR, "figure", "fig4", "data")  # stored values, only read here
+
+K <- 3
+SOLVER <- "coordinate_descent"  # as in the simulations and Figure 5
+MAX_ITER <- 100000L  # the default of 10,000 updates ends before the solver's own stopping rule
+SEED <- 1
+N_STARTS <- 50  # random starts in the last check
+CORNER_ORDER <- c("Wife", "Husband", "Jointly")  # corners 1, 2, 3 are the ones nearest to these performers
+
+ROW_COLORS <- c("bar" = "#c98b49", "text" = "#804b13", "line" = "#a85f12", "fill" = "#fbeed3")
+COLUMN_COLORS <- c("bar" = "#5c9bc7", "text" = "#205677", "line" = "#2a78a8", "fill" = "#dcedf9")
+
+
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic(base_size = 11))
+```
+
+
+# Functions
+```{r}
+# Multiply or divide every row (column) of a matrix by its own number
+scale_rows <- function(mtx, stats, FUN = `*`) sweep(mtx, MARGIN = 1, STATS = stats, FUN = FUN)
+scale_columns <- function(mtx, stats, FUN = `*`) sweep(mtx, MARGIN = 2, STATS = stats, FUN = FUN)
+
+
+max_gap <- function(x, y) max(abs(unname(x) - unname(y)))
+
+
+to_long <- function(mtx) {
+  long_dt <- mtx %>%
+    as.data.table(keep.rownames = "task") %>%
+    melt(id.vars = "task", variable.name = "performer", value.name = "value")
+  long_dt[["task"]] %<>% factor(levels = rev(rownames(mtx)))
+  long_dt
+}
+
+
+plot_matrix <- function(mtx, title, digits = 0, white_above = 100) {
+  plot_dt <- to_long(mtx)
+  plot_dt[["label"]] <- formatC(plot_dt$value, format = "f", digits = digits)
+  plot_dt[["is_dark"]] <- abs(plot_dt$value) > white_above
+
+  ggplot(plot_dt, aes(x = performer, y = task, fill = value)) +
+    geom_tile(color = "white", linewidth = 0.8) +
+    geom_text(aes(label = label, color = is_dark), size = 3) +
+    scale_color_manual(values = c("FALSE" = "#202b3a", "TRUE" = "white"), guide = "none") +
+    labs(title = title, x = NULL, y = NULL) +
+    theme(
+      axis.line = element_blank(),
+      axis.ticks = element_blank(),
+      legend.position = "none"
+    )
+}
+
+
+# corner_mtx: one row per corner; labels are the points to name
+plot_map <- function(point_mtx, title, axis_labels, colors, corner_mtx = NULL, labels = rownames(point_mtx)) {
+  point_dt <- as.data.table(point_mtx, keep.rownames = "name")
+  p <- ggplot(point_dt, aes(x = dim2, y = dim3)) +
+    geom_hline(yintercept = 0, color = "#d5d9de") +
+    geom_vline(xintercept = 0, color = "#d5d9de")
+
+  if (!is.null(corner_mtx)) {
+    corner_dt <- as.data.table(corner_mtx, keep.rownames = "name")
+    p <- p +
+      geom_polygon(
+        data = corner_dt,
+        fill = colors[["fill"]],
+        color = "#202b3a",
+        linetype = "dashed",
+        alpha = 0.8
+      ) +
+      geom_point(
+        data = corner_dt,
+        shape = 21,
+        size = 3.5,
+        stroke = 1,
+        fill = "white",
+        color = colors[["line"]]
+      ) +
+      geom_text(
+        data = corner_dt,
+        aes(label = name),
+        nudge_x = c(-0.16, 0.06, -0.16),  # corners 1, 2, 3
+        nudge_y = c(0.14, 0.2, 0.14),
+        fontface = "bold",
+        size = 5,
+        color = colors[["text"]]
+      )
+  }
+
+  p +
+    geom_point(color = "#4d4d4d", size = 1.6) +
+    ggrepel::geom_text_repel(
+      data = point_dt[name %in% labels],
+      aes(label = name),
+      size = 3,
+      seed = 1
+    ) +
+    coord_equal(xlim = c(-1.6, 1.85), ylim = c(-1.2, 1.8), expand = F) +
+    labs(title = title, x = axis_labels[[1]], y = axis_labels[[2]]) +
+    theme(plot.title = element_text(color = colors[["text"]], hjust = 0.5))
+}
+```
+
+
+# A: counts and masses
+The counts follow `factoextra::housetasks`, with tidier names. They have not been checked against the original publication yet (`figure/fig4/README.md`).
+
+```{r}
+V <- rbind(
+  "Laundry"   = c(156, 14,   2,   4),
+  "Main meal" = c(124, 20,   5,   4),
+  "Dinner"    = c( 77, 11,   7,  13),
+  "Breakfast" = c( 82, 36,  15,   7),
+  "Tidying"   = c( 53, 11,   1,  57),
+  "Dishes"    = c( 32, 24,   4,  53),
+  "Shopping"  = c( 33, 23,   9,  55),
+  "Official"  = c( 12, 46,  23,  15),
+  "Driving"   = c( 10, 51,  75,   3),
+  "Finances"  = c( 13, 13,  21,  66),
+  "Insurance" = c(  8,  1,  53,  77),
+  "Repairs"   = c(  0,  3, 160,   2),
+  "Holidays"  = c(  0,  1,   6, 153)
+)
+colnames(V) <- c("Wife", "Alternating", "Husband", "Jointly")
+
+n <- sum(V)
+row_mass <- rowSums(V) / n     # r
+column_mass <- colSums(V) / n  # c
+
+n
+round(100 * row_mass)
+round(100 * column_mass)
+```
+
+```{r, fig.width=7, fig.height=5.5}
+row_dt <- data.table(task = factor(names(row_mass), levels = rev(names(row_mass))), mass = row_mass)
+column_dt <- data.table(performer = factor(names(column_mass), levels = names(column_mass)), mass = column_mass)
+
+count_fill <- scale_fill_gradient(low = "#f7f7f7", high = "#303030", limits = c(0, 160))
+
+p_counts <- plot_matrix(V, title = NULL) + count_fill
+p_columns <- ggplot(column_dt, aes(x = performer, y = mass)) +
+  geom_col(fill = COLUMN_COLORS[["bar"]], width = 0.7) +
+  geom_text(aes(label = scales::percent(mass, accuracy = 1)), vjust = -0.3, size = 3) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.3))) +
+  labs(title = "Column masses (c)") +
+  theme_void() +
+  theme(plot.title = element_text(color = COLUMN_COLORS[["text"]], size = 10, hjust = 0.5))
+p_rows <- ggplot(row_dt, aes(x = mass, y = task)) +
+  geom_col(fill = ROW_COLORS[["bar"]], width = 0.7) +
+  geom_text(aes(label = scales::percent(mass, accuracy = 1)), hjust = -0.2, size = 3) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.3))) +
+  labs(title = "Row masses (r)") +
+  theme_void() +
+  theme(plot.title = element_text(color = ROW_COLORS[["text"]], size = 10))
+
+p_columns + plot_spacer() + p_counts + p_rows +
+  plot_layout(ncol = 2, widths = c(3, 1), heights = c(1, 5))
+```
+
+
+# B: expected counts and Pearson residuals
+If tasks and performers were independent, the expected count would be `n × row mass × column mass`.
+
+```{r}
+expected <- n * outer(row_mass, column_mass)
+pearson <- (V - expected) / sqrt(expected)
+
+# CA uses the same residuals for the proportions P = V / n, which are the Pearson residuals / sqrt(n)
+P <- V / n
+expected_P <- outer(row_mass, column_mass)
+standardized <- (P - expected_P) / sqrt(expected_P)
+max_gap(standardized, pearson / sqrt(n))
+```
+
+```{r, fig.width=9, fig.height=4.5}
+p_expected <- plot_matrix(expected, title = "Expected if independent") + count_fill
+p_residual <- plot_matrix(pearson, title = "Pearson residual", digits = 1, white_above = 14) +
+  scale_fill_gradient2(low = "#4a3a8c", mid = "#f7f7f7", high = "#a3262a", limits = c(-21, 21))
+
+p_expected + p_residual
+```
+
+
+# C: Z separates independence from association
+`Z` is the table of proportions, with each entry divided by the square roots of its row mass and column mass.
+
+```{r}
+Z <- P %>%
+  scale_rows(sqrt(row_mass), `/`) %>%
+  scale_columns(sqrt(column_mass), `/`)
+
+z_svd <- svd(Z)
+round(z_svd$d, 4)
+```
+
+The first component is the independent part, with singular value 1. The others add up to the standardized residuals. All gaps below should be close to 0.
+
+```{r}
+get_component <- function(i) z_svd$d[i] * outer(z_svd$u[, i], z_svd$v[, i])
+
+independence <- get_component(1)
+association <- Reduce(`+`, lapply(2:4, get_component))
+association_k <- Reduce(`+`, lapply(2:K, get_component))
+
+data.table(
+  check = c(
+    "first component = sqrt(r) sqrt(c)^T",
+    "components 2 to 4 = standardized residuals",
+    "both parts = Z (rank 4)"
+  ),
+  largest_gap = c(
+    max_gap(independence, outer(sqrt(row_mass), sqrt(column_mass))),
+    max_gap(association, standardized),
+    max_gap(independence + association, Z)
+  )
+) %>%
+  knitr::kable(digits = 17)
+```
+
+With `k = 3` the equation is an approximation. Part of the association (inertia) kept by components 2 to `k`:
+
+```{r}
+sum(association_k^2) / sum(standardized^2)
+```
+
+
+# D: CA and GDS give the same map
+
+## CA
+SVD of the standardized residuals, then principal coordinates.
+
+```{r}
+ca_svd <- svd(standardized)
+inertia <- ca_svd$d[1:3]^2 / sum(ca_svd$d[1:3]^2)  # the fourth singular value is 0
+round(100 * inertia, 1)
+
+get_principal <- function(vectors, mass) {
+  vectors %>%
+    scale_rows(sqrt(mass), `/`) %>%
+    scale_columns(ca_svd$d) %>%
+    `dimnames<-`(list(names(mass), f("dim{2:5}")))
+}
+ca_task <- get_principal(ca_svd$u, row_mass)
+ca_performer <- get_principal(ca_svd$v, column_mass)
+```
+
+## GDS with Expression sums
+Dimension 1 is constant, so CA axes 1 and 2 are GDS dimensions 2 and 3.
+
+```{r}
+dso <- CreateDSO(V) %>%
+  ScaleDSO(type = "expression") %>%
+  FindProjection(k = K, method = "svd")
+projection <- dso@projection
+sigma <- projection$sigma[1:K]
+
+get_coordinates <- function(vectors) {
+  t(vectors[1:K, ]) %>%
+    scale_columns(sigma) %>%
+    `colnames<-`(f("dim{1:K}"))
+}
+gds_task <- get_coordinates(projection$Phi)
+gds_performer <- get_coordinates(projection$Psi)
+rownames(gds_task) <- rownames(V)
+rownames(gds_performer) <- colnames(V)
+
+c("task" = max_gap(gds_task[, "dim1"], 1), "performer" = max_gap(gds_performer[, "dim1"], 1))
+```
+
+The sign of each SVD axis is arbitrary. Both methods are turned so that Husband is on the right and Jointly at the top.
+
+```{r}
+gds_sign <- c(1, sign(gds_performer["Husband", "dim2"]), sign(gds_performer["Jointly", "dim3"]))
+ca_sign <- c(sign(ca_performer["Husband", "dim2"]), sign(ca_performer["Jointly", "dim3"]))
+
+gds_task <- scale_columns(gds_task, gds_sign)
+gds_performer <- scale_columns(gds_performer, gds_sign)
+
+MAP_DIMS <- c("dim2", "dim3")
+ca_task_map <- scale_columns(ca_task[, MAP_DIMS], ca_sign)
+ca_performer_map <- scale_columns(ca_performer[, MAP_DIMS], ca_sign)
+
+ca_gds_gap <- max(
+  max_gap(gds_task[, MAP_DIMS], ca_task_map),
+  max_gap(gds_performer[, MAP_DIMS], ca_performer_map)
+)
+ca_gds_gap
+```
+
+The agreement follows from the algebra in C. It is an illustration, not a validation.
+
+```{r, fig.width=9, fig.height=4.5}
+percent <- round(100 * inertia)
+task_axes <- list(
+  bquote(psi[2] ~ .(f("({percent[1]}% of inertia)"))),
+  bquote(psi[3] ~ .(f("({percent[2]}%)")))
+)
+performer_axes <- list(
+  bquote(phi[2] ~ .(f("({percent[1]}% of inertia)"))),
+  bquote(phi[3] ~ .(f("({percent[2]}%)")))
+)
+
+plot_map(gds_task, "Tasks", task_axes, ROW_COLORS) +
+  plot_map(gds_performer, "Performers", performer_axes, COLUMN_COLORS)
+```
+
+## The axis that is not shown
+Part of the squared distance from the average that lies on the third CA axis. It is large for Alternating and Official, so their positions in the map should not be read as mixtures.
+
+```{r}
+get_hidden_part <- function(coordinates) coordinates[, "dim4"]^2 / rowSums(coordinates[, f("dim{2:4}")]^2)
+
+c(get_hidden_part(ca_task), get_hidden_part(ca_performer)) %>%
+  sort(decreasing = T) %>%
+  round(2)
+```
+
+
+# E: GDS finds the corners
+The rows of `X` are the corners of the task map, and the columns of `Omega` those of the performer map.
+
+```{r}
+dso <- FindSolution(
+  dso,
+  solver = SOLVER,
+  init = "random_invertible",
+  seed = SEED,
+  max_iter = MAX_ITER
+)
+solution <- dso@optimization@solution
+stopifnot(dso@optimization@converged)
+c("updates" = dso@optimization@iterations, "loss" = dso@optimization@loss)
+
+# One row per corner in both maps, with the same signs as the points
+get_corners <- function(corner_mtx) {
+  corner_mtx %>%
+    as.matrix() %>%
+    unname() %>%
+    scale_columns(gds_sign) %>%
+    `colnames<-`(f("dim{1:K}"))
+}
+task_corner <- get_corners(solution$X)
+performer_corner <- get_corners(t(as.matrix(solution$Omega)))
+corner_mass <- as.matrix(solution$M) %>%
+  {if (ncol(.) == 1) .[, 1] else diag(.)} %>%
+  unname()
+```
+
+The solver returns the corners in arbitrary order. Number them by the nearest performer.
+
+```{r}
+corner_order <- sapply(CORNER_ORDER, \(performer) {
+  performer_corner %>%
+    scale_columns(gds_performer[performer, ], `-`) %>%
+    `^`(2) %>%
+    rowSums() %>%
+    which.min()
+})
+stopifnot(!anyDuplicated(corner_order))
+
+task_corner <- task_corner[corner_order, ]
+performer_corner <- performer_corner[corner_order, ]
+corner_mass <- corner_mass[corner_order]
+rownames(task_corner) <- 1:K
+rownames(performer_corner) <- 1:K
+
+round(task_corner, 3)
+round(performer_corner, 3)
+```
+
+Corners with the same number belong to the same component. This solver fits the link `Omega M X = Sigma` only approximately, so the gap is not 0; compare it with the singular values in `Sigma`:
+
+```{r}
+link_gap <- max_gap(t(performer_corner) %*% diag(corner_mass) %*% task_corner, diag(sigma))
+link_gap
+round(sigma, 3)
+```
+
+```{r, fig.width=9, fig.height=4.5}
+p_task <- plot_map(
+  gds_task,
+  "Tasks",
+  task_axes,
+  ROW_COLORS,
+  corner_mtx = task_corner,
+  labels = c("Laundry", "Repairs", "Holidays")
+)
+p_performer <- plot_map(
+  gds_performer,
+  "Performers",
+  performer_axes,
+  COLUMN_COLORS,
+  corner_mtx = performer_corner
+)
+p_task + p_performer
+```
+
+## Points as mixtures of the corners
+Each row sums to 1. A negative share means that the point lies outside the triangle, because the fit is approximate. Repairs and Wife lie furthest outside.
+
+```{r}
+task_share <- gds_task %*% solve(task_corner)
+performer_share <- gds_performer %*% solve(performer_corner)
+
+knitr::kable(task_share, digits = 2, caption = "Tasks")
+knitr::kable(performer_share, digits = 2, caption = "Performers")
+```
+
+
+# Compare with the stored figure data
+Stops if a value differs from the stored data, from which `figure4.svg` was drawn. The SVG itself is not read.
+
+```{r}
+stored_counts <- fread(file.path(DATA_DIR, "counts.csv"))
+stored_points <- fread(file.path(DATA_DIR, "coordinates.csv"))
+stored_corners <- fread(file.path(DATA_DIR, "corners.csv"))
+
+stopifnot(
+  identical(stored_counts$task, rep(rownames(V), times = ncol(V))),
+  identical(stored_counts$arrangement, rep(colnames(V), each = nrow(V))),
+  identical(stored_points$id, c(rownames(V), colnames(V))),
+  identical(stored_corners$corner, rep(1:K, times = 2))
+)
+
+all_points <- rbind(gds_task, gds_performer)[, MAP_DIMS]
+all_ca_points <- rbind(ca_task_map, ca_performer_map)
+all_corners <- rbind(task_corner, performer_corner)[, MAP_DIMS]
+
+compare_dt <- data.table(
+  panel = c("A", "A", "B", "B", "D", "D", "E"),
+  value = c("counts", "masses", "expected counts", "Pearson residuals", "GDS coordinates", "CA coordinates", "corners"),
+  largest_gap = c(
+    max_gap(stored_counts$count, as.vector(V)),
+    max_gap(stored_points$sum, c(row_mass, column_mass)),
+    max_gap(stored_counts$expected, as.vector(expected)),
+    max_gap(stored_counts$residual, as.vector(pearson)),
+    max_gap(as.matrix(stored_points[, .(gds2, gds3)]), all_points),
+    max_gap(as.matrix(stored_points[, .(ca2, ca3)]), all_ca_points),
+    max_gap(as.matrix(stored_corners[, .(x, y)]), all_corners)
+  ),
+  tolerance = c(0, rep(1e-10, 5), 1e-3)  # corners come from an iterative solver; 0.001 is about 0.01 mm in the figure
+)
+compare_dt[["same"]] <- compare_dt$largest_gap <= compare_dt$tolerance
+knitr::kable(compare_dt, digits = 17)
+
+stopifnot(
+  compare_dt$same,
+  ca_gds_gap < 1e-10,
+  abs(link_gap - dso@optimization@link_error) < 1e-10
+)
+```
+
+
+# Do other random starts give the same corners?
+Not drawn in the figure. For each start, the corners are matched to those above by the nearest one, and the largest difference in any coordinate is kept for each map. The task map decides which corners belong together. A start that puts two corners nearest to the same one gets `Inf`.
+
+```{r}
+compare_start <- function(seed) {
+  start_dso <- FindSolution(
+    dso,
+    solver = SOLVER,
+    init = "random_invertible",
+    seed = seed,
+    max_iter = MAX_ITER
+  )
+  corner_mtx <- get_corners(start_dso@optimization@solution$X)
+  nearest <- apply(task_corner, 1, \(corner) which.min(rowSums(scale_columns(corner_mtx, corner, `-`)^2)))
+  performer_mtx <- get_corners(t(as.matrix(start_dso@optimization@solution$Omega)))
+  is_matched <- !anyDuplicated(nearest)
+  c(
+    task_gap = if (is_matched) max_gap(corner_mtx[nearest, ], task_corner) else Inf,
+    performer_gap = if (is_matched) max_gap(performer_mtx[nearest, ], performer_corner) else Inf,
+    loss = start_dso@optimization@loss,
+    converged = start_dso@optimization@converged
+  )
+}
+
+start_dt <- data.table(seed = seq_len(N_STARTS))
+start_result <- sapply(start_dt$seed, compare_start)
+for (column in rownames(start_result)) {
+  start_dt[[column]] <- start_result[column, ]
+}
+start_dt[["same"]] <- start_dt$task_gap < 1e-3 & start_dt$performer_gap < 1e-3
+
+start_dt[, .(
+  starts = .N,
+  converged = sum(converged),
+  n_same = sum(same),
+  largest_task_gap = max(task_gap[same]),
+  largest_performer_gap = max(performer_gap[same]),
+  largest_loss = max(loss[same])
+)] %>%
+  knitr::kable(digits = 5, caption = "same: both gaps below 0.001; the last three columns describe these starts")
+
+knitr::kable(start_dt[converged == 0 | same == F], digits = 4, caption = "All other starts")
+```
+
+
+# Session
+```{r}
+stored_version <- readLines(file.path(PROJ_DIR, "figure", "fig4", "package_commit.txt"))
+stored_version
+f("GeneralDualSimplex {packageVersion('GeneralDualSimplex')} was used here")
+sessionInfo()
+```
