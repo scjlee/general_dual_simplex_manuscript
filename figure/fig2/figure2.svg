@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" id="figure2" width="180mm" height="180mm" viewBox="0 0 180 180" font-family="Liberation Sans, Arial, sans-serif" fill="#202b3a">
-<title>Figure 2. Linked feature and sample simplices for any feasible row and column sums</title>
-<desc>Illustrative matrices and schematic geometry in A–C; Panel C axes are divided by the square roots of the column (samples) or row (features) sums. Panel D uses archived noiseless coordinates. E illustrates estimation with perturbed data.</desc>
+<title>Figure 2. Linked feature and sample simplices for any feasible row and column marginals</title>
+<desc>Illustrative matrices and schematic geometry in A–C; Panel C axes are divided by the square roots of the column (samples) or row (features) marginals. Panel D uses archived noiseless coordinates. E illustrates estimation with perturbed data.</desc>
 <sodipodi:namedview id="page" inkscape:document-units="mm" pagecolor="#ffffff" inkscape:pageopacity="1"/>
 <rect id="paper" width="180" height="180" fill="white"/>
 <g id="layer_panelA" inkscape:groupmode="layer" inkscape:label="Panel A">
 <text id="panel_label_A" x="2.000" y="4.000" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="start" fill="#202b3a">A</text>
-<text id="A_title" x="7.000" y="4.000" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="start" fill="#202b3a">Row and column sums need not be uniform</text>
+<text id="A_title" x="7.000" y="4.000" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="start" fill="#202b3a">From uniform scaling to any feasible marginals</text>
 <text id="A_V_lbl" x="17.600" y="14.500" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#202b3a">V</text>
 <rect id="A_V_mat_r1_c1" x="12.400" y="22.500" width="2.600" height="2.600" fill="#4cb2dc" stroke="white" stroke-width="0.14"/>
 <rect id="A_V_mat_r1_c2" x="15.000" y="22.500" width="2.600" height="2.600" fill="#a79f1f" stroke="white" stroke-width="0.14"/>
@@ -40,16 +40,15 @@
 <text id="A_low" x="11.700" y="34.950" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="end" fill="#555555">low expr.</text>
 <path id="A_stem" d="M29.3,31.5 H51.2" fill="none" stroke="#262626" stroke-width="0.2"/>
 <path id="A_branch" d="M48.3,17 V46" fill="none" stroke="#262626" stroke-width="0.2"/>
-<text id="A_sk1" x="38.800" y="30.200" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="middle" fill="#202b3a">Sinkhorn–Knopp</text>
-<text id="A_sk2" x="38.800" y="34.300" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="middle" fill="#202b3a">to <tspan font-weight="bold">Ṽ</tspan> with</text>
-<text id="A_sk3" x="38.800" y="37.000" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="middle" fill="#202b3a">sums (<tspan font-weight="bold">r</tspan>, <tspan font-weight="bold">c</tspan>)</text>
-<text id="A_head_r" x="53.000" y="8.600" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#7a4c1d">Row sums (<tspan font-weight="bold">r</tspan>)</text>
-<text id="A_head_c" x="77.000" y="8.600" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#1f5d8a">Column sums (<tspan font-weight="bold">c</tspan>)</text>
+<text id="A_sk1" x="38.800" y="30.200" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="middle" fill="#202b3a">Choose marginals</text>
+<text id="A_sk3" x="38.800" y="34.300" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="middle" fill="#202b3a">(<tspan font-weight="bold">r</tspan>, <tspan font-weight="bold">c</tspan>)</text>
+<text id="A_head_r" x="53.000" y="8.600" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#7a4c1d">Row marginals (<tspan font-weight="bold">r</tspan>)</text>
+<text id="A_head_c" x="77.000" y="8.600" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#1f5d8a">Column marginals (<tspan font-weight="bold">c</tspan>)</text>
 <rect id="A_key" x="12.400" y="43.200" width="2.500" height="2.200" fill="none" stroke="#262626" stroke-width="0.18" stroke-dasharray="0.6 0.4"/>
-<text id="A_key_lbl" x="15.900" y="45.100" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#555555">original sums of V</text>
+<text id="A_key_lbl" x="15.900" y="45.100" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#555555">original marginals of V</text>
 <path id="A_to_uniform" d="M48.3,17 H51.2" fill="none" stroke="#262626" stroke-width="0.2"/>
 <path id="A_to_uniform_head" d="M52.2,17 l-1.4,-0.55 v1.1 Z" fill="#262626"/>
-<text id="A_uniform_name" x="53.000" y="12.300" xml:space="preserve" font-size="2.1167" font-weight="bold" text-anchor="start" fill="#202b3a">Uniform sums</text>
+<text id="A_uniform_name" x="53.000" y="12.300" xml:space="preserve" font-size="2.1167" font-weight="bold" text-anchor="start" fill="#202b3a">Uniform marginals</text>
 <rect id="A_uniform_rbar_1" x="53.000" y="17.200" width="2.500" height="2.400" fill="#c98b49" />
 <rect id="A_uniform_rbar_2" x="55.900" y="17.200" width="2.500" height="2.400" fill="#c98b49" />
 <rect id="A_uniform_rbar_3" x="58.800" y="17.200" width="2.500" height="2.400" fill="#c98b49" />
@@ -71,7 +70,7 @@
 <text id="A_uniform_note" x="53.000" y="22.400" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#555555">Can shift variance to low-expression noise (Fig. 1F)</text>
 <path id="A_to_expression" d="M48.3,31.5 H51.2" fill="none" stroke="#262626" stroke-width="0.2"/>
 <path id="A_to_expression_head" d="M52.2,31.5 l-1.4,-0.55 v1.1 Z" fill="#262626"/>
-<text id="A_expression_name" x="53.000" y="26.800" xml:space="preserve" font-size="2.1167" font-weight="bold" text-anchor="start" fill="#202b3a">Expression sums</text>
+<text id="A_expression_name" x="53.000" y="26.800" xml:space="preserve" font-size="2.1167" font-weight="bold" text-anchor="start" fill="#202b3a">Expression marginals</text>
 <rect id="A_expression_rbar_1" x="53.000" y="30.674" width="2.500" height="3.426" fill="#c98b49" />
 <rect id="A_expression_rbar_2" x="55.900" y="29.503" width="2.500" height="4.597" fill="#c98b49" />
 <rect id="A_expression_rbar_3" x="58.800" y="32.147" width="2.500" height="1.953" fill="#c98b49" />
@@ -90,10 +89,10 @@
 <rect id="A_expression_corig_2" x="79.900" y="28.608" width="2.500" height="5.492" fill="none" stroke="#262626" stroke-width="0.18" stroke-dasharray="0.6 0.4"/>
 <rect id="A_expression_corig_3" x="82.800" y="31.567" width="2.500" height="2.533" fill="none" stroke="#262626" stroke-width="0.18" stroke-dasharray="0.6 0.4"/>
 <rect id="A_expression_corig_4" x="85.700" y="31.230" width="2.500" height="2.870" fill="none" stroke="#262626" stroke-width="0.18" stroke-dasharray="0.6 0.4"/>
-<text id="A_expression_note" x="53.000" y="36.900" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#555555">Keep the original relative sums (V / Σ<tspan font-size="1.78" baseline-shift="sub">ij</tspan> V<tspan font-size="1.78" baseline-shift="sub">ij</tspan>)</text>
+<text id="A_expression_note" x="53.000" y="36.900" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#555555">Keep the original relative marginals (V / Σ<tspan font-size="1.78" baseline-shift="sub">ij</tspan> V<tspan font-size="1.78" baseline-shift="sub">ij</tspan>)</text>
 <path id="A_to_feasible" d="M48.3,46 H51.2" fill="none" stroke="#262626" stroke-width="0.2"/>
 <path id="A_to_feasible_head" d="M52.2,46 l-1.4,-0.55 v1.1 Z" fill="#262626"/>
-<text id="A_feasible_name" x="53.000" y="41.300" xml:space="preserve" font-size="2.1167" font-weight="bold" text-anchor="start" fill="#202b3a">Any feasible choice of sums</text>
+<text id="A_feasible_name" x="53.000" y="41.300" xml:space="preserve" font-size="2.1167" font-weight="bold" text-anchor="start" fill="#202b3a">Any feasible choice of marginals</text>
 <rect id="A_feasible_rbar_1" x="53.000" y="47.454" width="2.500" height="1.146" fill="#c98b49" />
 <rect id="A_feasible_rbar_2" x="55.900" y="46.918" width="2.500" height="1.682" fill="#c98b49" />
 <rect id="A_feasible_rbar_3" x="58.800" y="44.320" width="2.500" height="4.280" fill="#c98b49" />
@@ -112,29 +111,51 @@
 <rect id="A_feasible_corig_2" x="79.900" y="43.108" width="2.500" height="5.492" fill="none" stroke="#262626" stroke-width="0.18" stroke-dasharray="0.6 0.4"/>
 <rect id="A_feasible_corig_3" x="82.800" y="46.067" width="2.500" height="2.533" fill="none" stroke="#262626" stroke-width="0.18" stroke-dasharray="0.6 0.4"/>
 <rect id="A_feasible_corig_4" x="85.700" y="45.730" width="2.500" height="2.870" fill="none" stroke="#262626" stroke-width="0.18" stroke-dasharray="0.6 0.4"/>
-<text id="A_feasible_note" x="53.000" y="51.400" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#555555">Chosen to achieve a desired property</text>
+<text id="A_feasible_note" x="53.000" y="51.400" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#555555">Tailor to a goal, e.g. Poisson bi-whitening (Landa)</text>
 </g>
 <g id="layer_panelB" inkscape:groupmode="layer" inkscape:label="Panel B" transform="translate(105 0)">
 <text id="panel_label_B" x="2.000" y="4.000" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="start" fill="#202b3a">B</text>
-<text id="B_title" x="7.000" y="4.000" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="start" fill="#202b3a">One SVD serves both simplices for any feasible sums</text>
-<text id="B_in" x="37.500" y="11.000" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="middle" fill="#202b3a"><tspan font-weight="bold">Ṽ</tspan>  (scaled data with sums <tspan font-weight="bold">r</tspan>, <tspan font-weight="bold">c</tspan>)</text>
-<path id="B_a1" d="M37.5,12.6 V15.8" fill="none" stroke="#262626" stroke-width="0.2"/>
-<path id="B_a1h" d="M37.5,16.8 l-0.55,-1.4 h1.1 Z" fill="#262626"/>
-<rect id="B_svd_box" x="9.500" y="17.400" width="56.000" height="12.400" fill="#f3f4f5" rx="1" stroke="#616872" stroke-width="0.183"/>
-<text id="B_svd_title" x="37.500" y="22.000" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#202b3a">SVD of marginal-weighted data (Z)</text>
-<text id="B_svd_eq" x="37.500" y="27.000" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="middle" fill="#202b3a">Z = D<tspan font-size="1.78" baseline-shift="sub">r</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.6">−1/2</tspan> Ṽ D<tspan font-size="1.78" baseline-shift="sub">c</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.85">−1/2</tspan> = S<tspan font-size="1.78" baseline-shift="super">T</tspan> Σ R</text>
-<path id="B_a2" d="M37.5,30.2 V31.6" fill="none" stroke="#262626" stroke-width="0.2"/>
-<text id="B_def" x="37.500" y="34.200" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="middle" fill="#202b3a">Define projection bases</text>
-<path id="B_a3" d="M37.5,35 V36.4" fill="none" stroke="#262626" stroke-width="0.2"/>
-<path id="B_fork" d="M19.0,38.2 V36.4 H56.0 V38.2" fill="none" stroke="#262626" stroke-width="0.2"/>
-<path id="B_f1" d="M19.0,39.2 l-0.55,-1.4 h1.1 Z" fill="#262626"/>
-<path id="B_f2" d="M56.0,39.2 l-0.55,-1.4 h1.1 Z" fill="#262626"/>
-<rect id="B_feat_box" x="2.500" y="39.800" width="33.000" height="12.200" fill="#fdf6ea" rx="1" stroke="#ad660c" stroke-width="0.183"/>
-<rect id="B_samp_box" x="39.500" y="39.800" width="33.000" height="12.200" fill="#eef6fb" rx="1" stroke="#347cac" stroke-width="0.183"/>
-<text id="B_feat_title" x="19.000" y="44.300" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#804b13">For feature simplex</text>
-<text id="B_feat_eq" x="19.000" y="49.400" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="middle" fill="#202b3a">Ψ = R D<tspan font-size="1.78" baseline-shift="sub">c</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.85">−1/2</tspan></text>
-<text id="B_samp_title" x="56.000" y="44.300" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#205677">For sample simplex</text>
-<text id="B_samp_eq" x="56.000" y="49.400" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="middle" fill="#202b3a">Φ = S D<tspan font-size="1.78" baseline-shift="sub">r</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.6">−1/2</tspan></text>
+<text id="B_title" x="7.000" y="4.000" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="start" fill="#202b3a">Prescribed marginal scaling &amp; finding projection bases</text>
+<g id="B_sinkhorn">
+<rect id="B_sk_box" x="2.500" y="6.600" width="70.000" height="12.500" fill="#f3f4f5" rx="1" stroke="#616872" stroke-width="0.183"/>
+<text id="B_sk_title" x="37.500" y="9.500" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#202b3a">Sinkhorn–Knopp scaling</text>
+<text id="B_sk_V" x="4.200" y="17.500" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="start" fill="#202b3a">V</text>
+<path id="B_sk_rows" d="M6.65,16.65 H12.45" fill="none" stroke="#262626" stroke-width="0.2"/>
+<path id="B_sk_rowsh" d="M13.45,16.65 l-1.4,-0.55 v1.1 Z" fill="#262626"/>
+<text id="B_sk_rows_l1" x="10.050" y="12.300" xml:space="preserve" font-size="1.94" font-weight="normal" text-anchor="middle" fill="#202b3a">scale rows</text>
+<text id="B_sk_rows_l2" x="10.050" y="14.400" xml:space="preserve" font-size="1.94" font-weight="normal" text-anchor="middle" fill="#202b3a">to <tspan font-weight="bold">r</tspan></text>
+<text id="B_sk_t1" x="14.250" y="17.500" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="start" fill="#202b3a">D<tspan font-size="1.78" baseline-shift="sub">a</tspan><tspan font-size="1.78" baseline-shift="super" dx="0.05">(1)</tspan> V</text>
+<path id="B_sk_cols" d="M22.35,16.65 H28.95" fill="none" stroke="#262626" stroke-width="0.2"/>
+<path id="B_sk_colsh" d="M29.95,16.65 l-1.4,-0.55 v1.1 Z" fill="#262626"/>
+<text id="B_sk_cols_l1" x="26.150" y="12.300" xml:space="preserve" font-size="1.94" font-weight="normal" text-anchor="middle" fill="#202b3a">scale columns</text>
+<text id="B_sk_cols_l2" x="26.150" y="14.400" xml:space="preserve" font-size="1.94" font-weight="normal" text-anchor="middle" fill="#202b3a">to <tspan font-weight="bold">c</tspan></text>
+<text id="B_sk_t2" x="30.750" y="17.500" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="start" fill="#202b3a">D<tspan font-size="1.78" baseline-shift="sub">a</tspan><tspan font-size="1.78" baseline-shift="super" dx="0.05">(1)</tspan> V D<tspan font-size="1.78" baseline-shift="sub">b</tspan><tspan font-size="1.78" baseline-shift="super" dx="0.05">(1)</tspan></text>
+<path id="B_sk_rep1" d="M44.50,16.65 H47.40" fill="none" stroke="#262626" stroke-width="0.2"/>
+<path id="B_sk_rep1h" d="M48.40,16.65 l-1.4,-0.55 v1.1 Z" fill="#262626"/>
+<text id="B_sk_dots" x="49.200" y="17.500" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="start" fill="#202b3a">…</text>
+<path id="B_sk_rep2" d="M52.47,16.65 H55.37" fill="none" stroke="#262626" stroke-width="0.2"/>
+<path id="B_sk_rep2h" d="M56.37,16.65 l-1.4,-0.55 v1.1 Z" fill="#262626"/>
+<text id="B_sk_rep_l1" x="50.430" y="12.300" xml:space="preserve" font-size="1.94" font-weight="normal" text-anchor="middle" fill="#202b3a">repeat until</text>
+<text id="B_sk_rep_l2" x="50.430" y="14.400" xml:space="preserve" font-size="1.94" font-weight="normal" text-anchor="middle" fill="#202b3a">convergence</text>
+<text id="B_sk_end" x="57.170" y="17.500" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="start" fill="#202b3a">Ṽ = D<tspan font-size="1.78" baseline-shift="sub">a</tspan> V D<tspan font-size="1.78" baseline-shift="sub">b</tspan></text>
+</g>
+<text id="B_in" x="39.000" y="23.700" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#202b3a"><tspan font-weight="bold">Ṽ</tspan> with marginals (<tspan font-weight="bold">r</tspan>, <tspan font-weight="bold">c</tspan>)</text>
+<path id="B_a1" d="M37.5,19.1 V25.70" fill="none" stroke="#262626" stroke-width="0.2"/>
+<path id="B_a1h" d="M37.5,26.7 l-0.55,-1.4 h1.1 Z" fill="#262626"/>
+<rect id="B_svd_box" x="2.500" y="27.000" width="70.000" height="8.200" fill="#f3f4f5" rx="1" stroke="#616872" stroke-width="0.183"/>
+<text id="B_svd_title" x="37.500" y="29.900" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#202b3a">SVD of marginal-weighted data (Z)</text>
+<text id="B_svd_eq" x="37.500" y="33.600" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="middle" fill="#202b3a">Z = D<tspan font-size="1.78" baseline-shift="sub">r</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.6">−1/2</tspan> Ṽ D<tspan font-size="1.78" baseline-shift="sub">c</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.85">−1/2</tspan> = S<tspan font-size="1.78" baseline-shift="super">T</tspan> Σ R</text>
+<path id="B_a2" d="M37.5,35.2 V40.6" fill="none" stroke="#262626" stroke-width="0.2"/>
+<text id="B_def" x="39.000" y="38.600" xml:space="preserve" font-size="2.1167" font-weight="normal" text-anchor="start" fill="#202b3a">Define projection bases</text>
+<path id="B_fork" d="M19.0,42.9 V40.6 H56.0 V42.9" fill="none" stroke="#262626" stroke-width="0.2"/>
+<path id="B_f1" d="M19.0,43.9 l-0.55,-1.4 h1.1 Z" fill="#262626"/>
+<path id="B_f2" d="M56.0,43.9 l-0.55,-1.4 h1.1 Z" fill="#262626"/>
+<rect id="B_feat_box" x="2.500" y="44.200" width="33.000" height="8.200" fill="#fdf6ea" rx="1" stroke="#ad660c" stroke-width="0.183"/>
+<rect id="B_samp_box" x="39.500" y="44.200" width="33.000" height="8.200" fill="#eef6fb" rx="1" stroke="#347cac" stroke-width="0.183"/>
+<text id="B_feat_title" x="19.000" y="47.100" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#804b13">For feature simplex</text>
+<text id="B_feat_eq" x="19.000" y="50.800" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="middle" fill="#202b3a">Ψ = R D<tspan font-size="1.78" baseline-shift="sub">c</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.85">−1/2</tspan></text>
+<text id="B_samp_title" x="56.000" y="47.100" xml:space="preserve" font-size="2.4694" font-weight="bold" text-anchor="middle" fill="#205677">For sample simplex</text>
+<text id="B_samp_eq" x="56.000" y="50.800" xml:space="preserve" font-size="2.4694" font-weight="normal" text-anchor="middle" fill="#202b3a">Φ = S D<tspan font-size="1.78" baseline-shift="sub">r</tspan><tspan font-size="1.78" baseline-shift="super" dx="-0.6">−1/2</tspan></text>
 </g>
 
 <g id="layer_panelC" inkscape:groupmode="layer" inkscape:label="Panel C" transform="translate(0 54)">
@@ -316,7 +337,7 @@
 <text id="panel_label_D" x="2" y="3.8" text-anchor="start" font-weight="bold" font-size="2.469" fill="#202b3a">D</text>
 <text id="D_heading" x="7" y="3.8" text-anchor="start" font-weight="bold" font-size="2.4694" fill="#202b3a">Both simplices remain recognizable under different scalings</text>
 <rect id="D_uniform_bar" x="2" y="5.8" width="56" height="7.5" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
-<text id="D_uniform_name" x="30" y="8.8" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Uniform sums</text>
+<text id="D_uniform_name" x="30" y="8.8" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Uniform marginals</text>
 <text id="D_uniform_route" x="30" y="11.9" text-anchor="middle" font-weight="normal" font-size="1.94" fill="#414d5c">Original DualSimplex (Fig. 1)</text>
 <g id="D_uniform_feature_plot" transform="translate(0 -137)"><text id="D_uniform_feature_title" x="17.400" y="153.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.8344px;text-anchor:middle;fill:#804b13"><tspan id="D_uniform_feature_title_run1" style="font-weight:bold">Feature simplex</tspan></text>
 <g id="D_uniform_feature">
@@ -3047,8 +3068,8 @@
 <text id="D_uniform_sample_vertex_label_3" x="37.312" y="161.231" xml:space="preserve" text-anchor="middle" font-weight="bold" font-size="1.7639" fill="#205677">3</text>
 </g></g>
 <rect id="D_expression_bar" x="62" y="5.8" width="56" height="7.5" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
-<text id="D_expression_name" x="90" y="8.8" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Expression sums</text>
-<text id="D_expression_route" x="90" y="11.9" text-anchor="middle" font-weight="normal" font-size="1.94" fill="#414d5c">Reproduce classical correspondence analysis</text>
+<text id="D_expression_name" x="90" y="8.8" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Expression marginals</text>
+<text id="D_expression_route" x="90" y="11.9" text-anchor="middle" font-weight="normal" font-size="1.94" fill="#414d5c">Classical correspondence analysis (Fig. 4)</text>
 <g id="D_expression_feature_plot" transform="translate(0 -137)"><text id="D_expression_feature_title" x="77.400" y="153.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.8344px;text-anchor:middle;fill:#804b13"><tspan id="D_expression_feature_title_run1" style="font-weight:bold">Feature simplex</tspan></text>
 <g id="D_expression_feature">
 <rect id="D_expression_feature_plane_bg" x="67.900" y="155.300" width="19.000" height="19.000" style="fill:#e69f00;stroke:none;stroke-width:0.1411;fill-opacity:0.04"/>
@@ -5778,8 +5799,8 @@
 <text id="D_expression_sample_vertex_label_3" x="98.468" y="162.307" xml:space="preserve" text-anchor="middle" font-weight="bold" font-size="1.7639" fill="#205677">3</text>
 </g></g>
 <rect id="D_arbitrary_bar" x="122" y="5.8" width="56" height="7.5" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
-<text id="D_arbitrary_name" x="150" y="8.8" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Arbitrary feasible sums</text>
-<text id="D_arbitrary_route" x="150" y="11.9" text-anchor="middle" font-weight="normal" font-size="1.94" fill="#414d5c">For example, 10× row sums for markers of component 3</text>
+<text id="D_arbitrary_name" x="150" y="8.8" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Arbitrary feasible marginals</text>
+<text id="D_arbitrary_route" x="150" y="11.9" text-anchor="middle" font-weight="normal" font-size="1.94" fill="#414d5c">For example, 10× row marginals for markers of component 3</text>
 <g id="D_arbitrary_feature_plot" transform="translate(0 -137)"><text id="D_arbitrary_feature_title" x="137.400" y="153.400" xml:space="preserve" style="font-family:'Liberation Sans',Arial,sans-serif;font-size:1.8344px;text-anchor:middle;fill:#804b13"><tspan id="D_arbitrary_feature_title_run1" style="font-weight:bold">Feature simplex</tspan></text>
 <g id="D_arbitrary_feature">
 <rect id="D_arbitrary_feature_plane_bg" x="127.900" y="155.300" width="19.000" height="19.000" style="fill:#e69f00;stroke:none;stroke-width:0.1411;fill-opacity:0.04"/>
@@ -8509,11 +8530,11 @@
 <text id="D_arbitrary_sample_vertex_label_3" x="157.316" y="163.907" xml:space="preserve" text-anchor="middle" font-weight="bold" font-size="1.7639" fill="#205677">3</text>
 </g></g>
 <path id="D_bracket" d="M5,43.6 v1 H175 v-1" stroke="#758090" stroke-width=".16" fill="none"/>
-<text id="D_link" x="90" y="48" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Ω M X = Σ holds for every feasible choice of sums</text>
+<text id="D_link" x="90" y="48" text-anchor="middle" font-weight="bold" font-size="2.15" fill="#202b3a">Ω M X = Σ holds for every feasible choice of marginals</text>
 </g>
 <g id="layer_panelE" inkscape:groupmode="layer" inkscape:label="Panel E — Estimation" transform="translate(0 159.5)">
 <text id="panel_label_E" x="2" y="3.6" text-anchor="start" font-weight="bold" font-size="2.469" fill="#202b3a">E</text>
-<text id="E_heading" x="7" y="3.6" text-anchor="start" font-weight="bold" font-size="2.4694" fill="#202b3a">Generalized DualSimplex workflow</text>
+<text id="E_heading" x="7" y="3.6" text-anchor="start" font-weight="bold" font-size="2.4694" fill="#202b3a">Generalized DualSimplex (GDS) workflow</text>
 <g transform="translate(0 -186)" id="E_matrices"><g id="E_data_grid" transform="translate(0 0.7)">
 <g id="E_data_grid_cells">
 <rect id="E_data_grid_r1_c1" x="3.200" y="193.200" width="1.500" height="1.500" style="fill:#3daec7;stroke:#ffffff;stroke-width:0.1411"/>
@@ -8605,7 +8626,7 @@
 <path id="E_arrow0" d="M31.45,11.4 H34.7" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_arrow0_tip" d="M35.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
 <rect id="E_step0" x="36" y="6.6" width="18" height="9.6" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
 <text id="E_action0" x="45.0" y="10.6" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">Scale data</text>
-<text id="E_detail0" x="45.0" y="13.65" text-anchor="middle" font-weight="normal" font-size="2.04" fill="#202b3a">Obtain Ṽ, <tspan font-weight="bold">r</tspan>, <tspan font-weight="bold">c</tspan></text>
+<text id="E_detail0" x="45.0" y="13.65" text-anchor="middle" font-weight="normal" font-size="2.04" fill="#202b3a">Obtain Ṽ</text>
 <path id="E_arrow1" d="M54.45,11.4 H57.7" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_arrow1_tip" d="M58.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
 <rect id="E_step1" x="59" y="6.6" width="30" height="9.6" rx=".85" stroke="#758090" stroke-width=".16" fill="#f2f4f6"/>
 <text id="E_action1" x="74.0" y="10.6" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">Marginal-weighted SVD</text>
@@ -8619,8 +8640,4 @@
 <text id="E_action3" x="134.5" y="10.6" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">Reconstruct factors</text>
 <text id="E_detail3" x="134.5" y="13.65" text-anchor="middle" font-weight="bold" font-size="2.04" fill="#202b3a">and undo scaling</text>
 <path id="E_out" d="M147.4,11.4 H150.7" fill="none" stroke="#586577" stroke-width=".19"/><path id="E_out_tip" d="M151.6,11.4 l-1.1,-.47 v.94 Z" fill="#586577"/>
-<text id="E_panel_ref0" x="45.000" y="18.600" xml:space="preserve" text-anchor="middle" font-weight="normal" font-size="1.8344" fill="#555555">Panel A</text>
-<text id="E_panel_ref1" x="74.000" y="18.600" xml:space="preserve" text-anchor="middle" font-weight="normal" font-size="1.8344" fill="#555555">Panel B</text>
-<text id="E_panel_ref2" x="105.500" y="18.600" xml:space="preserve" text-anchor="middle" font-weight="normal" font-size="1.8344" fill="#555555">Panel C</text>
-<text id="E_panel_ref3" x="134.500" y="18.600" xml:space="preserve" text-anchor="middle" font-weight="normal" font-size="1.8344" fill="#555555">Panels C and A</text>
 </g></svg>

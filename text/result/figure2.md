@@ -5,8 +5,8 @@ It therefore tends to upweight low-expression features and samples and downweigh
 When low-expression features are mostly noise, this noise can then dominate the observed variance.
 At SNR $10$, it did so under clipped normal, Poisson and NB noise, but not under multiplicative noise (Fig. 1F).
 Recovery also deteriorated more under these three noise models as SNR fell (Fig. 1B).
-An intuitive alternative is to choose row and column sums that reflect how much each feature and sample should contribute.
-The same Sinkhorn–Knopp algorithm can scale the data to any feasible pair of positive row and column sums<sup>ref:Idel</sup> (Fig. 2A; Methods).
+An intuitive alternative is to choose row and column sums (marginals) that reflect how much each feature and sample should contribute.
+The same Sinkhorn–Knopp algorithm can scale the data to any feasible pair of positive row and column sums<sup>ref:Idel</sup> (Fig. 2B; Methods).
 A pair is feasible if a non-negative matrix with the same zero pattern as the data has those sums.
 The simplest example keeps the original relative sums, which only requires dividing the data by their grand total (Expression scaling; Fig. 2A, middle).
 We can also derive the sums from a scaling designed for a specific goal, such as Landa's Poisson bi-whitening<sup>ref:Landa-2022</sup>, which is designed to balance noise variance across features and samples (see next section).
@@ -68,7 +68,7 @@ In these rescaled axes, the first direction is perpendicular to the simplex plan
 In the original axes, the first rows of $\Phi$ and $\Psi$ are constant, with every entry equal to $1/\sqrt T$, and are perpendicular to the sum-to-one planes, as in the original DualSimplex pipeline.
 Every profile therefore has first coordinate $1/\sqrt T$, and the other $k-1$ coordinates locate it within the simplex plane.
 
-Both Uniform and Expression scaling are special cases of positive diagonal scaling, $\widetilde V=D_a V D_b$, where $\mathbf a$ and $\mathbf b$ contain positive row and column multipliers (Fig. 2A).
+Both Uniform and Expression scaling are special cases of positive diagonal scaling, $\widetilde V=D_a V D_b$, where $\mathbf a$ and $\mathbf b$ contain positive row and column multipliers (Fig. 2A,B).
 To see how this scaling preserves the link between the simplices, we can write $\widetilde V=(D_a W)(H D_b)$.
 Normalizing the columns of $D_a W$ and the rows of $H D_b$ to sum-to-one gives $\widetilde W$ and $\widetilde H$.
 For each component, the product of its column sum in $D_a W$ and its row sum in $H D_b$ is its total in $\widetilde V$, and collecting these component totals in a diagonal matrix $M$ gives $\widetilde V=\widetilde W M\widetilde H$.
@@ -86,7 +86,7 @@ The diagonal link also provides an objective for fitting both sets of vertices j
 Though vertex positions, component totals and nontrivial singular values can change with scaling, the link holds for every feasible choice of row and column sums.
 These sums therefore become tunable parameters.
 
-For a feasible pair of target sums, the Sinkhorn–Knopp algorithm alternately rescales rows and columns and converges to the unique scaled matrix $\widetilde V=D_a V D_b$ with those sums<sup>ref:Idel</sup> (Methods).
+For a feasible pair of target sums, the Sinkhorn–Knopp algorithm alternately rescales rows and columns and converges to the unique scaled matrix $\widetilde V=D_a V D_b$ with those sums<sup>ref:Idel</sup> (Fig. 2B; Methods).
 The same sums set the axis multipliers $1/\sqrt{r_i}$ and $1/\sqrt{c_j}$, so scaling and marginal weighting together multiply each entry $V_{ij}$ by $a_i b_j/\sqrt{r_i c_j}$ to obtain $Z_{ij}$.
 In one illustrative, exactly factorizable rank-$3$ $V$, both simplices remained recognizable in coordinates 2 and 3 under Uniform scaling, Expression scaling and an arbitrary choice with equal column sums and row sums 10 times as large for the markers of component 3 as for all other features (Fig. 2D).
 
