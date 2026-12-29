@@ -32,7 +32,7 @@ When both sets are drawn in principal coordinates, a task and the performer who 
 GDS further asks whether all positions can be explained as mixtures of a few components, and fits their corners in both maps together (Fig. 4F).
 With three components, the corners lay close to the wife, the husband and jointly in the performer map, and to laundry, repairs and holidays in the task map.
 Most other tasks fell between these corners; tidying, for example, lay about halfway between laundry and holidays.
-GDS pairs the corners of the two sets by component, and the same fitted components pair them in all three common CA maps (Supplementary Fig. X4).
+GDS pairs the corners of the two sets by component, and the same fitted components pair them in the other common CA maps as well (Supplementary Fig. X4).
 Such mixtures have been studied with latent budget analysis <sup>ref:deLeeuw-1991,vanderHeijden-1999</sup>; GDS links the corners of the row and column maps and extends the same geometry to other row and column marginals (Fig. 2).
 Empirical scaling therefore places GDS on the established map of CA, and GDS adds the corners.
 Because of this link, we used Empirical marginals for the tumor data that follow; it does not show that they are the best choice for every dataset.

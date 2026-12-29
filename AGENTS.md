@@ -19,7 +19,7 @@ Rules for all agents in `general_dual_simplex_manuscript`. The user often reads 
 Decided by the user on 2026-12-29 (`artifact/decisions.md`); follow them in all new figures, captions, READMEs and text. Formulas are in `README.md`, "Mathematical Notation". Do not rewrite older records in `artifact/`.
 
 - **Empirical** scaling or marginals, not "Expression": it divides the data by the grand total, which preserves the relative row and column marginals. The package option stays `type = "expression"` until the user renames it, and saved data may carry the old label. Keep "expression" for gene expression ("expression bin", "mean expression").
-- **Marginals**, not "sums", for `r`, `c` and the choice of scaling (Uniform, Empirical, Landa marginals). "Sums" only for literal sums: the definition at first use, the notes in Figure 2A, raw data, and `W` or `H`.
+- **Marginals**, not "sums", for `r`, `c` and the choice of scaling (Uniform, Empirical, Landa marginals). Exception: Figure 4A and 4B explain correspondence analysis and call `r` and `c` "masses"; 4C connects the two terms. "Sums" only for literal sums: the definition at first use, the notes in Figure 2A, raw data, and `W` or `H`.
 - **Marginal-weighted matrix (Z)**, not "standardized matrix"; "Marginal-weighted SVD"; **Marginal-Weighted Dual Simplex Theorem**. "Standardized Pearson residuals" (Figure 4) is a different term and stays.
 - **`D`**, not `M`, for the diagonal matrix of component totals: `Ω D X = Σ`.
 - **`diag(r)`, `diag(√r)⁻¹`** (same for `c`) in artwork; `D_r`, `D_r^{-1/2}` in text and Methods. `D_a` and `D_b` everywhere. Captions define what their artwork uses.

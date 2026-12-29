@@ -378,7 +378,7 @@ c(get_hidden_part(ca_task), get_hidden_part(ca_performer)) %>%
 ```
 
 
-# F: GDS finds the corners
+# F: GDS fits paired corners
 The rows of `X` are the corners of the task map, and the columns of `Omega` those of the performer map.
 
 ```{r}

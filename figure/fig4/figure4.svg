@@ -3324,7 +3324,7 @@
          font-size="2.469"
          fill="#202b3a"
          text-anchor="start"
-         font-weight="bold">Overlaid CA maps leave pairs apart</text>
+         font-weight="bold">Associated tasks and performers can lie apart</text>
       <text
          id="E-note"
          x="7.000"
@@ -3691,7 +3691,7 @@
        id="Panel_F">
       <text
          id="panel-letter-F"
-         x="63"
+         x="66"
          y="104.5"
          font-size="2.469px"
          fill="#202b3a"
@@ -3699,12 +3699,12 @@
          font-weight="bold">F</text>
       <text
          id="panel-heading-F"
-         x="68.000"
+         x="71.000"
          y="104.500"
          font-size="2.469"
          fill="#202b3a"
          text-anchor="start"
-         font-weight="bold">GDS finds the corners of the CA map</text>
+         font-weight="bold">GDS fits paired corners to the CA maps</text>
       <g
          id="F-tasks">
         <line
