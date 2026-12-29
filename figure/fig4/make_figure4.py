@@ -1,4 +1,4 @@
-"""First draft of figure4.svg from data/*.csv (180 mm wide, mm units, editable text).
+"""Four-panel version of 2026-12-28 from data/*.csv (180 mm wide, mm units, editable text). It does not draw the current six-panel figure4.svg.
 Run from the manuscript root. figure4.svg is the master once edited by hand: this script never overwrites it."""
 import csv, os, sys
 from xml.sax.saxutils import escape

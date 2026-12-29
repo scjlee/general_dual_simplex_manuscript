@@ -1,7 +1,7 @@
 ---
 title: "Figure 4: correspondence analysis and GDS on the housetasks table"
 author: "Claude, for Chia-Jung Lee"
-date: "2026-12-27"
+date: "2026-12-29"
 output:
   html_document:
     toc: true
@@ -19,7 +19,7 @@ Run the chunks in order, or render from the repository root (about 15 seconds):
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript -e 'rmarkdown::render("figure/fig4/figure4_components.Rmd")'
 ```
 
-The plots show the same values as the figure. Fonts, sizes and label positions differ, because the final artwork is the hand-editable `figure4.svg` (first drawn by `make_figure4.py`).
+The plots show the same values as the figure. Fonts, sizes and label positions differ, because the final artwork is the hand-editable `figure4.svg` (edited by hand; six panels since 2026-12-29). The code uses `n` for the total count, which the figure calls `N`.
 
 
 ```{r setup, message=FALSE}
@@ -199,7 +199,7 @@ p_columns + plot_spacer() + p_counts + p_rows +
 
 
 # B: expected counts and Pearson residuals
-If tasks and performers were independent, the expected count would be `n × row mass × column mass`.
+If tasks and performers were independent, the expected count would be `N × row mass × column mass`.
 
 ```{r}
 expected <- n * outer(row_mass, column_mass)
@@ -221,7 +221,27 @@ p_expected + p_residual
 ```
 
 
-# C: Z separates independence from association
+# C: Empirical marginals need only division by the total
+One round of Sinkhorn–Knopp scaling with the masses as targets. The row step multiplies every row by `1 / N`; the column step then multiplies every column by 1.
+
+```{r}
+row_factor <- row_mass / rowSums(V)
+row_scaled <- scale_rows(V, row_factor)
+column_factor <- column_mass / colSums(row_scaled)
+V_scaled <- scale_columns(row_scaled, column_factor)
+
+one_round_gap <- c(
+  "row factors = 1 / N" = max_gap(row_factor * n, 1),
+  "column factors = 1" = max_gap(column_factor, 1),
+  "scaled matrix = V / N" = max_gap(V_scaled, V / n),
+  "row marginals = r" = max_gap(rowSums(V_scaled), row_mass)
+)
+one_round_gap
+stopifnot(one_round_gap < 1e-12)
+```
+
+
+# D: Z separates independence from association
 `Z` is the table of proportions, with each entry divided by the square roots of its row mass and column mass.
 
 ```{r}
@@ -264,7 +284,8 @@ sum(association_k^2) / sum(standardized^2)
 ```
 
 
-# C and D: CA and GDS give the same coordinates
+# E: CA and GDS give the same coordinates
+Panel E draws both sets in one plot; here they are drawn side by side.
 
 ## CA
 SVD of the standardized residuals, then principal coordinates.
@@ -284,7 +305,8 @@ ca_task <- get_principal(ca_svd$u, row_mass)
 ca_performer <- get_principal(ca_svd$v, column_mass)
 ```
 
-## GDS with Expression sums
+## GDS with Empirical marginals
+The package option is still called `expression`.
 Dimension 1 is constant, so CA axes 1 and 2 are GDS dimensions 2 and 3.
 
 ```{r}
@@ -327,7 +349,7 @@ ca_gds_gap <- max(
 ca_gds_gap
 ```
 
-The agreement follows from the algebra in C. It is an illustration, not a validation.
+The agreement follows from the algebra in D. It is an illustration, not a validation.
 
 ```{r, fig.width=9, fig.height=4.5}
 percent <- round(100 * inertia)
@@ -356,7 +378,7 @@ c(get_hidden_part(ca_task), get_hidden_part(ca_performer)) %>%
 ```
 
 
-# D: GDS finds the corners
+# F: GDS finds the corners
 The rows of `X` are the corners of the task map, and the columns of `Omega` those of the performer map.
 
 ```{r}
@@ -408,7 +430,7 @@ round(task_corner, 3)
 round(performer_corner, 3)
 ```
 
-Corners with the same number belong to the same component. This solver fits the link `Omega M X = Sigma` only approximately, so the gap is not 0; compare it with the singular values in `Sigma`:
+Corners with the same number belong to the same component. This solver fits the link `Omega D X = Sigma` (`M` in the package) only approximately, so the gap is not 0; compare it with the singular values in `Sigma`:
 
 ```{r}
 link_gap <- max_gap(t(performer_corner) %*% diag(corner_mass) %*% task_corner, diag(sigma))
@@ -467,7 +489,7 @@ all_ca_points <- rbind(ca_task_map, ca_performer_map)
 all_corners <- rbind(task_corner, performer_corner)[, MAP_DIMS]
 
 compare_dt <- data.table(
-  panel = c("A", "A", "B", "B", "D", "D", "D"),
+  panel = c("A", "A", "B", "B", "E, F", "E", "F"),
   value = c("counts", "masses", "expected counts", "Pearson residuals", "GDS coordinates", "CA coordinates", "corners"),
   largest_gap = c(
     max_gap(stored_counts$count, as.vector(V)),
