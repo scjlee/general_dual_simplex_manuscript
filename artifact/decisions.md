@@ -2237,3 +2237,25 @@ Decision. The user chose option 2 after seeing the mock. 4C now lists the coordi
 Evidence. Coordinates recalculated from `figure/fig4/data/counts.csv` with the two formulas match the stored GDS and CA coordinates within 5e-15, ignoring signs. It is an identity under Expression marginals, not a test. gpt-6.3-astra found no mathematical or plotting errors (`artifact/handoff/20261228-1745_astra_fig4_four-panel_review_response.md`). The CA formula has not been compared with Greenacre's textbook.
 
 Revisit if. Readers find 4C too dense, or take the sum to `k` in 4C as exact for `k = 3`.
+
+## 2026-12-29 — Use general wording, Ω D X and a named theorem in Figure 2
+
+Context. The user discussed Figure 2 with their supervisor, who wanted the gray notes in 2A to have a physical meaning and found "Expression" confusing as the name of a scaling. The framework is not limited to expression data.
+
+Options. Name of the scaling that keeps the marginals of `V`: Empirical, Observed (clashes with `V_obs`), Original (clashes with "Original DualSimplex" in 2D) or Data-derived (also true of Landa). Theorem in 2C: "General", "Marginal" or "Marginal-Weighted Dual Simplex Theorem". Example of a free choice in 2A: variance, or informative features and reliable samples.
+
+Decision. (User) The changes to `figure/fig2/figure2.svg` are:
+
+- 2A: `V = WH` above the matrix and "m rows, n columns" below it; "Empirical marginals" and "Any feasible choice tailored to goal"; notes "Row sums = 1/m; column sums = 1/n", "Row sums ∝ feature mean; column sums ∝ sample total" and "E.g. row (column) sums ∝ feature (sample) variance", with bars computed from the drawn matrix; "high mean" and "low mean" beside it.
+- 2B: no panel title, and the label B sits left of the diagram to give it more height; the first box is "Prescribed marginal Sinkhorn–Knopp scaling".
+- 2C and 2D: `Ω D X = Σ` replaces `Ω M X = Σ`, without the line that explained `M`; the box in 2C is "Marginal-Weighted Dual Simplex Theorem", in line with "Marginal-weighted SVD" in 2E.
+- Marginal matrices in the artwork are `diag(r)`, `diag(c)`, `diag(√r)` and `diag(√c)`; `D_a` and `D_b` stay, and the text keeps `D_r` and `D_c`. `README.md` and `text/result/figure2.md` now write `D` for the component totals.
+- Figure PDFs are exported only on request (`AGENTS.md`).
+
+These replace the 2B title and the notes in 2A of 2026-12-28. The review target remains `figure/fig2/figure2.png` and the editable master `figure/fig2/figure2.svg`.
+
+Evidence. GPT-6.3-Astra found every rewritten formula equal to the old one (`artifact/handoff/20261229-0440_fig2_supervisor_changes_review.md`). GPT-6.3-Astra and Gemini 4 Neon found the notes, variance bars and `D` notation correct (`artifact/handoff/20261229-1700_committee_fig2_wording_and_variance_bars_response.md`). In the drawn matrix the variance bars resemble the empirical ones; this is not a general property.
+
+Open (`todo.md`): rename "Expression" to "Empirical" outside Figure 2, together with the package option, which the user will change before submission; write the theorem and its proof with the text. The user expects the main statement to be similar to the Dual Simplex Theorem of Kleverov et al.
+
+Revisit if. Readers confuse `D` with `D_a`, `D_b` or `D_r`, take the variance example for a recommendation, or cannot say why uniform marginals are not always used.

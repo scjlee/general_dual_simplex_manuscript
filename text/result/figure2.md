@@ -71,17 +71,17 @@ Every profile therefore has first coordinate $1/\sqrt T$, and the other $k-1$ co
 Both Uniform and Expression scaling are special cases of positive diagonal scaling, $\widetilde V=D_a V D_b$, where $\mathbf a$ and $\mathbf b$ contain positive row and column multipliers (Fig. 2A,B).
 To see how this scaling preserves the link between the simplices, we can write $\widetilde V=(D_a W)(H D_b)$.
 Normalizing the columns of $D_a W$ and the rows of $H D_b$ to sum-to-one gives $\widetilde W$ and $\widetilde H$.
-For each component, the product of its column sum in $D_a W$ and its row sum in $H D_b$ is its total in $\widetilde V$, and collecting these component totals in a diagonal matrix $M$ gives $\widetilde V=\widetilde W M\widetilde H$.
+For each component, the product of its column sum in $D_a W$ and its row sum in $H D_b$ is its total in $\widetilde V$, and collecting these component totals in a diagonal matrix $D$ gives $\widetilde V=\widetilde W D\widetilde H$.
 Row normalization of $\widetilde V$ expresses each feature profile as a convex combination of rows of $\widetilde H$.
 Column normalization expresses each sample profile as a convex combination of columns of $\widetilde W$.
 The projections $\Phi$ and $\Psi$ diagonalize $\widetilde V$, giving $\Phi\widetilde V\Psi^T=SZR^T=\Sigma$.
 The projected feature vertices $X=\widetilde H\Psi^T$ and sample vertices $\Omega=\Phi\widetilde W$ therefore satisfy a diagonal link similar to the original DualSimplex approach (Fig. 2C):
 
 $$
-\Omega M X=\Phi\widetilde V\Psi^T=\Sigma.
+\Omega D X=\Phi\widetilde V\Psi^T=\Sigma.
 $$
 
-For a given SVD and total $T$, the shared first coordinate $1/\sqrt T$ lets the feature vertices $X$ determine the sample vertices $\Omega$ and component totals $M$, and vice versa.
+For a given SVD and total $T$, the shared first coordinate $1/\sqrt T$ lets the feature vertices $X$ determine the sample vertices $\Omega$ and component totals $D$, and vice versa.
 The diagonal link also provides an objective for fitting both sets of vertices jointly, as in the original DualSimplex approach<sup>ref:Kleverov</sup> (Methods).
 Though vertex positions, component totals and nontrivial singular values can change with scaling, the link holds for every feasible choice of row and column sums.
 These sums therefore become tunable parameters.

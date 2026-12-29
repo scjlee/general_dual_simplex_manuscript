@@ -15,7 +15,7 @@ Message: CA draws the map; GDS finds its corners (`artifact/decisions.md`, 2026-
 ## For the caption
 
 - Panel C: at `k = 3` the equation is an approximation for this table.
-- Panel D: corners with the same number belong to the same component (`Ω M X ≈ Σ`; this solver fits the link softly, largest error 0.056 against singular values 1, 0.74 and 0.67); the figure no longer says so.
+- Panel D: corners with the same number belong to the same component (`Ω D X ≈ Σ`; this solver fits the link softly, largest error 0.056 against singular values 1, 0.74 and 0.67); the figure no longer says so.
 - The third CA axis (11.4% of inertia) is not shown. It holds 89% of the squared distance of Alternating from the average and 88% of that of Official.
 - The fit is approximate: Repairs lies outside the triangle (share −0.11 for corner 1). Laundry and Holidays (−0.03) and Tidying (−0.01) are slightly outside. In the performer map, Wife (−0.06 for corner 2) and Husband (−0.05 for corner 1) lie outside, because the corners are slightly inside the performers.
 - 49 of 50 random starts gave the same corners in both maps (within 0.001); the other one did not stop within 100,000 updates and has a far higher loss (1.90 against 0.0056; `figure4_components.Rmd`). With the default of 10,000 updates no start reaches the stopping rule. The positivity solver, used until 2026-12-27, puts the task corners within 0.04 and the performer corners within 0.14 of these.

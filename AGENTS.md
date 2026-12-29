@@ -19,7 +19,7 @@ Rules for all agents in `general_dual_simplex_manuscript`. The user often reads 
 - After the first hand edit, the SVG is the master: generators replace only named data groups and preserve all other edits. Keep numbered edit backups in `out/`, edit, and ask the user to use File → Revert (diff by queried boxes/text, not XML lines).
 - Follow the final artwork constraints in `README.md` (`figure/fig1/reference/artwork-guide.pdf`: 88/180 mm, 5–7 pt sans-serif, RGB, editable vectors).
 - SVG conventions: mm `viewBox`, Inkscape layers, readable ids, real text, house line weights 0.4–0.6 pt; a `<text>` with `sodipodi:role="line"` tspans needs its own `x`/`y`.
-- Verify every figure edit by exporting 600 dpi PNG (`inkscape <svg> --export-type=png --export-dpi=600`), opening the PNG, and checking text bounds with `inkscape --query-all`. Return editable SVG, PDF and 600 dpi PNG paths together.
+- Verify every figure edit by exporting 600 dpi PNG (`inkscape <svg> --export-type=png --export-dpi=600`), opening the PNG, and checking text bounds with `inkscape --query-all`. Return the editable SVG and 600 dpi PNG paths together; export a PDF only when the user asks.
 - Active figure promotion: when the user selects a new main figure, record it in `artifact/decisions.md` and state both the active review target and the editable master immediately below the title of `figure/<figN>/README.md`.
 
 ## Record and agents
@@ -45,3 +45,4 @@ One line per lesson, dated.
 
 - 2026-12-08: Never label a paper's notation or matrix form as "explicit" unless inspected in the primary text; distinguish a paper's stated equation (e.g., scalar or rank-1 sum) from an algebraically equivalent rewrite.
 - 2026-12-18: When several versions of a figure coexist, name the user-selected review target and the editable master separately before reviewing or regenerating.
+- 2026-12-29: Do not export figure PDFs unless the user asks; they rarely use them. An existing PDF may be older than its SVG, so check before citing it.
