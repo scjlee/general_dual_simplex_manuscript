@@ -3502,6 +3502,7 @@
            text-anchor="start"
            font-weight="bold"
            id="text279">Performers</text>
+<ellipse id="E-pair-Holidays" cx="37.412" cy="120.400" rx="4.038" ry="1.35" transform="rotate(104.16 37.412 120.400)" fill="none" stroke="#202b3a" stroke-width="0.176" stroke-dasharray="0.7 0.5"/>
         <circle
            cx="21.906"
            cy="142.839"
@@ -3635,7 +3636,7 @@
            fill="#2a78a8"
            id="rect295" />
         <text
-           x="39.682"
+           x="40.1"
            y="118.345"
            font-size="1.764"
            fill="#804b13"
@@ -3656,7 +3657,7 @@
            text-anchor="middle"
            id="text297">Driving</text>
         <text
-           x="38.343"
+           x="38.9"
            y="123.654"
            font-size="1.764"
            fill="#205677"

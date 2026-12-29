@@ -1,0 +1,274 @@
+---
+title: "Supplement to Figure 4: changing the CA map preserves the corner weights of one GDS fit"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-29"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    self_contained: true
+---
+
+
+Correspondence analysis (CA) can draw tasks and performers in one map in three common ways. This report places the points and the GDS corners of Figure 4 in all three, and checks what changes and what stays the same. Supplementary Figure X4 draws maps A and B; map C is Figure 4E and is kept here only for comparison. Nothing is fitted here: points and corners come from `figure/fig4/data/`, made by `figure/fig4/extract_data.R` and explained in `figure/fig4/figure4_components.Rmd`.
+
+Run the chunks in order, or render from the repository root. The report writes `figure/fig4S/data/`, which `make_figure4S.py` draws:
+
+```sh
+Rscript -e 'rmarkdown::render("figure/fig4S/figure4S_components.Rmd")'
+```
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+INPUT_DIR <- file.path(PROJ_DIR, "figure", "fig4", "data")
+OUT_DIR <- file.path(PROJ_DIR, "figure", "fig4S", "data")
+
+MAPS <- c(
+  "A" = "Asymmetric: performers in standard coordinates",
+  "B" = "Asymmetric: tasks in standard coordinates",
+  "C" = "Symmetric: both in principal coordinates (Figure 4E)"
+)
+LABELLED_TASKS <- c("Laundry", "Main meal", "Dinner", "Driving", "Repairs", "Finances", "Holidays")
+SET_COLORS <- c("task" = "#a85f12", "performer" = "#2a78a8")
+
+
+dir.create(OUT_DIR, showWarnings = F, recursive = T)
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic(base_size = 11))
+```
+
+
+# Functions
+```{r}
+max_gap <- function(x, y) max(abs(unname(x) - unname(y)))
+
+
+get_matrix <- function(dt, columns, names) {
+  dt[, columns, with = F] %>%
+    as.matrix() %>%
+    `dimnames<-`(list(names, c("x", "y")))
+}
+
+
+# Corner weights (barycentric coordinates) of every point; they add up to 1, and are negative outside the triangle
+get_weight <- function(points, corners) cbind(1, points) %*% solve(cbind(1, corners))
+
+
+# Distance between every row of x and every row of y
+get_distance <- function(x, y) {
+  outer(rownames(x), rownames(y), Vectorize(\(i, j) sqrt(sum((x[i, ] - y[j, ])^2)))) %>%
+    `dimnames<-`(list(rownames(x), rownames(y)))
+}
+
+
+to_table <- function(mtx_list, set) {
+  mtx_list %>%
+    lapply(as.data.table, keep.rownames = "id") %>%
+    rbindlist(idcol = "map") %>%
+    cbind(set = set)
+}
+```
+
+
+# Points and corners of Figure 4
+Principal coordinates of the tasks and performers, and the corners fitted by GDS in the same two maps.
+
+```{r}
+point_dt <- fread(file.path(INPUT_DIR, "coordinates.csv"))
+corner_dt <- fread(file.path(INPUT_DIR, "corners.csv"))
+count_dt <- fread(file.path(INPUT_DIR, "counts.csv"))
+
+tasks <- point_dt[set == "task", id]
+performers <- point_dt[set == "arrangement", id]
+
+principal <- list(
+  "task" = get_matrix(point_dt[set == "task"], c("gds2", "gds3"), tasks),
+  "performer" = get_matrix(point_dt[set == "arrangement"], c("gds2", "gds3"), performers)
+)
+corner <- list(
+  "task" = get_matrix(corner_dt[set == "task"], c("x", "y"), 1:3),
+  "performer" = get_matrix(corner_dt[set == "arrangement"], c("x", "y"), 1:3)
+)
+mass <- point_dt[["sum"]] %>%
+  setNames(nm = point_dt$id)
+```
+
+
+# Standard coordinates
+Standard coordinates are principal coordinates divided by the singular value of each axis, so that the weighted mean square is 1 on each axis. The singular values follow from the points themselves, and must be the same for tasks and performers.
+
+```{r}
+sigma <- sqrt(colSums(mass[tasks] * principal$task^2))
+sigma_performer <- sqrt(colSums(mass[performers] * principal$performer^2))
+rbind(sigma, sigma_performer)
+stopifnot(max_gap(sigma, sigma_performer) < 1e-10)
+
+to_standard <- function(mtx) sweep(mtx, MARGIN = 2, STATS = sigma, FUN = `/`)
+```
+
+
+# Three maps
+Corners are divided by the same numbers as the points of their set.
+
+```{r}
+point_maps <- list(
+  "task" = list(
+    "A" = principal$task,
+    "B" = to_standard(principal$task),
+    "C" = principal$task
+  ),
+  "performer" = list(
+    "A" = to_standard(principal$performer),
+    "B" = principal$performer,
+    "C" = principal$performer
+  )
+)
+corner_maps <- list(
+  "task" = list(
+    "A" = corner$task,
+    "B" = to_standard(corner$task),
+    "C" = corner$task
+  ),
+  "performer" = list(
+    "A" = to_standard(corner$performer),
+    "B" = corner$performer,
+    "C" = corner$performer
+  )
+)
+
+all_points <- rbind(
+  to_table(point_maps$task, "task"),
+  to_table(point_maps$performer, "performer")
+)
+all_corners <- rbind(
+  to_table(corner_maps$task, "task"),
+  to_table(corner_maps$performer, "performer")
+)
+setnames(all_corners, "id", "corner")
+```
+
+```{r, fig.width=12, fig.height=5}
+label_dt <- all_points[id %in% c(LABELLED_TASKS, performers)]
+
+ggplot(all_points, aes(x = x, y = y, color = set, shape = set)) +
+  geom_polygon(data = all_corners, aes(group = set), fill = NA, linetype = "dashed") +
+  geom_point(aes(fill = set), size = 1.8) +
+  geom_point(data = all_corners, size = 4, stroke = 1, fill = NA, show.legend = F) +
+  geom_text(
+    data = all_corners,
+    aes(label = corner),
+    nudge_x = ifelse(all_corners$set == "task", -0.18, 0.18),
+    fontface = "bold",
+    size = 3,
+    show.legend = F
+  ) +
+  ggrepel::geom_text_repel(data = label_dt, aes(label = id), size = 3, seed = 1, show.legend = F) +
+  scale_color_manual(values = SET_COLORS) +
+  scale_fill_manual(values = SET_COLORS) +
+  scale_shape_manual(values = c("task" = 21, "performer" = 22)) +
+  coord_equal() +
+  facet_wrap(vars(map), labeller = as_labeller(MAPS)) +
+  labs(x = "CA axis 1", y = "CA axis 2", color = NULL, fill = NULL, shape = NULL, caption = "Open symbols: GDS corners; the same number marks the same component") +
+  theme(legend.position = "bottom")
+```
+
+
+# What the asymmetric maps mean
+In A, every task is the average of the performers, weighted by who does the task. In B, every performer is the average of the tasks, weighted by what the performer does. In C, neither is true.
+
+```{r}
+V <- matrix(count_dt$count, nrow = length(tasks), dimnames = list(tasks, performers))
+stopifnot(
+  identical(count_dt$task, rep(tasks, times = length(performers))),
+  identical(count_dt$arrangement, rep(performers, each = length(tasks)))
+)
+task_profile <- V / rowSums(V)
+performer_profile <- t(V) / colSums(V)
+
+average_dt <- data.table(
+  map = names(MAPS),
+  task_is_average = sapply(names(MAPS), \(m) max_gap(task_profile %*% point_maps$performer[[m]], point_maps$task[[m]])),
+  performer_is_average = sapply(names(MAPS), \(m) max_gap(performer_profile %*% point_maps$task[[m]], point_maps$performer[[m]]))
+)
+knitr::kable(average_dt, digits = 15, caption = "Largest gap; close to 0 means that the statement is true")
+stopifnot(average_dt[map == "A", task_is_average] < 1e-10, average_dt[map == "B", performer_is_average] < 1e-10)
+```
+
+
+# What changes: distances between tasks and performers
+```{r}
+distances <- lapply(names(MAPS), \(m) get_distance(point_maps$task[[m]], point_maps$performer[[m]])) %>%
+  setNames(nm = names(MAPS))
+
+distance_dt <- data.table(
+  map = names(MAPS),
+  Holidays_Jointly = sapply(distances, \(d) d["Holidays", "Jointly"]),
+  Repairs_Husband = sapply(distances, \(d) d["Repairs", "Husband"]),
+  Driving_Husband = sapply(distances, \(d) d["Driving", "Husband"]),
+  Finances_Jointly = sapply(distances, \(d) d["Finances", "Jointly"])
+)
+knitr::kable(distance_dt, digits = 2)
+
+nearest_dt <- distances %>%
+  lapply(\(d) data.table(performer = colnames(d), task = rownames(d)[apply(d, 2, which.min)], distance = apply(d, 2, min))) %>%
+  rbindlist(idcol = "map")
+dcast(nearest_dt, map ~ performer, value.var = "task") %>%
+  knitr::kable(caption = "Nearest task to each performer")
+```
+
+
+# What stays the same: corner weights
+The corners were fitted once, in Figure 4F. Rescaling an axis moves points and corners together, so each point keeps its corner weights (barycentric coordinates). This follows from the algebra; the check only confirms the calculation. Weights are negative for points outside the fitted triangle, so they are not always proportions.
+
+```{r}
+weights <- lapply(c("task" = "task", "performer" = "performer"), \(s) {
+  lapply(names(MAPS), \(m) get_weight(point_maps[[s]][[m]], corner_maps[[s]][[m]])) %>%
+    setNames(nm = names(MAPS))
+})
+weight_gap <- weights %>%
+  sapply(\(x) max(max_gap(x$A, x$C), max_gap(x$B, x$C)))
+weight_gap
+stopifnot(weight_gap < 1e-10)
+
+rbind(weights$task$C, weights$performer$C) %>%
+  `colnames<-`(f("component {1:3}")) %>%
+  knitr::kable(digits = 2, caption = "Corner weights, the same in all three maps")
+```
+
+The two corners of a component also lie apart in some maps. GDS pairs them because both belong to the same fitted component, not because they are close.
+
+```{r}
+pair_dt <- dcast(all_corners, map + corner ~ set, value.var = c("x", "y"))
+pair_dt[["distance"]] <- sqrt((pair_dt$x_task - pair_dt$x_performer)^2 + (pair_dt$y_task - pair_dt$y_performer)^2)
+dcast(pair_dt, map ~ corner, value.var = "distance") %>%
+  knitr::kable(digits = 2, caption = "Distance between the two corners of each component")
+```
+
+
+# Write the figure data
+```{r}
+expected <- outer(mass[tasks], mass[performers])
+inertia <- sigma^2 / sum((V / sum(V) - expected)^2 / expected)
+round(100 * inertia, 1)
+
+fwrite(all_points[map != "C", .(map, set, id, x, y)], file.path(OUT_DIR, "points.csv"))
+fwrite(all_corners[map != "C", .(map, set, corner, x, y)], file.path(OUT_DIR, "corners.csv"))
+fwrite(nearest_dt[map != "C"], file.path(OUT_DIR, "nearest.csv"))
+```
+
+
+# Session
+```{r}
+readLines(file.path(PROJ_DIR, "figure", "fig4", "package_commit.txt"))  # package that fitted the corners
+sessionInfo()$R.version$version.string
+```
