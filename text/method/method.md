@@ -2,7 +2,7 @@
 
 ## Mathematical setup
 
-We write $V = WH$ for factorizable non-negative data, where $W$ ($m \times k$) and $H$ ($k \times n$) are non-negative. We write $V_{\text{obs}}$ for perturbed data, which generally do not factorize exactly with $k$ components. The exact geometric results assume $\mathrm{rank}(V) = k$ and positive row and column sums. For $V_{\text{obs}}$, the same scaling and singular value decomposition apply when all row and column sums are positive, but the rank-$k$ factorization is then approximate. Scaling to uniform or other prescribed row and column sums further requires a pattern of zeros that permits them.
+We write $V = WH$ for factorizable non-negative data, where $W$ ($m \times k$) and $H$ ($k \times n$) are non-negative. We write $V_{\text{obs}}$ for perturbed data, which generally do not factorize exactly with $k$ components. The exact geometric results assume $\mathrm{rank}(V) = k$ and positive row and column sums. For $V_{\text{obs}}$, the same scaling and singular value decomposition apply when all row and column sums are positive, but the rank-$k$ factorization is then approximate. Scaling to uniform or other prescribed row and column marginals further requires a pattern of zeros that permits them.
 
 ## Generalized DualSimplex (GDS) method
 
@@ -10,13 +10,13 @@ GDS takes a non-negative matrix $V$ or $V_{\text{obs}}$ with positive row and co
 
 ### Prescribed marginal scaling
 
-- **Uniform scaling** uses Sinkhorn–Knopp balancing to give every feature the same row sum $r_i = 1/m$ and every sample the same column sum $c_j = 1/n$, as in DualSimplex <sup>ref:Kleverov</sup>.
-- **Expression scaling** divides $V$ by its grand total, preserving the relative row and column sums.
+- **Uniform scaling** uses Sinkhorn–Knopp balancing to give every feature the same row marginal $r_i = 1/m$ and every sample the same column marginal $c_j = 1/n$, as in DualSimplex <sup>ref:Kleverov</sup>.
+- **Empirical scaling** divides $V$ by its grand total, preserving the relative row and column marginals.
 - **Landa scaling** uses Poisson bi-whitening to determine the row and column multipliers.
 
 ### Subspace estimation
 
-From $\widetilde V$ with positive marginals $\mathbf r$ and $\mathbf c$, define row-normalized feature profiles $V_{\mathrm{ss}} = D_r^{-1} \widetilde V$ and column-normalized sample profiles $V_{\mathrm{fs}} = \widetilde V D_c^{-1}$, which satisfy $D_r V_{\mathrm{ss}} = \widetilde V = V_{\mathrm{fs}} D_c$. The entrywise geometric mean of the two profile matrices defines the standardized matrix
+From $\widetilde V$ with positive marginals $\mathbf r$ and $\mathbf c$, define row-normalized feature profiles $V_{\mathrm{ss}} = D_r^{-1} \widetilde V$ and column-normalized sample profiles $V_{\mathrm{fs}} = \widetilde V D_c^{-1}$, which satisfy $D_r V_{\mathrm{ss}} = \widetilde V = V_{\mathrm{fs}} D_c$. The entrywise geometric mean of the two profile matrices defines the marginal-weighted matrix
 
 $$
 Z = D_r^{-1/2} \widetilde V D_c^{-1/2}

@@ -4,7 +4,7 @@
 
 We next asked what GDS can learn from real tumors, where the true components are unknown.
 We applied it to 502 primary head and neck squamous cell carcinomas and 44 normal tissue samples from TCGA, a cohort previously analyzed with DualSimplex<sup>ref:Kleverov</sup>.
-We used Expression marginals, which keep the relative gene and sample totals of the expression matrix (TPM), and present them as one informative choice, not as the best one.
+We used Empirical marginals, which keep the relative gene and sample totals of the expression matrix (TPM), and present them as one informative choice, not as the best one.
 We compared fits with $k=9$ to $18$ and chose $k=12$ after inspecting them.
 At this $k$, an HPV-associated and an NRF2 corner were separate, and 7 of 8 random starts gave closely matching corner proportions (Methods).
 This agreement does not tell how stable the corners are in other patients, which we did not test for this fit.
@@ -50,9 +50,9 @@ None of the corners C1–C6 had a match with a similar gene profile in this smal
 For all of them except C4, however, the proportions estimated in the same CPTAC tumors with and without the TCGA reference were correlated ($\rho=0.62$ to $0.78$).
 Thus, GDS finds interpretable programs in bulk tumors without a reference, and the resulting profiles can be used to compare tumors in a new cohort.
 
-To see what depends on the choice of marginals, we also compared Expression and Uniform marginals in separate fits of the 502 tumors alone, on the same genes and at $k=12$ (Supplementary Table 1).
-Of 15 tumor measurements, six were more strongly associated with the corners of Uniform marginals, most clearly leukocyte content, *NSD1* mutations and the hypomethylated subtype, and one with those of Expression marginals, mutations of the NRF2 pathway (95% bootstrap intervals of the difference exclude zero).
-Each choice also found a reproducible corner without a close match in the other: with Expression marginals a mucosal corner, which corresponds to C6, and with Uniform marginals a corner linked to *NSD1* mutations and hypomethylation.
+To see what depends on the choice of marginals, we also compared Empirical and Uniform marginals in separate fits of the 502 tumors alone, on the same genes and at $k=12$ (Supplementary Table 1).
+Of 15 tumor measurements, six were more strongly associated with the corners of Uniform marginals, most clearly leukocyte content, *NSD1* mutations and the hypomethylated subtype, and one with those of Empirical marginals, mutations of the NRF2 pathway (95% bootstrap intervals of the difference exclude zero).
+Each choice also found a reproducible corner without a close match in the other: with Empirical marginals a mucosal corner, which corresponds to C6, and with Uniform marginals a corner linked to *NSD1* mutations and hypomethylation.
 Thus, the failure of Uniform scaling in the simulations (Figs. 1 and 3) was not apparent in these tumors; here, the choice of marginals mainly changed which programs were resolved.
 These comparisons are exploratory; the intervals hold the fits fixed and are not corrected for multiple comparisons.
 
@@ -66,7 +66,7 @@ Sources. GeneralDualSimplex 0.49.0, 69f2b577787720e0595f7cd17d2318c22e84a67e. "T
 - Panel C: cell_types.csv. Panel E: hpv_tumors.csv, hpv_cells.csv. AUC 0.86 per sample (9 HPV+ from 6 patients, 14 HPV- from 13 patients; two-sided Wilcoxon p = 0.003), 0.88 per patient (p = 0.007): log. 16 of 413 HPV-negative tumors lie above the median of the HPV-positive tumors.
 - Normal tissue: log. In 43 patients with both samples: C6 0.33 in normal and 0.03 in tumor, C5 0.13 and 0.03, muscle 0.12 and 0.03. CPTAC, 53 pairs, TCGA profiles held fixed: C6 0.42 and 0.02, C5 0.16 and 0.04, muscle 0.10 and 0.03 (cptac_normals.csv).
 - Proteins: proteins.csv. CPTAC fitted alone: cptac_own_match.csv (r 0.53 to 0.67 for the five matches; 13,617 shared genes), stored fit out/261226_CPTAC-HNSC_k12/. Proliferation: log.
-- Comparison of marginals: text/result/supplementary_table1_draft.md. Its Expression fit against the fit of Figure 5 (Spearman correlation of proportions, 502 tumors): 0.79 to 0.99 for 11 corners (NRF2 0.79, muscle 0.84); its gland/airway corner has no counterpart (C5: 0.33): log.
+- Comparison of marginals: text/result/supplementary_table1_draft.md. Its Empirical fit against the fit of Figure 5 (Spearman correlation of proportions, 502 tumors): 0.79 to 0.99 for 11 corners (NRF2 0.79, muscle 0.84); its gland/airway corner has no counterpart (C5: 0.33): log.
 
 For Methods (not written yet)
 
@@ -92,7 +92,7 @@ Limits to keep in mind
 - Proportions in CPTAC support a ranking of tumors, not absolute values. T cells are measured differently in the two cohorts.
 - The columns of B and F were chosen because they agree in both cohorts, except SOX2; the caption says so.
 - HPV markers are weakly detected in single cells; the HPV claim rests on Panel E, not on the heatmap in C.
-- Supplementary Table 1 uses tumors only, a 99.9% filter and 13,934 common genes. On single measurements Uniform is ahead: do not claim that Expression marginals improve results on real tumors. "Not apparent" means that Uniform marginals kept clear associations, not that they lost no signal.
+- Supplementary Table 1 uses tumors only, a 99.9% filter and 13,934 common genes. On single measurements Uniform is ahead: do not claim that Empirical marginals improve results on real tumors. "Not apparent" means that Uniform marginals kept clear associations, not that they lost no signal.
 - Don't credit GDS for the larger number of components: the original method can also run at k = 12.
 - Checks of the former version that were not repeated for this fit: proliferation adjusted for grade and purity, and the permutation test of the agreement between cohorts (46_hpv_proliferation.R, 44_shared_readouts.R in artifact/20261224_fig5_tcga_hnsc/).
 -->

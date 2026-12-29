@@ -1,5 +1,5 @@
 **Figure 5 | GDS resolves stromal, immune and malignant programs in head and neck cancer.**
-**A** UMAPs of 13,702 genes (left) and 546 samples (right; 502 tumors and 44 normal tissues) from GDS coordinates 2–12 (Expression marginals), computed with fitted corners (diamonds).
+**A** UMAPs of 13,702 genes (left) and 546 samples (right; 502 tumors and 44 normal tissues) from GDS coordinates 2–12 (Empirical marginals), computed with fitted corners (diamonds).
 Markers, at least twofold higher in one corner than in any other (at most 100 per corner).
 C1–C6, corners without a clear identity.
 **B** Top marker genes, and Spearman correlation of corner proportions with measurements (readouts) of the same tumors (normal tissues excluded).

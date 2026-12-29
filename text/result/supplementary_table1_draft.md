@@ -2,13 +2,13 @@
 
 <!-- Draft of 2026-12-27. Values from sums_*.csv of artifact/20261224_fig5_tcga_hnsc/47_sums_comparison.R. -->
 
-**Supplementary Table 1 | Expression and Uniform sums on the same tumors and genes.**
-Both choices of sums were fitted to 502 TCGA tumors and the same 13,934 genes at $k=12$; for each, we used the best of 8 random starts.
-$k=12$ had been chosen on fits with Expression sums. Figure 5 uses a different fit, with 44 normal tissues and a stricter gene filter. Eleven of the 12 Expression corners here have a counterpart there (each other's closest match; Spearman correlation of proportions in the 502 tumors 0.79 to 0.99); the gland/airway corner has none. Counterparts of the corners named here but not in Figure 5: basal edge, C1; keratinizing, C2; S100A7, C3; late epidermal, C4; mucosal, C6.
+**Supplementary Table 1 | Empirical and Uniform marginals on the same tumors and genes.**
+Both choices of marginals were fitted to 502 TCGA tumors and the same 13,934 genes at $k=12$; for each, we used the best of 8 random starts.
+$k=12$ had been chosen on fits with Empirical marginals. Figure 5 uses a different fit, with 44 normal tissues and a stricter gene filter. Eleven of the 12 Empirical corners here have a counterpart there (each other's closest match; Spearman correlation of proportions in the 502 tumors 0.79 to 0.99); the gland/airway corner has none. Counterparts of the corners named here but not in Figure 5: basal edge, C1; keratinizing, C2; S100A7, C3; late epidermal, C4; mucosal, C6.
 
-**a, Measurements of the same tumors.** For each measurement we took the corner with the largest absolute Spearman correlation. Difference, absolute correlation with Uniform minus Expression sums, with a 95% bootstrap interval (2,000 resamples of tumors; the corner is picked again in each; fits held fixed; not corrected for 15 measurements). Bold, interval excludes zero. T cells, T-cell receptor reads from the same RNA data.
+**a, Measurements of the same tumors.** For each measurement we took the corner with the largest absolute Spearman correlation. Difference, absolute correlation with Uniform minus Empirical marginals, with a 95% bootstrap interval (2,000 resamples of tumors; the corner is picked again in each; fits held fixed; not corrected for 15 measurements). Bold, interval excludes zero. T cells, T-cell receptor reads from the same RNA data.
 
-| Measurement | Tumors | Expression: corner | ρ | Uniform: corner | ρ | Difference (95% interval) |
+| Measurement | Tumors | Empirical: corner | ρ | Uniform: corner | ρ | Difference (95% interval) |
 |---|---|---|---|---|---|---|
 | T cells | 502 | Immune (IFN-γ) | 0.74 | Immune (IFN-γ) | 0.79 | **0.05 (0.01 to 0.09)** |
 | Grade | 477 | Keratinizing | −0.42 | Keratinizing | −0.48 | **0.05 (0.004 to 0.11)** |
@@ -28,7 +28,7 @@ $k=12$ had been chosen on fits with Expression sums. Figure 5 uses a different f
 
 **b, Stability and tests in other data.** For each measurement, the corner was picked in TCGA (by HPV status, mutations of the NRF2 pathway or *NSD1*, or T-cell receptor reads) and then tested in the other data. The TCGA row uses the same tumors that picked the corner and is no independent test. Single-cell samples: 9 HPV+ (6 patients) and 14 HPV− (13 patients). CPTAC: 109 tumors, 12 with an NRF2 pathway mutation and 10 with an *NSD1* mutation; CD3 staining in 83; shares estimated with weights 1/√(mean expression) for both choices. These data had been examined with earlier fits.
 
-| Test | Expression | Uniform |
+| Test | Empirical | Uniform |
 |---|---|---|
 | Random starts (of 8) that agree with the best fit | 4 | 5 |
 | Corners (of 12) found in both halves of the cohort in at least 4 of 5 splits | 11 | 9 |
@@ -39,22 +39,22 @@ $k=12$ had been chosen on fits with Expression sums. Figure 5 uses a different f
 | *NSD1* mutation in CPTAC, AUC | 0.64 | 0.72 |
 | CD3 staining in CPTAC, Spearman ρ | 0.44 | 0.52 |
 
-**c, Corners.** Shares include negative estimates here; in a and b these are set to zero. Closest, corner of the other choice of sums with the highest Spearman correlation of shares over the 502 tumors. Splits, half splits (of 5) in which the corner was found in both halves. Uniform corners carry the name of an Expression corner if the two are each other's closest and correlate at 0.5 or more; otherwise they are named by their first marker gene.
+**c, Corners.** Shares include negative estimates here; in a and b these are set to zero. Closest, corner of the other choice of marginals with the highest Spearman correlation of shares over the 502 tumors. Splits, half splits (of 5) in which the corner was found in both halves. Uniform corners carry the name of an Empirical corner if the two are each other's closest and correlate at 0.5 or more; otherwise they are named by their first marker gene.
 
-| Sums | Corner | Marker genes | Splits | Closest | ρ |
+| Marginals | Corner | Marker genes | Splits | Closest | ρ |
 |---|---|---|---|---|---|
-| Expression | Basal edge | *LAMA3, TTPAL, MYO1B, PRNP* | 5 | Basal edge | 0.83 |
-| Expression | HPV-associated | *MAP7D2, TCP11, ANKRD34B, TAF7L* | 5 | HPV-associated | 0.66 |
-| Expression | Technical | *NAA10, UCHL3, CCDC85B, ROMO1* | 4 | Technical | 0.84 |
-| Expression | Keratinizing | *KRT16, KRT6B, POU3F1, IGFL1* | 5 | Keratinizing | 0.76 |
-| Expression | Immune (IFN-γ) | *IFNG, CXCL9, CXCL10, GBP5* | 5 | Immune (IFN-γ) | 0.78 |
-| Expression | S100A7 | *CCDC33, S100A7, PDZK1IP1, TNIP3* | 5 | Keratinizing | 0.41 |
-| Expression | Fibroblast | *COL1A2, COL1A1, POSTN, SPARC* | 5 | Fibroblast | 0.89 |
-| Expression | NRF2 | *CYP4F11, AKR1C3, AKR1C1, CES1* | 4 | NRF2 | 0.75 |
-| Expression | Late epidermal | *KLK14, IL36B, IL1F10, ALOXE3* | 4 | Keratinizing | 0.57 |
-| Expression | Gland/airway | *B3GNT6, SCGB3A1, DMBT1, PROM1* | 0 | CYP2F1 corner | 0.42 |
-| Expression | Mucosal | *MUC21, KRT13, DYNAP, MAL* | 5 | CYP2F1 corner | 0.44 |
-| Expression | Muscle | *CSRP3, APOBEC2, KLHL41, HHATL* | 5 | Muscle | 0.79 |
+| Empirical | Basal edge | *LAMA3, TTPAL, MYO1B, PRNP* | 5 | Basal edge | 0.83 |
+| Empirical | HPV-associated | *MAP7D2, TCP11, ANKRD34B, TAF7L* | 5 | HPV-associated | 0.66 |
+| Empirical | Technical | *NAA10, UCHL3, CCDC85B, ROMO1* | 4 | Technical | 0.84 |
+| Empirical | Keratinizing | *KRT16, KRT6B, POU3F1, IGFL1* | 5 | Keratinizing | 0.76 |
+| Empirical | Immune (IFN-γ) | *IFNG, CXCL9, CXCL10, GBP5* | 5 | Immune (IFN-γ) | 0.78 |
+| Empirical | S100A7 | *CCDC33, S100A7, PDZK1IP1, TNIP3* | 5 | Keratinizing | 0.41 |
+| Empirical | Fibroblast | *COL1A2, COL1A1, POSTN, SPARC* | 5 | Fibroblast | 0.89 |
+| Empirical | NRF2 | *CYP4F11, AKR1C3, AKR1C1, CES1* | 4 | NRF2 | 0.75 |
+| Empirical | Late epidermal | *KLK14, IL36B, IL1F10, ALOXE3* | 4 | Keratinizing | 0.57 |
+| Empirical | Gland/airway | *B3GNT6, SCGB3A1, DMBT1, PROM1* | 0 | CYP2F1 corner | 0.42 |
+| Empirical | Mucosal | *MUC21, KRT13, DYNAP, MAL* | 5 | CYP2F1 corner | 0.44 |
+| Empirical | Muscle | *CSRP3, APOBEC2, KLHL41, HHATL* | 5 | Muscle | 0.79 |
 | Uniform | Basal edge | *TNS4, LPAR3, BNC1, F3* | 5 | Basal edge | 0.83 |
 | Uniform | Technical | *HRAS, IFI27L2, S100A2, PYCARD* | 5 | Technical | 0.84 |
 | Uniform | Fibroblast | *COL5A2, COL1A1, COL5A1, COL1A2* | 5 | Fibroblast | 0.89 |

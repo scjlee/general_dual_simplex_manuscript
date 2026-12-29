@@ -2256,6 +2256,10 @@ These replace the 2B title and the notes in 2A of 2026-12-28. The review target 
 
 Evidence. GPT-6.3-Astra found every rewritten formula equal to the old one (`artifact/handoff/20261229-0440_fig2_supervisor_changes_review.md`). GPT-6.3-Astra and Gemini 4 Neon found the notes, variance bars and `D` notation correct (`artifact/handoff/20261229-1700_committee_fig2_wording_and_variance_bars_response.md`). In the drawn matrix the variance bars resemble the empirical ones; this is not a general property.
 
-Open (`todo.md`): rename "Expression" to "Empirical" outside Figure 2, together with the package option, which the user will change before submission; write the theorem and its proof with the text. The user expects the main statement to be similar to the Dual Simplex Theorem of Kleverov et al.
+Later the same day the user extended "Empirical" to Figures 2S, 3, 4, 4A and 5, all captions, the text and Methods. "Expression bin" and other uses that mean gene expression stay, and saved data keep the old label, which `figure/fig3/render_plots.R` converts.
+
+The user also chose "marginals" instead of "sums" everywhere except for literal sums, "Marginal-weighted matrix (Z)" and `σᵢ` in Figure 2S as in Figure 3, and `diag(√r)⁻¹` in the artwork of Figure 4C as in Figure 2. The conventions for new work are in `AGENTS.md`, "Terms and notation". GPT-6.3-Astra checked the renames, Figure 2S and the formulas in 4C without finding an error in them (`artifact/handoff/20261229-1900_fig2S-4_marginals_review.md`).
+
+Open (`todo.md`): the user will rename the package option `"expression"` before submission; write the theorem and its proof with the text. The user expects the main statement to be similar to the Dual Simplex Theorem of Kleverov et al.
 
 Revisit if. Readers confuse `D` with `D_a`, `D_b` or `D_r`, take the variance example for a recommendation, or cannot say why uniform marginals are not always used.

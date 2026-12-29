@@ -14,6 +14,18 @@ Rules for all agents in `general_dual_simplex_manuscript`. The user often reads 
 - Write "confirms", "proves", "exact" or a causal claim only if the evidence could have shown the opposite; otherwise "consistent with". Report failed predictions as failed. Claim a figure inspected only after opening the image itself.
 - Target computational biology methods journals (*Nature Methods*, *Nature Communications*, *Genome Biology*): plain, active English favoring geometric and statistical intuition over avoidable jargon. Language checks change wording only (report location, original, suggestion, reason) and flag, never fix, unsupported claims.
 
+## Terms and notation
+
+Decided by the user on 2026-12-29 (`artifact/decisions.md`); follow them in all new figures, captions, READMEs and text. Formulas are in `README.md`, "Mathematical Notation". Do not rewrite older records in `artifact/`.
+
+- **Empirical** scaling or marginals, not "Expression": it divides the data by the grand total, which preserves the relative row and column marginals. The package option stays `type = "expression"` until the user renames it, and saved data may carry the old label. Keep "expression" for gene expression ("expression bin", "mean expression").
+- **Marginals**, not "sums", for `r`, `c` and the choice of scaling (Uniform, Empirical, Landa marginals). "Sums" only for literal sums: the definition at first use, the notes in Figure 2A, raw data, and `W` or `H`.
+- **Marginal-weighted matrix (Z)**, not "standardized matrix"; "Marginal-weighted SVD"; **Marginal-Weighted Dual Simplex Theorem**. "Standardized Pearson residuals" (Figure 4) is a different term and stays.
+- **`D`**, not `M`, for the diagonal matrix of component totals: `Ω D X = Σ`.
+- **`diag(r)`, `diag(√r)⁻¹`** (same for `c`) in artwork; `D_r`, `D_r^{-1/2}` in text and Methods. `D_a` and `D_b` everywhere. Captions define what their artwork uses.
+- **`i`** for the component index on axes (`σᵢ`), not `k`, which is the rank.
+- Prefer general wording (feature mean, sample total) where a figure introduces the framework: it is not limited to expression data.
+
 ## Figures
 
 - After the first hand edit, the SVG is the master: generators replace only named data groups and preserve all other edits. Keep numbered edit backups in `out/`, edit, and ask the user to use File → Revert (diff by queried boxes/text, not XML lines).

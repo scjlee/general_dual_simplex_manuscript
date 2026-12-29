@@ -3,7 +3,7 @@
 Active review target: `figure1.png` (600 dpi). Editable master: `figure1.svg` (180 × 151 mm).
 
 Panel A shows DualSimplex as two pictures (uniformly scaled matrix, subspace); the user promoted this version on 2026-12-24.
-The grey bars are the row and column sums of the drawn matrix, which is `V_obs` of Panel A scaled to uniform sums.
+The grey bars are the row and column sums of the drawn matrix, which is `V_obs` of Panel A scaled to uniform marginals.
 
 Alternative: `figure1_alt1A.svg` (with PDF and PNG) is the previous main figure, with DualSimplex as a text box. It differs only
 in Panel A. The two files swapped names on 2026-12-24. Edits to Panels B–F go into `figure1.svg`; the alternative is not kept up to date.

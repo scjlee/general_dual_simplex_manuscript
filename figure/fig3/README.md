@@ -22,7 +22,7 @@ recorded with GeneralDualSimplex 0.49.0), the archive used for Figure 1. Each pa
 and reader build. Panels D and E share the inputs and provenance in
 `panelD/`. The simulation archive's generating commit is unknown.
 
-- **A** shows feature variance shares for the scaled and standardized matrices
+- **A** shows feature variance shares for the scaled and marginal-weighted matrices
   at SNR 10 and in the noiseless control (∅). Unscaled refers to the observed matrix
   before scaling.
   Shades distinguish bins defined by pooled raw-expression ranks.
@@ -31,13 +31,13 @@ and reader build. Panels D and E share the inputs and provenance in
   includes the signal–noise covariance, so the stacks can differ from 100%.
   The upper strips abbreviate Poisson as Pois. and multiplicative noise as Mul.
 - **C** shows separate scree plots for NB and multiplicative noise at SNR 10
-  for Unscaled, Uniform, Expression and Landa. Lines and ribbons show the seed mean
+  for Unscaled, Uniform, Empirical and Landa. Lines and ribbons show the seed mean
   and min–max, respectively. The vertical guide marks rank 3. The Unscaled curve first divides
   the singular values by the largest one, then divides components 2–10 by
   the sum of squares of all first-normalized values except the first.
-  Standardized curves divide each singular value by ‖Z‖²_F − 1. The dashed
-  Landa curve with open points nearly overlaps Expression in both scree plots. The ratio plot shows σ₄ / σ₃ for the same four series across the noise sweep.
-- **D** shows projection RMSE for Uniform, Expression and Landa.
+  Marginal-weighted curves divide each singular value by ‖Z‖²_F − 1. The dashed
+  Landa curve with open points nearly overlaps Empirical in both scree plots. The ratio plot shows σ₄ / σ₃ for the same four series across the noise sweep.
+- **D** shows projection RMSE for Uniform, Empirical and Landa.
 - **E** shows deconvolution RMSE for the same marginals as D.
 
 The sweep in C–E shows nominal SNR ∞ for the noiseless control and 10⁴, 10³,

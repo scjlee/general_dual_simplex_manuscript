@@ -14,8 +14,8 @@ HEIGHT = 180
 PANEL_OFFSETS = {"C": 85, "D": 134, "E": 134}
 ERROR_HEADINGS = {"D": "Subspace projection error", "E": "Deconvolution error"}
 SCALING = (("Unscaled", "#595959"), ("Uniform", "#D55E00"),
-           ("Expression", "#009E73"), ("Landa", "#4B2E83"))
-SUPPLEMENT_SCALING = (("Unscaled", "#595959"), ("Expression", "#009E73"),
+           ("Empirical", "#009E73"), ("Landa", "#4B2E83"))
+SUPPLEMENT_SCALING = (("Unscaled", "#595959"), ("Empirical", "#009E73"),
                       ("Homoskedastic", "#AA3377"), ("QVF", "#997700"))
 
 

@@ -27,7 +27,7 @@
 
 ![](figure/fig3/figure3.png)
 
-**Figure 3. Expression-marginal and Landa-marginal scalings improve deconvolution accuracy under normal and count noise models.**
+**Figure 3. Empirical-marginal and Landa-marginal scalings improve deconvolution accuracy under normal and count noise models.**
 (A) Variance shares in scaled ($\widetilde V$) and standardized (Z) data.
 (B) Variance shares in signal and noise compartments.
 (C) Spectral analysis of Z.
@@ -39,7 +39,7 @@
 
 ![](figure/fig4/figure4.png)
 
-**Figure 4. GDS recapitulates classical correspondence analysis (CA) under Expression marginals**
+**Figure 4. GDS recapitulates classical correspondence analysis (CA) under Empirical marginals**
 (A) Textbook house task data of correspondence analysis (CA).
 (B) CA analyze standardized Pearson residual.
 (C) Marginal-weighted matrix Z from GDS contains both expectation and association terms in CA.
@@ -51,7 +51,7 @@
 ![](figure/fig5/figure5.png)
 
 **Figure 5. GDS resolves stromal, immune and malignant programs in head and neck cancer data (bulk TCGA-HNSC).**
-(A) UMAPs of 13,702 genes (left) and 546 samples (right; 502 tumors and 44 normal tissues) from GDS coordinates 2–12 (Expression marginals). Diamonds indicated GDS solution projected on to the UMAPs. Colored marker genes are selected by log-fold change similar to Kleverov 2026 (Method). Samples are colored by TCGA meta data.
+(A) UMAPs of 13,702 genes (left) and 546 samples (right; 502 tumors and 44 normal tissues) from GDS coordinates 2–12 (Empirical marginals). Diamonds indicated GDS solution projected on to the UMAPs. Colored marker genes are selected by log-fold change similar to Kleverov 2026 (Method). Samples are colored by TCGA meta data.
 (B) Characteristics of GDS solutions.
 (C) Mean marker score of corner markers in single cells of head and neck cancer single-cell data (GSE181919). Marker score is calculated as in Seurat's `AddModuleScore`. Cell type annotations are from the original publication.
 (D) Tumor related marker score in subcluster of malignant cells. We use the same UMAP coordinate from Kleverov 2026.

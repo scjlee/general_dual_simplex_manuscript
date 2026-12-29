@@ -103,7 +103,7 @@ pF2 <- ggplot(pr, aes(y = yf(corner))) + geom_vline(xintercept = 0, linewidth = 
 
 pF <- names_col(F, F) + pF1 + plot_spacer() + pF2 + plot_layout(widths = c(17, 25, 1.5, 52))
 row <- \(p, h) wrap_elements(full = p + plot_annotation(title = h, theme = theme(plot.title = element_text(size = 7, face = "bold", family = FONT, margin = margin(b = 1.5)), plot.margin = margin(1, 1, 1, 1))))
-top <- (row(pA1 + pA2, "A   GDS of TCGA-HNSC (Expression marginals, k = 12)") | row(pB, "B   Twelve corners in TCGA")) + plot_layout(widths = c(75, 105))
+top <- (row(pA1 + pA2, "A   GDS of TCGA-HNSC (Empirical marginals, k = 12)") | row(pB, "B   Twelve corners in TCGA")) + plot_layout(widths = c(75, 105))
 bottom <- (row(pE, "E   HPV status") | row(pF, "F   Reference-based deconvolution of CPTAC with the TCGA corners")) + plot_layout(widths = c(72, 108))
 middle <- (row(pC, "C   Corner markers in single cells (GSE181919)") | row(pD, f("D   Corner markers in {format(nrow(mal), big.mark = ',')} malignant cells (GSE181919, UMAP)"))) + plot_layout(widths = c(72, 108))
 fig <- top / middle / bottom + plot_layout(heights = c(64, 62, 60))

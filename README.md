@@ -51,6 +51,8 @@ Nature Branded Research Journals, *Guide to Preparing Final Artwork* (`data/NRJs
 
 ## Mathematical Notation
 
+Naming rules for figures and text (Empirical, marginals, `D`, `diag()`): `AGENTS.md`, "Terms and notation".
+
 For all notations, capital letters indicate real matrices and $\mathbf{bold}$ lower case letters indicate column vectors. We assume $k \ll n < m$. $\mathbf{1}$ indicates a column vector of all 1s with appropriate dimensionality. $D_x = \mathrm{diag}(\mathbf{x})$ denotes the diagonal matrix formed from vector $\mathbf{x}$; figures may write $\mathrm{diag}(\mathbf{r})$ and $\mathrm{diag}(\sqrt{\mathbf{r}})$ for $D_r$ and $D_r^{1/2}$. $D$ without a subscript is the component mass matrix (records before 2026-12-29 write $M$). For any matrix $A$, $A_{i\cdot}$ denotes row $i$ (a row vector); $A_{i..j,\cdot}$ denotes rows $i$ to $j$; $A_{\cdot,i..j}$ denotes columns $i$ to $j$.
 
 We write $V = WH$ for factorizable non-negative data and $V_{\text{obs}}$ for perturbed data (records before 2026-12-19 write $V^*$ and $V$, respectively). The theory below assumes $\mathrm{rank}(V)=k$. Scaling factors $\mathbf{a}, \mathbf{b}$ and the entries of $\mathbf{r}, \mathbf{c}, \mathbf{w}, \mathbf{h}$ are positive, so all diagonal inverses below exist. We choose the first singular vectors as $S_{1\cdot}=(\sqrt{\mathbf{r}})^T$ and $R_{1\cdot}=(\sqrt{\mathbf{c}})^T$, with square roots taken entrywise.

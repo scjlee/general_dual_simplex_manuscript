@@ -41,9 +41,9 @@ def matrix(id, x, key, color, fmt, dark):
     end()
 minus = lambda s: s.replace("-", "\u2212")
 xA, xE, xR = 20, 86, 137
-layer("Panel A"); head("A", 2, 5, "Expression marginals in a textbook CA example")
+layer("Panel A"); head("A", 2, 5, "Empirical marginals in a textbook CA example")
 text(7, 8.4, "House task vs. performer, n = 1,744 counts; Kroonenberg & Lombardo (1999)", 5.5, GREY, id="A-source-note")
-text(7, 11.2, "Expression marginals (Fig. 3) are the masses of correspondence analysis (CA)", 5.5, GREY, id="A-ca-note")
+text(7, 11.2, "Empirical marginals (Fig. 3) are the masses of correspondence analysis (CA)", 5.5, GREY, id="A-ca-note")
 for i, t in enumerate(tasks): text(xA - 1, y0 + i*rh + 2.2, t, 5, GREY, "end")
 matrix("A-counts", xA, "count", grey, lambda v: f"{v:.0f}", lambda v: v > 100)
 group("A-column-marginals"); text(xA + 2*cw, 14.6, "Column marginals (c)", 5.5, COL["text"], "middle")
@@ -85,9 +85,9 @@ for x, w, t, lines in ((x1, 18, "SVD on Z", ("S|_i·|\u00a0and R|_i·|\u00a0are 
     text(x, yq + 8.4, t, 6, bold=True, anchor="middle")
     for k, l in enumerate(lines): text(x, yq + 11.3 + 2.8*k, l, 5.5, GREY, "middle")
 group("C-coordinates")
-for y, t, st, side, vec, back in ((103.4, "Coordinates of tasks", ROW, "r", "S", -.69), (108.4, "Coordinates of performers", COL, "c", "R", -1.02)):
+for y, t, st, side, vec in ((103.4, "Coordinates of tasks", ROW, "r", "S"), (108.4, "Coordinates of performers", COL, "c", "R")):
     text(x1, y, t, 6, st["text"], "middle", True); text(x2, y, "1", 8, anchor="middle")
-    math(f"C-coordinate-{side}", x3, y, [("σ", "", INK), ("i", "_", INK), ("\u00a0D", "", INK), (side, "_", INK), ("−1/2", "^", INK, back),
+    math(f"C-coordinate-{side}", x3, y, [("σ", "", INK), ("i", "_", INK), ("\u00a0diag(√", "", INK), (side, "b", INK), (")", "", INK), ("−1", "^", INK),
          ("\u00a0" + vec, "", INK), ("i", "_", INK), ("·", "_b", INK), ("T", "^", INK, -1.24)], size=8)
 text(x2, 112.4, "Coordinate 1 is constant: CA removes it, GDS keeps it", 5.5, GREY, "middle")
 text(x3, 112.4, "Coordinates 2 to k are the principal coordinates of CA", 5.5, GREY, "middle"); end()

@@ -2,7 +2,7 @@
 
 ## Sinkhorn scaling upweights noise-dominated low-expression features
 
-DualSimplex<sup>ref:Kleverov</sup> scales a non-negative data matrix to uniform row and column sums using Sinkhorn scaling.
+DualSimplex<sup>ref:Kleverov</sup> scales a non-negative data matrix to uniform row and column sums (marginals) using Sinkhorn scaling.
 It then estimates low-dimensional feature and sample subspaces by singular value decomposition (SVD).
 Finally, it finds linked simplex vertices in those subspaces to recover component expression profiles $\widehat{W}$ and sample mixing proportions $\widehat{H}$ (Fig. 1A).
 To test how noise structure affects this pipeline, we simulated 20 replicate rank-3 noiseless matrices $V = WH$ with 2,153 features and 503 samples.
@@ -45,7 +45,7 @@ A high $\sigma_4 / \sigma_3$ ratio alone did not guarantee severe failure.
 Clipped normal noise at SNR $10^4$ and NB noise at SNR $10$ both showed strong spectral compression while keeping moderate median recovery errors compared with lower SNRs (Fig. 1B–D).
 Under multiplicative noise, Sinkhorn scaling had the opposite effect: it lowered the median $\sigma_4 / \sigma_3$ ratio by $3.6\text{-}$ to $3.7\text{-fold}$ at every SNR (for example, $0.263$ before vs. $0.072$ after at SNR $1$), indicating increased signal–noise separation (Fig. 1D, right).
 
-Sinkhorn scaling enforces uniform row and column sums, which upweights low-expression features and downweights high-expression ones.
+Sinkhorn scaling enforces uniform row and column marginals, which upweights low-expression features and downweights high-expression ones.
 To see how this reweighting affects total observed variance, we measured each feature's share before and after scaling at SNR $10$ and in the noiseless control (Fig. 1E; Methods).
 Within each run, we ranked features by observed row total before scaling and split them into three nearly equal, fixed bins: high, middle, and low expression.
 Before scaling, the mean share of observed variance in the high-expression bin exceeded $92\%$ in every condition (Fig. 1E).
@@ -69,4 +69,4 @@ Low-expression features were already noise-dominated before scaling under clippe
 Under multiplicative noise, signal stayed dominant in every bin and total noise share dropped from $9.1\%$ to $5.5\%$ (Fig. 1F, right).
 In these rank-3 simulations, the DualSimplex pipeline therefore kept high accuracy and stronger spectral separation under multiplicative noise.
 Under the other three models, poor recovery coincided with narrowed spectral separation and noise-dominated low-expression variance after scaling.
-Together, these findings motivate testing whether prescribing alternative row and column sum targets improves recovery in broader noise conditions.
+Together, these findings motivate testing whether prescribing alternative row and column marginals improves recovery in broader noise conditions.

@@ -2,7 +2,7 @@
 **A** Signal generation, perturbation and factor estimation. V = WH is the
 noiseless signal and V_obs the perturbed data. The sum is schematic: ε is the
 residual V_obs − V, after depth correction for Poisson and NB. Matrix tiles are
-illustrative. DualSimplex scales V_obs to uniform row and column sums (grey
+illustrative. DualSimplex scales V_obs to uniform row and column marginals (grey
 bars), then fits a simplex in the estimated subspace.
 **B**, **C** Root-mean-square error (RMSE) of deconvolution (**B**) and of
 oracle subspace projection (**C**).

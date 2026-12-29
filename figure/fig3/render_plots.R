@@ -20,6 +20,10 @@ match_figure1 <- function(dt) {
   if ("scaling" %in% names(dt)) {
     dt[, scaling := factor(scaling, levels(scaling), sub("^(Before|Raw)$", "Unscaled", levels(scaling)))]
   }
+  # Saved inputs name the package option; the figures call this scaling Empirical.
+  for (column in intersect(c("scaling", "MARGINAL"), names(dt))) {
+    set(dt, j = column, value = factor(dt[[column]], levels(dt[[column]]), sub("^Expression$", "Empirical", levels(dt[[column]]))))
+  }
   dt[]
 }
 inputs <- lapply(inputs, function(x) {
@@ -31,9 +35,9 @@ snr_labels <- c("0" = "∞", "1/10000" = "10⁴", "1/1000" = "10³",
 example_snr <- snr_labels[[inputs$C$representation_level]]
 source_colors <- c("Signal" = "#0072B2", "Noise" = "#CC79A7")
 scaling_colors <- if (supplement) {
-  c(Unscaled = "#595959", Expression = "#009E73", Homoskedastic = "#AA3377", QVF = "#997700")
+  c(Unscaled = "#595959", Empirical = "#009E73", Homoskedastic = "#AA3377", QVF = "#997700")
 } else {
-  c(Unscaled = "#595959", Uniform = "#D55E00", Expression = "#009E73", Landa = "#4B2E83")
+  c(Unscaled = "#595959", Uniform = "#D55E00", Empirical = "#009E73", Landa = "#4B2E83")
 }
 scree_linetypes <- setNames(rep("solid", length(scaling_colors)), names(scaling_colors))
 dashed_scree <- if (supplement) "Unscaled" else "Landa"

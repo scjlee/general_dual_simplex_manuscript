@@ -12,7 +12,7 @@ E <- N * outer(r, c); P <- (V - E) / sqrt(E)
 # Classical CA: SVD of the standardized residuals; principal coordinates
 ca <- svd(P / sqrt(N)); inertia <- ca$d[1:3]^2 / sum(ca$d[1:3]^2)
 caT <- t(t(ca$u[, 1:2] / sqrt(r)) * ca$d[1:2]); caA <- t(t(ca$v[, 1:2] / sqrt(c)) * ca$d[1:2])
-# GDS with Expression sums, k = 3, coordinate descent (as in the simulations and Figure 5); the default of 10,000 updates
+# GDS with Empirical marginals (package option "expression"), k = 3, coordinate descent (as in the simulations and Figure 5); the default of 10,000 updates
 # ends before the solver's own stopping rule
 d <- FindSolution(FindProjection(ScaleDSO(CreateDSO(V), "expression"), k = 3, method = "svd"),
                   solver = "coordinate_descent", init = "random_invertible", seed = 1, max_iter = 100000L)
