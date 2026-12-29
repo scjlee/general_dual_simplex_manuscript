@@ -1,0 +1,5 @@
+GeneralDualSimplex 0.49.0
+commit 69f2b577787720e0595f7cd17d2318c22e84a67e
+git status --porcelain R src: clean
+sha256 3ba73e6c85617e94998c447d7c6dc2714e33826ff7eefa94138adde7dc14538d  out/20261225_fig5_dream/input_s.rds
+sha256 18be42968c9ef0a26b2663f8361ddafefdc94c6e168e6e8fda1fee6641221ddf  out/20261225_fig5_dream/raw_count_fits.rds
