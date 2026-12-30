@@ -32,7 +32,7 @@
    <text x="24.504" y="46.881" font-size="1.764" fill="#202b3a" text-anchor="middle" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-genes-text-8">Fibroblast</text>
    <text x="29.961" y="12.28" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-genes-text-9">C4</text>
    <text x="32.396" y="18.21" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-genes-text-10">C6</text>
-   <text x="16.069" y="43.953" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-genes-text-11">C5</text>
+   <text x="16.069" y="43.953" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-genes-text-11">Epithelial</text>
    <text x="33.158" y="41.204" font-size="1.764" fill="#202b3a" text-anchor="middle" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-genes-text-12">Muscle</text>
    <text x="1.055" y="7.553" font-size="1.94" fill="#555555" id="panelA-genes-text-13">Colored: marker genes;</text>
    <polygon points="22.506,7.534 23.146,6.893 22.506,6.253 21.866,6.893" fill="#555555" stroke="none" id="panelA-genes-polygon-13" />
@@ -608,7 +608,7 @@
    <text x="40.259" y="29.468" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-tumors-text-8">Fibroblast</text>
    <text x="57.337" y="13.787" font-size="1.764" fill="#202b3a" text-anchor="end" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-tumors-text-9">C4</text>
    <text x="71.533" y="33.574" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-tumors-text-10">C6</text>
-   <text x="62.166" y="52.373" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-tumors-text-11">C5</text>
+   <text x="62.166" y="52.373" font-size="1.764" fill="#202b3a" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-tumors-text-11">Epithelial</text>
    <text x="67.451" y="40.093" font-size="1.764" fill="#202b3a" text-anchor="middle" stroke="#ffffff" stroke-width="0.494" stroke-linejoin="round" paint-order="stroke" id="panelA-tumors-text-12">Muscle</text>
    <text x="38.072" y="7.553" font-size="1.94" fill="#555555" id="panelA-tumors-text-13">HPV status;</text>
    <polygon points="49.494,7.534 50.134,6.893 49.494,6.253 48.854,6.893" fill="#555555" stroke="none" id="panelA-tumors-polygon-13" />
@@ -632,46 +632,46 @@
   <g id="data-panelB-corners" inkscape:label="corners">
    <circle cx="78.959" cy="8.057" r="0.519" fill="#1f77b4" stroke="#1f77b4" stroke-width="0.141" id="panelB-corners-circle-1" />
    <circle cx="78.959" cy="11.123" r="0.519" fill="#2ca02c" stroke="#2ca02c" stroke-width="0.141" id="panelB-corners-circle-2" />
-   <circle cx="78.959" cy="14.192" r="0.519" fill="#8b0000" stroke="#8b0000" stroke-width="0.141" id="panelB-corners-circle-3" />
+   <circle cx="78.959" cy="17.258" r="0.519" fill="#00806a" stroke="#00806a" stroke-width="0.141" id="panelB-corners-circle-3" />
+   <circle cx="78.959" cy="14.192" r="0.519" fill="#8b0000" stroke="#8b0000" stroke-width="0.141" id="panelB-corners-circle-4" />
    <text x="80.412" y="8.724" font-size="1.94" fill="#202b3a" id="panelB-corners-text-1">Immune</text>
    <text x="80.412" y="11.79" font-size="1.94" fill="#202b3a" id="panelB-corners-text-2">Fibroblast</text>
-   <text x="80.412" y="14.859" font-size="1.94" fill="#202b3a" id="panelB-corners-text-3">Muscle</text>
-   <text x="96.52" y="8.661" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-4">PRF1, IL12RB1, IFNG</text>
-   <text x="96.52" y="11.73" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-5">COL1A2, COL1A1, POSTN</text>
-   <text x="96.52" y="14.795" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-6">HRC, SGCA, APOBEC2</text>
-   <circle cx="78.959" cy="18.771" r="0.519" fill="#d62728" stroke="#d62728" stroke-width="0.141" id="panelB-corners-circle-4" />
-   <circle cx="78.959" cy="21.837" r="0.519" fill="#8e5bbf" stroke="#8e5bbf" stroke-width="0.141" id="panelB-corners-circle-5" />
-   <text x="80.412" y="19.438" font-size="1.94" fill="#202b3a" id="panelB-corners-text-7">HPV-associated</text>
-   <text x="80.412" y="22.507" font-size="1.94" fill="#202b3a" id="panelB-corners-text-8">NRF2</text>
-   <text x="96.52" y="19.378" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-9">MAP7D2, LHX2, SP9</text>
-   <text x="96.52" y="22.444" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-10">CYP4F11, CYP4F3, GSTM3</text>
-   <circle cx="78.959" cy="26.42" r="0.519" fill="#7b4b2a" stroke="#7b4b2a" stroke-width="0.141" id="panelB-corners-circle-6" />
-   <circle cx="78.959" cy="44.82" r="0.519" fill="#4d4d4d" stroke="#4d4d4d" stroke-width="0.141" id="panelB-corners-circle-7" />
-   <circle cx="78.959" cy="29.485" r="0.519" fill="#f28e1c" stroke="#f28e1c" stroke-width="0.141" id="panelB-corners-circle-8" />
-   <circle cx="78.959" cy="32.554" r="0.519" fill="#d9b300" stroke="#d9b300" stroke-width="0.141" id="panelB-corners-circle-9" />
-   <circle cx="78.959" cy="35.62" r="0.519" fill="#e377c2" stroke="#e377c2" stroke-width="0.141" id="panelB-corners-circle-10" />
-   <circle cx="78.959" cy="41.755" r="0.519" fill="#17becf" stroke="#17becf" stroke-width="0.141" id="panelB-corners-circle-11" />
-   <circle cx="78.959" cy="38.689" r="0.519" fill="#00806a" stroke="#00806a" stroke-width="0.141" id="panelB-corners-circle-12" />
-   <text x="80.412" y="27.086" font-size="1.94" fill="#202b3a" id="panelB-corners-text-11">C1</text>
-   <text x="80.412" y="45.491" font-size="1.94" fill="#202b3a" id="panelB-corners-text-12">Technical</text>
-   <text x="80.412" y="30.155" font-size="1.94" fill="#202b3a" id="panelB-corners-text-13">C2</text>
-   <text x="80.412" y="33.221" font-size="1.94" fill="#202b3a" id="panelB-corners-text-14">C3</text>
-   <text x="80.412" y="36.287" font-size="1.94" fill="#202b3a" id="panelB-corners-text-15">C4</text>
-   <text x="80.412" y="42.422" font-size="1.94" fill="#202b3a" id="panelB-corners-text-16">C6</text>
-   <text x="80.412" y="39.356" font-size="1.94" fill="#202b3a" id="panelB-corners-text-17">C5</text>
-   <text x="96.52" y="27.026" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-18">P3H2, CAV2, CAV1</text>
-   <text x="96.52" y="45.427" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-19">EXOSC4, NAA10, GADD45GIP1</text>
-   <text x="96.52" y="30.092" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-20">KRT6C, KRT6B, KRT16</text>
-   <text x="96.52" y="33.158" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-21">VNN1, S100A7, CXCL1</text>
-   <text x="96.52" y="36.227" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-22">KLK14, IL36B, WFDC5</text>
-   <text x="96.52" y="42.362" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-23">KRT13, KRT78, CRNN</text>
-   <text x="96.52" y="39.292" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-24">TMC5, SLC44A4, PPIL6</text>
-   <rect x="75.438" y="6.216" width="2.268" height="9.814" fill="#eceff2" stroke="none" id="panelB-corners-rect-1" />
-   <text x="76.976" y="11.123" transform="rotate(-90 76.976 11.123)" font-size="1.94" fill="#202b3a" text-anchor="middle" id="panelB-corners-text-25">Normal</text>
-   <rect x="75.438" y="16.93" width="2.268" height="6.749" fill="#eceff2" stroke="none" id="panelB-corners-rect-2" />
-   <text x="76.976" y="20.306" transform="rotate(-90 76.976 20.306)" font-size="1.94" fill="#202b3a" text-anchor="middle" id="panelB-corners-text-26">Tumor</text>
-   <rect x="75.438" y="24.578" width="2.268" height="22.084" fill="#eceff2" stroke="none" id="panelB-corners-rect-3" />
-   <text x="76.976" y="35.62" transform="rotate(-90 76.976 35.62)" font-size="1.94" fill="#202b3a" text-anchor="middle" id="panelB-corners-text-27">Other</text>
+   <text x="80.412" y="17.925" font-size="1.94" fill="#202b3a" id="panelB-corners-text-3">Epithelial</text>
+   <text x="80.412" y="14.859" font-size="1.94" fill="#202b3a" id="panelB-corners-text-4">Muscle</text>
+   <text x="96.52" y="8.661" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-5">PRF1, IL12RB1, IFNG</text>
+   <text x="96.52" y="11.73" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-6">COL1A2, COL1A1, POSTN</text>
+   <text x="96.52" y="17.865" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-7">TMC5, SLC44A4, PPIL6</text>
+   <text x="96.52" y="14.795" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-8">HRC, SGCA, APOBEC2</text>
+   <circle cx="78.959" cy="21.837" r="0.519" fill="#d62728" stroke="#d62728" stroke-width="0.141" id="panelB-corners-circle-5" />
+   <circle cx="78.959" cy="24.906" r="0.519" fill="#8e5bbf" stroke="#8e5bbf" stroke-width="0.141" id="panelB-corners-circle-6" />
+   <text x="80.412" y="22.507" font-size="1.94" fill="#202b3a" id="panelB-corners-text-9">HPV-associated</text>
+   <text x="80.412" y="25.573" font-size="1.94" fill="#202b3a" id="panelB-corners-text-10">NRF2</text>
+   <text x="96.52" y="22.444" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-11">MAP7D2, LHX2, SP9</text>
+   <text x="96.52" y="25.513" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-12">CYP4F11, CYP4F3, GSTM3</text>
+   <circle cx="78.959" cy="29.485" r="0.519" fill="#7b4b2a" stroke="#7b4b2a" stroke-width="0.141" id="panelB-corners-circle-7" />
+   <circle cx="78.959" cy="44.82" r="0.519" fill="#4d4d4d" stroke="#4d4d4d" stroke-width="0.141" id="panelB-corners-circle-8" />
+   <circle cx="78.959" cy="32.554" r="0.519" fill="#f28e1c" stroke="#f28e1c" stroke-width="0.141" id="panelB-corners-circle-9" />
+   <circle cx="78.959" cy="35.62" r="0.519" fill="#d9b300" stroke="#d9b300" stroke-width="0.141" id="panelB-corners-circle-10" />
+   <circle cx="78.959" cy="38.689" r="0.519" fill="#e377c2" stroke="#e377c2" stroke-width="0.141" id="panelB-corners-circle-11" />
+   <circle cx="78.959" cy="41.755" r="0.519" fill="#17becf" stroke="#17becf" stroke-width="0.141" id="panelB-corners-circle-12" />
+   <text x="80.412" y="30.155" font-size="1.94" fill="#202b3a" id="panelB-corners-text-13">C1</text>
+   <text x="80.412" y="45.491" font-size="1.94" fill="#202b3a" id="panelB-corners-text-14">Technical</text>
+   <text x="80.412" y="33.221" font-size="1.94" fill="#202b3a" id="panelB-corners-text-15">C2</text>
+   <text x="80.412" y="36.287" font-size="1.94" fill="#202b3a" id="panelB-corners-text-16">C3</text>
+   <text x="80.412" y="39.356" font-size="1.94" fill="#202b3a" id="panelB-corners-text-17">C4</text>
+   <text x="80.412" y="42.422" font-size="1.94" fill="#202b3a" id="panelB-corners-text-18">C6</text>
+   <text x="96.52" y="30.092" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-19">P3H2, CAV2, CAV1</text>
+   <text x="96.52" y="45.427" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-20">EXOSC4, NAA10, GADD45GIP1</text>
+   <text x="96.52" y="33.158" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-21">KRT6C, KRT6B, KRT16</text>
+   <text x="96.52" y="36.227" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-22">VNN1, S100A7, CXCL1</text>
+   <text x="96.52" y="39.292" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-23">KLK14, IL36B, WFDC5</text>
+   <text x="96.52" y="42.362" font-size="1.764" fill="#555555" font-style="italic" id="panelB-corners-text-24">KRT13, KRT78, CRNN</text>
+   <rect x="75.438" y="6.216" width="2.268" height="12.883" fill="#eceff2" stroke="none" id="panelB-corners-rect-1" />
+   <text x="76.976" y="12.658" transform="rotate(-90 76.976 12.658)" font-size="1.94" fill="#202b3a" text-anchor="middle" id="panelB-corners-text-25">Normal</text>
+   <rect x="75.438" y="19.999" width="2.268" height="6.749" fill="#eceff2" stroke="none" id="panelB-corners-rect-2" />
+   <text x="76.976" y="23.372" transform="rotate(-90 76.976 23.372)" font-size="1.94" fill="#202b3a" text-anchor="middle" id="panelB-corners-text-26">Tumor</text>
+   <rect x="75.438" y="27.647" width="2.268" height="19.015" fill="#eceff2" stroke="none" id="panelB-corners-rect-3" />
+   <text x="76.976" y="37.155" transform="rotate(-90 76.976 37.155)" font-size="1.94" fill="#202b3a" text-anchor="middle" id="panelB-corners-text-27">Other</text>
    <text x="78.232" y="5.249" font-size="2.117" fill="#202b3a" id="panelB-corners-text-28">Corner and top marker genes</text>
   </g>
   <g id="data-panelB-readouts" inkscape:label="readouts">
@@ -685,128 +685,128 @@
    <rect x="132.514" y="9.588" width="4.604" height="3.066" fill="#f6f3f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-8" />
    <rect x="137.118" y="9.588" width="4.604" height="3.066" fill="#f6f1f1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-9" />
    <rect x="141.721" y="9.588" width="4.604" height="3.066" fill="#f5efee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-10" />
-   <rect x="123.31" y="12.658" width="4.604" height="3.066" fill="#eac6c1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-11" />
-   <rect x="127.914" y="12.658" width="4.604" height="3.066" fill="#e6b9b4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-12" />
-   <rect x="132.514" y="12.658" width="4.604" height="3.066" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-13" />
-   <rect x="137.118" y="12.658" width="4.604" height="3.066" fill="#efeef2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-14" />
-   <rect x="141.721" y="12.658" width="4.604" height="3.066" fill="#ebcac5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-15" />
+   <rect x="123.31" y="15.723" width="4.604" height="3.066" fill="#f5f4f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-11" />
+   <rect x="127.914" y="15.723" width="4.604" height="3.066" fill="#eed4d1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-12" />
+   <rect x="132.514" y="15.723" width="4.604" height="3.066" fill="#f5eceb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-13" />
+   <rect x="137.118" y="15.723" width="4.604" height="3.066" fill="#f6f2f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-14" />
+   <rect x="141.721" y="15.723" width="4.604" height="3.066" fill="#cec6dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-15" />
+   <rect x="123.31" y="12.658" width="4.604" height="3.066" fill="#eac6c1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-16" />
+   <rect x="127.914" y="12.658" width="4.604" height="3.066" fill="#e6b9b4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-17" />
+   <rect x="132.514" y="12.658" width="4.604" height="3.066" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-18" />
+   <rect x="137.118" y="12.658" width="4.604" height="3.066" fill="#efeef2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-19" />
+   <rect x="141.721" y="12.658" width="4.604" height="3.066" fill="#ebcac5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-20" />
    <text x="125.61" y="8.661" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-1">0.77</text>
-   <rect x="123.31" y="17.237" width="4.604" height="3.066" fill="#f0dad7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-16" />
-   <rect x="127.914" y="17.237" width="4.604" height="3.066" fill="#dea59e" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-17" />
-   <rect x="132.514" y="17.237" width="4.604" height="3.066" fill="#eae8ef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-18" />
-   <rect x="137.118" y="17.237" width="4.604" height="3.066" fill="#e6b9b4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-19" />
-   <rect x="141.721" y="17.237" width="4.604" height="3.066" fill="#a99cc6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-20" />
-   <rect x="123.31" y="20.306" width="4.604" height="3.066" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-21" />
-   <rect x="127.914" y="20.306" width="4.604" height="3.066" fill="#f5edec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-22" />
-   <rect x="132.514" y="20.306" width="4.604" height="3.066" fill="#d99891" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-23" />
-   <rect x="137.118" y="20.306" width="4.604" height="3.066" fill="#dea59e" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-24" />
-   <rect x="141.721" y="20.306" width="4.604" height="3.066" fill="#9f91c0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-25" />
-   <text x="144.022" y="19.378" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-2">−0.32</text>
-   <text x="134.818" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-3">0.33</text>
-   <text x="139.418" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-4">0.28</text>
-   <text x="144.022" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-5">−0.36</text>
-   <rect x="123.31" y="24.885" width="4.604" height="3.066" fill="#cbc3dc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-26" />
-   <rect x="127.914" y="24.885" width="4.604" height="3.066" fill="#f4e9e8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-27" />
-   <rect x="132.514" y="24.885" width="4.604" height="3.066" fill="#ddd8e7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-28" />
-   <rect x="137.118" y="24.885" width="4.604" height="3.066" fill="#dcd7e6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-29" />
-   <rect x="141.721" y="24.885" width="4.604" height="3.066" fill="#efd7d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-30" />
-   <rect x="123.31" y="43.289" width="4.604" height="3.066" fill="#9a8cbd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-31" />
-   <rect x="127.914" y="43.289" width="4.604" height="3.066" fill="#f1dfdc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-32" />
-   <rect x="132.514" y="43.289" width="4.604" height="3.066" fill="#f1dedc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-33" />
-   <rect x="137.118" y="43.289" width="4.604" height="3.066" fill="#e8e5ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-34" />
-   <rect x="141.721" y="43.289" width="4.604" height="3.066" fill="#ebc8c3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-35" />
-   <rect x="123.31" y="27.954" width="4.604" height="3.066" fill="#ddd8e7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-36" />
-   <rect x="127.914" y="27.954" width="4.604" height="3.066" fill="#8d7db4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-37" />
-   <rect x="132.514" y="27.954" width="4.604" height="3.066" fill="#e6e2ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-38" />
-   <rect x="137.118" y="27.954" width="4.604" height="3.066" fill="#d9d3e4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-39" />
-   <rect x="141.721" y="27.954" width="4.604" height="3.066" fill="#e4b4ae" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-40" />
-   <rect x="123.31" y="31.02" width="4.604" height="3.066" fill="#e7e3ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-41" />
-   <rect x="127.914" y="31.02" width="4.604" height="3.066" fill="#c9c1da" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-42" />
-   <rect x="132.514" y="31.02" width="4.604" height="3.066" fill="#dfdbe8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-43" />
-   <rect x="137.118" y="31.02" width="4.604" height="3.066" fill="#e2deea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-44" />
-   <rect x="141.721" y="31.02" width="4.604" height="3.066" fill="#efd7d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-45" />
-   <rect x="123.31" y="34.085" width="4.604" height="3.066" fill="#bdb3d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-46" />
-   <rect x="127.914" y="34.085" width="4.604" height="3.066" fill="#b0a4cb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-47" />
-   <rect x="132.514" y="34.085" width="4.604" height="3.066" fill="#f1f0f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-48" />
-   <rect x="137.118" y="34.085" width="4.604" height="3.066" fill="#e8e5ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-49" />
-   <rect x="141.721" y="34.085" width="4.604" height="3.066" fill="#edd0cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-50" />
-   <rect x="123.31" y="40.22" width="4.604" height="3.066" fill="#f1ddda" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-51" />
-   <rect x="127.914" y="40.22" width="4.604" height="3.066" fill="#d0c9df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-52" />
-   <rect x="132.514" y="40.22" width="4.604" height="3.066" fill="#e1dde9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-53" />
-   <rect x="137.118" y="40.22" width="4.604" height="3.066" fill="#e4e1eb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-54" />
-   <rect x="141.721" y="40.22" width="4.604" height="3.066" fill="#d5cfe2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-55" />
-   <rect x="123.31" y="37.155" width="4.604" height="3.066" fill="#f5f4f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-56" />
-   <rect x="127.914" y="37.155" width="4.604" height="3.066" fill="#eed4d1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-57" />
-   <rect x="132.514" y="37.155" width="4.604" height="3.066" fill="#f5eceb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-58" />
-   <rect x="137.118" y="37.155" width="4.604" height="3.066" fill="#f6f2f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-59" />
-   <rect x="141.721" y="37.155" width="4.604" height="3.066" fill="#cec6dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-60" />
+   <rect x="123.31" y="20.306" width="4.604" height="3.066" fill="#f0dad7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-21" />
+   <rect x="127.914" y="20.306" width="4.604" height="3.066" fill="#dea59e" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-22" />
+   <rect x="132.514" y="20.306" width="4.604" height="3.066" fill="#eae8ef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-23" />
+   <rect x="137.118" y="20.306" width="4.604" height="3.066" fill="#e6b9b4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-24" />
+   <rect x="141.721" y="20.306" width="4.604" height="3.066" fill="#a99cc6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-25" />
+   <rect x="123.31" y="23.372" width="4.604" height="3.066" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-26" />
+   <rect x="127.914" y="23.372" width="4.604" height="3.066" fill="#f5edec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-27" />
+   <rect x="132.514" y="23.372" width="4.604" height="3.066" fill="#d99891" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-28" />
+   <rect x="137.118" y="23.372" width="4.604" height="3.066" fill="#dea59e" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-29" />
+   <rect x="141.721" y="23.372" width="4.604" height="3.066" fill="#9f91c0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-30" />
+   <text x="144.022" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-2">−0.32</text>
+   <text x="134.818" y="25.513" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-3">0.33</text>
+   <text x="139.418" y="25.513" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-4">0.28</text>
+   <text x="144.022" y="25.513" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-5">−0.36</text>
+   <rect x="123.31" y="27.954" width="4.604" height="3.066" fill="#cbc3dc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-31" />
+   <rect x="127.914" y="27.954" width="4.604" height="3.066" fill="#f4e9e8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-32" />
+   <rect x="132.514" y="27.954" width="4.604" height="3.066" fill="#ddd8e7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-33" />
+   <rect x="137.118" y="27.954" width="4.604" height="3.066" fill="#dcd7e6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-34" />
+   <rect x="141.721" y="27.954" width="4.604" height="3.066" fill="#efd7d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-35" />
+   <rect x="123.31" y="43.289" width="4.604" height="3.066" fill="#9a8cbd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-36" />
+   <rect x="127.914" y="43.289" width="4.604" height="3.066" fill="#f1dfdc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-37" />
+   <rect x="132.514" y="43.289" width="4.604" height="3.066" fill="#f1dedc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-38" />
+   <rect x="137.118" y="43.289" width="4.604" height="3.066" fill="#e8e5ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-39" />
+   <rect x="141.721" y="43.289" width="4.604" height="3.066" fill="#ebc8c3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-40" />
+   <rect x="123.31" y="31.02" width="4.604" height="3.066" fill="#ddd8e7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-41" />
+   <rect x="127.914" y="31.02" width="4.604" height="3.066" fill="#8d7db4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-42" />
+   <rect x="132.514" y="31.02" width="4.604" height="3.066" fill="#e6e2ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-43" />
+   <rect x="137.118" y="31.02" width="4.604" height="3.066" fill="#d9d3e4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-44" />
+   <rect x="141.721" y="31.02" width="4.604" height="3.066" fill="#e4b4ae" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-45" />
+   <rect x="123.31" y="34.085" width="4.604" height="3.066" fill="#e7e3ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-46" />
+   <rect x="127.914" y="34.085" width="4.604" height="3.066" fill="#c9c1da" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-47" />
+   <rect x="132.514" y="34.085" width="4.604" height="3.066" fill="#dfdbe8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-48" />
+   <rect x="137.118" y="34.085" width="4.604" height="3.066" fill="#e2deea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-49" />
+   <rect x="141.721" y="34.085" width="4.604" height="3.066" fill="#efd7d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-50" />
+   <rect x="123.31" y="37.155" width="4.604" height="3.066" fill="#bdb3d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-51" />
+   <rect x="127.914" y="37.155" width="4.604" height="3.066" fill="#b0a4cb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-52" />
+   <rect x="132.514" y="37.155" width="4.604" height="3.066" fill="#f1f0f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-53" />
+   <rect x="137.118" y="37.155" width="4.604" height="3.066" fill="#e8e5ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-54" />
+   <rect x="141.721" y="37.155" width="4.604" height="3.066" fill="#edd0cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-55" />
+   <rect x="123.31" y="40.22" width="4.604" height="3.066" fill="#f1ddda" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-56" />
+   <rect x="127.914" y="40.22" width="4.604" height="3.066" fill="#d0c9df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-57" />
+   <rect x="132.514" y="40.22" width="4.604" height="3.066" fill="#e1dde9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-58" />
+   <rect x="137.118" y="40.22" width="4.604" height="3.066" fill="#e4e1eb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-59" />
+   <rect x="141.721" y="40.22" width="4.604" height="3.066" fill="#d5cfe2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-60" />
    <text x="125.61" y="45.427" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-6">−0.38</text>
-   <text x="130.214" y="30.092" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-7">−0.43</text>
+   <text x="130.214" y="33.158" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-7">−0.43</text>
    <rect x="148.142" y="6.523" width="4.604" height="3.066" fill="#e3b0aa" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-61" />
    <rect x="152.746" y="6.523" width="4.604" height="3.066" fill="#c76f67" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-62" />
    <rect x="157.349" y="6.523" width="4.604" height="3.066" fill="#b7accf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-63" />
    <rect x="148.142" y="9.588" width="4.604" height="3.066" fill="#beb4d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-64" />
    <rect x="152.746" y="9.588" width="4.604" height="3.066" fill="#f2e1df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-65" />
    <rect x="157.349" y="9.588" width="4.604" height="3.066" fill="#b7accf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-66" />
-   <rect x="148.142" y="12.658" width="4.604" height="3.066" fill="#e7e4ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-67" />
-   <rect x="152.746" y="12.658" width="4.604" height="3.066" fill="#f3e5e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-68" />
-   <rect x="157.349" y="12.658" width="4.604" height="3.066" fill="#cfc7de" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-69" />
+   <rect x="148.142" y="15.723" width="4.604" height="3.066" fill="#ebcac6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-67" />
+   <rect x="152.746" y="15.723" width="4.604" height="3.066" fill="#edebf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-68" />
+   <rect x="157.349" y="15.723" width="4.604" height="3.066" fill="#f1dddb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-69" />
+   <rect x="148.142" y="12.658" width="4.604" height="3.066" fill="#e7e4ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-70" />
+   <rect x="152.746" y="12.658" width="4.604" height="3.066" fill="#f3e5e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-71" />
+   <rect x="157.349" y="12.658" width="4.604" height="3.066" fill="#cfc7de" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-72" />
    <text x="155.046" y="8.661" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-8">0.47</text>
-   <rect x="148.142" y="17.237" width="4.604" height="3.066" fill="#c66c65" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-70" />
-   <rect x="152.746" y="17.237" width="4.604" height="3.066" fill="#ab9ec7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-71" />
-   <rect x="157.349" y="17.237" width="4.604" height="3.066" fill="#d69189" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-72" />
-   <rect x="148.142" y="20.306" width="4.604" height="3.066" fill="#f2e2e0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-73" />
-   <rect x="152.746" y="20.306" width="4.604" height="3.066" fill="#b2a6cb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-74" />
-   <rect x="157.349" y="20.306" width="4.604" height="3.066" fill="#e0aaa4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-75" />
-   <text x="150.446" y="19.378" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-9">0.48</text>
-   <text x="155.046" y="19.378" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-10">−0.31</text>
-   <text x="159.65" y="19.378" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-11">0.35</text>
-   <rect x="148.142" y="24.885" width="4.604" height="3.066" fill="#b4a8cd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-76" />
-   <rect x="152.746" y="24.885" width="4.604" height="3.066" fill="#e9e6ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-77" />
-   <rect x="157.349" y="24.885" width="4.604" height="3.066" fill="#e9e7ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-78" />
-   <rect x="148.142" y="43.289" width="4.604" height="3.066" fill="#dbd6e5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-79" />
-   <rect x="152.746" y="43.289" width="4.604" height="3.066" fill="#d1cadf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-80" />
-   <rect x="157.349" y="43.289" width="4.604" height="3.066" fill="#edd1cd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-81" />
-   <rect x="148.142" y="27.954" width="4.604" height="3.066" fill="#a597c3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-82" />
-   <rect x="152.746" y="27.954" width="4.604" height="3.066" fill="#e9c3bf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-83" />
-   <rect x="157.349" y="27.954" width="4.604" height="3.066" fill="#bdb3d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-84" />
-   <rect x="148.142" y="31.02" width="4.604" height="3.066" fill="#efd8d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-85" />
-   <rect x="152.746" y="31.02" width="4.604" height="3.066" fill="#e3b2ac" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-86" />
-   <rect x="157.349" y="31.02" width="4.604" height="3.066" fill="#d8d2e4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-87" />
-   <rect x="148.142" y="34.085" width="4.604" height="3.066" fill="#b6aace" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-88" />
-   <rect x="152.746" y="34.085" width="4.604" height="3.066" fill="#f0d9d6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-89" />
-   <rect x="157.349" y="34.085" width="4.604" height="3.066" fill="#e0dce9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-90" />
-   <rect x="148.142" y="40.22" width="4.604" height="3.066" fill="#ebc9c5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-91" />
-   <rect x="152.746" y="40.22" width="4.604" height="3.066" fill="#f1e0dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-92" />
-   <rect x="157.349" y="40.22" width="4.604" height="3.066" fill="#f1f0f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-93" />
-   <rect x="148.142" y="37.155" width="4.604" height="3.066" fill="#ebcac6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-94" />
-   <rect x="152.746" y="37.155" width="4.604" height="3.066" fill="#edebf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-95" />
-   <rect x="157.349" y="37.155" width="4.604" height="3.066" fill="#f1dddb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-96" />
-   <text x="150.446" y="30.092" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-12">−0.34</text>
+   <rect x="148.142" y="20.306" width="4.604" height="3.066" fill="#c66c65" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-73" />
+   <rect x="152.746" y="20.306" width="4.604" height="3.066" fill="#ab9ec7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-74" />
+   <rect x="157.349" y="20.306" width="4.604" height="3.066" fill="#d69189" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-75" />
+   <rect x="148.142" y="23.372" width="4.604" height="3.066" fill="#f2e2e0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-76" />
+   <rect x="152.746" y="23.372" width="4.604" height="3.066" fill="#b2a6cb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-77" />
+   <rect x="157.349" y="23.372" width="4.604" height="3.066" fill="#e0aaa4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-78" />
+   <text x="150.446" y="22.444" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-9">0.48</text>
+   <text x="155.046" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-10">−0.31</text>
+   <text x="159.65" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-11">0.35</text>
+   <rect x="148.142" y="27.954" width="4.604" height="3.066" fill="#b4a8cd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-79" />
+   <rect x="152.746" y="27.954" width="4.604" height="3.066" fill="#e9e6ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-80" />
+   <rect x="157.349" y="27.954" width="4.604" height="3.066" fill="#e9e7ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-81" />
+   <rect x="148.142" y="43.289" width="4.604" height="3.066" fill="#dbd6e5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-82" />
+   <rect x="152.746" y="43.289" width="4.604" height="3.066" fill="#d1cadf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-83" />
+   <rect x="157.349" y="43.289" width="4.604" height="3.066" fill="#edd1cd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-84" />
+   <rect x="148.142" y="31.02" width="4.604" height="3.066" fill="#a597c3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-85" />
+   <rect x="152.746" y="31.02" width="4.604" height="3.066" fill="#e9c3bf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-86" />
+   <rect x="157.349" y="31.02" width="4.604" height="3.066" fill="#bdb3d3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-87" />
+   <rect x="148.142" y="34.085" width="4.604" height="3.066" fill="#efd8d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-88" />
+   <rect x="152.746" y="34.085" width="4.604" height="3.066" fill="#e3b2ac" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-89" />
+   <rect x="157.349" y="34.085" width="4.604" height="3.066" fill="#d8d2e4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-90" />
+   <rect x="148.142" y="37.155" width="4.604" height="3.066" fill="#b6aace" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-91" />
+   <rect x="152.746" y="37.155" width="4.604" height="3.066" fill="#f0d9d6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-92" />
+   <rect x="157.349" y="37.155" width="4.604" height="3.066" fill="#e0dce9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-93" />
+   <rect x="148.142" y="40.22" width="4.604" height="3.066" fill="#ebc9c5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-94" />
+   <rect x="152.746" y="40.22" width="4.604" height="3.066" fill="#f1e0dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-95" />
+   <rect x="157.349" y="40.22" width="4.604" height="3.066" fill="#f1f0f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-96" />
+   <text x="150.446" y="33.158" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-12">−0.34</text>
    <rect x="163.77" y="6.523" width="4.604" height="3.066" fill="#efd7d4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-97" />
    <rect x="168.374" y="6.523" width="4.604" height="3.066" fill="#f5f0ef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-98" />
    <rect x="163.77" y="9.588" width="4.604" height="3.066" fill="#f6f3f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-99" />
    <rect x="168.374" y="9.588" width="4.604" height="3.066" fill="#edcfcc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-100" />
-   <rect x="163.77" y="12.658" width="4.604" height="3.066" fill="#dfdae8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-101" />
-   <rect x="168.374" y="12.658" width="4.604" height="3.066" fill="#f6f3f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-102" />
-   <rect x="163.77" y="17.237" width="4.604" height="3.066" fill="#f5eeed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-103" />
-   <rect x="168.374" y="17.237" width="4.604" height="3.066" fill="#f6f2f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-104" />
-   <rect x="163.77" y="20.306" width="4.604" height="3.066" fill="#ebcac6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-105" />
-   <rect x="168.374" y="20.306" width="4.604" height="3.066" fill="#efd7d4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-106" />
-   <rect x="163.77" y="24.885" width="4.604" height="3.066" fill="#eac7c3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-107" />
-   <rect x="168.374" y="24.885" width="4.604" height="3.066" fill="#e7bdb7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-108" />
-   <rect x="163.77" y="43.289" width="4.604" height="3.066" fill="#8c7cb4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-109" />
-   <rect x="168.374" y="43.289" width="4.604" height="3.066" fill="#ac9fc8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-110" />
-   <rect x="163.77" y="27.954" width="4.604" height="3.066" fill="#f4eae9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-111" />
-   <rect x="168.374" y="27.954" width="4.604" height="3.066" fill="#f5eeed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-112" />
-   <rect x="163.77" y="31.02" width="4.604" height="3.066" fill="#e3dfea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-113" />
-   <rect x="168.374" y="31.02" width="4.604" height="3.066" fill="#e5e2ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-114" />
-   <rect x="163.77" y="34.085" width="4.604" height="3.066" fill="#f2e0de" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-115" />
-   <rect x="168.374" y="34.085" width="4.604" height="3.066" fill="#f2e2e0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-116" />
-   <rect x="163.77" y="40.22" width="4.604" height="3.066" fill="#f2e0de" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-117" />
-   <rect x="168.374" y="40.22" width="4.604" height="3.066" fill="#f3f3f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-118" />
-   <rect x="163.77" y="37.155" width="4.604" height="3.066" fill="#f2e1df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-119" />
-   <rect x="168.374" y="37.155" width="4.604" height="3.066" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-120" />
+   <rect x="163.77" y="15.723" width="4.604" height="3.066" fill="#f2e1df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-101" />
+   <rect x="168.374" y="15.723" width="4.604" height="3.066" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-102" />
+   <rect x="163.77" y="12.658" width="4.604" height="3.066" fill="#dfdae8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-103" />
+   <rect x="168.374" y="12.658" width="4.604" height="3.066" fill="#f6f3f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-104" />
+   <rect x="163.77" y="20.306" width="4.604" height="3.066" fill="#f5eeed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-105" />
+   <rect x="168.374" y="20.306" width="4.604" height="3.066" fill="#f6f2f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-106" />
+   <rect x="163.77" y="23.372" width="4.604" height="3.066" fill="#ebcac6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-107" />
+   <rect x="168.374" y="23.372" width="4.604" height="3.066" fill="#efd7d4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-108" />
+   <rect x="163.77" y="27.954" width="4.604" height="3.066" fill="#eac7c3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-109" />
+   <rect x="168.374" y="27.954" width="4.604" height="3.066" fill="#e7bdb7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-110" />
+   <rect x="163.77" y="43.289" width="4.604" height="3.066" fill="#8c7cb4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-111" />
+   <rect x="168.374" y="43.289" width="4.604" height="3.066" fill="#ac9fc8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-112" />
+   <rect x="163.77" y="31.02" width="4.604" height="3.066" fill="#f4eae9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-113" />
+   <rect x="168.374" y="31.02" width="4.604" height="3.066" fill="#f5eeed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-114" />
+   <rect x="163.77" y="34.085" width="4.604" height="3.066" fill="#e3dfea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-115" />
+   <rect x="168.374" y="34.085" width="4.604" height="3.066" fill="#e5e2ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-116" />
+   <rect x="163.77" y="37.155" width="4.604" height="3.066" fill="#f2e0de" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-117" />
+   <rect x="168.374" y="37.155" width="4.604" height="3.066" fill="#f2e2e0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-118" />
+   <rect x="163.77" y="40.22" width="4.604" height="3.066" fill="#f2e0de" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-119" />
+   <rect x="168.374" y="40.22" width="4.604" height="3.066" fill="#f3f3f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-120" />
    <text x="166.074" y="45.427" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelB-readouts-text-13">−0.44</text>
    <text x="170.674" y="45.427" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-14">−0.31</text>
    <text x="126.467" y="47.939" transform="rotate(-45 126.467 47.939)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelB-readouts-text-15">TCR reads</text>
@@ -822,28 +822,28 @@
    <text x="122.848" y="5.249" font-size="2.117" fill="#202b3a" id="panelB-readouts-text-25">Correlation of readouts with corner proportion</text>
    <rect x="174.188" y="6.523" width="4.004" height="3.066" fill="#f2f2f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-121" />
    <rect x="174.188" y="9.588" width="4.004" height="3.066" fill="#e8e9ea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-122" />
-   <rect x="174.188" y="12.658" width="4.004" height="3.066" fill="#f3f3f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-123" />
+   <rect x="174.188" y="15.723" width="4.004" height="3.066" fill="#f7f7f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-123" />
+   <rect x="174.188" y="12.658" width="4.004" height="3.066" fill="#f3f3f3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-124" />
    <text x="176.191" y="8.661" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-26">0.02</text>
    <text x="176.191" y="11.73" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-27">0.06</text>
-   <text x="176.191" y="14.795" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-28">0.02</text>
-   <rect x="174.188" y="17.237" width="4.004" height="3.066" fill="#f0f0f1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-124" />
-   <rect x="174.188" y="20.306" width="4.004" height="3.066" fill="#ececed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-125" />
-   <text x="176.191" y="19.378" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-29">0.03</text>
-   <text x="176.191" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-30">0.04</text>
-   <rect x="174.188" y="24.885" width="4.004" height="3.066" fill="#e9eaeb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-126" />
-   <rect x="174.188" y="43.289" width="4.004" height="3.066" fill="#aeb2b9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-127" />
-   <rect x="174.188" y="27.954" width="4.004" height="3.066" fill="#f1f2f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-128" />
-   <rect x="174.188" y="31.02" width="4.004" height="3.066" fill="#eaebec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-129" />
-   <rect x="174.188" y="34.085" width="4.004" height="3.066" fill="#ededee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-130" />
-   <rect x="174.188" y="40.22" width="4.004" height="3.066" fill="#f7f7f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-131" />
-   <rect x="174.188" y="37.155" width="4.004" height="3.066" fill="#f7f7f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-132" />
-   <text x="176.191" y="27.026" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-31">0.05</text>
-   <text x="176.191" y="45.427" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-32">0.28</text>
-   <text x="176.191" y="30.092" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-33">0.02</text>
-   <text x="176.191" y="33.158" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-34">0.05</text>
-   <text x="176.191" y="36.227" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-35">0.04</text>
-   <text x="176.191" y="42.362" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-36">0.00</text>
-   <text x="176.191" y="39.292" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-37">0.00</text>
+   <text x="176.191" y="17.865" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-28">0.00</text>
+   <text x="176.191" y="14.795" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-29">0.02</text>
+   <rect x="174.188" y="20.306" width="4.004" height="3.066" fill="#f0f0f1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-125" />
+   <rect x="174.188" y="23.372" width="4.004" height="3.066" fill="#ececed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-126" />
+   <text x="176.191" y="22.444" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-30">0.03</text>
+   <text x="176.191" y="25.513" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-31">0.04</text>
+   <rect x="174.188" y="27.954" width="4.004" height="3.066" fill="#e9eaeb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-127" />
+   <rect x="174.188" y="43.289" width="4.004" height="3.066" fill="#aeb2b9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-128" />
+   <rect x="174.188" y="31.02" width="4.004" height="3.066" fill="#f1f2f2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-129" />
+   <rect x="174.188" y="34.085" width="4.004" height="3.066" fill="#eaebec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-130" />
+   <rect x="174.188" y="37.155" width="4.004" height="3.066" fill="#ededee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-131" />
+   <rect x="174.188" y="40.22" width="4.004" height="3.066" fill="#f7f7f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelB-readouts-rect-132" />
+   <text x="176.191" y="30.092" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-32">0.05</text>
+   <text x="176.191" y="45.427" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-33">0.28</text>
+   <text x="176.191" y="33.158" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-34">0.02</text>
+   <text x="176.191" y="36.227" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-35">0.05</text>
+   <text x="176.191" y="39.292" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-36">0.04</text>
+   <text x="176.191" y="42.362" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelB-readouts-text-37">0.00</text>
    <text x="177.049" y="47.939" transform="rotate(-45 177.049 47.939)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelB-readouts-text-38">Plate (R²)</text>
   </g>
   <g id="data-panelB-readouts-key" inkscape:label="readouts-key">
@@ -866,16 +866,16 @@
   <g id="data-panelC-means" inkscape:label="means">
    <text x="16.27" y="72.097" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-1">Immune</text>
    <text x="16.27" y="75.135" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-2">Fibroblast</text>
-   <text x="16.27" y="78.176" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-3">Muscle</text>
-   <text x="16.27" y="82.719" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-4">HPV-associated</text>
-   <text x="16.27" y="85.757" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-5">NRF2</text>
-   <text x="16.27" y="90.304" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-6">C1</text>
-   <text x="16.27" y="108.529" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-7">Technical</text>
-   <text x="16.27" y="93.341" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-8">C2</text>
-   <text x="16.27" y="96.379" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-9">C3</text>
-   <text x="16.27" y="99.416" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-10">C4</text>
-   <text x="16.27" y="105.491" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-11">C6</text>
-   <text x="16.27" y="102.454" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-12">C5</text>
+   <text x="16.27" y="81.213" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-3">Epithelial</text>
+   <text x="16.27" y="78.176" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-4">Muscle</text>
+   <text x="16.27" y="85.757" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-5">HPV-associated</text>
+   <text x="16.27" y="88.794" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-6">NRF2</text>
+   <text x="16.27" y="93.341" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-7">C1</text>
+   <text x="16.27" y="108.529" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-8">Technical</text>
+   <text x="16.27" y="96.379" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-9">C2</text>
+   <text x="16.27" y="99.416" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-10">C3</text>
+   <text x="16.27" y="102.454" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-11">C4</text>
+   <text x="16.27" y="105.491" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelC-means-text-12">C6</text>
    <rect x="17.826" y="69.91" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-1" />
    <rect x="65.599" y="69.91" width="5.309" height="3.037" fill="#edf0f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-2" />
    <rect x="23.135" y="69.91" width="5.309" height="3.037" fill="#7694b2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-3" />
@@ -896,16 +896,26 @@
    <rect x="39.06" y="72.947" width="5.309" height="3.037" fill="#dde4eb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-18" />
    <rect x="54.984" y="72.947" width="5.309" height="3.037" fill="#ccd6e2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-19" />
    <rect x="60.29" y="72.947" width="5.309" height="3.037" fill="#ccd6e1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-20" />
-   <rect x="17.826" y="75.988" width="5.309" height="3.037" fill="#f1f3f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-21" />
-   <rect x="65.599" y="75.988" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-22" />
-   <rect x="23.135" y="75.988" width="5.309" height="3.037" fill="#eff2f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-23" />
-   <rect x="49.675" y="75.988" width="5.309" height="3.037" fill="#edf0f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-24" />
-   <rect x="44.369" y="75.988" width="5.309" height="3.037" fill="#e5eaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-25" />
-   <rect x="28.444" y="75.988" width="5.309" height="3.037" fill="#f2f4f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-26" />
-   <rect x="33.75" y="75.988" width="5.309" height="3.037" fill="#f1f4f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-27" />
-   <rect x="39.06" y="75.988" width="5.309" height="3.037" fill="#f2f4f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-28" />
-   <rect x="54.984" y="75.988" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-29" />
-   <rect x="60.29" y="75.988" width="5.309" height="3.037" fill="#e7ebf1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-30" />
+   <rect x="17.826" y="79.026" width="5.309" height="3.037" fill="#eaeef3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-21" />
+   <rect x="65.599" y="79.026" width="5.309" height="3.037" fill="#b5c4d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-22" />
+   <rect x="23.135" y="79.026" width="5.309" height="3.037" fill="#dee4ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-23" />
+   <rect x="49.675" y="79.026" width="5.309" height="3.037" fill="#b0c0d2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-24" />
+   <rect x="44.369" y="79.026" width="5.309" height="3.037" fill="#b8c6d7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-25" />
+   <rect x="28.444" y="79.026" width="5.309" height="3.037" fill="#eff2f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-26" />
+   <rect x="33.75" y="79.026" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-27" />
+   <rect x="39.06" y="79.026" width="5.309" height="3.037" fill="#a5b7cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-28" />
+   <rect x="54.984" y="79.026" width="5.309" height="3.037" fill="#ebeff3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-29" />
+   <rect x="60.29" y="79.026" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-30" />
+   <rect x="17.826" y="75.988" width="5.309" height="3.037" fill="#f1f3f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-31" />
+   <rect x="65.599" y="75.988" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-32" />
+   <rect x="23.135" y="75.988" width="5.309" height="3.037" fill="#eff2f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-33" />
+   <rect x="49.675" y="75.988" width="5.309" height="3.037" fill="#edf0f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-34" />
+   <rect x="44.369" y="75.988" width="5.309" height="3.037" fill="#e5eaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-35" />
+   <rect x="28.444" y="75.988" width="5.309" height="3.037" fill="#f2f4f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-36" />
+   <rect x="33.75" y="75.988" width="5.309" height="3.037" fill="#f1f4f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-37" />
+   <rect x="39.06" y="75.988" width="5.309" height="3.037" fill="#f2f4f7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-38" />
+   <rect x="54.984" y="75.988" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-39" />
+   <rect x="60.29" y="75.988" width="5.309" height="3.037" fill="#e7ebf1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-40" />
    <text x="20.482" y="72.037" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-13">0.16</text>
    <text x="68.252" y="72.037" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-14">−0.29</text>
    <text x="25.788" y="72.037" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-15">−0.01</text>
@@ -926,196 +936,186 @@
    <text x="41.712" y="75.075" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-30">−0.14</text>
    <text x="57.637" y="75.075" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-31">−0.09</text>
    <text x="62.946" y="75.075" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-32">−0.09</text>
-   <text x="20.482" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-33">−0.02</text>
-   <text x="68.252" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-34">−0.03</text>
-   <text x="25.788" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-35">−0.01</text>
-   <text x="52.328" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-36">0.00</text>
-   <text x="47.022" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-37">0.03</text>
-   <text x="31.097" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-38">−0.02</text>
-   <text x="36.407" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-39">−0.02</text>
-   <text x="41.712" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-40">−0.02</text>
-   <text x="57.637" y="78.112" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-41">0.65</text>
-   <text x="62.946" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-42">0.02</text>
-   <rect x="17.826" y="80.532" width="5.309" height="3.037" fill="#859fba" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-31" />
-   <rect x="65.599" y="80.532" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-32" />
-   <rect x="23.135" y="80.532" width="5.309" height="3.037" fill="#7d98b6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-33" />
-   <rect x="49.675" y="80.532" width="5.309" height="3.037" fill="#9eb2c8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-34" />
-   <rect x="44.369" y="80.532" width="5.309" height="3.037" fill="#8aa2bd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-35" />
-   <rect x="28.444" y="80.532" width="5.309" height="3.037" fill="#c8d3df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-36" />
-   <rect x="33.75" y="80.532" width="5.309" height="3.037" fill="#7e99b7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-37" />
-   <rect x="39.06" y="80.532" width="5.309" height="3.037" fill="#6d8dad" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-38" />
-   <rect x="54.984" y="80.532" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-39" />
-   <rect x="60.29" y="80.532" width="5.309" height="3.037" fill="#839db9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-40" />
-   <rect x="17.826" y="83.57" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-41" />
+   <text x="20.482" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-33">−0.01</text>
+   <text x="68.252" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-34">0.01</text>
+   <text x="25.788" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-35">0.00</text>
+   <text x="52.328" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-36">0.02</text>
+   <text x="47.022" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-37">0.01</text>
+   <text x="31.097" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-38">−0.01</text>
+   <text x="36.407" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-39">−0.02</text>
+   <text x="41.712" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-40">0.02</text>
+   <text x="57.637" y="81.149" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-41">−0.01</text>
+   <text x="62.946" y="81.149" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-42">0.08</text>
+   <text x="20.482" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-43">−0.02</text>
+   <text x="68.252" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-44">−0.03</text>
+   <text x="25.788" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-45">−0.01</text>
+   <text x="52.328" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-46">0.00</text>
+   <text x="47.022" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-47">0.03</text>
+   <text x="31.097" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-48">−0.02</text>
+   <text x="36.407" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-49">−0.02</text>
+   <text x="41.712" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-50">−0.02</text>
+   <text x="57.637" y="78.112" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-51">0.65</text>
+   <text x="62.946" y="78.112" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-52">0.02</text>
+   <rect x="17.826" y="83.57" width="5.309" height="3.037" fill="#859fba" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-41" />
    <rect x="65.599" y="83.57" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-42" />
-   <rect x="23.135" y="83.57" width="5.309" height="3.037" fill="#e8ecf1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-43" />
-   <rect x="49.675" y="83.57" width="5.309" height="3.037" fill="#e5eaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-44" />
-   <rect x="44.369" y="83.57" width="5.309" height="3.037" fill="#a7b9cd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-45" />
-   <rect x="28.444" y="83.57" width="5.309" height="3.037" fill="#89a2bd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-46" />
-   <rect x="33.75" y="83.57" width="5.309" height="3.037" fill="#f0f3f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-47" />
-   <rect x="39.06" y="83.57" width="5.309" height="3.037" fill="#c2cedc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-48" />
-   <rect x="54.984" y="83.57" width="5.309" height="3.037" fill="#cad4e0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-49" />
-   <rect x="60.29" y="83.57" width="5.309" height="3.037" fill="#809bb8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-50" />
-   <text x="20.482" y="82.656" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-43">0.00</text>
-   <text x="68.252" y="82.656" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-44">0.01</text>
-   <text x="25.788" y="82.656" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-45">0.00</text>
-   <text x="52.328" y="82.656" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-46">0.00</text>
-   <text x="47.022" y="82.656" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-47">0.00</text>
-   <text x="31.097" y="82.656" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-48">−0.01</text>
-   <text x="36.407" y="82.656" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-49">0.00</text>
-   <text x="41.712" y="82.656" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-50">0.00</text>
-   <text x="57.637" y="82.656" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-51">−0.01</text>
-   <text x="62.946" y="82.656" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-52">0.00</text>
-   <text x="20.482" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-53">−0.03</text>
-   <text x="68.252" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-54">0.05</text>
-   <text x="25.788" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-55">−0.02</text>
-   <text x="52.328" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-56">−0.02</text>
+   <rect x="23.135" y="83.57" width="5.309" height="3.037" fill="#7d98b6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-43" />
+   <rect x="49.675" y="83.57" width="5.309" height="3.037" fill="#9eb2c8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-44" />
+   <rect x="44.369" y="83.57" width="5.309" height="3.037" fill="#8aa2bd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-45" />
+   <rect x="28.444" y="83.57" width="5.309" height="3.037" fill="#c8d3df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-46" />
+   <rect x="33.75" y="83.57" width="5.309" height="3.037" fill="#7e99b7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-47" />
+   <rect x="39.06" y="83.57" width="5.309" height="3.037" fill="#6d8dad" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-48" />
+   <rect x="54.984" y="83.57" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-49" />
+   <rect x="60.29" y="83.57" width="5.309" height="3.037" fill="#839db9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-50" />
+   <rect x="17.826" y="86.607" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-51" />
+   <rect x="65.599" y="86.607" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-52" />
+   <rect x="23.135" y="86.607" width="5.309" height="3.037" fill="#e8ecf1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-53" />
+   <rect x="49.675" y="86.607" width="5.309" height="3.037" fill="#e5eaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-54" />
+   <rect x="44.369" y="86.607" width="5.309" height="3.037" fill="#a7b9cd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-55" />
+   <rect x="28.444" y="86.607" width="5.309" height="3.037" fill="#89a2bd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-56" />
+   <rect x="33.75" y="86.607" width="5.309" height="3.037" fill="#f0f3f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-57" />
+   <rect x="39.06" y="86.607" width="5.309" height="3.037" fill="#c2cedc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-58" />
+   <rect x="54.984" y="86.607" width="5.309" height="3.037" fill="#cad4e0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-59" />
+   <rect x="60.29" y="86.607" width="5.309" height="3.037" fill="#809bb8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-60" />
+   <text x="20.482" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-53">0.00</text>
+   <text x="68.252" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-54">0.01</text>
+   <text x="25.788" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-55">0.00</text>
+   <text x="52.328" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-56">0.00</text>
    <text x="47.022" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-57">0.00</text>
-   <text x="31.097" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-58">0.02</text>
-   <text x="36.407" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-59">−0.02</text>
-   <text x="41.712" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-60">−0.01</text>
+   <text x="31.097" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-58">−0.01</text>
+   <text x="36.407" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-59">0.00</text>
+   <text x="41.712" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-60">0.00</text>
    <text x="57.637" y="85.693" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-61">−0.01</text>
-   <text x="62.946" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-62">0.02</text>
-   <rect x="17.826" y="88.117" width="5.309" height="3.037" fill="#d9e0e9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-51" />
-   <rect x="65.599" y="88.117" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-52" />
-   <rect x="23.135" y="88.117" width="5.309" height="3.037" fill="#d5dde7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-53" />
-   <rect x="49.675" y="88.117" width="5.309" height="3.037" fill="#708faf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-54" />
-   <rect x="44.369" y="88.117" width="5.309" height="3.037" fill="#abbccf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-55" />
-   <rect x="28.444" y="88.117" width="5.309" height="3.037" fill="#cad4e1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-56" />
-   <rect x="33.75" y="88.117" width="5.309" height="3.037" fill="#dfe5ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-57" />
-   <rect x="39.06" y="88.117" width="5.309" height="3.037" fill="#acbdd0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-58" />
-   <rect x="54.984" y="88.117" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-59" />
-   <rect x="60.29" y="88.117" width="5.309" height="3.037" fill="#abbcd0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-60" />
-   <rect x="17.826" y="106.341" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-61" />
-   <rect x="65.599" y="106.341" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-62" />
-   <rect x="23.135" y="106.341" width="5.309" height="3.037" fill="#ebeef3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-63" />
-   <rect x="49.675" y="106.341" width="5.309" height="3.037" fill="#b0c0d2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-64" />
-   <rect x="44.369" y="106.341" width="5.309" height="3.037" fill="#9bafc6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-65" />
-   <rect x="28.444" y="106.341" width="5.309" height="3.037" fill="#f1f3f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-66" />
-   <rect x="33.75" y="106.341" width="5.309" height="3.037" fill="#ebeff3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-67" />
-   <rect x="39.06" y="106.341" width="5.309" height="3.037" fill="#e2e7ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-68" />
-   <rect x="54.984" y="106.341" width="5.309" height="3.037" fill="#5c81a5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-69" />
-   <rect x="60.29" y="106.341" width="5.309" height="3.037" fill="#9db1c7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-70" />
-   <rect x="17.826" y="91.154" width="5.309" height="3.037" fill="#ecf0f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-71" />
-   <rect x="65.599" y="91.154" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-72" />
-   <rect x="23.135" y="91.154" width="5.309" height="3.037" fill="#e5eaef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-73" />
-   <rect x="49.675" y="91.154" width="5.309" height="3.037" fill="#eef1f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-74" />
-   <rect x="44.369" y="91.154" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-75" />
-   <rect x="28.444" y="91.154" width="5.309" height="3.037" fill="#e8ecf1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-76" />
-   <rect x="33.75" y="91.154" width="5.309" height="3.037" fill="#ecf0f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-77" />
-   <rect x="39.06" y="91.154" width="5.309" height="3.037" fill="#e0e6ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-78" />
-   <rect x="54.984" y="91.154" width="5.309" height="3.037" fill="#e9edf2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-79" />
-   <rect x="60.29" y="91.154" width="5.309" height="3.037" fill="#c1cddc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-80" />
-   <rect x="17.826" y="94.192" width="5.309" height="3.037" fill="#e6ebf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-81" />
+   <text x="62.946" y="85.693" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-62">0.00</text>
+   <text x="20.482" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-63">−0.03</text>
+   <text x="68.252" y="88.734" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-64">0.05</text>
+   <text x="25.788" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-65">−0.02</text>
+   <text x="52.328" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-66">−0.02</text>
+   <text x="47.022" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-67">0.00</text>
+   <text x="31.097" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-68">0.02</text>
+   <text x="36.407" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-69">−0.02</text>
+   <text x="41.712" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-70">−0.01</text>
+   <text x="57.637" y="88.734" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-71">−0.01</text>
+   <text x="62.946" y="88.734" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-72">0.02</text>
+   <rect x="17.826" y="91.154" width="5.309" height="3.037" fill="#d9e0e9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-61" />
+   <rect x="65.599" y="91.154" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-62" />
+   <rect x="23.135" y="91.154" width="5.309" height="3.037" fill="#d5dde7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-63" />
+   <rect x="49.675" y="91.154" width="5.309" height="3.037" fill="#708faf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-64" />
+   <rect x="44.369" y="91.154" width="5.309" height="3.037" fill="#abbccf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-65" />
+   <rect x="28.444" y="91.154" width="5.309" height="3.037" fill="#cad4e1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-66" />
+   <rect x="33.75" y="91.154" width="5.309" height="3.037" fill="#dfe5ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-67" />
+   <rect x="39.06" y="91.154" width="5.309" height="3.037" fill="#acbdd0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-68" />
+   <rect x="54.984" y="91.154" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-69" />
+   <rect x="60.29" y="91.154" width="5.309" height="3.037" fill="#abbcd0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-70" />
+   <rect x="17.826" y="106.341" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-71" />
+   <rect x="65.599" y="106.341" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-72" />
+   <rect x="23.135" y="106.341" width="5.309" height="3.037" fill="#ebeef3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-73" />
+   <rect x="49.675" y="106.341" width="5.309" height="3.037" fill="#b0c0d2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-74" />
+   <rect x="44.369" y="106.341" width="5.309" height="3.037" fill="#9bafc6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-75" />
+   <rect x="28.444" y="106.341" width="5.309" height="3.037" fill="#f1f3f6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-76" />
+   <rect x="33.75" y="106.341" width="5.309" height="3.037" fill="#ebeff3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-77" />
+   <rect x="39.06" y="106.341" width="5.309" height="3.037" fill="#e2e7ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-78" />
+   <rect x="54.984" y="106.341" width="5.309" height="3.037" fill="#5c81a5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-79" />
+   <rect x="60.29" y="106.341" width="5.309" height="3.037" fill="#9db1c7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-80" />
+   <rect x="17.826" y="94.192" width="5.309" height="3.037" fill="#ecf0f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-81" />
    <rect x="65.599" y="94.192" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-82" />
-   <rect x="23.135" y="94.192" width="5.309" height="3.037" fill="#ced7e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-83" />
+   <rect x="23.135" y="94.192" width="5.309" height="3.037" fill="#e5eaef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-83" />
    <rect x="49.675" y="94.192" width="5.309" height="3.037" fill="#eef1f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-84" />
-   <rect x="44.369" y="94.192" width="5.309" height="3.037" fill="#d1dae4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-85" />
-   <rect x="28.444" y="94.192" width="5.309" height="3.037" fill="#9db1c7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-86" />
-   <rect x="33.75" y="94.192" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-87" />
-   <rect x="39.06" y="94.192" width="5.309" height="3.037" fill="#aebed1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-88" />
-   <rect x="54.984" y="94.192" width="5.309" height="3.037" fill="#d7dfe8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-89" />
-   <rect x="60.29" y="94.192" width="5.309" height="3.037" fill="#809bb8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-90" />
-   <rect x="17.826" y="97.229" width="5.309" height="3.037" fill="#c4d0dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-91" />
+   <rect x="44.369" y="94.192" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-85" />
+   <rect x="28.444" y="94.192" width="5.309" height="3.037" fill="#e8ecf1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-86" />
+   <rect x="33.75" y="94.192" width="5.309" height="3.037" fill="#ecf0f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-87" />
+   <rect x="39.06" y="94.192" width="5.309" height="3.037" fill="#e0e6ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-88" />
+   <rect x="54.984" y="94.192" width="5.309" height="3.037" fill="#e9edf2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-89" />
+   <rect x="60.29" y="94.192" width="5.309" height="3.037" fill="#c1cddc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-90" />
+   <rect x="17.826" y="97.229" width="5.309" height="3.037" fill="#e6ebf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-91" />
    <rect x="65.599" y="97.229" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-92" />
-   <rect x="23.135" y="97.229" width="5.309" height="3.037" fill="#a5b7cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-93" />
-   <rect x="49.675" y="97.229" width="5.309" height="3.037" fill="#dae1ea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-94" />
-   <rect x="44.369" y="97.229" width="5.309" height="3.037" fill="#e4e9ef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-95" />
-   <rect x="28.444" y="97.229" width="5.309" height="3.037" fill="#a6b8cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-96" />
-   <rect x="33.75" y="97.229" width="5.309" height="3.037" fill="#c7d2df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-97" />
-   <rect x="39.06" y="97.229" width="5.309" height="3.037" fill="#b6c4d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-98" />
-   <rect x="54.984" y="97.229" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-99" />
-   <rect x="60.29" y="97.229" width="5.309" height="3.037" fill="#88a1bc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-100" />
-   <rect x="17.826" y="103.304" width="5.309" height="3.037" fill="#e8edf2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-101" />
-   <rect x="65.599" y="103.304" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-102" />
-   <rect x="23.135" y="103.304" width="5.309" height="3.037" fill="#ebeff3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-103" />
-   <rect x="49.675" y="103.304" width="5.309" height="3.037" fill="#d7dfe8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-104" />
-   <rect x="44.369" y="103.304" width="5.309" height="3.037" fill="#dbe2ea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-105" />
-   <rect x="28.444" y="103.304" width="5.309" height="3.037" fill="#ced7e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-106" />
-   <rect x="33.75" y="103.304" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-107" />
-   <rect x="39.06" y="103.304" width="5.309" height="3.037" fill="#b0c0d2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-108" />
-   <rect x="54.984" y="103.304" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-109" />
-   <rect x="60.29" y="103.304" width="5.309" height="3.037" fill="#849eba" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-110" />
-   <rect x="17.826" y="100.266" width="5.309" height="3.037" fill="#eaeef3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-111" />
-   <rect x="65.599" y="100.266" width="5.309" height="3.037" fill="#b5c4d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-112" />
-   <rect x="23.135" y="100.266" width="5.309" height="3.037" fill="#dee4ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-113" />
-   <rect x="49.675" y="100.266" width="5.309" height="3.037" fill="#b0c0d2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-114" />
-   <rect x="44.369" y="100.266" width="5.309" height="3.037" fill="#b8c6d7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-115" />
-   <rect x="28.444" y="100.266" width="5.309" height="3.037" fill="#eff2f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-116" />
-   <rect x="33.75" y="100.266" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-117" />
-   <rect x="39.06" y="100.266" width="5.309" height="3.037" fill="#a5b7cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-118" />
-   <rect x="54.984" y="100.266" width="5.309" height="3.037" fill="#ebeff3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-119" />
-   <rect x="60.29" y="100.266" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-120" />
-   <text x="20.482" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-63">−0.03</text>
-   <text x="68.252" y="90.241" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-64">0.11</text>
-   <text x="25.788" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-65">−0.02</text>
-   <text x="52.328" y="90.241" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-66">0.06</text>
-   <text x="47.022" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-67">0.01</text>
-   <text x="31.097" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-68">−0.02</text>
-   <text x="36.407" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-69">−0.03</text>
-   <text x="41.712" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-70">0.01</text>
-   <text x="57.637" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-71">−0.05</text>
-   <text x="62.946" y="90.241" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-72">0.01</text>
-   <text x="20.482" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-73">−0.11</text>
-   <text x="68.252" y="108.469" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-74">0.03</text>
-   <text x="25.788" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-75">−0.10</text>
-   <text x="52.328" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-76">−0.06</text>
-   <text x="47.022" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-77">−0.05</text>
-   <text x="31.097" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-78">−0.11</text>
-   <text x="36.407" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-79">−0.11</text>
-   <text x="41.712" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-80">−0.10</text>
-   <text x="57.637" y="108.469" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-81">−0.01</text>
-   <text x="62.946" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-82">−0.05</text>
-   <text x="20.482" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-83">−0.06</text>
-   <text x="68.252" y="93.278" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-84">0.62</text>
-   <text x="25.788" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-85">−0.03</text>
-   <text x="52.328" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-86">−0.06</text>
-   <text x="47.022" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-87">−0.09</text>
-   <text x="31.097" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-88">−0.04</text>
-   <text x="36.407" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-89">−0.06</text>
-   <text x="41.712" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-90">−0.02</text>
-   <text x="57.637" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-91">−0.05</text>
-   <text x="62.946" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-92">0.09</text>
-   <text x="20.482" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-93">−0.04</text>
-   <text x="68.252" y="96.315" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-94">0.23</text>
-   <text x="25.788" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-95">−0.01</text>
-   <text x="52.328" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-96">−0.05</text>
-   <text x="47.022" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-97">−0.01</text>
-   <text x="31.097" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-98">0.06</text>
+   <rect x="23.135" y="97.229" width="5.309" height="3.037" fill="#ced7e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-93" />
+   <rect x="49.675" y="97.229" width="5.309" height="3.037" fill="#eef1f5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-94" />
+   <rect x="44.369" y="97.229" width="5.309" height="3.037" fill="#d1dae4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-95" />
+   <rect x="28.444" y="97.229" width="5.309" height="3.037" fill="#9db1c7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-96" />
+   <rect x="33.75" y="97.229" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-97" />
+   <rect x="39.06" y="97.229" width="5.309" height="3.037" fill="#aebed1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-98" />
+   <rect x="54.984" y="97.229" width="5.309" height="3.037" fill="#d7dfe8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-99" />
+   <rect x="60.29" y="97.229" width="5.309" height="3.037" fill="#809bb8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-100" />
+   <rect x="17.826" y="100.266" width="5.309" height="3.037" fill="#c4d0dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-101" />
+   <rect x="65.599" y="100.266" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-102" />
+   <rect x="23.135" y="100.266" width="5.309" height="3.037" fill="#a5b7cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-103" />
+   <rect x="49.675" y="100.266" width="5.309" height="3.037" fill="#dae1ea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-104" />
+   <rect x="44.369" y="100.266" width="5.309" height="3.037" fill="#e4e9ef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-105" />
+   <rect x="28.444" y="100.266" width="5.309" height="3.037" fill="#a6b8cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-106" />
+   <rect x="33.75" y="100.266" width="5.309" height="3.037" fill="#c7d2df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-107" />
+   <rect x="39.06" y="100.266" width="5.309" height="3.037" fill="#b6c4d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-108" />
+   <rect x="54.984" y="100.266" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-109" />
+   <rect x="60.29" y="100.266" width="5.309" height="3.037" fill="#88a1bc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-110" />
+   <rect x="17.826" y="103.304" width="5.309" height="3.037" fill="#e8edf2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-111" />
+   <rect x="65.599" y="103.304" width="5.309" height="3.037" fill="#1f5f8b" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-112" />
+   <rect x="23.135" y="103.304" width="5.309" height="3.037" fill="#ebeff3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-113" />
+   <rect x="49.675" y="103.304" width="5.309" height="3.037" fill="#d7dfe8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-114" />
+   <rect x="44.369" y="103.304" width="5.309" height="3.037" fill="#dbe2ea" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-115" />
+   <rect x="28.444" y="103.304" width="5.309" height="3.037" fill="#ced7e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-116" />
+   <rect x="33.75" y="103.304" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-117" />
+   <rect x="39.06" y="103.304" width="5.309" height="3.037" fill="#b0c0d2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-118" />
+   <rect x="54.984" y="103.304" width="5.309" height="3.037" fill="#f4f6f8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-119" />
+   <rect x="60.29" y="103.304" width="5.309" height="3.037" fill="#849eba" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelC-means-rect-120" />
+   <text x="20.482" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-73">−0.03</text>
+   <text x="68.252" y="93.278" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-74">0.11</text>
+   <text x="25.788" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-75">−0.02</text>
+   <text x="52.328" y="93.278" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-76">0.06</text>
+   <text x="47.022" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-77">0.01</text>
+   <text x="31.097" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-78">−0.02</text>
+   <text x="36.407" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-79">−0.03</text>
+   <text x="41.712" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-80">0.01</text>
+   <text x="57.637" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-81">−0.05</text>
+   <text x="62.946" y="93.278" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-82">0.01</text>
+   <text x="20.482" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-83">−0.11</text>
+   <text x="68.252" y="108.469" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-84">0.03</text>
+   <text x="25.788" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-85">−0.10</text>
+   <text x="52.328" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-86">−0.06</text>
+   <text x="47.022" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-87">−0.05</text>
+   <text x="31.097" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-88">−0.11</text>
+   <text x="36.407" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-89">−0.11</text>
+   <text x="41.712" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-90">−0.10</text>
+   <text x="57.637" y="108.469" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-91">−0.01</text>
+   <text x="62.946" y="108.469" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-92">−0.05</text>
+   <text x="20.482" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-93">−0.06</text>
+   <text x="68.252" y="96.315" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-94">0.62</text>
+   <text x="25.788" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-95">−0.03</text>
+   <text x="52.328" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-96">−0.06</text>
+   <text x="47.022" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-97">−0.09</text>
+   <text x="31.097" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-98">−0.04</text>
    <text x="36.407" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-99">−0.06</text>
-   <text x="41.712" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-100">0.04</text>
-   <text x="57.637" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-101">−0.02</text>
-   <text x="62.946" y="96.315" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-102">0.11</text>
-   <text x="20.482" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-103">0.00</text>
-   <text x="68.252" y="99.353" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-104">0.04</text>
-   <text x="25.788" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-105">0.01</text>
-   <text x="52.328" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-106">−0.01</text>
+   <text x="41.712" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-100">−0.02</text>
+   <text x="57.637" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-101">−0.05</text>
+   <text x="62.946" y="96.315" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-102">0.09</text>
+   <text x="20.482" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-103">−0.04</text>
+   <text x="68.252" y="99.353" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-104">0.23</text>
+   <text x="25.788" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-105">−0.01</text>
+   <text x="52.328" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-106">−0.05</text>
    <text x="47.022" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-107">−0.01</text>
-   <text x="31.097" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-108">0.00</text>
-   <text x="36.407" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-109">0.00</text>
-   <text x="41.712" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-110">0.00</text>
+   <text x="31.097" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-108">0.06</text>
+   <text x="36.407" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-109">−0.06</text>
+   <text x="41.712" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-110">0.04</text>
    <text x="57.637" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-111">−0.02</text>
-   <text x="62.946" y="99.353" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-112">0.01</text>
-   <text x="20.482" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-113">−0.03</text>
-   <text x="68.252" y="105.431" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-114">0.21</text>
-   <text x="25.788" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-115">−0.03</text>
-   <text x="52.328" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-116">0.00</text>
-   <text x="47.022" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-117">−0.01</text>
-   <text x="31.097" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-118">0.01</text>
-   <text x="36.407" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-119">−0.04</text>
-   <text x="41.712" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-120">0.04</text>
-   <text x="57.637" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-121">−0.04</text>
-   <text x="62.946" y="105.431" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-122">0.10</text>
-   <text x="20.482" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-123">−0.01</text>
-   <text x="68.252" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-124">0.01</text>
-   <text x="25.788" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-125">0.00</text>
-   <text x="52.328" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-126">0.02</text>
-   <text x="47.022" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-127">0.01</text>
-   <text x="31.097" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-128">−0.01</text>
-   <text x="36.407" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-129">−0.02</text>
-   <text x="41.712" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-130">0.02</text>
-   <text x="57.637" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-131">−0.01</text>
-   <text x="62.946" y="102.39" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-132">0.08</text>
+   <text x="62.946" y="99.353" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-112">0.11</text>
+   <text x="20.482" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-113">0.00</text>
+   <text x="68.252" y="102.39" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-114">0.04</text>
+   <text x="25.788" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-115">0.01</text>
+   <text x="52.328" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-116">−0.01</text>
+   <text x="47.022" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-117">−0.01</text>
+   <text x="31.097" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-118">0.00</text>
+   <text x="36.407" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-119">0.00</text>
+   <text x="41.712" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-120">0.00</text>
+   <text x="57.637" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-121">−0.02</text>
+   <text x="62.946" y="102.39" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-122">0.01</text>
+   <text x="20.482" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-123">−0.03</text>
+   <text x="68.252" y="105.431" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-124">0.21</text>
+   <text x="25.788" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-125">−0.03</text>
+   <text x="52.328" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-126">0.00</text>
+   <text x="47.022" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-127">−0.01</text>
+   <text x="31.097" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-128">0.01</text>
+   <text x="36.407" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-129">−0.04</text>
+   <text x="41.712" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-130">0.04</text>
+   <text x="57.637" y="105.431" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelC-means-text-131">−0.04</text>
+   <text x="62.946" y="105.431" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelC-means-text-132">0.10</text>
    <text x="21.34" y="110.963" transform="rotate(-45 21.34 110.963)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelC-means-text-133">T cells</text>
    <text x="26.645" y="110.963" transform="rotate(-45 26.645 110.963)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelC-means-text-134">B/Plasma</text>
    <text x="31.955" y="110.963" transform="rotate(-45 31.955 110.963)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelC-means-text-135">Macrophages</text>
@@ -1745,16 +1745,16 @@
   <g id="data-panelF-readouts" inkscape:label="readouts">
    <text x="90.174" y="135.858" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-1">Immune</text>
    <text x="90.174" y="138.698" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-2">Fibroblast</text>
-   <text x="90.174" y="141.541" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-3">Muscle</text>
-   <text x="90.174" y="145.856" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-4">HPV-associated</text>
-   <text x="90.174" y="148.699" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-5">NRF2</text>
-   <text x="90.174" y="153.01" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-6">C1</text>
-   <text x="90.174" y="170.071" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-7">Technical</text>
-   <text x="90.174" y="155.854" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-8">C2</text>
-   <text x="90.174" y="158.697" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-9">C3</text>
-   <text x="90.174" y="161.54" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-10">C4</text>
-   <text x="90.174" y="167.227" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-11">C6</text>
-   <text x="90.174" y="164.384" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-12">C5</text>
+   <text x="90.174" y="144.385" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-3">Epithelial</text>
+   <text x="90.174" y="141.541" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-4">Muscle</text>
+   <text x="90.174" y="148.699" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-5">HPV-associated</text>
+   <text x="90.174" y="151.543" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-6">NRF2</text>
+   <text x="90.174" y="155.854" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-7">C1</text>
+   <text x="90.174" y="170.071" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-8">Technical</text>
+   <text x="90.174" y="158.697" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-9">C2</text>
+   <text x="90.174" y="161.54" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-10">C3</text>
+   <text x="90.174" y="164.384" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-11">C4</text>
+   <text x="90.174" y="167.227" font-size="1.94" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-12">C6</text>
    <rect x="91.814" y="133.766" width="5.218" height="2.843" fill="#c76f67" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-1" />
    <rect x="97.032" y="133.766" width="5.218" height="2.843" fill="#f2e1de" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-2" />
    <rect x="102.249" y="133.766" width="5.218" height="2.843" fill="#dfdbe8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-3" />
@@ -1765,66 +1765,66 @@
    <rect x="102.249" y="136.61" width="5.218" height="2.843" fill="#f5eeed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-8" />
    <rect x="107.467" y="136.61" width="5.218" height="2.843" fill="#eae7ef" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-9" />
    <rect x="112.684" y="136.61" width="5.218" height="2.843" fill="#f1dedb" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-10" />
-   <rect x="91.814" y="139.453" width="5.218" height="2.843" fill="#f2e2df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-11" />
-   <rect x="97.032" y="139.453" width="5.218" height="2.843" fill="#edd0cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-12" />
-   <rect x="102.249" y="139.453" width="5.218" height="2.843" fill="#e6e3ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-13" />
-   <rect x="107.467" y="139.453" width="5.218" height="2.843" fill="#dbd5e5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-14" />
-   <rect x="112.684" y="139.453" width="5.218" height="2.843" fill="#d7918a" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-15" />
+   <rect x="91.814" y="142.296" width="5.218" height="2.843" fill="#efd8d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-11" />
+   <rect x="97.032" y="142.296" width="5.218" height="2.843" fill="#edd0cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-12" />
+   <rect x="102.249" y="142.296" width="5.218" height="2.843" fill="#f6f2f1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-13" />
+   <rect x="107.467" y="142.296" width="5.218" height="2.843" fill="#f6f0f0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-14" />
+   <rect x="112.684" y="142.296" width="5.218" height="2.843" fill="#ada1c9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-15" />
+   <rect x="91.814" y="139.453" width="5.218" height="2.843" fill="#f2e2df" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-16" />
+   <rect x="97.032" y="139.453" width="5.218" height="2.843" fill="#edd0cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-17" />
+   <rect x="102.249" y="139.453" width="5.218" height="2.843" fill="#e6e3ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-18" />
+   <rect x="107.467" y="139.453" width="5.218" height="2.843" fill="#dbd5e5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-19" />
+   <rect x="112.684" y="139.453" width="5.218" height="2.843" fill="#d7918a" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-20" />
    <text x="94.424" y="135.795" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelF-readouts-text-13">0.47</text>
-   <text x="115.295" y="141.482" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-14">0.35</text>
-   <rect x="91.814" y="143.764" width="5.218" height="2.843" fill="#d4cde1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-16" />
-   <rect x="97.032" y="143.764" width="5.218" height="2.843" fill="#d48c84" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-17" />
-   <rect x="102.249" y="143.764" width="5.218" height="2.843" fill="#eed3d0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-18" />
-   <rect x="107.467" y="143.764" width="5.218" height="2.843" fill="#e2aea8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-19" />
-   <rect x="112.684" y="143.764" width="5.218" height="2.843" fill="#a092c0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-20" />
-   <rect x="91.814" y="146.607" width="5.218" height="2.843" fill="#e8e6ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-21" />
-   <rect x="97.032" y="146.607" width="5.218" height="2.843" fill="#e9c2bd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-22" />
-   <rect x="102.249" y="146.607" width="5.218" height="2.843" fill="#d8948c" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-23" />
-   <rect x="107.467" y="146.607" width="5.218" height="2.843" fill="#da9a93" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-24" />
-   <rect x="112.684" y="146.607" width="5.218" height="2.843" fill="#d1cadf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-25" />
-   <text x="99.642" y="145.792" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-15">0.37</text>
-   <text x="115.295" y="145.792" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-16">−0.36</text>
-   <text x="104.86" y="148.636" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-17">0.34</text>
-   <text x="110.077" y="148.636" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-18">0.32</text>
-   <rect x="91.814" y="150.922" width="5.218" height="2.843" fill="#b7abce" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-26" />
-   <rect x="97.032" y="150.922" width="5.218" height="2.843" fill="#e6e3ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-27" />
-   <rect x="102.249" y="150.922" width="5.218" height="2.843" fill="#c6bdd8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-28" />
-   <rect x="107.467" y="150.922" width="5.218" height="2.843" fill="#e7e4ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-29" />
-   <rect x="112.684" y="150.922" width="5.218" height="2.843" fill="#f3e4e2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-30" />
-   <rect x="91.814" y="167.982" width="5.218" height="2.843" fill="#ccc4dc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-31" />
-   <rect x="97.032" y="167.982" width="5.218" height="2.843" fill="#dbd6e6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-32" />
-   <rect x="102.249" y="167.982" width="5.218" height="2.843" fill="#f2f1f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-33" />
-   <rect x="107.467" y="167.982" width="5.218" height="2.843" fill="#e0dce9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-34" />
-   <rect x="112.684" y="167.982" width="5.218" height="2.843" fill="#edceca" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-35" />
-   <rect x="91.814" y="153.765" width="5.218" height="2.843" fill="#ddd8e7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-36" />
-   <rect x="97.032" y="153.765" width="5.218" height="2.843" fill="#9687ba" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-37" />
-   <rect x="102.249" y="153.765" width="5.218" height="2.843" fill="#cec6dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-38" />
-   <rect x="107.467" y="153.765" width="5.218" height="2.843" fill="#c1b7d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-39" />
-   <rect x="112.684" y="153.765" width="5.218" height="2.843" fill="#e2afa9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-40" />
-   <rect x="91.814" y="156.609" width="5.218" height="2.843" fill="#f1dedc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-41" />
-   <rect x="97.032" y="156.609" width="5.218" height="2.843" fill="#a295c2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-42" />
-   <rect x="102.249" y="156.609" width="5.218" height="2.843" fill="#c7bed9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-43" />
-   <rect x="107.467" y="156.609" width="5.218" height="2.843" fill="#c4bbd7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-44" />
-   <rect x="112.684" y="156.609" width="5.218" height="2.843" fill="#f1dcda" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-45" />
-   <rect x="91.814" y="159.452" width="5.218" height="2.843" fill="#f2f1f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-46" />
-   <rect x="97.032" y="159.452" width="5.218" height="2.843" fill="#aa9dc7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-47" />
-   <rect x="102.249" y="159.452" width="5.218" height="2.843" fill="#d7d1e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-48" />
-   <rect x="107.467" y="159.452" width="5.218" height="2.843" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-49" />
-   <rect x="112.684" y="159.452" width="5.218" height="2.843" fill="#f0d9d6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-50" />
-   <rect x="91.814" y="165.139" width="5.218" height="2.843" fill="#ecceca" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-51" />
-   <rect x="97.032" y="165.139" width="5.218" height="2.843" fill="#c8bfd9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-52" />
-   <rect x="102.249" y="165.139" width="5.218" height="2.843" fill="#f1dfdd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-53" />
-   <rect x="107.467" y="165.139" width="5.218" height="2.843" fill="#e7e3ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-54" />
-   <rect x="112.684" y="165.139" width="5.218" height="2.843" fill="#f3e4e2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-55" />
-   <rect x="91.814" y="162.295" width="5.218" height="2.843" fill="#efd8d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-56" />
-   <rect x="97.032" y="162.295" width="5.218" height="2.843" fill="#edd0cc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-57" />
-   <rect x="102.249" y="162.295" width="5.218" height="2.843" fill="#f6f2f1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-58" />
-   <rect x="107.467" y="162.295" width="5.218" height="2.843" fill="#f6f0f0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-59" />
-   <rect x="112.684" y="162.295" width="5.218" height="2.843" fill="#ada1c9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-60" />
-   <text x="99.642" y="155.79" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelF-readouts-text-19">−0.40</text>
-   <text x="99.642" y="158.634" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-20">−0.35</text>
-   <text x="99.642" y="161.477" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-21">−0.31</text>
-   <text x="115.295" y="164.32" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-22">−0.30</text>
+   <text x="115.295" y="144.325" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-14">−0.30</text>
+   <text x="115.295" y="141.482" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-15">0.35</text>
+   <rect x="91.814" y="146.607" width="5.218" height="2.843" fill="#d4cde1" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-21" />
+   <rect x="97.032" y="146.607" width="5.218" height="2.843" fill="#d48c84" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-22" />
+   <rect x="102.249" y="146.607" width="5.218" height="2.843" fill="#eed3d0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-23" />
+   <rect x="107.467" y="146.607" width="5.218" height="2.843" fill="#e2aea8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-24" />
+   <rect x="112.684" y="146.607" width="5.218" height="2.843" fill="#a092c0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-25" />
+   <rect x="91.814" y="149.451" width="5.218" height="2.843" fill="#e8e6ee" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-26" />
+   <rect x="97.032" y="149.451" width="5.218" height="2.843" fill="#e9c2bd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-27" />
+   <rect x="102.249" y="149.451" width="5.218" height="2.843" fill="#d8948c" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-28" />
+   <rect x="107.467" y="149.451" width="5.218" height="2.843" fill="#da9a93" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-29" />
+   <rect x="112.684" y="149.451" width="5.218" height="2.843" fill="#d1cadf" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-30" />
+   <text x="99.642" y="148.636" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-16">0.37</text>
+   <text x="115.295" y="148.636" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-17">−0.36</text>
+   <text x="104.86" y="151.479" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-18">0.34</text>
+   <text x="110.077" y="151.479" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-19">0.32</text>
+   <rect x="91.814" y="153.765" width="5.218" height="2.843" fill="#b7abce" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-31" />
+   <rect x="97.032" y="153.765" width="5.218" height="2.843" fill="#e6e3ec" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-32" />
+   <rect x="102.249" y="153.765" width="5.218" height="2.843" fill="#c6bdd8" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-33" />
+   <rect x="107.467" y="153.765" width="5.218" height="2.843" fill="#e7e4ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-34" />
+   <rect x="112.684" y="153.765" width="5.218" height="2.843" fill="#f3e4e2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-35" />
+   <rect x="91.814" y="167.982" width="5.218" height="2.843" fill="#ccc4dc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-36" />
+   <rect x="97.032" y="167.982" width="5.218" height="2.843" fill="#dbd6e6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-37" />
+   <rect x="102.249" y="167.982" width="5.218" height="2.843" fill="#f2f1f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-38" />
+   <rect x="107.467" y="167.982" width="5.218" height="2.843" fill="#e0dce9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-39" />
+   <rect x="112.684" y="167.982" width="5.218" height="2.843" fill="#edceca" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-40" />
+   <rect x="91.814" y="156.609" width="5.218" height="2.843" fill="#ddd8e7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-41" />
+   <rect x="97.032" y="156.609" width="5.218" height="2.843" fill="#9687ba" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-42" />
+   <rect x="102.249" y="156.609" width="5.218" height="2.843" fill="#cec6dd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-43" />
+   <rect x="107.467" y="156.609" width="5.218" height="2.843" fill="#c1b7d5" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-44" />
+   <rect x="112.684" y="156.609" width="5.218" height="2.843" fill="#e2afa9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-45" />
+   <rect x="91.814" y="159.452" width="5.218" height="2.843" fill="#f1dedc" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-46" />
+   <rect x="97.032" y="159.452" width="5.218" height="2.843" fill="#a295c2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-47" />
+   <rect x="102.249" y="159.452" width="5.218" height="2.843" fill="#c7bed9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-48" />
+   <rect x="107.467" y="159.452" width="5.218" height="2.843" fill="#c4bbd7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-49" />
+   <rect x="112.684" y="159.452" width="5.218" height="2.843" fill="#f1dcda" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-50" />
+   <rect x="91.814" y="162.295" width="5.218" height="2.843" fill="#f2f1f4" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-51" />
+   <rect x="97.032" y="162.295" width="5.218" height="2.843" fill="#aa9dc7" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-52" />
+   <rect x="102.249" y="162.295" width="5.218" height="2.843" fill="#d7d1e3" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-53" />
+   <rect x="107.467" y="162.295" width="5.218" height="2.843" fill="#eceaf0" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-54" />
+   <rect x="112.684" y="162.295" width="5.218" height="2.843" fill="#f0d9d6" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-55" />
+   <rect x="91.814" y="165.139" width="5.218" height="2.843" fill="#ecceca" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-56" />
+   <rect x="97.032" y="165.139" width="5.218" height="2.843" fill="#c8bfd9" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-57" />
+   <rect x="102.249" y="165.139" width="5.218" height="2.843" fill="#f1dfdd" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-58" />
+   <rect x="107.467" y="165.139" width="5.218" height="2.843" fill="#e7e3ed" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-59" />
+   <rect x="112.684" y="165.139" width="5.218" height="2.843" fill="#f3e4e2" stroke="#ffffff" stroke-width="0.187" stroke-linecap="butt" stroke-linejoin="miter" id="panelF-readouts-rect-60" />
+   <text x="99.642" y="158.634" font-size="1.764" fill="#ffffff" text-anchor="middle" id="panelF-readouts-text-20">−0.40</text>
+   <text x="99.642" y="161.477" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-21">−0.35</text>
+   <text x="99.642" y="164.32" font-size="1.764" fill="#202b3a" text-anchor="middle" id="panelF-readouts-text-22">−0.31</text>
    <text x="95.282" y="172.388" transform="rotate(-45 95.282 172.388)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-23">CD3 staining</text>
    <text x="100.499" y="172.388" transform="rotate(-45 100.499 172.388)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-24">Grade</text>
    <text x="105.717" y="172.388" transform="rotate(-45 105.717 172.388)" font-size="1.764" fill="#202b3a" text-anchor="end" id="panelF-readouts-text-25">NRF2 path. mut.</text>
@@ -1833,57 +1833,57 @@
    <text x="91.292" y="130.073" font-size="2.117" fill="#202b3a" id="panelF-readouts-text-28">Clinical and genetic readouts</text>
   </g>
   <g id="data-panelF-proteins" inkscape:label="proteins">
-   <polyline points="121.811,140.875 178.241,140.875" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-1" />
-   <polyline points="121.811,138.031 178.241,138.031" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-2" />
-   <polyline points="121.811,135.188 178.241,135.188" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-3" />
-   <line x1="123.938" y1="142.582" x2="123.938" y2="133.484" fill="none" stroke="#aaaaaa" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-line-1" />
+   <polyline points="121.811,143.718 178.241,143.718" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-1" />
+   <polyline points="121.811,140.875 178.241,140.875" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-2" />
+   <polyline points="121.811,138.031 178.241,138.031" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-3" />
+   <polyline points="121.811,135.188 178.241,135.188" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-4" />
+   <line x1="123.938" y1="145.426" x2="123.938" y2="133.484" fill="none" stroke="#aaaaaa" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-line-1" />
    <line x1="130.986" y1="135.188" x2="171.503" y2="135.188" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-2" />
    <line x1="139.517" y1="138.031" x2="167.647" y2="138.031" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-3" />
-   <line x1="138.758" y1="140.875" x2="160.99" y2="140.875" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-4" />
+   <line x1="134.976" y1="143.718" x2="162.74" y2="143.718" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-4" />
+   <line x1="138.758" y1="140.875" x2="160.99" y2="140.875" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-5" />
    <circle cx="130.986" cy="135.188" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-1" />
    <circle cx="139.517" cy="138.031" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-2" />
-   <circle cx="138.758" cy="140.875" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-3" />
-   <circle cx="171.503" cy="135.188" r="0.603" fill="#1f77b4" stroke="none" id="panelF-proteins-circle-4" />
-   <circle cx="167.647" cy="138.031" r="0.603" fill="#2ca02c" stroke="none" id="panelF-proteins-circle-5" />
-   <circle cx="160.99" cy="140.875" r="0.603" fill="#8b0000" stroke="none" id="panelF-proteins-circle-6" />
-   <polyline points="121.811,148.029 178.241,148.029" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-4" />
-   <polyline points="121.811,145.186 178.241,145.186" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-5" />
-   <line x1="123.938" y1="149.737" x2="123.938" y2="143.482" fill="none" stroke="#aaaaaa" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-line-5" />
-   <line x1="134.92" y1="145.186" x2="149.483" y2="145.186" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-6" />
-   <line x1="138.204" y1="148.029" x2="161.604" y2="148.029" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-7" />
-   <circle cx="134.92" cy="145.186" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-7" />
-   <circle cx="138.204" cy="148.029" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-8" />
-   <circle cx="149.483" cy="145.186" r="0.603" fill="#d62728" stroke="none" id="panelF-proteins-circle-9" />
-   <circle cx="161.604" cy="148.029" r="0.603" fill="#8e5bbf" stroke="none" id="panelF-proteins-circle-10" />
-   <polyline points="121.811,169.404 178.241,169.404" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-6" />
-   <polyline points="121.811,166.56 178.241,166.56" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-7" />
-   <polyline points="121.811,163.717 178.241,163.717" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-8" />
-   <polyline points="121.811,160.874 178.241,160.874" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-9" />
-   <polyline points="121.811,158.03 178.241,158.03" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-10" />
-   <polyline points="121.811,155.187 178.241,155.187" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-11" />
-   <polyline points="121.811,152.344 178.241,152.344" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-12" />
-   <line x1="123.938" y1="171.108" x2="123.938" y2="150.636" fill="none" stroke="#aaaaaa" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-line-8" />
-   <line x1="147.715" y1="152.344" x2="165.241" y2="152.344" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-9" />
-   <line x1="141.076" y1="169.404" x2="125.381" y2="169.404" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-10" />
-   <line x1="155.984" y1="155.187" x2="169.665" y2="155.187" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-11" />
-   <line x1="155.296" y1="158.03" x2="162.345" y2="158.03" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-12" />
-   <line x1="152.95" y1="160.874" x2="163.453" y2="160.874" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-13" />
-   <line x1="153.349" y1="166.56" x2="153.935" y2="166.56" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-14" />
-   <line x1="134.976" y1="163.717" x2="162.74" y2="163.717" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-15" />
-   <circle cx="147.715" cy="152.344" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-11" />
-   <circle cx="141.076" cy="169.404" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-12" />
-   <circle cx="155.984" cy="155.187" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-13" />
-   <circle cx="155.296" cy="158.03" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-14" />
-   <circle cx="152.95" cy="160.874" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-15" />
-   <circle cx="153.349" cy="166.56" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-16" />
-   <circle cx="134.976" cy="163.717" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-17" />
-   <circle cx="165.241" cy="152.344" r="0.603" fill="#7b4b2a" stroke="none" id="panelF-proteins-circle-18" />
-   <circle cx="125.381" cy="169.404" r="0.603" fill="#4d4d4d" stroke="none" id="panelF-proteins-circle-19" />
-   <circle cx="169.665" cy="155.187" r="0.603" fill="#f28e1c" stroke="none" id="panelF-proteins-circle-20" />
-   <circle cx="162.345" cy="158.03" r="0.603" fill="#d9b300" stroke="none" id="panelF-proteins-circle-21" />
-   <circle cx="163.453" cy="160.874" r="0.603" fill="#e377c2" stroke="none" id="panelF-proteins-circle-22" />
-   <circle cx="153.935" cy="166.56" r="0.603" fill="#17becf" stroke="none" id="panelF-proteins-circle-23" />
-   <circle cx="162.74" cy="163.717" r="0.603" fill="#00806a" stroke="none" id="panelF-proteins-circle-24" />
+   <circle cx="134.976" cy="143.718" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-3" />
+   <circle cx="138.758" cy="140.875" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-4" />
+   <circle cx="171.503" cy="135.188" r="0.603" fill="#1f77b4" stroke="none" id="panelF-proteins-circle-5" />
+   <circle cx="167.647" cy="138.031" r="0.603" fill="#2ca02c" stroke="none" id="panelF-proteins-circle-6" />
+   <circle cx="162.74" cy="143.718" r="0.603" fill="#00806a" stroke="none" id="panelF-proteins-circle-7" />
+   <circle cx="160.99" cy="140.875" r="0.603" fill="#8b0000" stroke="none" id="panelF-proteins-circle-8" />
+   <polyline points="121.811,150.872 178.241,150.872" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-5" />
+   <polyline points="121.811,148.029 178.241,148.029" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-6" />
+   <line x1="123.938" y1="152.58" x2="123.938" y2="146.325" fill="none" stroke="#aaaaaa" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-line-6" />
+   <line x1="134.92" y1="148.029" x2="149.483" y2="148.029" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-7" />
+   <line x1="138.204" y1="150.872" x2="161.604" y2="150.872" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-8" />
+   <circle cx="134.92" cy="148.029" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-9" />
+   <circle cx="138.204" cy="150.872" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-10" />
+   <circle cx="149.483" cy="148.029" r="0.603" fill="#d62728" stroke="none" id="panelF-proteins-circle-11" />
+   <circle cx="161.604" cy="150.872" r="0.603" fill="#8e5bbf" stroke="none" id="panelF-proteins-circle-12" />
+   <polyline points="121.811,169.404 178.241,169.404" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-7" />
+   <polyline points="121.811,166.56 178.241,166.56" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-8" />
+   <polyline points="121.811,163.717 178.241,163.717" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-9" />
+   <polyline points="121.811,160.874 178.241,160.874" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-10" />
+   <polyline points="121.811,158.03 178.241,158.03" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-11" />
+   <polyline points="121.811,155.187 178.241,155.187" fill="none" stroke="#eeeeee" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-12" />
+   <line x1="123.938" y1="171.108" x2="123.938" y2="153.479" fill="none" stroke="#aaaaaa" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-line-9" />
+   <line x1="147.715" y1="155.187" x2="165.241" y2="155.187" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-10" />
+   <line x1="141.076" y1="169.404" x2="125.381" y2="169.404" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-11" />
+   <line x1="155.984" y1="158.03" x2="169.665" y2="158.03" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-12" />
+   <line x1="155.296" y1="160.874" x2="162.345" y2="160.874" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-13" />
+   <line x1="152.95" y1="163.717" x2="163.453" y2="163.717" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-14" />
+   <line x1="153.349" y1="166.56" x2="153.935" y2="166.56" fill="none" stroke="#bbbbbb" stroke-width="0.187" stroke-linecap="butt" id="panelF-proteins-line-15" />
+   <circle cx="147.715" cy="155.187" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-13" />
+   <circle cx="141.076" cy="169.404" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-14" />
+   <circle cx="155.984" cy="158.03" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-15" />
+   <circle cx="155.296" cy="160.874" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-16" />
+   <circle cx="152.95" cy="163.717" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-17" />
+   <circle cx="153.349" cy="166.56" r="0.49" fill="#ffffff" stroke="#777777" stroke-width="0.152" id="panelF-proteins-circle-18" />
+   <circle cx="165.241" cy="155.187" r="0.603" fill="#7b4b2a" stroke="none" id="panelF-proteins-circle-19" />
+   <circle cx="125.381" cy="169.404" r="0.603" fill="#4d4d4d" stroke="none" id="panelF-proteins-circle-20" />
+   <circle cx="169.665" cy="158.03" r="0.603" fill="#f28e1c" stroke="none" id="panelF-proteins-circle-21" />
+   <circle cx="162.345" cy="160.874" r="0.603" fill="#d9b300" stroke="none" id="panelF-proteins-circle-22" />
+   <circle cx="163.453" cy="163.717" r="0.603" fill="#e377c2" stroke="none" id="panelF-proteins-circle-23" />
+   <circle cx="153.935" cy="166.56" r="0.603" fill="#17becf" stroke="none" id="panelF-proteins-circle-24" />
    <polyline points="121.811,171.108 178.241,171.108" fill="none" stroke="#000000" stroke-width="0.141" stroke-linecap="square" id="panelF-proteins-polyline-13" />
    <polyline points="123.938,171.658 123.938,171.108" fill="none" stroke="#000000" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-14" />
    <polyline points="150.283,171.658 150.283,171.108" fill="none" stroke="#000000" stroke-width="0.141" stroke-linecap="butt" id="panelF-proteins-polyline-15" />

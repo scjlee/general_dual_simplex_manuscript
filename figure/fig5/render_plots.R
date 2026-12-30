@@ -4,10 +4,10 @@
 suppressPackageStartupMessages({library(data.table); library(magrittr); library(ggplot2); library(patchwork)})
 f <- glue::glue; IN <- "figure/fig5/data"; RAW <- "out/fig5_svg/raw.svg"; read_in <- \(file) fread(file.path(IN, file))
 FONT <- "Liberation Sans"; INK <- "#202b3a"; GREY <- "#555555"; LW <- 0.18; mm <- \(pt) pt / .pt; minus <- \(x) sub("-", "−", x)
-# Corners in the order of the fit. C1 to C6: corners without a clear identity (C1, C3, C6, C9, C10 and C11 in artifact/20261224_fig5_tcga_hnsc/), numbered without gaps.
-NAMES <- c("C1", "HPV-associated", "Technical", "C2", "NRF2", "Immune", "C3", "Fibroblast", "C4", "C6", "C5", "Muscle")
+# Corners in the order of the fit. C1 to C4 and C6: corners without a clear identity (C1, C3, C6, C9 and C10 in artifact/20261224_fig5_tcga_hnsc/). C5 was named Epithelial on 2026-12-30 (C11 there); C6 keeps its number.
+NAMES <- c("C1", "HPV-associated", "Technical", "C2", "NRF2", "Immune", "C3", "Fibroblast", "C4", "C6", "Epithelial", "Muscle")
 CCOL <- c("#7B4B2A", "#D62728", "#4D4D4D", "#F28E1C", "#8E5BBF", "#1F77B4", "#D9B300", "#2CA02C", "#E377C2", "#17BECF", "#00806A", "#8B0000")
-GROUPS <- list("Normal" = c(6, 8, 12), "Tumor" = c(2, 5), "Other" = c(1, 4, 7, 9, 11, 10, 3)); ORDER <- unlist(GROUPS, use.names = F); stopifnot(setequal(ORDER, 1:12))
+GROUPS <- list("Normal" = c(6, 8, 12, 11), "Tumor" = c(2, 5), "Other" = c(1, 4, 7, 9, 10, 3)); ORDER <- unlist(GROUPS, use.names = F); stopifnot(setequal(ORDER, 1:12))
 BLOCK <- factor(rep(names(GROUPS), lengths(GROUPS))[match(1:12, ORDER)], names(GROUPS))
 theme_set(theme_classic(base_size = 6, base_family = FONT) + theme(
   text = element_text(colour = INK), plot.title = element_text(size = 6, colour = INK, margin = margin(b = 1.5)),
