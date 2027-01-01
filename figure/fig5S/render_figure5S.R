@@ -1,6 +1,6 @@
 # Supplementary Figure X5 (180 x 200 mm): t-SNE maps of all cells of GSE181919. Writes the raw SVG that assemble.py turns into layers and named groups.
 # Run from the repository root, after figure/fig5/extract_data.R:
-#   Rscript figure/fig5S/render_figure5S.R && python3 -B figure/fig5S/assemble.py out/fig5_svg/figure5S_new.svg
+#   Rscript figure/fig5S/render_figure5S.R && python3 -B figure/fig5S/assemble.py out/figures/fig5/svg/figure5S_new.svg
 suppressPackageStartupMessages({
   library(data.table)
   library(magrittr)
@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 f <- glue::glue
-RAW <- "out/fig5_svg/raw_S.svg"
+RAW <- "out/figures/fig5/svg/raw_S.svg"
 NAMES <- c("C1", "HPV-associated", "Technical", "C2", "NRF2", "Immune", "C3", "Fibroblast", "C4", "C6", "C5", "Muscle")  # as in figure/fig5/render_plots.R
 ORDER <- c(6, 8, 12, 2, 5, 1, 4, 7, 9, 11, 10, 3)  # rows of Figure 5B
 # T cells, fibroblasts and myocytes share the color of their corner; the other cell types have colors that no corner uses
@@ -51,6 +51,7 @@ score_map <- function(j) {
 }
 parts <- c(list(heading("A   Published cell types (GSE181919, t-SNE)"), heading("B   Marker scores of the 12 corners"), types), lapply(ORDER, score_map))
 fig <- wrap_plots(parts, design = "AABB\nCCDE\nCCFG\nHIJK\nLMNO", heights = c(0.09, 1, 1, 1, 1), guides = "collect") & theme(legend.position = "bottom")
+dir.create(dirname(RAW), showWarnings = F, recursive = T)
 svglite::svglite(RAW, width = 180 / 25.4, height = 200 / 25.4, fix_text_size = F, bg = "white")
 print(fig)
 invisible(dev.off())

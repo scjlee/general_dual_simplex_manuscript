@@ -7,7 +7,7 @@ Caption draft (2026-12-27): `caption.md`.
 The 180 mm-wide row layout is the current figure. Its [Inkscape master](figure3.svg)
 has editable text, vector plot marks and one layer per panel. The current
 exports are the [vector PDF](figure3.pdf) and [600 dpi PNG](figure3.png).
-The [original PDF outline](reference/261207_figure3_outline_long.pdf)
+The [original PDF outline](../../data/reference/261207_figure3_outline_long.pdf)
 preserves the draft caption. Superseded artwork is in Git history.
 
 ## Data and plot code

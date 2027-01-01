@@ -1,9 +1,0 @@
-test,Expression,Uniform
-Starts (of 8) that agree with the best fit,4,5
-Corners (of 12) found in both halves in at least 4 of 5 splits,11,9
-"Corners shared by two halves directly, mean of 5 splits",9.4,8.8
-"HPV+ against HPV-, TCGA tumors, AUC",0.903735731580768,0.939744033206503
-"HPV+ against HPV-, single-cell samples, AUC",0.96031746031746,0.777777777777778
-"NRF2 pathway mutation, CPTAC tumors, AUC",0.781786941580756,0.792955326460481
-"NSD1 mutation, CPTAC tumors, AUC",0.638383838383838,0.717171717171717
-"CD3 staining, CPTAC tumors, Spearman rho",0.443508448922385,0.521002379929518

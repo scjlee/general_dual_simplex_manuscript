@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the raw plot (out/fig4A_svg/raw.svg, from render_plots.R) into an editable figure: mm units, one Inkscape layer per panel, named groups.
+"""Turn the raw plot (out/figures/fig4A/svg/raw.svg, from render_plots.R) into an editable figure: mm units, one Inkscape layer per panel, named groups.
 Run from the repository root.
   python3 -B figure/fig4A/assemble.py NEW.svg             writes a new file; stops if it exists
   python3 -B figure/fig4A/assemble.py --refresh ID [ID..]  replaces only these data groups in figure4A.svg; all hand edits elsewhere stay"""
@@ -7,7 +7,7 @@ import re, sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-RAW, MASTER = Path("out/fig4A_svg/raw.svg"), Path("figure/fig4A/figure4A.svg")
+RAW, MASTER = Path("out/figures/fig4A/svg/raw.svg"), Path("figure/fig4A/figure4A.svg")
 SVG, INK, XL = "http://www.w3.org/2000/svg", "http://www.inkscape.org/namespaces/inkscape", "http://www.w3.org/1999/xlink"
 SOD = "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 for prefix, uri in (("", SVG), ("inkscape", INK), ("xlink", XL), ("sodipodi", SOD)): ET.register_namespace(prefix, uri)

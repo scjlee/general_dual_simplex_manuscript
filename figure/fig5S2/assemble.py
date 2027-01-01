@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Turn out/fig5_svg/raw_S2.svg (from render_figure5S2.R) into an editable figure: mm units, one Inkscape layer and one named group per panel.
-Uses the functions of figure/fig5/assemble.py. Run from the repository root; writes a new file and stops if it exists:
-  python3 -B figure/fig5S2/assemble.py out/fig5_svg/figure5S2_new.svg"""
-import importlib.util, re, sys
+"""Turn out/figures/fig5/svg/raw_S2.svg (from render_figure5S2.R) into an editable figure: mm units, one Inkscape layer and one named group per panel.
+Uses the functions of figure/shared/svg_plot.py. Run from the repository root; writes a new file and stops if it exists:
+  python3 -B figure/fig5S2/assemble.py out/figures/fig5/svg/figure5S2_new.svg"""
+import re, sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-spec = importlib.util.spec_from_file_location("fig5", "figure/fig5/assemble.py"); fig5 = importlib.util.module_from_spec(spec); spec.loader.exec_module(fig5)
-q, INK, RAW, W, H = fig5.q, fig5.INK, Path("out/fig5_svg/raw_S2.svg"), 180, 142
+sys.path.insert(0, "figure/shared")
+import svg_plot  # noqa: E402
+q, INK, RAW, W, H = svg_plot.q, svg_plot.INK, Path("out/figures/fig5/svg/raw_S2.svg"), 180, 142
 items, heads = [], {}
 def walk(e):
     for child in e:
         tag = child.tag.split("}")[1]
         if tag == "defs" or child.get("width") == "100%": continue
         if tag == "g": walk(child); continue
-        done = fig5.convert(child)
+        done = svg_plot.convert(child)
         if done is None: continue
         if done[0].tag == q("text") and (m := re.fullmatch(r"([ABC])\s{2,}(.+)", done[0].text)): heads[m[1]] = (done[0], m[2])
         else: items.append(done)
@@ -32,8 +33,8 @@ assert cells["data-panelA-readouts"] == 12 * 18 and cells["data-panelB-readouts"
 path = Path(sys.argv[1])
 if path.exists(): sys.exit(f"{path} exists; pass another path")
 root = ET.Element(q("svg"), {"id": "figure5S2", "width": f"{W}mm", "height": f"{H}mm", "viewBox": f"0 0 {W} {H}", "font-family": "Liberation Sans, Arial, sans-serif"})
-ET.SubElement(root, f"{{{fig5.SOD}}}namedview", {"id": "figure5S2-view", f"{{{INK}}}document-units": "mm"})
-page = ET.SubElement(root, q("g"), {"id": "layer-background", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": "Page", f"{{{fig5.SOD}}}insensitive": "true"})
+ET.SubElement(root, f"{{{svg_plot.SOD}}}namedview", {"id": "figure5S2-view", f"{{{INK}}}document-units": "mm"})
+page = ET.SubElement(root, q("g"), {"id": "layer-background", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": "Page", f"{{{svg_plot.SOD}}}insensitive": "true"})
 ET.SubElement(page, q("rect"), {"id": "page-white", "width": str(W), "height": str(H), "fill": "#ffffff"})
 def add(layer, key):
     g = ET.SubElement(layer, q("g"), {"id": key, f"{{{INK}}}label": key.split("-")[-1]}); count = {}
@@ -42,7 +43,7 @@ def add(layer, key):
 for p in "ABC":
     layer = ET.SubElement(root, q("g"), {"id": f"Panel_{p}", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": f"Panel {p}"}); n, title = heads[p]
     for id_, x, s in ((f"panel-letter-{p}", float(n.get("x")), p), (f"panel-heading-{p}", float(n.get("x")) + 3.8, title)):
-        ET.SubElement(layer, q("text"), {**n.attrib, "id": id_, "x": fig5.num(x)}).text = s
+        ET.SubElement(layer, q("text"), {**n.attrib, "id": id_, "x": svg_plot.num(x)}).text = s
     add(layer, f"data-panel{p}-readouts")
 add(ET.SubElement(root, q("g"), {"id": "Key", f"{{{INK}}}groupmode": "layer", f"{{{INK}}}label": "Key"}), "data-key")
-fig5.write(root, path)
+svg_plot.write(root, path)

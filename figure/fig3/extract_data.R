@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
   library(data.table)
   library(GeneralDualSimplex)
 })
-source("figure/fig1/simulation_helpers.R")
+source("figure/shared/simulation_helpers.R")
 
 supplement <- "--supplement" %in% commandArgs(trailingOnly = TRUE)
 out <- if (supplement) "figure/fig2S" else "figure/fig3"

@@ -1,6 +1,6 @@
-# Analysis tables of Figure 5 from the stored fit of 502 TCGA tumors and 44 normal samples (Expression sums, k = 12, 99% distance filter). Nothing is fitted.
+# Analysis tables of Figure 5 from the stored fit of 502 TCGA tumors and 44 normal samples (Empirical marginals, k = 12, 99% distance filter). Nothing is fitted.
 # Replaces extract.R, umap.R, umap_v3.R, tables_v4.R and tables_v5.R of the first version (tumors only, 99.9% filter); definitions are unchanged unless noted.
-# The fit: artifact/20261224_fig5_tcga_hnsc/67_fit_small_steps_ks.R. Run from the repository root:
+# The fit: figure/fig5/source/fit_tcga.R. Run from the repository root:
 #   OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript figure/fig5/source/tables_tumor_normal.R
 suppressPackageStartupMessages({
   library(data.table)
@@ -9,15 +9,15 @@ suppressPackageStartupMessages({
   library(GeneralDualSimplex)
 })
 f <- glue::glue
-FITS <- f("out/20261228_TCGA-HNSC_tumor-normal_q99_small-steps/fits/12_{1:8}.rds")
+FITS <- f("out/figures/fig5/fits/tcga/12_{1:8}.rds")
 HPV <- "2"  # HPV-associated corner
-OUT <- "out/20261228_fig5_tumor-normal"
-MAPS <- "out/20261226_fig5_draft"  # kleverov_cells.csv and kleverov_malignant.csv of kleverov_maps.R
-TD <- path.expand("~/data/tcga_hnsc")
-CPTAC <- path.expand("~/data/cptac_hnscc/HS_CPTAC_HNSCC_")
+OUT <- "out/figures/fig5/tables"
+MAPS <- "out/figures/fig5/kleverov-maps"  # kleverov_cells.csv and kleverov_malignant.csv of kleverov_maps.R
+TD <- path.expand("data/tcga_hnsc")
+CPTAC <- path.expand("data/cptac_hnscc/HS_CPTAC_HNSCC_")
 K <- 12
-source("artifact/20261224_fig5_tcga_hnsc/hnsc_functions.R")
-dir.create(OUT, showWarnings = F)
+source("figure/fig5/source/hnsc_functions.R")
+dir.create(OUT, showWarnings = F, recursive = T)
 save <- \(d, file) fwrite(d, file.path(OUT, file))
 unit <- \(m) sweep(m, 2, colSums(m), "/")
 nonneg <- \(s) unit(pmax(s, 0))  # shares: negative values set to 0, then rescaled to sum 1 per sample
@@ -36,7 +36,7 @@ samples <- colnames(fit$H_tilde)
 tumors <- samples[substr(samples, 14, 15) == "01"]
 stopifnot(length(tumors) == 502, all(substr(setdiff(samples, tumors), 14, 15) == "11"))
 share <- nonneg(get_share(fit))
-expr <- readRDS(path.expand("~/data/kleverov2026/large/x/HNSC.Rda")) %>%
+expr <- readRDS(path.expand("data/kleverov2026/large/x/HNSC.Rda")) %>%
   as.matrix() %>%
   `[`(!duplicated(rownames(.)), )
 
@@ -78,11 +78,11 @@ cat("AUC HPV, tumors:", auc(share[HPV, tumors], hpv[tumors]), "\n")
 
 # ---- C, D, E: marker scores of single cells ----
 # Mean of the markers minus the mean over markers of 100 control genes from the marker's own expression bin (24 bins)
-cell <- fread(cmd = "zcat ~/data/gse181919/GSE181919_Barcode_metadata.txt.gz | tail -n +2", header = F) %>%
+cell <- fread(cmd = "zcat data/gse181919/GSE181919_Barcode_metadata.txt.gz | tail -n +2", header = F) %>%
   setnames(c("cell", "patient", "sample", "sex", "age", "tissue", "subsite", "hpv", "type"))
 cell[["cell"]] <- gsub("-", ".", cell$cell, fixed = T)
 cell[["type"]] <- gsub(".", " ", cell$type, fixed = T)
-sc <- readRDS("out/gse181919_lognorm.rds")[, cell$cell]
+sc <- readRDS("out/shared/gse181919_lognorm.rds")[, cell$cell]
 bin <- setNames(cut(rank(Matrix::rowMeans(sc), ties.method = "first"), 24, labels = F), rownames(sc))
 by_bin <- split(names(bin), bin)
 score <- sapply(markers, function(g) {
@@ -158,7 +158,7 @@ maf <- fread(file.path(TD, "maf_hnsc.tsv"), header = F, col.names = c("gene", "c
 purity <- fread(file.path(TD, "TCGA_mastercalls.abs_tables_JSedit.fixed.txt"))
 leukocytes <- fread(file.path(TD, "leuk.tsv"), header = F)[, .(v = mean(V3)), by = .(s = substr(V2, 1, 16))]
 methylation <- fread(file.path(TD, "TCGASubtype.tsv"))
-qc <- fread("out/261226_TCGA-HNSC_normal-and-QC/qc.csv")[match(tumors, sample)]
+qc <- fread("out/figures/fig5/sample_quality.csv")[match(tumors, sample)]
 mutated <- \(g) ifelse(s15 %in% maf$sample, s15 %in% maf[filter == "PASS" & class %in% ALTERED & gene %in% g, sample], NA)
 amplified <- \(g) gistic[g, match(s15, substr(colnames(gistic), 1, 15))] == 2
 tcga_readouts <- list(
@@ -201,7 +201,7 @@ save(all_dt, "readouts.csv")
 
 # ---- Supplementary Figure X: the same measurements against the corners of CPTAC's own stored fit (tumors only, 99.9% filter) ----
 # One-to-one match of the gene profiles (Pearson correlation of centered log2 profiles), as in 43_corner_correlation.R
-own_fit <- best_fit(lapply(f("out/261226_CPTAC-HNSC_k12/fits/cptac_12_{1:8}.rds"), readRDS))
+own_fit <- best_fit(lapply(f("out/figures/fig5/fits/cptac/cptac_12_{1:8}.rds"), readRDS))
 stopifnot(all(is_kept(own_fit)))
 own_genes <- intersect(genes, rownames(own_fit$profile))
 own_match <- match_corners(centred_log(profile[own_genes, ]), centred_log(own_fit$profile[own_genes, ]), method = "pearson")

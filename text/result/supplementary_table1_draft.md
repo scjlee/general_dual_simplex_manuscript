@@ -1,6 +1,6 @@
 # Supplementary Table 1
 
-<!-- Draft of 2026-12-27. Values from sums_*.csv of artifact/20261224_fig5_tcga_hnsc/47_sums_comparison.R. -->
+<!-- Draft of 2026-12-27. Values from sums_*.csv of analysis/tcga-hnsc/27-47_tumor-only-fit/47_sums_comparison.R. -->
 
 **Supplementary Table 1 | Empirical and Uniform marginals on the same tumors and genes.**
 Both choices of marginals were fitted to 502 TCGA tumors and the same 13,934 genes at $k=12$; for each, we used the best of 8 random starts.

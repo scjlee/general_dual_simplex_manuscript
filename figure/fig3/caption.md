@@ -16,5 +16,5 @@ Empirical and Landa scaling nearly coincide in this simulation, in which the com
 
 <!--
 Lead's draft, 2026-12-27. Replaces the stub in figure/figures.md once approved.
-Sources: figure/fig3/README.md, render_plots.R and extract_data.R; text/result/figure3.md (100 matched runs under Mul); text/method/method.md (scalings). "Balanced": the near match of Empirical and Landa under balanced components is also seen in artifact/20261223_expression_landa_unbalanced.md, a pilot without independent review; with unbalanced components they separate.
+Sources: figure/fig3/README.md, render_plots.R and extract_data.R; text/result/figure3.md (100 matched runs under Mul); text/method/method.md (scalings). "Balanced": the near match of Empirical and Landa under balanced components is also seen in artifact/simulation/20261223_expression_landa_unbalanced.md, a pilot without independent review; with unbalanced components they separate.
 -->

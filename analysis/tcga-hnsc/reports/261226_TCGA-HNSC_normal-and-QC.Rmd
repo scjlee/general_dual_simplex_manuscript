@@ -1,0 +1,446 @@
+---
+title: "TCGA-HNSC: normal samples and sample QC, k = 12"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-26"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+REPORT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc", "tables")
+DATA_DIR <- file.path(PROJ_DIR, "data")
+REGEX_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/informative-genes")  # gene list after the regex filter
+BASE_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/tumor_q99.9_empirical", "fits")  # baseline fits
+OUT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/normal-and-QC")  # delete `fits` in this folder to refit
+
+N_CORES <- 4
+K <- 12
+N_STARTS <- 8
+N_MARKERS <- 100
+GENE_QUANTILE <- 0.999
+SAMPLE_QUANTILE <- 0.99
+MIN_RIN <- 8
+MIN_READS <- 35e6
+CORNERS <- c("basal edge", "HPV", "keratinizing", "technical", "immune", "S100A7", "fibroblast", "NRF2", "late epidermal", "gland", "mucosal", "muscle")
+
+
+source(file.path(PROJ_DIR, "analysis/tcga-hnsc/shared/hnsc_functions.R"))
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic())
+```
+
+
+# Summary
+
+Expression sums, k = 12 unless stated, 8 starts per condition, best by loss; 88 fits. The baseline is the stored fit of 502 tumours. No half-splits and no external cohort (user request).
+
+**Normal samples**
+
+- **They add neighbouring normal tissue.** The mixed gland corner of the baseline becomes a ciliated airway corner (AGR3, RSPH1, FOXJ1) and a secretory gland corner (SLC5A5, LTF, CFTR, KIT). Both meet the criteria set before fitting: r < 0.5 to every baseline corner, 8 of 8 starts, no sample above 13%.
+  Hardly any tumours use them: 8 and 2 of 502 have a share above 10%. Without outlying samples there is again a single gland and airway corner.
+- **The mucosal corner becomes a normal-mucosa corner** (r = 0.65 to 0.75 to the baseline). Its mean share is 0.36 in normals and 0.03 in the matched tumours (43 pairs, p = 1e-6). The muscle corner is also higher in normals (0.14 against 0.02).
+- **They cost a tumour programme at k = 12:** the NRF2 corner is lost (r = -0.10, AUC for NRF2 mutations 0.51 against 0.84). It returns at k = 14 (r = 0.90, AUC 0.83), or at k = 13 without outlying samples (r = 0.95, AUC 0.84).
+- **One more squamous corner** (SPRR, cornified envelope) appears in those two fits (r = 0.41 and 0.50; 6 and 5 of 8 starts). Tumours alone were not fitted at k = 14, so this may come from the larger k and not from the normals.
+
+**Sample QC**
+
+- **No sample filter removes the technical corner.** It stays in every condition (r >= 0.91), with a plate R2 of 0.23 to 0.28 (baseline 0.27) and a RIN correlation of -0.33 to -0.46 (-0.41). The criterion, a fall by half, is met by none, also not without plate A31N.
+- **RIN >= 8 keeps all 12 corners** (r >= 0.85) although it removes 130 tumours; removing 130 random tumours lost the gland corner and changed three others (NRF2 0.78, mucosal 0.74, late epidermal 0.72). More starts agree with RIN >= 8 (7 of 8) and without A31N (6 of 8) than in the baseline (3) and the random controls (2 and 2).
+- **The gland corner depends on the tumours chosen:** it is lost with reads >= 35 million and with 130 random tumours removed.
+
+Limits: one random draw per control, so the differences in starts and corners may be chance. Cut-offs were chosen after seeing the distributions. p-values are not corrected, and shares of one sample depend on each other. Not independently reviewed.
+
+To rerun from the repository root, after the k = 9 to 13 report, `27_sample_qc.R` and `out/tcga-hnsc/former-figure5/extract.R` (about 25 minutes on 4 processes; stored fits are used):
+
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/tcga-hnsc/reports/261226_TCGA-HNSC_normal-and-QC.Rmd", output_dir = "out/tcga-hnsc/reports")'`
+
+
+# Functions
+```{r}
+# distances to zero (dimensions 2 to k) and to the plane of the first k dimensions, for genes and for samples
+get_distances <- function(x, k) {
+  projection <- project_expression(x, type = "expression", k = k)$projection
+  scaling <- ScaleDSO(x, type = "expression", max_iterations = 5000L, tolerance = 1e-8)
+  Z <- as.matrix(scaling$scale(x)) %>%
+    `/`(sqrt(projection$r)) %>%
+    sweep(MARGIN = 2, STATS = sqrt(projection$c), FUN = `/`)
+  describe <- function(name, basis, total, mass) {
+    zero <- colSums((projection$sigma[2:k] * basis[2:k, ])^2)
+    data.table(
+      name,
+      zero_distance = sqrt(zero),
+      plane_distance = sqrt(pmax(total / mass - 1 - zero, 0)),
+      largest_part = apply(sweep(basis[2:k, ]^2, MARGIN = 2, STATS = mass, FUN = `*`), 2, max)
+    )
+  }
+  list(
+    "genes" = describe(rownames(x), projection$Phi, rowSums(Z^2), projection$r),
+    "samples" = describe(colnames(x), projection$Psi, colSums(Z^2), projection$c)
+  )
+}
+
+within_quantile <- function(dt, quantile) {
+  dt[zero_distance <= quantile(zero_distance, quantile) & plane_distance <= quantile(plane_distance, quantile), name]
+}
+
+get_auc <- function(x, positive) {
+  known <- !is.na(positive)
+  r <- rank(x[known])
+  positive <- positive[known]
+  (mean(r[positive]) - (sum(positive) + 1) / 2) / sum(!positive)
+}
+
+get_markers <- function(fit) {
+  fold_change <- get_fold_change(fit$profile[, is_kept(fit)])
+  colnames(fold_change) %>%
+    setNames(nm = .) %>%
+    lapply(\(j) names(sort(fold_change[, j], decreasing = T))[1:N_MARKERS])
+}
+```
+
+
+# Data
+```{r}
+expr_mtx <- file.path(DATA_DIR, "kleverov2026", "large", "x", "HNSC.Rda") %>%  # TPM matrix of Kleverov et al.
+  readRDS() %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+regex_genes <- file.path(REGEX_DIR, "fits", "informative_Expression_0_1_12_1.rds") %>%
+  readRDS() %>%
+  `[[`("profile") %>%
+  rownames()
+
+qc_dt <- fread(file.path(OUT_DIR, "qc.csv"))[, .(sample, type, plate, RIN, reads, detected, mito, top50)]  # written by 27_sample_qc.R
+tumours <- qc_dt[type == "tumour", sample] %>% intersect(colnames(expr_mtx), .)
+normals <- qc_dt[type == "normal", sample] %>% intersect(colnames(expr_mtx), .)
+expr_mtx <- expr_mtx[regex_genes, c(tumours, normals)]
+
+base_fits <- lapply(file.path(BASE_DIR, f("12_0_1_{1:N_STARTS}.rds")), readRDS)
+base_fit <- best_fit(base_fits)
+base_genes <- rownames(base_fit$profile)
+c("tumours" = length(tumours), "normals" = length(normals), "genes" = length(base_genes))
+```
+
+```{r}
+qc_dt[, .(
+  samples = .N,
+  RIN = median(RIN),
+  lowest_RIN = min(RIN),
+  reads_million = median(reads) / 1e6,
+  detected_genes = median(detected),
+  top50_part = median(top50)
+), by = type] %>%
+  knitr::kable(digits = 2, caption = "Medians; `top50_part`: part of the TPM held by the 50 highest genes")
+```
+
+
+# Conditions
+```{r}
+# genes that become outliers when the normals are added, on top of those already removed for tumours alone
+normal_genes <- lapply(setNames(nm = 12:14), function(k) {
+  dt <- get_distances(expr_mtx[regex_genes, c(tumours, normals)], k)$genes
+  intersect(base_genes, within_quantile(dt, GENE_QUANTILE))
+})
+sapply(normal_genes, \(genes) paste(setdiff(base_genes, genes), collapse = " ")) %>%
+  data.table(k = 12:14, removed_with_normals = .) %>%
+  knitr::kable()
+
+tumour_distance <- get_distances(expr_mtx[base_genes, tumours], K)$samples
+normal_distance <- lapply(setNames(nm = 12:13), \(k) get_distances(expr_mtx[normal_genes[[as.character(k)]], c(tumours, normals)], k)$samples)
+
+good <- function(keep) qc_dt[type == "tumour" & keep, sample] %>% intersect(tumours, .)
+set.seed(1)
+random_31 <- setdiff(tumours, sample(tumours, length(tumours) - length(good(qc_dt$plate != "A31N"))))
+random_130 <- setdiff(tumours, sample(tumours, length(tumours) - length(good(qc_dt$RIN >= MIN_RIN))))
+
+conditions <- list(
+  "normals, k = 12" = list(k = 12, genes = normal_genes[["12"]], samples = c(tumours, normals)),
+  "normals, k = 13" = list(k = 13, genes = normal_genes[["13"]], samples = c(tumours, normals)),
+  "normals, k = 14" = list(k = 14, genes = normal_genes[["14"]], samples = c(tumours, normals)),
+  "normals, no outliers, k = 12" = list(k = 12, genes = normal_genes[["12"]], samples = within_quantile(normal_distance[["12"]], SAMPLE_QUANTILE)),
+  "normals, no outliers, k = 13" = list(k = 13, genes = normal_genes[["13"]], samples = within_quantile(normal_distance[["13"]], SAMPLE_QUANTILE)),
+  "no distant tumours" = list(k = K, genes = base_genes, samples = within_quantile(tumour_distance, SAMPLE_QUANTILE)),
+  "no plate A31N" = list(k = K, genes = base_genes, samples = good(qc_dt$plate != "A31N")),
+  "RIN >= 8" = list(k = K, genes = base_genes, samples = good(qc_dt$RIN >= MIN_RIN)),
+  "reads >= 35 million" = list(k = K, genes = base_genes, samples = good(qc_dt$reads >= MIN_READS)),
+  "random 31 removed" = list(k = K, genes = base_genes, samples = random_31),
+  "random 130 removed" = list(k = K, genes = base_genes, samples = random_130)
+)
+
+data.table(
+  condition = names(conditions),
+  k = sapply(conditions, `[[`, "k"),
+  genes = sapply(conditions, \(x) length(x$genes)),
+  tumours = sapply(conditions, \(x) sum(x$samples %in% tumours)),
+  normals = sapply(conditions, \(x) sum(x$samples %in% normals))
+) %>%
+  knitr::kable()
+```
+
+
+# Fits
+```{r}
+inputs <- mclapply(
+  conditions,
+  \(x) project_expression(expr_mtx[x$genes, x$samples], type = "expression", k = 20),
+  mc.cores = N_CORES
+)
+sapply(inputs, \(x) max(sweep(x$projection$Psi[2:K, ]^2, MARGIN = 2, STATS = x$projection$c, FUN = `*`))) %>%
+  data.table(condition = names(.), largest_axis_part_of_one_sample = .) %>%
+  knitr::kable(digits = 2)
+
+job_dt <- CJ(condition = names(conditions), seed = 1:N_STARTS, sorted = F)
+job_dt[["id"]] <- job_dt[, paste(gsub("[^A-Za-z0-9]+", "-", condition), seed, sep = "_")]
+
+run_one <- function(i) {
+  x <- inputs[[job_dt$condition[[i]]]]
+  fit <- fit_corners(x$projection, conditions[[job_dt$condition[[i]]]]$k, job_dt$seed[[i]])
+  fit[["profile"]] <- get_profile(fit, x$a)
+  fit[["W_tilde"]] <- NULL
+  colnames(fit$H_tilde) <- conditions[[job_dt$condition[[i]]]]$samples
+  fit
+}
+
+fits <- run_jobs(
+  job_dt,
+  run_one,
+  fit_dir = file.path(OUT_DIR, "fits"),
+  log_path = file.path(OUT_DIR, "progress.log"),
+  n_cores = N_CORES
+) %>%
+  setNames(nm = job_dt$id)
+```
+
+```{r}
+colnames(base_fit$H_tilde) <- tumours
+for (i in seq_along(base_fits)) colnames(base_fits[[i]]$H_tilde) <- tumours
+all_fits <- c(
+  list("baseline" = base_fits),
+  lapply(setNames(nm = names(conditions)), \(x) fits[job_dt[condition == x, id]])
+)
+best <- lapply(all_fits, best_fit)
+kept_share <- function(fit) get_share(fit)[is_kept(fit), ]
+
+lapply(names(all_fits), function(x) {
+  reference <- kept_share(best[[x]])
+  data.table(
+    condition = x,
+    lost_corners = sum(!is_kept(best[[x]])),
+    starts_agreeing = sum(sapply(all_fits[[x]], \(fit) min(fcoalesce(match_corners(reference, kept_share(fit))$r, 0)) > 0.95)),
+    link_error = max(best[[x]]$link_error)
+  )
+}) %>%
+  rbindlist() %>%
+  knitr::kable(digits = 4, caption = f("Starts agreeing with the best of {N_STARTS}"))
+```
+
+
+# Which baseline corners stay?
+`r`: correlation of the centred-log profiles with the baseline corner, matched one to one (0.8 or more unchanged, below 0.5 lost). `share_r`: Spearman correlation of the shares over the shared tumours.
+
+```{r}
+common_genes <- Reduce(intersect, lapply(best, \(fit) rownames(fit$profile)))
+get_log <- function(fit) centred_log(fit$profile[common_genes, is_kept(fit)])
+base_log <- get_log(base_fit)
+
+match_dt <- lapply(names(best), function(x) {
+  fit <- best[[x]]
+  matched <- match_corners(base_log, get_log(fit), method = "pearson")
+  shared <- intersect(tumours, colnames(fit$H_tilde))
+  in_starts <- sapply(all_fits[[x]], \(y) match_corners(base_log, get_log(y), method = "pearson")$r)
+  data.table(
+    condition = x,
+    corner = CORNERS,
+    matched = which(is_kept(fit))[matched$match],
+    r = matched$r,
+    share_r = sapply(1:K, \(i) if (is.na(matched$match[[i]])) NA else cor(get_share(base_fit)[i, shared], kept_share(fit)[matched$match[[i]], shared], method = "spearman")),
+    starts_found = rowSums(in_starts >= 0.5, na.rm = T)
+  )
+}) %>%
+  rbindlist()
+
+dcast(match_dt, factor(condition, names(best)) ~ factor(corner, CORNERS), value.var = "r") %>%
+  knitr::kable(digits = 2, caption = "r of the matched profile")
+dcast(match_dt, factor(condition, names(best)) ~ factor(corner, CORNERS), value.var = "share_r") %>%
+  knitr::kable(digits = 2, caption = "share_r")
+dcast(match_dt, factor(condition, names(best)) ~ factor(corner, CORNERS), value.var = "starts_found") %>%
+  knitr::kable(caption = "Starts, of 8, with r >= 0.5")
+```
+
+```{r, fig.width=9, fig.height=5}
+tile_dt <- copy(match_dt)[condition != "baseline"]
+tile_dt[["condition"]] <- factor(tile_dt[["condition"]], levels = rev(names(conditions)))
+tile_dt[["corner"]] <- factor(tile_dt[["corner"]], levels = CORNERS)
+tile_dt[["label"]] <- sprintf("%.2f", tile_dt$r)
+plot_tiles(tile_dt, x = "corner", y = "condition", fill = "r", label = "label") +
+  labs(title = "Correlation with the baseline corner")
+```
+
+
+# Corners of each condition
+`closest` is the baseline corner with the highest profile correlation, `largest_sample` the part of the corner's total held by one sample, `normal_part` the part held by the normal samples.
+
+```{r}
+msigdb <- c("h.all", "c5.go.bp", "c8.all") %>%
+  lapply(\(x) readLines(path.expand(file.path(DATA_DIR, "msigdb", f("{x}.v2023.2.Hs.symbols.gmt"))))) %>%
+  unlist() %>%
+  strsplit("\t") %>%
+  setNames(nm = sapply(., `[`, 1)) %>%
+  lapply(\(x) intersect(x[-(1:2)], common_genes)) %>%
+  `[`(lengths(.) >= 15 & lengths(.) <= 500)
+
+find_set <- function(genes) {
+  overlap <- sapply(msigdb, \(set) sum(genes %in% set))
+  p <- phyper(overlap - 1, lengths(msigdb), length(common_genes) - lengths(msigdb), length(genes), lower.tail = F)
+  paste(names(msigdb)[order(p)[1:2]], collapse = "; ")
+}
+
+corner_dt <- mclapply(names(best), function(x) {
+  fit <- best[[x]]
+  share <- kept_share(fit)
+  similarity <- cor(t(get_log(fit)), t(base_log))
+  markers <- get_markers(fit)
+  positive <- pmax(share, 0)
+  data.table(
+    condition = x,
+    corner = which(is_kept(fit)),
+    mass = fit$mass[is_kept(fit)],
+    closest = CORNERS[max.col(similarity)],
+    r = apply(similarity, 1, max),
+    largest_sample = apply(positive, 1, max) / rowSums(positive),
+    normal_part = rowSums(positive[, colnames(share) %in% normals, drop = F]) / rowSums(positive),
+    markers = sapply(markers, \(x) paste(x[1:8], collapse = " ")),
+    sets = sapply(markers, find_set)
+  )
+}, mc.cores = N_CORES) %>%
+  rbindlist()
+```
+
+```{r, results='asis'}
+for (x in names(best)) {
+  corner_dt[condition == x, -"condition"] %>%
+    knitr::kable(digits = 2, caption = x) %>%
+    print()
+  cat("\n\n")
+}
+```
+
+
+# Where do the normal samples lie?
+Mean share in the normals and in their matched tumours, for each corner (k = 12). `p`: paired Wilcoxon test.
+
+```{r}
+compare_normals <- function(x) {
+  share <- kept_share(best[[x]])
+  normal <- intersect(normals, colnames(share))
+  partner <- tumours[match(substr(normal, 1, 12), substr(tumours, 1, 12))]
+  ok <- !is.na(partner) & partner %in% colnames(share)
+  data.table(
+    condition = x,
+    corner = as.integer(rownames(share)),
+    markers = corner_dt[condition == x, sub("^((\\S+ ){3}\\S+).*", "\\1", markers)],
+    closest = corner_dt[condition == x, closest],
+    pairs = sum(ok),
+    normal = rowMeans(share[, normal[ok]]),
+    matched_tumour = rowMeans(share[, partner[ok]]),
+    all_tumours = rowMeans(share[, colnames(share) %in% tumours]),
+    p = sapply(seq_len(nrow(share)), \(j) wilcox.test(share[j, normal[ok]], share[j, partner[ok]], paired = T, exact = F)$p.value)
+  )
+}
+normal_dt <- lapply(names(conditions)[1:5], compare_normals) %>%
+  rbindlist()
+```
+
+```{r, results='asis'}
+for (x in names(conditions)[1:5]) {
+  normal_dt[condition == x, -"condition"] %>%
+    `[`(order(-normal)) %>%
+    knitr::kable(digits = c(0, 0, 0, 0, 2, 2, 2, 7), caption = x) %>%
+    print()
+  cat("\n\n")
+}
+```
+
+```{r, fig.width=10, fig.height=4.5}
+x <- "normals, k = 12"
+share <- kept_share(best[[x]])
+box_dt <- as.data.table(t(share), keep.rownames = "sample") %>%
+  melt(id.vars = "sample", variable.name = "corner", value.name = "share")
+box_dt[["type"]] <- ifelse(box_dt$sample %in% normals, "normal", "tumour")
+box_dt[["corner"]] <- factor(box_dt[["corner"]], levels = rownames(share), labels = normal_dt[condition == x, paste(corner, sub(" .*", "", markers))])
+ggplot(box_dt, mapping = aes(x = corner, y = share, fill = type)) +
+  geom_boxplot(outlier.size = 0.4, linewidth = 0.3) +
+  scale_fill_manual(values = c("normal" = "#2A78A8", "tumour" = "gray80")) +
+  labs(x = NULL, y = "Share", title = x) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+
+# Does the technical corner go away?
+For the corner matched to each baseline corner, over the tumours of the condition. `plate_R2` leaves out plates with fewer than 8 tumours.
+
+```{r}
+extra <- fread(file.path(PROJ_DIR, "out", "tcga-hnsc/former-figure5", "tcga.csv"))  # HPV status, T-cell receptor reads, NRF2 pathway mutations
+patient_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "patient.tsv"), na.strings = "NA")
+readout_dt <- qc_dt[match(tumours, sample)]
+readout_dt[["HPV"]] <- extra[match(tumours, tumour), hpv]
+readout_dt[["NRF2"]] <- extra[match(tumours, tumour), nrf2]
+readout_dt[["TCR"]] <- extra[match(tumours, tumour), tcr]
+readout_dt[["grade"]] <- c("G1" = 1, "G2" = 2, "G3" = 3, "G4" = 4)[patient_dt[match(substr(tumours, 1, 12), patient), GRADE]]
+
+get_plate_R2 <- function(y, plate) {
+  ok <- plate %in% names(which(table(plate) >= 8))
+  summary(lm(rank(y[ok]) ~ plate[ok]))$adj.r.squared
+}
+spearman <- \(y, z) cor(y, z, method = "spearman", use = "complete.obs")
+
+readouts <- lapply(names(best), function(x) {
+  share <- get_share(best[[x]])
+  dt <- readout_dt[sample %in% colnames(share)]
+  pick <- \(name) share[match_dt[condition == x & corner == name, matched], dt$sample]
+  others <- match_dt[condition == x & corner != "technical", matched]
+  data.table(
+    condition = x,
+    technical_RIN = spearman(pick("technical"), dt$RIN),
+    technical_reads = spearman(pick("technical"), dt$reads),
+    technical_plate_R2 = get_plate_R2(pick("technical"), dt$plate),
+    highest_plate_R2_other = max(sapply(others, \(j) get_plate_R2(share[j, dt$sample], dt$plate))),
+    HPV_auc = get_auc(pick("HPV"), dt$HPV),
+    NRF2_auc = get_auc(pick("NRF2"), dt$NRF2),
+    immune_TCR = spearman(pick("immune"), dt$TCR),
+    keratinizing_grade = spearman(pick("keratinizing"), dt$grade)
+  )
+}) %>%
+  rbindlist()
+knitr::kable(readouts, digits = 2)
+```
+
+
+```{r}
+fwrite(match_dt, file.path(REPORT_DIR, "normal_qc_matches.csv"))
+fwrite(corner_dt, file.path(REPORT_DIR, "normal_qc_corners.csv"))
+fwrite(normal_dt, file.path(REPORT_DIR, "normal_qc_normals.csv"))
+fwrite(readouts, file.path(REPORT_DIR, "normal_qc_readouts.csv"))
+```
+
+
+# Session
+```{r}
+f("GeneralDualSimplex {packageVersion('GeneralDualSimplex')}, commit {packageDescription('GeneralDualSimplex')$RemoteSha}")
+```

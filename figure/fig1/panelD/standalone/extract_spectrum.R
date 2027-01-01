@@ -4,7 +4,7 @@ suppressPackageStartupMessages({
   library(data.table)
   library(GeneralDualSimplex)
 })
-source("figure/fig1/simulation_helpers.R")
+source("figure/shared/simulation_helpers.R")
 
 folder <- "figure/fig1/panelD/standalone"
 archive <- "/data/k3_simulation_balanced-population.rds"

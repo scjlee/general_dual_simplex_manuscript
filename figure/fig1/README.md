@@ -16,8 +16,8 @@ levels and ∞ for the noiseless control. Panel A's matrix tiles are illustrativ
 - [Vector PDF](figure1.pdf)
 - [600 dpi PNG](figure1.png)
 - [Caption](caption.md)
-- [Design sketch](reference/261207_figure1_outline_long.pdf) and
-  [artwork guide](reference/artwork-guide.pdf)
+- [Design sketch](../../data/reference/261207_figure1_outline_long.pdf) and
+  [artwork guide](../../data/reference/NRJs-guide-to-preparing-final-artwork.pdf)
 
 ## Data
 

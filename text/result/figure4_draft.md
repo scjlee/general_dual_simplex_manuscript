@@ -41,7 +41,7 @@ Because of this link, we used Empirical marginals for the tumor data that follow
 Facts and limits to keep in mind
 
 - Numbers: figure/fig4/data/*.csv, made by figure/fig4/extract_data.R (GeneralDualSimplex 0.49.0, 69f2b577787720e0595f7cd17d2318c22e84a67e).
-- "Balanced" rests on a pilot without independent review (artifact/20261223_expression_landa_unbalanced.md).
+- "Balanced" rests on a pilot without independent review (artifact/simulation/20261223_expression_landa_unbalanced.md).
 - In 4D, the independence term plus the sum to k equals Z only if k is the rank of Z (4); the sum alone then equals the standardized Pearson residuals. With k = 3 both are approximations (the fourth component holds 11.4% of the inertia).
 - The agreement of CA and GDS coordinates (axes of 4E and 4F; below 3e-15) follows from the algebra and needs Empirical marginals. Call it an illustration, not a validation.
 - The maps show 88.6% of the inertia (48.7% + 39.9%). The hidden third axis (11.4%) holds 89% of the squared distance of Alternating from the average, and 88% of that of Official. Avoid interpreting either as a mixture.

@@ -1,0 +1,264 @@
+---
+title: "TCGA-HNSC: do the corners return in half of the tumours? Common gene set, k = 12"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-26"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(parallel)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+REPORT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc", "tables")
+DATA_DIR <- file.path(PROJ_DIR, "data")
+SPLIT_PATH <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/stability", "splits.csv")
+FULL_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/common-genes", "fits")  # stored fits on all tumours
+OUT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/common-genes-splits")  # delete this folder to refit everything
+
+N_CORES <- 7
+K <- 12
+SUMS <- c("Expression", "Uniform")
+N_SPLITS <- 5
+N_STARTS <- 8
+N_STARTS_HALF <- 4
+R_FOUND <- 0.5
+MIN_SPLITS <- 4
+
+
+source(file.path(PROJ_DIR, "analysis/tcga-hnsc/shared/hnsc_functions.R"))
+dir.create(OUT_DIR, showWarnings = F, recursive = T)
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic())
+```
+
+
+# Summary
+
+Expression and Uniform on the common gene set at k = 12 (13,934 genes), five stratified half splits, 4 starts per half, 80 fits. A corner is stable if it returns in both halves in at least 4 of 5 splits.
+
+- **Both corners that carry the message are stable:** the mucosal corner of Expression (5 of 5 splits, lowest r 0.71) and the NR5A1 corner of Uniform (5 of 5, lowest r 0.63).
+- **The difference between the sums returns in the halves.** KRT13, MUC21, MAL and CRNN are held more by one corner with Expression in 10 of 10 halves; NR5A1 and NOBOX with Uniform in 10 of 10. The mucosal contrast is clean; the NR5A1 contrast is smaller in some halves (NR5A1 0.69 against 0.67 in the closest one).
+- **Stable corners:** Expression 11 of 12, Uniform 9 of 12. Stable and supported in single cells: 7 and 6; the 6 of Uniform include the technical corner. The NR5A1 corner is stable but not supported by the cell-type criterion.
+- **The gland corner is not stable with either** (0 and 3 of 5).
+- **NRF2:** 4 of 5 splits with Expression, 5 of 5 with Uniform. HPV: 5 of 5 with both.
+- **More starts changed little.** With 4 instead of 2 starts no half loses a corner (Expression: 1 before), and the number of stable corners stays the same (11 and 9).
+
+Limits: the genes in the direct test were picked on all tumours, and the ten halves overlap, so this shows that the pattern repeats, not an independent discovery. The gene set comes from all tumours. Only k = 12, which was chosen on Expression fits.
+
+To rerun from the repository root, after the common-gene report (stored fits are reused; delete `OUT_DIR` to refit):
+
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/tcga-hnsc/reports/261226_TCGA-HNSC_common-genes-splits.Rmd", output_dir = "out/tcga-hnsc/reports")'`
+
+
+# Fits
+Both sums are fitted to the genes of the common-gene report at k = 12, in each half of five stratified splits (age, sex, site and HPV status balanced).
+
+```{r}
+full_fits <- SUMS %>%
+  setNames(nm = .) %>%
+  lapply(\(sums) best_fit(lapply(file.path(FULL_DIR, f("{sums}_{K}_{1:N_STARTS}.rds")), readRDS)))
+genes <- rownames(full_fits[[1]]$profile)
+stopifnot(identical(genes, rownames(full_fits[[2]]$profile)))
+
+expr_mtx <- file.path(DATA_DIR, "kleverov2026", "large", "x", "HNSC.Rda") %>%  # TPM matrix of Kleverov et al.
+  readRDS() %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+tumours <- colnames(expr_mtx)[substr(colnames(expr_mtx), 14, 15) == "01"]
+tumour_mtx <- expr_mtx[genes, tumours]
+rm(expr_mtx)
+dim(tumour_mtx)
+
+split_dt <- fread(SPLIT_PATH)
+get_members <- function(split_now, half) {
+  first <- split_dt[split == split_now, tumour]
+  if (half == 1) first else setdiff(tumours, first)
+}
+
+input_dt <- CJ(split = seq_len(N_SPLITS), half = 1:2, sums = SUMS, sorted = F)
+input_dt[["input"]] <- input_dt[, paste(sums, split, half, sep = "_")]
+inputs <- mclapply(
+  seq_len(nrow(input_dt)),
+  \(i) project_expression(tumour_mtx[, get_members(input_dt$split[[i]], input_dt$half[[i]])], type = tolower(input_dt$sums[[i]]), k = 20),
+  mc.cores = 4,
+  mc.preschedule = F
+) %>%
+  setNames(nm = input_dt$input)
+
+job_dt <- input_dt[, .(seed = seq_len(N_STARTS_HALF)), by = .(sums, split, half, input)]
+job_dt[["id"]] <- job_dt[, paste(input, seed, sep = "_")]
+
+run_one <- function(i) {
+  x <- inputs[[job_dt$input[[i]]]]
+  fit <- fit_corners(x$projection, K, job_dt$seed[[i]])
+  fit[["profile"]] <- get_profile(fit, x$a)
+  fit[["W_tilde"]] <- NULL
+  fit
+}
+
+start_time <- Sys.time()
+fits <- run_jobs(
+  job_dt,
+  run_one,
+  fit_dir = file.path(OUT_DIR, "fits"),
+  log_path = file.path(OUT_DIR, "progress.log"),
+  n_cores = N_CORES
+) %>%
+  setNames(nm = job_dt$id)
+message(f("Optimization finished. {format(Sys.time() - start_time)} used."))
+```
+
+How often does the solver fail? A lost corner has almost no mass. `starts_agreeing` counts the starts whose worst matched share correlation with the best start is above 0.95 (the best start included).
+
+```{r}
+get_kept_share <- \(fit) get_share(fit)[is_kept(fit), ]
+job_dt[["loss"]] <- sapply(fits, `[[`, "loss")
+job_dt[["lost"]] <- sapply(fits, \(fit) sum(!is_kept(fit)))
+
+solver_dt <- job_dt[, .(
+  best_seed = seed[which.min(loss)],
+  lost_in_best_of_4 = lost[which.min(loss)],
+  lost_in_best_of_2 = lost[seed <= 2][which.min(loss[seed <= 2])],
+  starts_agreeing = sum(sapply(id, \(x) min(fcoalesce(match_corners(get_kept_share(fits[[id[which.min(loss)]]]), get_kept_share(fits[[x]]))$r, 0))) > 0.95)
+), by = .(sums, split, half)]
+solver_dt[, .(
+  halves = .N,
+  lost_with_4_starts = sum(lost_in_best_of_4 > 0),
+  lost_with_2_starts = sum(lost_in_best_of_2 > 0),
+  better_with_4 = sum(best_seed > 2),
+  mean_starts_agreeing = mean(starts_agreeing)
+), by = sums] %>%
+  knitr::kable(caption = "Halves (of 10) whose best start lost a corner, and halves where start 3 or 4 was better than the first two")
+```
+
+
+
+# Which corners return?
+`splits_found`: splits, of five, in which the corner of the fit on all tumours has a matched profile with r >= 0.5 in both halves. `lowest_r` is the lowest of the ten matched correlations.
+
+```{r}
+common_genes <- Reduce(intersect, lapply(fits, \(fit) rownames(fit$profile)))
+get_log <- \(fit) centred_log(fit$profile[common_genes, is_kept(fit)])
+length(common_genes)
+
+find_corners <- function(sums_now, n_starts) {
+  fit <- full_fits[[sums_now]]
+  matched_dt <- job_dt[sums == sums_now & seed <= n_starts, .(id = id[which.min(loss)]), by = .(split, half)] %>%
+    split(by = "id") %>%
+    lapply(function(job) {
+      matched <- match_corners(get_log(fit), get_log(fits[[job$id]]), method = "pearson")
+      data.table(corner = which(is_kept(fit)), split = job$split, r = fcoalesce(matched$r, 0))
+    }) %>%
+    rbindlist()
+  matched_dt[, .(r = min(r)), by = .(corner, split)] %>%
+    `[`(, .(splits_found = sum(r >= R_FOUND), lowest_r = min(r)), by = corner)
+}
+
+get_markers <- function(fit) {
+  fold_change <- get_fold_change(fit$profile[, is_kept(fit)])
+  apply(fold_change, 2, \(x) paste(names(sort(x, decreasing = T))[1:6], collapse = " "))
+}
+
+overview_dt <- fread(file.path(REPORT_DIR, "common_overview.csv"))
+corner_dts <- SUMS %>%
+  setNames(nm = .) %>%
+  lapply(function(sums_now) {
+    found <- find_corners(sums_now, N_STARTS_HALF)
+    biology <- overview_dt[sums == f("{sums_now}, k = {K}")][match(found$corner, corner)]
+    data.table(
+      corner = found$corner,
+      markers = get_markers(full_fits[[sums_now]]),
+      splits_found = found$splits_found,
+      lowest_r = found$lowest_r,
+      with_2_starts = find_corners(sums_now, 2)$splits_found,
+      best_type = biology$best_type,
+      verdict = biology$verdict,
+      stable_and_supported = found$splits_found >= MIN_SPLITS & grepl("^supported", biology$verdict)
+    )
+  })
+```
+
+```{r, results='asis'}
+for (sums_now in SUMS) {
+  print(knitr::kable(corner_dts[[sums_now]], digits = 2, caption = f("{sums_now}, k = {K}")))
+  cat("\n\n")
+}
+```
+
+Directly between the two halves of a split, without the fit on all tumours:
+
+```{r}
+count_reproduced <- function(sums_now, n_starts) {
+  best_dt <- job_dt[sums == sums_now & seed <= n_starts, .(id = id[which.min(loss)]), by = .(split, half)]
+  reproduced <- best_dt[, sum(match_corners(get_log(fits[[id[half == 1]]]), get_log(fits[[id[half == 2]]]), method = "pearson")$r >= R_FOUND, na.rm = T), by = split]$V1
+  data.table(sums = sums_now, starts = n_starts, reproduced = mean(reproduced), se = sd(reproduced) / sqrt(N_SPLITS), each_split = paste(reproduced, collapse = " "))
+}
+CJ(sums = SUMS, starts = c(2, N_STARTS_HALF), sorted = F) %>%
+  with(Map(count_reproduced, sums, starts)) %>%
+  rbindlist() %>%
+  merge(rbindlist(corner_dts, idcol = "sums")[, .(stable = sum(splits_found >= MIN_SPLITS), stable_and_supported = sum(stable_and_supported)), by = sums], by = "sums") %>%
+  knitr::kable(digits = 2, caption = "Corners (of 12) that return between halves; stable corners (4 starts)")
+```
+
+
+
+# Does the difference between the sums return?
+For each half: the part of a gene's summed profile that its highest corner holds (1 = the gene belongs to one corner only). The genes were picked on all tumours, so this shows that the pattern returns and is not an independent discovery.
+
+```{r}
+GENES <- c("KRT13" = "mucosal", "MUC21" = "mucosal", "MAL" = "mucosal", "CRNN" = "mucosal", "NR5A1" = "NR5A1", "NOBOX" = "NR5A1", "LGALS4" = "NR5A1", "PTX4" = "NR5A1")
+get_part <- \(fit) apply(fit$profile[names(GENES), ] / rowSums(fit$profile[names(GENES), ]), 1, max)
+
+part_dt <- job_dt[, .(id = id[which.min(loss)]), by = .(sums, split, half)] %>%
+  `[`(, .(gene = names(GENES), group = GENES, part = get_part(fits[[id]])), by = .(sums, split, half))
+full_dt <- SUMS %>%
+  lapply(\(sums_now) data.table(sums = sums_now, gene = names(GENES), group = GENES, part = get_part(full_fits[[sums_now]]))) %>%
+  rbindlist()
+
+part_dt %>%
+  dcast(group + gene + split + half ~ sums, value.var = "part") %>%
+  `[`(, .(
+    Expression = median(Expression),
+    Uniform = median(Uniform),
+    halves_Expression_higher = sum(Expression > Uniform),
+    halves_Uniform_higher = sum(Uniform > Expression)
+  ), by = .(group, gene)) %>%
+  knitr::kable(digits = 2, caption = "Part held by the highest corner: median over 10 halves, and halves in which each choice is higher")
+```
+
+```{r parts, fig.width=8, fig.height=4.2, dpi=150}
+part_dt[["gene"]] <- factor(part_dt[["gene"]], levels = names(GENES))
+full_dt[["gene"]] <- factor(full_dt[["gene"]], levels = names(GENES))
+ggplot(part_dt, mapping = aes(x = gene, y = part, color = sums)) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.6, seed = 1), size = 1.4, alpha = 0.7) +
+  geom_point(data = full_dt, aes(group = sums), position = position_dodge(width = 0.6), shape = 95, size = 9, show.legend = F) +
+  facet_grid(cols = vars(group), scales = "free_x", labeller = as_labeller(c("mucosal" = "Mucosal genes", "NR5A1" = "NR5A1 programme"))) +
+  scale_color_manual(values = c("Expression" = "#2A78D6", "Uniform" = "#EB6834")) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = NULL, y = "Part of the gene held by its highest corner", color = "Sums", caption = "Points: 10 half-cohorts. Bars: all 502 tumours. k = 12, common genes.")
+```
+
+```{r}
+fwrite(rbindlist(corner_dts, idcol = "sums"), file.path(REPORT_DIR, "common_splits_corners.csv"))
+fwrite(solver_dt, file.path(REPORT_DIR, "common_splits_solver.csv"))
+fwrite(part_dt, file.path(REPORT_DIR, "common_splits_parts.csv"))
+```
+
+
+# Session
+```{r}
+sessionInfo()
+```

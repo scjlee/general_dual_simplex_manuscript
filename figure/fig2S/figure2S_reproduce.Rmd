@@ -1,0 +1,606 @@
+---
+title: "Supplementary figure (fig2S): Homoskedastic and QVF scaling"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-27"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    self_contained: true
+---
+
+
+Reproduces the supplementary figure (`figure/fig2S/`, called Supplementary Fig. S1 in the text) and lists every result in the last two paragraphs of `text/result/figure3.md`, plus those in the caption draft in `figure/fig2S/README.md`. Figure 3 itself is in `figure/fig3/figure3_reproduce.Rmd`.
+
+Nothing is refitted or recomputed from the data matrices. Errors, σ4/σ3, singular values, per-feature variances and the β chosen by QVF are **read as saved** in the two archives:
+
+- `/data/k3_simulation_balanced-population_homo_QVF.rds`: Homoskedastic and QVF
+- `/data/k3_simulation_balanced-population.rds`: Uniform, Expression and Landa, the reference runs
+
+This report only sums, averages and plots the saved values. It writes the HTML report and a cache in `out/figures/fig2S/reproduce/`; `figure2S.svg` and the panel folders stay as they are.
+
+Run the chunks in order, or render from the repository root:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript -e 'rmarkdown::render("figure/fig2S/figure2S_reproduce.Rmd")'
+```
+
+The first run reads the two archives (6.4 GB and 9.5 GB) one after the other. Later runs read the cache; delete it to start from the archives again.
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+
+f <- glue::glue
+setDTthreads(1)
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+FIG_DIR <- file.path(PROJ_DIR, "figure", "fig2S")  # stored panel data, only read here
+CACHE_FILE <- file.path(PROJ_DIR, "out", "figures/fig2S/reproduce", "saved_values.rds")
+
+SUPP_ARCHIVE <- "/data/k3_simulation_balanced-population_homo_QVF.rds"
+SUPP_ARCHIVE_SHA256 <- "a624cc2495b7fc9e9112ab9b2c3faa7b7e3faa5f83ccad1b59a797313d0d283d"  # figure/fig2S/panelD/package_commit.txt
+MAIN_ARCHIVE <- "/data/k3_simulation_balanced-population.rds"
+MAIN_ARCHIVE_SHA256 <- "1f68d68d4bbd4b267852ba4e992aa66ea9119a2d70eb79d3a8590a5570fe74ed"  # figure/fig3/README.md
+
+K <- 3
+EXAMPLE_SNR <- "10"  # SNR of Panels A, B and the spectra of C
+
+# Names used in the figure, keyed by the names used in the archives
+NOISE_LABELS <- c("none" = "∅", "Normal" = "Normal", "Poisson" = "Poisson", "NB" = "NB", "Gamma" = "Mul")
+SNR_LABELS <- c("0" = "∞", "1/10000" = "10⁴", "1/1000" = "10³", "1/100" = "10²", "1/10" = "10", "1" = "1")
+SCALING_LABELS <- c("uniform" = "Uniform", "expression" = "Expression", "Landa" = "Landa",
+  "homoskedastic" = "Homoskedastic", "QVF" = "QVF")
+SHOWN_SCALINGS <- c("Expression", "Homoskedastic", "QVF")  # the scalings in this figure
+STAGES <- c("Unscaled", SHOWN_SCALINGS)
+BIN_NAMES <- c("High", "Middle", "Low")
+
+SCALING_COLORS <- c("Unscaled" = "#595959", "Expression" = "#009E73", "Homoskedastic" = "#AA3377", "QVF" = "#997700")
+SOURCE_COLORS <- c("Noise" = "#CC79A7", "Signal" = "#0072B2")
+BIN_ALPHA <- c("High" = 1, "Middle" = 0.6, "Low" = 0.25)
+
+
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic(base_size = 11))
+```
+
+
+# Functions
+
+Labels, gaps and number formats.
+```{r}
+label_noise <- function(noise) factor(NOISE_LABELS[as.character(noise)], levels = NOISE_LABELS)
+label_snr <- function(level) factor(SNR_LABELS[as.character(level)], levels = SNR_LABELS)
+max_gap <- function(x, y) max(abs(unname(x) - unname(y)))
+
+# 7.82e-09 -> "7.82 × 10⁻⁹"
+sci <- function(x, digits = 3) {
+  parts <- strsplit(formatC(x, format = "e", digits = digits - 1), "e")
+  sapply(parts, \(part) {
+    if (length(part) < 2) return("")  # missing value
+    power <- chartr("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹", as.character(as.integer(part[[2]])))
+    f("{part[[1]]} × 10{power}")
+  })
+}
+# significant digits, trailing zeros kept
+sig <- function(x, digits = 3) formatC(x, format = "fg", digits = digits, flag = "#")
+```
+
+Reading what one run has saved.
+```{r}
+# Saved per-feature variances, as percent of the variance of the observed matrix at that stage
+get_saved_shares <- function(rows) {
+  share <- function(column, observed) 100 * rows[[column]] / sum(rows[[observed]])
+
+  data.table(
+    V_tilde = share("scaled_var", "scaled_var"),
+    Z = share("biwhitened_var", "biwhitened_var"),
+    Z_signal = share("biwhitened_signal_var", "biwhitened_var"),
+    Z_noise = share("biwhitened_noise_var", "biwhitened_var"),
+    raw = share("var", "var"),
+    raw_signal = share("signal_var", "var"),
+    raw_noise = share("noise_var", "var")
+  )
+}
+
+
+# Saved singular values of Z (sigma_1 = 1), components 2 to 10, divided as in the figure by
+# the sum of squares from component 2 on. That sum is ||Z||^2 - 1, from the saved row means and variances.
+get_saved_spectrum <- function(state, rows) {
+  n <- sum(state$column_filter)
+  sum_of_squares <- sum((n - 1) * rows$biwhitened_var + n * rows$biwhitened_mean^2)
+  values <- state$misc$spectral[f("dim{2:10}")]
+  data.table(component = 2:10, value = unname(values / (sum_of_squares - 1)))
+}
+
+
+read_run <- function(packed, scaling, level) {
+  state <- packed$state
+  evaluation <- as.data.table(state$misc$evaluation)
+
+  out <- list(
+    errors = evaluation[metric %in% c("rmse", "oracle_rmse"), .(metric, side = as.character(side), value)],
+    ratio = evaluation[metric == "singular_value_ratio", .(sigma_ratio = value)]
+  )
+  if (scaling %in% SHOWN_SCALINGS) {
+    rows <- as.data.table(state$metadata$row)[!is.na(scaling)]  # all-zero rows were dropped
+    out[["rank"]] <- rows$rank
+    if (level %in% c("0", "1/10")) {
+      out[["features"]] <- get_saved_shares(rows)
+      out[["spectrum"]] <- get_saved_spectrum(state, rows)
+    }
+  }
+  if (scaling == "QVF") {
+    out[["beta"]] <- data.table(beta = state$scaling$params$qvf$beta)
+  }
+  out
+}
+
+
+read_archive <- function(file, sha256) {
+  found <- strsplit(system2("sha256sum", file, stdout = T), " ")[[1]][[1]]
+  stopifnot(found == sha256)
+
+  runs <- readRDS(file)
+  design <- runs[, !"result"]
+  design[["model"]] <- label_noise(design$NOISE)
+  design[["snr"]] <- label_snr(design$NOISE_LEVEL)
+  design[["scaling"]] <- unname(SCALING_LABELS[as.character(design$MARGINAL)])
+
+  values <- lapply(seq_len(nrow(runs)), function(i) {
+    read_run(runs$result[[i]], design$scaling[i], as.character(design$NOISE_LEVEL[i]))
+  })
+  version <- unique(sapply(runs$result, `[[`, "package_version"))
+
+  list(design = design, values = values, version = version)
+}
+```
+
+
+# Read the archives (slow the first time)
+
+```{r}
+if (!file.exists(CACHE_FILE)) {
+  supp <- read_archive(SUPP_ARCHIVE, SUPP_ARCHIVE_SHA256)
+  invisible(gc())
+  main <- read_archive(MAIN_ARCHIVE, MAIN_ARCHIVE_SHA256)
+  invisible(gc())
+
+  # The supplement runs come first, as in extract_data.R: the pooled bins depend on the order
+  dir.create(dirname(CACHE_FILE), recursive = T, showWarnings = F)
+  saveRDS(
+    list(
+      design = rbind(supp$design, main$design),
+      values = c(supp$values, main$values),
+      version = unique(c(supp$version, main$version))
+    ),
+    CACHE_FILE
+  )
+  rm(supp, main)
+  invisible(gc())
+}
+
+cache <- readRDS(CACHE_FILE)
+design <- cache$design
+values <- cache$values
+
+# Stack one table of every run, with its condition in front
+collect <- function(name) {
+  rbindlist(lapply(seq_along(values), function(i) {
+    if (is.null(values[[i]][[name]])) return(NULL)
+    cbind(design[i, .(model, snr, seed = SEED, scaling)], values[[i]][[name]])
+  }))
+}
+
+design[, .(runs = .N, seeds = uniqueN(SEED)), by = .(scaling)]
+```
+
+
+# A: variance share by expression bin
+
+The bins are thirds of the raw expression ranks **pooled over the runs of Expression, Homoskedastic and QVF**, as in `extract_data.R --supplement`.
+
+```{r}
+ranks <- lapply(values, `[[`, "rank")
+has_rank <- !sapply(ranks, is.null)
+pooled_bin <- dplyr::ntile(unlist(ranks[has_rank]), 3)
+bin_of_run <- vector("list", length(values))
+bin_of_run[has_rank] <- split(pooled_bin, rep(seq_len(sum(has_rank)), lengths(ranks[has_rank])))
+
+# Sum the shares within a run, then average over the seeds
+feature_runs <- which(!sapply(lapply(values, `[[`, "features"), is.null))
+run_bins <- rbindlist(lapply(feature_runs, function(i) {
+  shares <- copy(values[[i]]$features)
+  shares[["bin"]] <- factor(BIN_NAMES[bin_of_run[[i]]], levels = BIN_NAMES)
+  cbind(design[i, .(model, snr, seed = SEED, scaling)], shares[, lapply(.SD, sum), by = bin])
+}))
+
+# Unscaled values are taken from the Homoskedastic runs
+pick <- function(stage, column) {
+  rows <- if (stage == "Unscaled") run_bins$scaling == "Homoskedastic" else run_bins$scaling == stage
+  out <- run_bins[rows, .(model, snr, seed, bin)]
+  out[["stage"]] <- factor(stage, levels = STAGES)
+  out[["value"]] <- run_bins[[column]][rows]
+  out
+}
+stack_stages <- function(raw_column, scaled_column) {
+  rbind(
+    pick("Unscaled", raw_column),
+    rbindlist(lapply(SHOWN_SCALINGS, pick, column = scaled_column))
+  )
+}
+
+mean_share <- rbind(
+  cbind(matrix = "V_tilde", stack_stages("raw", "V_tilde")),
+  cbind(matrix = "Z", stack_stages("raw", "Z"))
+)[, .(value = mean(value)), by = .(matrix, model, stage, bin)]
+
+dcast(mean_share[matrix == "V_tilde"], stage + model ~ bin, value.var = "value") %>%
+  knitr::kable(digits = 2, caption = "Panel A top: % of the variance of V_tilde (∅ and SNR 10)")
+dcast(mean_share[matrix == "Z"], stage + model ~ bin, value.var = "value") %>%
+  knitr::kable(digits = 2, caption = "Panel A bottom: % of the variance of Z")
+```
+
+```{r, fig.width=10, fig.height=6}
+plot_shares <- function(matrix_name, title) {
+  ggplot(mean_share[matrix == matrix_name], aes(x = model, y = value, fill = stage, alpha = bin)) +
+    geom_col() +
+    facet_grid(cols = vars(stage)) +
+    scale_fill_manual(values = SCALING_COLORS, guide = "none") +
+    scale_alpha_manual(values = BIN_ALPHA) +
+    labs(title = title, x = NULL, y = "% variance", alpha = "Expr. bin") +
+    theme(axis.text.x = element_text(angle = 60, hjust = 1))
+}
+plot_shares("V_tilde", "Scaled matrix (V_tilde), SNR 10") /
+  plot_shares("Z", "Unscaled (V_obs) and marginal-weighted (Z) matrices, SNR 10")
+```
+
+
+# B: signal and noise shares
+
+```{r}
+sources <- rbind(
+  cbind(source = "Signal", stack_stages("raw_signal", "Z_signal")),
+  cbind(source = "Noise", stack_stages("raw_noise", "Z_noise"))
+)[snr == EXAMPLE_SNR & model != "∅"]
+sources[["source"]] %<>% factor(levels = names(SOURCE_COLORS))
+
+mean_sources <- sources[, .(value = mean(value)), by = .(model, stage, bin, source)]
+total_sources <- mean_sources[, .(value = sum(value)), by = .(model, stage, source)]
+
+dcast(total_sources, model + stage ~ source, value.var = "value") %>%
+  knitr::kable(digits = 2, caption = "Panel B bottom: % of observed variance, summed over bins")
+```
+
+```{r, fig.width=11, fig.height=8}
+ggplot(sources, aes(x = bin, y = value, fill = source)) +
+  stat_summary(fun = mean, geom = "col", position = position_dodge(width = 0.8), width = 0.7, alpha = 0.8) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.8, seed = 1), size = 0.5) +
+  facet_grid(model ~ stage) +
+  scale_fill_manual(values = SOURCE_COLORS) +
+  labs(x = "Raw expression bin", y = "% observed variance", fill = NULL)
+```
+
+```{r, fig.width=10, fig.height=3.5}
+ggplot(total_sources, aes(x = model, y = value, fill = source)) +
+  geom_col() +
+  facet_grid(cols = vars(stage)) +
+  scale_fill_manual(values = SOURCE_COLORS) +
+  labs(x = NULL, y = "% observed variance", fill = NULL)
+```
+
+
+# C: spectral separation
+
+Homoskedastic scaling makes `Z` a constant times `V_obs`. The Unscaled curve and ratio are therefore the saved Homoskedastic ones. The comparison at the end checks this against the figure data, where Unscaled was computed from `V_obs`.
+
+```{r}
+as_unscaled <- function(dt) {
+  copied <- dt[scaling == "Homoskedastic"]
+  copied[["scaling"]] <- "Unscaled"
+  rbind(copied, dt)
+}
+
+spectrum <- as_unscaled(collect("spectrum"))[snr == EXAMPLE_SNR]
+spectrum[["scaling"]] %<>% factor(levels = STAGES)
+spectrum_summary <- spectrum[, .(mean = mean(value), low = min(value), high = max(value)),
+  by = .(model, scaling, component)]
+
+ratios <- as_unscaled(collect("ratio")[scaling %in% SHOWN_SCALINGS])
+ratios[["scaling"]] %<>% factor(levels = STAGES)
+
+ratios[, .(median = median(sigma_ratio)), by = .(model, snr, scaling)] %>%
+  dcast(model + snr ~ scaling, value.var = "median") %>%
+  knitr::kable(digits = 4, caption = "Median σ4 / σ3")
+```
+
+```{r, fig.width=9, fig.height=4}
+ggplot(spectrum_summary[model %in% c("NB", "Normal")], aes(x = component, y = mean, color = scaling)) +
+  geom_vline(xintercept = K, linetype = "dashed", color = "#777777") +
+  geom_ribbon(aes(ymin = low, ymax = high, fill = scaling), color = NA, alpha = 0.25) +
+  geom_line(aes(linetype = scaling)) +
+  geom_point(aes(shape = scaling, size = scaling)) +
+  # open rings for the curves that lie on another one: Unscaled on Homoskedastic, QVF near Expression
+  scale_shape_manual(values = c("Unscaled" = 1, "Expression" = 16, "Homoskedastic" = 16, "QVF" = 1)) +
+  scale_size_manual(values = c("Unscaled" = 3.5, "Expression" = 1.5, "Homoskedastic" = 1.5, "QVF" = 3.5)) +
+  facet_wrap(vars(model)) +
+  scale_color_manual(values = SCALING_COLORS) +
+  scale_fill_manual(values = SCALING_COLORS) +
+  scale_linetype_manual(values = c("Unscaled" = "dashed", "Expression" = "solid", "Homoskedastic" = "solid", "QVF" = "dotted")) +
+  scale_x_continuous(breaks = 2:10) +
+  labs(x = "i", y = "Normalized singular value")
+```
+
+```{r, fig.width=11, fig.height=4}
+ggplot(ratios, aes(x = snr, y = sigma_ratio, color = scaling)) +
+  geom_boxplot(outlier.shape = NA, position = position_dodge(width = 0.8)) +
+  geom_point(size = 0.5, position = position_dodge(width = 0.8)) +
+  facet_grid(cols = vars(model), space = "free_x", scales = "free_x") +
+  scale_color_manual(values = SCALING_COLORS) +
+  labs(x = "SNR", y = "σ4 / σ3") +
+  theme(legend.position = "bottom", legend.title = element_blank())
+```
+
+
+# D and E: projection and deconvolution errors
+
+```{r}
+errors <- collect("errors")
+median_errors <- errors[, .(value = median(value)), by = .(metric, side, model, snr, scaling)]
+
+# The median of one condition
+get_median <- function(metric_name, side_name, model_name, snr_name, scaling_name) {
+  out <- median_errors[metric == metric_name & side == side_name & model == model_name &
+    snr == snr_name & scaling == scaling_name]$value
+  stopifnot(length(out) == 1)
+  out
+}
+
+show_medians <- function(metric_name, side_name, caption) {
+  wide <- dcast(
+    median_errors[metric == metric_name & side == side_name & scaling %in% SHOWN_SCALINGS],
+    model + snr ~ scaling,
+    value.var = "value"
+  )
+  for (column in intersect(SHOWN_SCALINGS, names(wide))) {
+    wide[[column]] <- sci(wide[[column]])
+  }
+  knitr::kable(wide, caption = caption)
+}
+
+show_medians("oracle_rmse", "H", "Panel D, H: median projection RMSE")
+show_medians("oracle_rmse", "W", "Panel D, W: median projection RMSE")
+show_medians("rmse", "H", "Panel E, H: median deconvolution RMSE")
+show_medians("rmse", "W", "Panel E, W: median deconvolution RMSE")
+```
+
+```{r, fig.width=11, fig.height=7}
+# D and E share the y range of each side
+plot_errors <- function(metric_name, side_name, title) {
+  shown <- errors[side == side_name & scaling %in% SHOWN_SCALINGS]
+  ggplot(shown[metric == metric_name], aes(x = snr, y = value, color = scaling)) +
+    geom_boxplot(outlier.shape = NA, position = position_dodge(width = 0.8)) +
+    geom_point(size = 0.4, position = position_dodge(width = 0.8)) +
+    facet_grid(cols = vars(model), space = "free_x", scales = "free_x") +
+    scale_color_manual(values = SCALING_COLORS) +
+    scale_y_continuous(limits = c(0, max(shown$value))) +
+    labs(title = title, x = "SNR", y = "RMSE") +
+    theme(
+      axis.text.x = element_text(angle = 60, hjust = 1),
+      legend.position = "bottom",
+      legend.title = element_blank()
+    )
+}
+
+(plot_errors("oracle_rmse", "W", "D: W projection") + plot_errors("oracle_rmse", "H", "D: H projection")) /
+  (plot_errors("rmse", "W", "E: W deconvolution") + plot_errors("rmse", "H", "E: H deconvolution"))
+```
+
+
+# Numbers in the text
+`in_text` is what the text says, `recomputed` is the saved value written the same way. For statements such as "outperformed both", `recomputed` shows what decides it. `ok = FALSE` means the text needs another look.
+
+```{r}
+quoted <- function(statement, in_text, recomputed) {
+  data.table(statement = as.character(statement), in_text = in_text, recomputed = as.character(recomputed), ok = in_text == recomputed)
+}
+claimed <- function(statement, in_text, recomputed, ok) {
+  data.table(statement = as.character(statement), in_text = in_text, recomputed = as.character(recomputed), ok = ok)
+}
+
+checked <- list()
+show_checks <- function(name, ...) {
+  checked[[name]] <<- rbind(...)
+  knitr::kable(checked[[name]])
+}
+
+PERTURBED <- c("10⁴", "10³", "10²", "10", "1")
+E <- function(model, snr, scaling) get_median("rmse", "H", model, snr, scaling)
+P <- function(model, snr, scaling) get_median("oracle_rmse", "H", model, snr, scaling)
+
+stored_C <- readRDS(file.path(FIG_DIR, "panelC", "input_data.rds"))
+```
+
+## Homoskedastic and QVF (paragraph 7 of `figure3.md`)
+```{r}
+# Unscaled σ4/σ3 as computed from V_obs for the figure, against the saved Homoskedastic one, run by run
+unscaled <- stored_C$ratios[scaling == "Raw", .(model = label_noise(NOISE), snr = label_snr(NOISE_LEVEL), seed = SEED, unscaled = sigma_ratio)]
+shared <- merge(unscaled, collect("ratio")[scaling == "Homoskedastic"], by = c("model", "snr", "seed"))
+stopifnot(nrow(shared) == nrow(unscaled))
+ratio_difference <- shared[model != "∅", max(abs(sigma_ratio / unscaled - 1))]
+
+both <- function(model, projection_e, projection_h, deconvolution_e, deconvolution_h) {
+  rbind(
+    quoted(f("{model} SNR 1, H projection, Homoskedastic"), projection_h, sig(P(model, "1", "Homoskedastic"))),
+    quoted(f("{model} SNR 1, H projection, Expression"), projection_e, sig(P(model, "1", "Expression"))),
+    quoted(f("{model} SNR 1, H deconvolution, Homoskedastic"), deconvolution_h, sig(E(model, "1", "Homoskedastic"))),
+    quoted(f("{model} SNR 1, H deconvolution, Expression"), deconvolution_e, sig(E(model, "1", "Expression")))
+  )
+}
+
+show_checks(
+  "homoskedastic_qvf",
+  both("Normal", "0.0160", "0.0102", "0.0236", "0.0174"),
+  both("Poisson", "0.0139", "0.0188", "0.0200", "0.0292"),
+  both("NB", "0.0135", "0.0242", "0.0192", "0.0371"),
+  both("Mul", "0.0127", "0.0272", "0.0174", "0.0407"),
+  claimed("Unscaled and Homoskedastic σ4/σ3, largest relative difference", "same", sci(ratio_difference), ratio_difference < 1e-6),
+  quoted("Poisson SNR 1, H deconvolution, QVF", "0.0198", sig(E("Poisson", "1", "QVF"))),
+  quoted("NB SNR 1, H deconvolution, QVF", "0.0199", sig(E("NB", "1", "QVF"))),
+  quoted("Mul SNR 1, H deconvolution, QVF", "0.00862", sig(E("Mul", "1", "QVF"))),
+  quoted("Mul SNR 1, H deconvolution, Uniform", "0.00870", sig(E("Mul", "1", "Uniform")))
+)
+```
+
+## Summary (paragraph 8 of `figure3.md`)
+"Among the fixed scalings tested" (QVF is adaptive, so it is left out): the scaling with the lowest median H error in each perturbed condition.
+
+```{r}
+fixed_scalings <- c("Uniform", "Expression", "Landa", "Homoskedastic")
+best <- median_errors[side == "H" & snr %in% PERTURBED & scaling %in% fixed_scalings][order(value),
+  .(scaling = scaling[1]), by = .(metric, model, snr)]
+dcast(best, metric + model ~ snr, value.var = "scaling") %>%
+  knitr::kable()
+```
+
+```{r}
+best_count <- function(model_name, scaling_name) {
+  rows <- best[model == model_name]
+  f("{sum(rows$scaling == scaling_name)} of {nrow(rows)}")
+}
+counts <- dcast(median_errors[side == "H" & model %in% c("Poisson", "NB") & snr %in% PERTURBED],
+  metric + model + snr ~ scaling, value.var = "value")
+expression_below <- counts$Expression < pmin(counts$Uniform, counts$Homoskedastic)
+expression_landa <- 100 * max(abs(counts$Expression / counts$Landa - 1))
+
+show_checks(
+  "summary",
+  claimed("Mul: Uniform is best (conditions)", "lowest", best_count("Mul", "Uniform"),
+    all(best[model == "Mul"]$scaling == "Uniform")),
+  claimed("Normal: Homoskedastic is best (conditions)", "lowest", best_count("Normal", "Homoskedastic"),
+    all(best[model == "Normal"]$scaling == "Homoskedastic")),
+  claimed("Poisson and NB: Expression within this % of Poisson bi-whitening (Landa)", "closely matched",
+    sig(expression_landa, 2), expression_landa < 5),
+  claimed("Poisson and NB: Expression below Uniform and Homoskedastic (conditions)", "outperformed both",
+    f("{sum(expression_below)} of {length(expression_below)}"), all(expression_below))
+)
+```
+
+## Caption draft (`figure/fig2S/README.md`)
+The β chosen by QVF, as the number of runs:
+
+```{r}
+beta <- collect("beta")
+beta_counts <- beta[model %in% c("Normal", "NB"), .(runs = .N), by = .(model, snr, beta)][order(model, snr, beta)]
+knitr::kable(beta_counts)
+```
+
+```{r}
+# Homoskedastic and Unscaled bars: largest difference in % points
+coincide <- function(dt, keys) {
+  merge(dt[stage == "Unscaled"], dt[stage == "Homoskedastic"], by = keys) %>%
+    .[, max(abs(value.x - value.y))]
+}
+gap_Z <- coincide(mean_share[matrix == "Z"], c("model", "bin"))
+gap_sources <- coincide(mean_sources, c("model", "bin", "source"))
+
+exceptions <- beta[model %in% c("Normal", "NB") & beta != 0, .N, by = .(model, snr, beta)]
+
+show_checks(
+  "caption",
+  quoted("seeds per condition", "20", unique(design[, uniqueN(SEED), by = .(scaling, NOISE, NOISE_LEVEL)]$V1)),
+  quoted("Normal and NB conditions with a β other than 0", "NB at SNR 1",
+    paste(f("{exceptions$model} at SNR {exceptions$snr}"), collapse = ", ")),
+  quoted("NB SNR 1: fits with β = 0.05", "15", exceptions[model == "NB" & snr == "1"]$N),
+  claimed("noiseless QVF runs that fell back to Expression", "all", f("{sum(is.na(beta[model == '∅']$beta))} of {nrow(beta[model == '∅'])}"),
+    all(is.na(beta[model == "∅"]$beta))),
+  claimed("Homoskedastic and Unscaled coincide in Z (Panel A)", "coincide", sci(gap_Z), gap_Z < 1e-6),
+  claimed("Homoskedastic and Unscaled coincide in Panel B", "coincide", sci(gap_sources), gap_sources < 1e-6)
+)
+```
+
+## Summary
+```{r}
+all_checks <- rbindlist(checked, idcol = "section")
+all_checks[, .(statements = .N, ok = sum(ok))]
+all_checks[ok == F] %>%
+  knitr::kable()
+```
+
+
+# Compare with the stored figure data
+
+```{r}
+# Match rows by their keys, then return the largest difference of the value column
+compare <- function(mine, stored_dt, keys, value = "value") {
+  stored_dt <- copy(as.data.table(stored_dt))
+  if ("NOISE" %in% names(stored_dt)) stored_dt[["model"]] <- label_noise(stored_dt$NOISE)
+  if ("NOISE_LEVEL" %in% names(stored_dt)) stored_dt[["snr"]] <- label_snr(stored_dt$NOISE_LEVEL)
+  if ("SEED" %in% names(stored_dt)) stored_dt[["seed"]] <- stored_dt$SEED
+  as_text <- function(dt) do.call(paste, lapply(keys, \(key) as.character(dt[[key]])))
+  index <- match(as_text(stored_dt), as_text(mine))
+  stopifnot(!anyNA(index), !anyDuplicated(index), nrow(stored_dt) == nrow(mine))
+  max_gap(mine[[value]][index], stored_dt[[value]])
+}
+
+read_panel <- function(panel) readRDS(file.path(FIG_DIR, panel, "input_data.rds"))
+# Names used in the stored tables
+rename_stage <- function(x) sub("^(Before|Raw)$", "Unscaled", as.character(x))
+tidy_shares <- function(dt) {
+  dt <- copy(dt)
+  dt[["stage"]] <- rename_stage(dt$scaling)
+  if ("bin" %in% names(dt)) dt[["bin"]] <- BIN_NAMES[as.integer(as.character(dt$bin))]
+  dt[["value"]] <- dt$var_share
+  dt
+}
+
+stored_A <- read_panel("panelA")
+stored_B <- read_panel("panelB")
+stored_D <- read_panel("panelD")
+
+my_sources <- copy(sources)
+setnames(my_sources, "source", "type")
+
+stored_spectrum <- copy(stored_C$spectrum)
+stored_spectrum[["value"]] <- stored_spectrum$normalized_spectral
+stored_spectrum[["scaling"]] <- rename_stage(stored_spectrum$scaling)
+stored_ratios <- copy(stored_C$ratios)
+stored_ratios[["scaling"]] <- rename_stage(stored_ratios$scaling)
+
+stored_errors <- copy(stored_D)
+stored_errors[["scaling"]] <- as.character(stored_errors$MARGINAL)
+
+compare_dt <- data.table(
+  panel = c("A", "A", "B", "B", "C", "C", "D, E"),
+  value = c("shares of V_tilde", "shares of Z", "signal and noise by bin", "signal and noise totals",
+    "spectra", "σ4/σ3", "errors"),
+  largest_gap = c(
+    compare(mean_share[matrix == "V_tilde"], tidy_shares(stored_A$scaled), c("model", "stage", "bin")),
+    compare(mean_share[matrix == "Z"], tidy_shares(stored_A$standardized), c("model", "stage", "bin")),
+    compare(my_sources, tidy_shares(stored_B$bins), c("model", "seed", "stage", "bin", "type")),
+    compare(total_sources[, .(model, stage, type = source, value)], tidy_shares(stored_B$total), c("model", "stage", "type")),
+    compare(spectrum[model %in% c("NB", "Normal")], stored_spectrum, c("model", "snr", "seed", "scaling", "component")),
+    compare(ratios, stored_ratios, c("model", "snr", "seed", "scaling"), value = "sigma_ratio"),
+    compare(errors[scaling %in% SHOWN_SCALINGS], stored_errors, c("model", "snr", "seed", "scaling", "metric", "side"))
+  ),
+  tolerance = 1e-8
+)
+compare_dt[["same"]] <- compare_dt$largest_gap <= compare_dt$tolerance
+knitr::kable(compare_dt, digits = 17)
+
+stopifnot(compare_dt$same)
+```
+
+
+# Session
+```{r}
+readLines(file.path(FIG_DIR, "panelD", "package_commit.txt"))
+f("Version recorded in the archives: {cache$version}")
+sessionInfo()
+```

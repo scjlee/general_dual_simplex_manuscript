@@ -1,6 +1,6 @@
 # Supplementary Figure X (180 x 142 mm): every measurement against the corners in TCGA and CPTAC. Writes the raw SVG that assemble.py turns into layers and named groups.
 # Run from the repository root, after figure/fig5/extract_data.R:
-#   Rscript figure/fig5S2/render_figure5S2.R && python3 -B figure/fig5S2/assemble.py out/fig5_svg/figure5S2_new.svg
+#   Rscript figure/fig5S2/render_figure5S2.R && python3 -B figure/fig5S2/assemble.py out/figures/fig5/svg/figure5S2_new.svg
 suppressPackageStartupMessages({
   library(data.table)
   library(magrittr)
@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
 })
 f <- glue::glue
 IN <- "figure/fig5S2/data"
-RAW <- "out/fig5_svg/raw_S2.svg"
+RAW <- "out/figures/fig5/svg/raw_S2.svg"
 NAMES <- c("C1", "HPV-associated", "Technical", "C2", "NRF2", "Immune", "C3", "Fibroblast", "C4", "C6", "C5", "Muscle")  # as in figure/fig5/render_plots.R
 GROUPS <- list("Normal" = c(6, 8, 12), "Tumor" = c(2, 5), "Other" = c(1, 4, 7, 9, 11, 10, 3))
 ORDER <- unlist(GROUPS, use.names = F)
@@ -62,6 +62,7 @@ p2 <- tile("CPTAC, TCGA-reference", "CD3 staining", "B   CPTAC, TCGA corners as 
 own_label <- own[order(corner), paste0(NAMES[corner], " (", minus(sprintf("%.2f", r_profile)), ")")]
 p3 <- tile("CPTAC, own fit", "CD3 staining", "C   CPTAC, corners of its own fit", f("Matched by gene profile (r); agreement with A: r = {agreement('CPTAC, own fit')}"), own_label)
 fig <- (p1 + p_plate + plot_spacer() + plot_layout(widths = c(17, 1, 2.2))) / (p2 + p3) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
+dir.create(dirname(RAW), showWarnings = F, recursive = T)
 svglite::svglite(RAW, width = 180 / 25.4, height = 142 / 25.4, fix_text_size = F, bg = "white")
 print(fig)
 invisible(dev.off())

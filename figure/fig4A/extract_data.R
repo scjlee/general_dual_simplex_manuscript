@@ -1,6 +1,6 @@
 # Figure 4A (candidate for Figure 4, DREAM mixtures): plotted values from raw counts. No solver is run; panel D uses stored fits.
 # Run from the repository root: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript figure/fig4A/extract_data.R [processes]
-source("artifact/20261225_fig5_dream/fun.R")
+source("figure/fig4A/source/fun.R")
 I <- readRDS(file.path(out, "input_s.rds")); OUT <- "figure/fig4A/data"; DS <- paste0("DS", 1:4)
 nc <- as.integer(c(commandArgs(TRUE), 4)[1]); coding <- I$anno$coding & !I$anno$MT
 counts <- lapply(setNames(DS, DS), \(n) I$counts[, colnames(I$V[[n]])])

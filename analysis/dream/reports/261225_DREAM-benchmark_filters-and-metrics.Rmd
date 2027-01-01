@@ -1,0 +1,1121 @@
+---
+title: "DREAM benchmark: gene filters, row/column sums and metrics"
+author: "Chia-Jung Lee"
+date: "2026-12-25"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+Question: with known proportions, how do the gene filter and the choice of sums (Uniform, Expression, Landa) change the deconvolution? Does the answer depend on the metric or on the start of the solver?
+
+This report starts from the raw files and does not use the pilot scripts. Render it from the repository root, so that `renv` is active, with one BLAS thread per process:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/dream/reports/261225_DREAM-benchmark_filters-and-metrics.Rmd", output_dir = "out/dream/reports")'
+```
+
+Every condition is saved in `OUT_DIR/fits` as soon as it is finished, so an interrupted run continues where it stopped. After changing a filter cut-off or the solver settings, set `RERUN <- T` once: it deletes the saved results and runs everything again.
+
+
+# Summary
+
+The four real mixtures (DS1-DS4), as raw counts and as TPM. Numbers are medians over 44 cell type-dataset pairs, for the best of 8 random starts. Lower is better.
+
+| Genes kept | Input | 1 - r²: Uniform | Expression | Landa | RMSE (% points): Uniform | Expression | Landa |
+|:--|:--|--:|--:|--:|--:|--:|--:|
+| All | counts | 0.72 | 0.37 | 0.39 | 17.3 | 8.1 | 8.4 |
+| | TPM | 0.73 | 0.62 | 0.61 | 17.2 | 8.7 | 9.7 |
+| No rare | counts | 0.32 | 0.41 | 0.38 | 8.3 | 8.0 | 8.5 |
+| | TPM | 0.37 | 0.63 | 0.62 | 9.4 | 8.7 | 9.2 |
+| No abundant | counts | 0.72 | 0.31 | 0.32 | 17.4 | 8.5 | 8.1 |
+| | TPM | 0.73 | 0.40 | 0.35 | 17.2 | 8.7 | 8.9 |
+| No rare, no abundant | counts | 0.31 | 0.33 | 0.31 | 8.4 | 8.1 | 7.9 |
+| | TPM | 0.35 | 0.34 | 0.36 | 9.5 | 8.9 | 8.6 |
+| Published | counts | 0.33 | 0.33 | 0.37 | 8.8 | 7.9 | 8.2 |
+| | TPM | 0.31 | 0.44 | 0.45 | 9.4 | 9.3 | 9.2 |
+
+- **Filters.** Uniform is most sensitive to rare genes, Expression and Landa to abundant genes. With both groups removed, the three are close. This holds for both inputs.
+- **Counts or TPM.** TPM worsens Expression and Landa most when abundant genes are kept: with all genes, 1 - r² rises on average by 0.11 (95% interval 0.05 to 0.17) for Expression, 0.10 (0.04 to 0.17) for Landa and 0.01 (-0.005 to 0.02) for Uniform. TPM concentrates the expression in few genes: the top 400 hold 77-80% of the TPM and 37-39% of the counts. After the coding or published filter, the paired mean differences are small and uncertain, although some medians differ.
+- **Name-based filter (raw counts only).** Removing non-coding, mitochondrial, ribosomal and immune receptor genes by name changes little. It does not replace the filter for rare genes: Uniform stays at 0.72 (regex) or 0.68 (adapted regex) in 1 - r², against 0.32 without rare genes. On top of the filter for rare genes, no solver metric changes clearly.
+- **Metrics.** With rare genes kept, all four metrics favor Expression and Landa. With the usual filters (no rare, coding, published), 1 - r², min-max RMSE and the subspace share favor Uniform, but RMSE shows no clear difference. This holds for both inputs.
+- **Absolute levels.** In DS1 and DS2, cancer is on average 74% of the mixture, and the estimates average 12-27% over the two datasets for every option. The normal cell types are overestimated in return, which is part of their RMSE.
+- **Random starts.** Uniform is more reproducible. In DS1-2, on average more than 5 of 8 random starts agree with the lowest-loss solution, against fewer than 2 for Expression and Landa. A reproducible solution can still be poor: see Uniform with all genes.
+- **Extreme start.** It leads to the same conclusions. Its loss is like that of a typical random start and is more than 0.1% below the best of 8 in only 8 of 168 conditions.
+
+Limits: only four datasets, made from the same purified cells. The filter cut-offs are our choice, and the number of components is taken from the truth. The solver can turn rounding differences in its input into another solution with nearly the same loss, so single scores may change slightly on another machine.
+
+
+# Setup
+```{r setup}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJECT <- "dream/benchmark"
+
+PROJ_ROOT_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+OUT_DIR <- file.path(PROJ_ROOT_DIR, "out", PROJECT)
+
+DREAM_DIR <- file.path(PROJ_ROOT_DIR, "data/dream_deconv")
+GENE_LIST_DIR <- file.path(PROJ_ROOT_DIR, "data/kleverov2026/paper_repo/data/gene_annotation_lists")
+MSIGDB_DIR <- file.path(PROJ_ROOT_DIR, "data/msigdb")
+
+
+INPUTS <- c("counts", "TPM")  # raw counts and TPM of the same samples
+NAME_FILTER_INPUTS <- "counts"  # name-based filters; or c("counts", "TPM")
+DATASETS <- paste0("DS", 1:4)  # the real mixtures; raw counts exist only for these
+
+N_CORES <- 6  # shared machine; more is not faster, because the solver is limited by memory
+N_STARTS <- 8
+RERUN <- F
+
+SUMS <- c("uniform" = "Uniform", "expression" = "Expression", "Landa" = "Landa")
+SUM_COLORS <- c("Uniform" = "#D55E00", "Expression" = "#009E73", "Landa" = "#4B2E83")
+
+
+FIT_DIR <- file.path(OUT_DIR, "fits")
+if (RERUN) unlink(OUT_DIR, recursive = T)
+dir.create(FIT_DIR, showWarnings = F, recursive = T)
+knitr::opts_knit$set(root.dir = PROJ_ROOT_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic(base_size = 12))
+```
+
+
+# Functions
+
+## Gene sets
+```{r}
+read_gene_list <- function(fname) scan(file.path(GENE_LIST_DIR, fname), what = "", quiet = T)
+
+
+read_go_genes <- function(pattern) {  # genes of all GO CC and BP terms whose name matches the pattern
+  c("c5.go.cc.v2023.2.Hs.symbols.gmt", "c5.go.bp.v2023.2.Hs.symbols.gmt") %>%
+    lapply(\(fname) strsplit(readLines(file.path(MSIGDB_DIR, fname)), "\t")) %>%
+    do.call(c, .) %>%
+    Filter(\(term) grepl(pattern, term[1]), .) %>%
+    lapply(`[`, -(1:2)) %>%
+    unlist() %>%
+    unique()
+}
+
+
+per_million <- function(expr_mtx) {
+  sweep(
+    expr_mtx,
+    MARGIN = 2,
+    STATS = colSums(expr_mtx) / 1e6,
+    FUN = `/`
+  )
+}
+
+
+# Filter used by Kleverov et al. 2026, rebuilt from their description and gene lists
+published_filter <- function(tpm_mtx, n_top = 15000) {  #: mtx{m, n} -> gene names
+  genes <- rownames(tpm_mtx)[rowMeans(tpm_mtx) > 0] %>%
+    setdiff(genes_bad_name)
+
+  mads <- matrixStats::rowMads(tpm_mtx[genes, ])
+  genes[order(-mads)][1:n_top] %>%
+    setdiff(genes_unwanted)
+}
+
+
+# Genes that are rarely informative, recognized by name
+REGEX_ORIGINAL <- c(
+  # Non-coding genes
+  "^LOC\\d+",
+  "^C\\w+orf\\d+",
+  "orf",
+  "^SNOR.+",
+  "^LINC\\d+",
+  "^AC\\d+\\.\\d+",
+  "^AF\\d+\\.\\d+",
+  "^AL\\d+\\.\\d+",
+  "^AP\\d+\\.\\d+",
+  "^FP\\d+\\.\\d+",
+  "-AS\\d$",
+
+  # mito
+  "^MT-.+",
+  "^(MRPL|MRPS).+",
+
+  # rRNA
+  ".+rRNA$",
+  "^(RPL|RPS).+",
+
+  # Immune receptors
+  "^IG[H|K|L]",
+  "^TRA[V|J|C]",
+  "^TRB[V|D|J|C]"
+)
+
+# Adapted to the gene names of this dataset
+REGEX_ADDED <- c(
+  "^RNA\\d",  # 5S, 5.8S, 18S, 28S and 45S rRNA and their pseudogenes
+  "^(RN7S|RNU\\d|RNVU|RNY\\d|MIR\\d|SCARNA)",  # other small RNA
+  "^MTRNR2L\\d+",  # nuclear copies of mitochondrial rRNA
+  "^MT(ND|CO|CYB|ATP|RNR)\\d*L?P\\d+",  # nuclear copies of other mitochondrial genes
+  "^TR[GD][VDJC]"  # gamma and delta T cell receptors
+)
+REGEX_PROTECTED <- "^RPS6K|^MORF4L\\d$|^IGHMBP2$|^IGLON5$"  # real genes matched by accident
+
+
+match_genes <- function(gnames, regexs, ignore.case = T) {
+  regexs %>%
+    lapply(\(pat) grep(pat, gnames, ignore.case = ignore.case, value = T)) %>%
+    unlist() %>%
+    unique()
+}
+
+
+make_gene_sets <- function(mean_expr, genes_published, genes_marker, low = 1, n_top = 400) {
+  detected <- names(mean_expr)[mean_expr > 0]
+  not_rare <- names(mean_expr)[mean_expr >= low]
+  not_abundant <- names(mean_expr)[rank(-mean_expr) > n_top]
+
+  regex <- setdiff(detected, match_genes(detected, REGEX_ORIGINAL))
+  regex_adapted <- detected %>%
+    match_genes(c(REGEX_ORIGINAL, REGEX_ADDED)) %>%
+    grep(REGEX_PROTECTED, ., value = T, invert = T) %>%
+    setdiff(detected, .)
+
+  list(
+    "all" = detected,
+    "no_rare" = not_rare,
+    "no_abundant" = intersect(detected, not_abundant),
+    "neither" = intersect(not_rare, not_abundant),
+    "coding" = intersect(not_rare, genes_coding),
+    "published" = intersect(detected, genes_published),
+    "markers" = intersect(detected, genes_marker),
+    "regex" = regex,
+    "regex_no_rare" = intersect(regex, not_rare),
+    "regex_adapted" = regex_adapted,
+    "regex_adapted_no_rare" = intersect(regex_adapted, not_rare)
+  )
+}
+```
+
+
+## GDS
+```{r}
+scale_and_project <- function(expr_mtx, sums, k) {
+  expr_mtx %>%
+    CreateDSO() %>%
+    ScaleDSO(type = sums, max_iterations = 20000L, tolerance = 1e-8) %>%
+    FindProjection(k = k, method = "svd")
+}
+
+
+estimate_H <- function(dso, init, seed) {
+  dso <- FindSolution(
+    dso,
+    solver = "positivity",
+    init = init,
+    seed = seed,
+    max_iter = 15000L
+  )
+  factors <- GetFactors(dso, type = "original")
+
+  # A solution fixes each component only up to one weight.
+  # We choose the weights that make every profile (column of W) sum to 1.
+  list(
+    "loss" = dso@optimization@loss,
+    "H" = colSums(factors$W) * factors$H
+  )
+}
+```
+
+
+## Metrics
+```{r}
+# rRNA content and library size differ between samples and are not part of the true proportions
+size_factor <- function(expr_mtx) {  #: mtx{m, n} -> vec{n}
+  s <- colSums(expr_mtx[genes_size_factor, ])
+  s / mean(s)
+}
+
+
+col_normalize <- function(x) sweep(x, MARGIN = 2, STATS = colSums(x), FUN = `/`)
+
+
+min_max <- function(x) (x - min(x)) / (max(x) - min(x))
+
+
+match_rows <- function(similarity) {  #: mtx{k estimated, k true} -> estimated row for each true row
+  lpSolve::lp.assign(t(similarity), direction = "max")$solution %>%
+    apply(MARGIN = 1, FUN = which.max)
+}
+
+
+cor_rows <- function(x, ref) {  # a constant row has no correlation; count it as 0
+  r <- suppressWarnings(cor(t(x), t(ref)))
+  r[is.na(r)] <- 0
+  r
+}
+
+
+# Scores of Kleverov et al. 2026: cancer is left out, so one estimated component stays unmatched
+score_published <- function(H_hat, H) {
+  H <- H[rownames(H) != "cancer", ]
+  matched <- cor_rows(H_hat, H) %>%
+    abs() %>%
+    cbind(0) %>%
+    match_rows() %>%
+    head(nrow(H))
+
+  H_hat <- col_normalize(H_hat[matched, ])
+  H_hat[!is.finite(H_hat)] <- 0
+  H <- col_normalize(H)
+
+  r <- diag(cor_rows(H_hat, H))
+  data.table(
+    "cell" = rownames(H),
+    "r" = r,
+    "one_minus_r2" = 1 - r^2,
+    "rmse_minmax" = sapply(
+      seq_len(nrow(H)),
+      \(i) sqrt(mean((min_max(H_hat[i, ]) - min_max(H[i, ]))^2))
+    )
+  )
+}
+
+
+# All components including cancer, matched by squared error, in percentage points
+score_absolute <- function(H_hat, H) {
+  H_hat <- 100 * col_normalize(H_hat)
+  H <- 100 * H
+
+  squared_error <- sapply(
+    seq_len(nrow(H)),
+    \(j) colSums((t(H_hat) - H[j, ])^2)
+  )
+  H_hat <- H_hat[match_rows(max(squared_error) - squared_error), ]
+
+  data.table(
+    "cell" = rownames(H),
+    "rmse" = sqrt(rowMeans((H_hat - H)^2)),
+    "mean_true" = rowMeans(H),
+    "mean_estimated" = rowMeans(H_hat)
+  )
+}
+
+
+score_solution <- function(H_hat, H, s) {
+  H_hat <- pmax(H_hat, 0)
+  merge(
+    score_absolute(H_hat, H),
+    score_published(sweep(H_hat, MARGIN = 2, STATS = s, FUN = `/`), H),
+    by = "cell",
+    all.x = T
+  )
+}
+
+
+# Share of the variance of each true proportion that lies in the k-dimensional subspace.
+# k of n dimensions hold some of any vector, so this is adjusted as in an adjusted R². The adjustment is
+# approximate, because the subspace need not contain the constant vector. No solver is involved.
+score_subspace <- function(dso, H, s) {
+  k <- nrow(H)
+  n <- ncol(H)
+  basis <- (t(dso@projection$Psi[1:k, ]) * (dso@projection$c / dso@scaling$b) / s) %>%
+    qr() %>%
+    qr.Q()
+
+  rss <- rowSums((H - H %*% basis %*% t(basis))^2)
+  tss <- rowSums((H - rowMeans(H))^2)
+  data.table(
+    "cell" = rownames(H),
+    "subspace" = 1 - (rss / (n - k)) / (tss / (n - 1))
+  )
+}
+
+
+# Lowest correlation between matched components: near 1 only if two solutions are the same
+agreement <- function(H_hat, H_ref) {
+  r <- cor_rows(H_hat, H_ref)
+  min(r[cbind(match_rows(r), seq_len(nrow(H_ref)))])
+}
+
+
+# Median published score after shuffling the samples: what the matching alone can reach
+chance_level <- function(H_hat, H, s, n_shuffles = 100) {
+  H_hat <- sweep(pmax(H_hat, 0), MARGIN = 2, STATS = s, FUN = `/`)
+  set.seed(1)
+  replicate(
+    n_shuffles,
+    median(score_published(H_hat, H[, sample(ncol(H))])$one_minus_r2)
+  ) %>%
+    median()
+}
+```
+
+
+# Data
+```{r}
+tpm <- readRDS(file.path(DREAM_DIR, "DREAM_datasets.rds")) %>%
+  `[`(DATASETS) %>%
+  lapply(as.matrix)
+genes <- rownames(tpm[["DS1"]])
+
+counts <- file.path(DREAM_DIR, "DREAM_GSE199324_symbol_counts.csv.gz") %>%
+  read.csv(row.names = 1) %>%
+  as.matrix() %>%
+  `[`(genes, )
+
+# the published truth lists the 11 normal cell types; the rest is cancer
+truth <- readRDS(file.path(DREAM_DIR, "DREAM_proportions.rds")) %>%
+  `[`(DATASETS) %>%
+  lapply(as.matrix)
+for (dataset in DATASETS) {
+  H <- truth[[dataset]][, colnames(tpm[[dataset]])]
+  truth[[dataset]] <- rbind(H, "cancer" = 1 - colSums(H))
+}
+
+expr <- list(
+  "counts" = lapply(tpm, \(x) counts[, colnames(x)]),
+  "TPM" = tpm
+)
+
+data.table(
+  "dataset" = DATASETS,
+  "genes" = sapply(tpm, nrow),
+  "samples" = sapply(tpm, ncol),
+  "components (k)" = sapply(truth, nrow)
+) %>%
+  knitr::kable()
+```
+
+
+## Population distribution
+```{r, fig.width=14, fig.height=5}
+populations <- truth %>%
+  lapply(\(H) as.data.table(100 * t(H), keep.rownames = "sample")) %>%
+  lapply(melt, id.vars = "sample", variable.name = "cell", value.name = "percent") %>%
+  rbindlist(idcol = "dataset")
+
+ggplot(populations, aes(x = percent, y = cell)) +
+  geom_boxplot(outlier.size = 0.5) +
+  facet_wrap(~dataset, nrow = 1) +
+  labs(x = "True proportion (%)", y = NULL)
+```
+
+```{r}
+populations[, .(mean = round(mean(percent), 1)), by = .(cell, dataset)] %>%
+  dcast(cell ~ dataset, value.var = "mean") %>%
+  knitr::kable(caption = "Mean true proportion (%)")
+```
+
+DS1 and DS2 are about three quarters cancer, and every other cell type is at 2-3%. DS3 and DS4 are balanced. No dataset has only one or two rare cell types, so rarity and cancer content cannot be separated here.
+
+
+# Gene filters
+```{r}
+genes_coding <- read_gene_list("CODING_ENSEMBL.txt")
+genes_size_factor <- intersect(genes, genes_coding) %>%
+  grep("^MT-", ., value = T, invert = T)
+
+genes_bad_name <- grep("^(RPL|RPS).+|^LOC\\d+|^C\\w+orf\\d+|^SNOR.+", genes, ignore.case = T, value = T)
+genes_unwanted <- c(
+  read_gene_list("CC.txt"),  # cell cycle
+  read_gene_list("HK.txt"),  # housekeeping
+  read_go_genes("^GO[[:alnum:]].*MITOCHOND.*"),
+  read_go_genes("^GO[[:alnum:]].*RIBOSOM.*"),
+  grep("RNA", genes, value = T)
+)
+
+# 20 markers per cell type, found by the authors in the pure samples
+marker_table <- fread(file.path(DREAM_DIR, "DREAM_markers_lima_20.csv"))
+cancer_line <- c("DS1" = "Breast_C", "DS2" = "CRC_C", "DS3" = "Breast_C", "DS4" = "CRC_C")
+```
+
+```{r}
+FILTERS <- c(
+  "all" = "All genes",
+  "no_rare" = "No rare",
+  "no_abundant" = "No abundant",
+  "neither" = "No rare, no abundant",
+  "coding" = "Coding, no rare",
+  "published" = "Published",
+  "markers" = "Markers"
+)
+NAME_FILTERS <- c(  # compared in their own section
+  "regex" = "Regex",
+  "regex_no_rare" = "Regex, no rare",
+  "regex_adapted" = "Adapted regex",
+  "regex_adapted_no_rare" = "Adapted regex, no rare"
+)
+wrap_label <- scales::label_wrap(12)
+
+mean_expr <- list(
+  "counts" = lapply(expr$counts, \(x) rowMeans(per_million(x))),
+  "TPM" = lapply(expr$TPM, rowMeans)
+)[INPUTS]
+
+gene_sets <- lapply(mean_expr, function(means) {
+  mapply(
+    function(dataset, mean_expr) {
+      cells <- c(setdiff(rownames(truth[[dataset]]), "cancer"), cancer_line[[dataset]])
+      make_gene_sets(
+        mean_expr,
+        genes_published = published_filter(tpm[[dataset]]),
+        genes_marker = unlist(marker_table[, ..cells])
+      )
+    },
+    dataset = names(means),
+    mean_expr = means,
+    SIMPLIFY = F
+  )
+})
+
+lapply(gene_sets, \(x) sapply(x, lengths)) %>%
+  lapply(as.data.table, keep.rownames = "filter") %>%
+  rbindlist(idcol = "input", fill = T) %>%
+  knitr::kable(caption = "Number of genes")
+```
+
+- **No rare:** mean expression of at least 1 per million (counts) or 1 TPM.
+- **No abundant:** without the 400 most abundant genes.
+- **No rare, no abundant:** both filters together.
+- **Coding, no rare:** protein-coding genes with mean expression of at least 1.
+- **Published:** the filter of Kleverov et al. 2026, always chosen on TPM.
+- **Markers:** made from the pure samples, so not available in a real application. It shows what is possible.
+- **Regex:** without genes that are rarely informative, recognized by name (see the section on name-based filters). It is also combined with the filter for rare genes.
+
+
+# Fits
+Each condition is one input, dataset, filter and choice of sums. It is solved from two kinds of starts:
+
+- **Random:** `init = "random_invertible"` with 8 seeds. We use the solution with the lowest loss.
+- **Extreme:** `init = "extreme"`, the default of the package. It takes far-apart data points as the first corners. This start is the same for every seed, so it is run once.
+
+The 168 conditions of the main filters took about 20 minutes per input on 8 cores.
+
+```{r}
+starts <- data.table(
+  "init" = c(rep("random_invertible", N_STARTS), "extreme"),
+  "seed" = c(seq_len(N_STARTS), 1)
+)
+
+conditions <- rbind(
+  CJ(input = INPUTS, filter = names(FILTERS), dataset = DATASETS, sums = names(SUMS), sorted = F),
+  CJ(input = NAME_FILTER_INPUTS, filter = names(NAME_FILTERS), dataset = DATASETS, sums = names(SUMS), sorted = F)
+)
+conditions[["id"]] <- seq_len(nrow(conditions))
+
+
+run_condition <- function(cond) {
+  expr_mtx <- expr[[cond$input]][[cond$dataset]]
+  H <- truth[[cond$dataset]]
+  s <- size_factor(expr_mtx)
+
+  genes_used <- gene_sets[[cond$input]][[cond$dataset]][[cond$filter]]
+
+  dso <- expr_mtx[genes_used, ] %>%
+    scale_and_project(sums = cond$sums, k = nrow(H))
+  solutions <- mapply(
+    \(init, seed) estimate_H(dso, init, seed),
+    init = starts$init,
+    seed = starts$seed,
+    SIMPLIFY = F
+  )
+
+  losses <- sapply(solutions, `[[`, "loss")
+  H_hats <- lapply(solutions, \(x) sweep(x$H, MARGIN = 2, STATS = s, FUN = `/`))
+  is_random <- starts$init == "random_invertible"
+  best_random <- which(is_random)[which.min(losses[is_random])]
+
+  start_table <- data.table(
+    starts,
+    "loss" = losses,
+    "agreement" = sapply(H_hats, agreement, H_ref = H_hats[[which.min(losses)]])
+  )
+
+  list(
+    "starts" = start_table,
+    "scores" = solutions %>%
+      lapply(\(x) score_solution(x$H, H, s)) %>%
+      mapply(\(i, x) data.table(start_table[i], x), i = seq_along(.), x = ., SIMPLIFY = F) %>%
+      rbindlist(),
+    "subspace" = score_subspace(dso, H, s),
+    "chance" = data.table("chance" = chance_level(solutions[[best_random]]$H, H, s)),
+    "H" = lapply(solutions, `[[`, "H"),
+    "genes" = genes_used
+  )
+}
+
+
+fit_file <- function(cond) {
+  file.path(FIT_DIR, f("{cond$input}_{cond$dataset}_{cond$filter}_{cond$sums}.rds"))
+}
+```
+
+```{r}
+to_run <- conditions$id[!file.exists(fit_file(conditions))]
+
+start_time <- Sys.time()
+status <- parallel::mclapply(
+  to_run,
+  function(i) {
+    saveRDS(run_condition(conditions[i]), fit_file(conditions[i]))
+    TRUE
+  },
+  mc.cores = N_CORES,
+  mc.preschedule = F
+)
+end_time <- Sys.time()
+
+failed <- !sapply(status, isTRUE)  # mclapply only warns about errors
+if (any(failed)) stop(status[failed][[1]])
+
+f("{length(to_run)} of {nrow(conditions)} conditions were run now, the others were read from {FIT_DIR}. Time: {format(end_time - start_time)}.")
+
+fits <- lapply(fit_file(conditions), readRDS)
+
+for (i in conditions$id) {  # stop if a saved fit does not belong to the current settings
+  cond <- conditions[i]
+  stopifnot(
+    identical(fits[[i]]$genes, gene_sets[[cond$input]][[cond$dataset]][[cond$filter]]),
+    all.equal(fits[[i]]$starts[, .(init, seed)], starts)
+  )
+}
+```
+
+```{r}
+collect <- function(field, filters = FILTERS) {
+  tab <- fits %>%
+    lapply(`[[`, field) %>%
+    rbindlist(idcol = "id") %>%
+    merge(conditions[filter %in% names(filters)], ., by = "id")
+
+  tab[["filter"]] %<>% factor(levels = names(filters), labels = filters)
+  tab[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+  tab[["group"]] <- ifelse(
+    tab$dataset %in% c("DS1", "DS2"),
+    "DS1-2: 74% cancer",
+    "DS3-4: balanced"
+  )
+  if ("init" %in% colnames(tab)) {
+    tab[["init"]] <- factor(
+      tab$init,
+      levels = c("random_invertible", "extreme"),
+      labels = c("Random", "Extreme")
+    )
+  }
+  tab
+}
+
+# lowest loss within each kind of start
+find_best_starts <- function(all_starts) {
+  all_starts[, .(seed = seed[which.min(loss)]), by = .(id, init)]
+}
+
+
+all_starts <- collect("starts")
+all_scores <- collect("scores")
+subspace <- collect("subspace")
+chance <- collect("chance")
+
+best_starts <- find_best_starts(all_starts)
+scores <- all_scores[best_starts, on = c("id", "init", "seed")]
+```
+
+
+# Metrics
+
+| Metric | Question it answers | Notes |
+|:--|:--|:--|
+| 1 - r² | Do the estimates follow the changes between samples? | Published score; scale and offset are ignored; lower is better |
+| Min-max RMSE | Same, after scaling each cell type to 0-1 | Published score; sensitive to single extreme samples; lower is better |
+| RMSE | Are the proportions right? | Percentage points; components matched by squared error, with cancer in the matching; lower is better |
+| Subspace share | How much of the truth is still in the projection? | No solver; roughly adjusted for chance; not a strict limit for the solver; higher is better |
+
+The plots and tables below show the normal cell types. Cancer has its own section. The solver metrics use the best of the random starts; the extreme start follows in its own section.
+
+```{r}
+METRICS <- c(
+  "one_minus_r2" = "1 - r²",
+  "rmse_minmax" = "Min-max RMSE",
+  "rmse" = "RMSE (% points)",
+  "subspace" = "Subspace share"
+)
+
+keys <- c("id", "input", "dataset", "group", "filter", "sums", "cell")
+make_metric_data <- function(scores, subspace) {
+  metric_data <- merge(scores, subspace[, c(keys, "subspace"), with = F], by = keys) %>%
+    `[`(cell != "cancer") %>%
+    melt(
+      id.vars = c(keys, "init"),
+      measure.vars = names(METRICS),
+      variable.name = "metric"
+    )
+  metric_data[["metric"]] %<>% factor(levels = names(METRICS), labels = METRICS)
+  metric_data
+}
+
+
+metric_data <- make_metric_data(scores, subspace)
+random_data <- metric_data[init == "Random"]
+
+
+plot_metrics <- function(plot_data) {
+  ggplot(plot_data, aes(x = filter, y = value, color = sums)) +
+    geom_boxplot(outlier.size = 0.5, position = position_dodge(0.8), width = 0.7) +
+    facet_grid(metric ~ group, scales = "free_y", switch = "y") +
+    scale_x_discrete(labels = wrap_label) +
+    scale_color_manual(values = SUM_COLORS) +
+    labs(x = NULL, y = NULL, color = NULL) +
+    theme(
+      legend.position = "top",
+      strip.placement = "outside",
+      strip.background = element_blank(),
+      panel.grid.major.y = element_line(color = "gray92")
+    )
+}
+```
+
+
+## By filter
+```{r, fig.width=14, fig.height=13}
+for (x in INPUTS) {
+  print(plot_metrics(random_data[input == x]) + ggtitle(x))
+}
+```
+
+```{r}
+random_data[, .(value = round(median(value), 2)), by = .(input, metric, filter, sums)] %>%
+  dcast(input + metric + filter ~ sums, value.var = "value") %>%
+  knitr::kable(caption = "Median over 44 cell type-dataset pairs (DS1-DS4)")
+```
+
+```{r}
+random_data[, .(value = round(median(value), 2)), by = .(input, metric, group, filter, sums)] %>%
+  dcast(input + metric + filter ~ group + sums, value.var = "value", sep = " / ") %>%
+  knitr::kable(caption = "Median over 22 pairs per group")
+```
+
+
+## Reference values
+A score only means something next to what an uninformative estimate reaches: shuffled samples for 1 - r², and the same share (1/k) for every component for RMSE.
+
+```{r}
+chance[, .(range = paste(sprintf("%.2f", range(chance)), collapse = " - ")), by = .(input, filter, sums)] %>%
+  dcast(input + filter ~ sums, value.var = "range") %>%
+  knitr::kable(caption = "1 - r² after shuffling the samples, range over datasets")
+```
+
+```{r}
+truth %>%
+  lapply(\(H) data.table("cell" = rownames(H), "rmse" = 100 * sqrt(rowMeans((H - 1 / nrow(H))^2)))) %>%
+  rbindlist(idcol = "dataset") %>%
+  `[`(cell != "cancer", .(`median RMSE` = round(median(rmse), 1)), by = dataset) %>%
+  knitr::kable(caption = "RMSE (% points) when every component gets the same share")
+```
+
+
+# Differences between sums
+Paired by cell type and dataset, for the best of the random starts and for the extreme start. The intervals are 95% bootstrap intervals over cell types with the fits held fixed. They describe these four datasets, not new ones.
+
+```{r}
+paired_difference <- function(x, dataset, n_boot = 4000) {
+  set.seed(1)
+  boot <- replicate(
+    n_boot,
+    split(x, dataset) %>%
+      lapply(\(v) sample(v, replace = T)) %>%
+      unlist() %>%
+      mean()
+  )
+  list("mean" = mean(x), "low" = quantile(boot, 0.025), "high" = quantile(boot, 0.975))
+}
+
+differences <- metric_data %>%
+  dcast(input + init + metric + filter + dataset + cell ~ sums, value.var = "value") %>%
+  melt(
+    id.vars = c("input", "init", "metric", "filter", "dataset", "cell", "Uniform"),
+    variable.name = "sums"
+  )
+differences[["difference"]] <- differences$value - differences$Uniform
+
+difference_summary <- differences[, paired_difference(difference, dataset), by = .(input, init, metric, filter, sums)]
+```
+
+```{r, fig.width=14, fig.height=9 * length(INPUTS)}
+ggplot(difference_summary, aes(x = mean, y = filter, color = sums)) +
+  geom_vline(xintercept = 0, color = "gray60") +
+  geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(0.6)) +
+  facet_grid(input + init ~ metric, scales = "free_x") +
+  scale_y_discrete(limits = rev, labels = wrap_label) +
+  scale_color_manual(values = SUM_COLORS) +
+  labs(x = "Mean difference to Uniform", y = NULL, color = NULL) +
+  theme(legend.position = "top", panel.spacing = unit(1.5, "lines"))
+```
+
+Left of zero is better than Uniform for the first three metrics. For the subspace share, right of zero is better; it does not depend on the start.
+
+```{r}
+difference_summary[, .(
+  input, metric, filter, init, sums,
+  difference = sprintf("%.2f (%.2f, %.2f)", mean, low, high)
+)] %>%
+  dcast(input + metric + filter ~ init + sums, value.var = "difference", sep = " / ") %>%
+  knitr::kable(caption = "Mean difference to Uniform (95% interval)")
+```
+
+
+# Filter strength
+The two filters above use one cut-off each. Here both cut-offs are varied, using the subspace share because it needs no solver.
+
+```{r}
+run_sweep <- function(input) {
+  sweep_conditions <- rbind(
+    CJ(low = c(0, 0.01, 0.03, 0.1, 0.3, 1, 3, 10), n_top = 0, dataset = DATASETS, sums = names(SUMS)),
+    CJ(low = 0, n_top = c(1, 6, 50, 400), dataset = DATASETS, sums = names(SUMS))
+  )
+
+  parallel::mclapply(
+    seq_len(nrow(sweep_conditions)),
+    function(i) {
+      cond <- sweep_conditions[i]
+      expr_mtx <- expr[[input]][[cond$dataset]]
+      H <- truth[[cond$dataset]]
+      means <- mean_expr[[input]][[cond$dataset]]
+
+      expr_mtx[0 < means & cond$low <= means & cond$n_top < rank(-means), ] %>%
+        scale_and_project(sums = cond$sums, k = nrow(H)) %>%
+        score_subspace(H, size_factor(expr_mtx)) %>%
+        data.table(cond, .)
+    },
+    mc.cores = N_CORES
+  ) %>%
+    rbindlist()
+}
+
+for (x in INPUTS) {
+  sweep_rds <- file.path(OUT_DIR, f("filter_sweep_{x}.rds"))
+  if (!file.exists(sweep_rds)) saveRDS(run_sweep(x), sweep_rds)
+}
+
+filter_sweep <- setNames(nm = INPUTS) %>%
+  lapply(\(x) readRDS(file.path(OUT_DIR, f("filter_sweep_{x}.rds")))) %>%
+  rbindlist(idcol = "input")
+filter_sweep[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+```
+
+```{r, fig.width=12, fig.height=1 + 4 * length(INPUTS)}
+plot_sweep <- function(plot_data, cutoff, xlab) {
+  plot_data <- plot_data[cell != "cancer", .(subspace = mean(subspace)), by = c("input", "dataset", "sums", cutoff)]
+  plot_data[[cutoff]] %<>% factor()
+
+  ggplot(plot_data, aes(x = .data[[cutoff]], y = subspace, color = sums, group = interaction(sums, dataset))) +
+    geom_line(alpha = 0.3) +
+    stat_summary(aes(group = sums), fun = mean, geom = "line", linewidth = 1) +
+    stat_summary(aes(group = sums, shape = sums), fun = mean, geom = "point", size = 3) +
+    facet_wrap(~input, ncol = 1) +
+    coord_cartesian(ylim = c(0, 1)) +
+    scale_color_manual(values = SUM_COLORS) +
+    scale_shape_manual(values = c(16, 16, 1)) +
+    labs(x = xlab, y = "Subspace share", color = NULL, shape = NULL)
+}
+
+list(
+  plot_sweep(filter_sweep[n_top == 0], "low", "Mean expression cut-off (rare genes removed)"),
+  plot_sweep(filter_sweep[low == 0], "n_top", "Most abundant genes removed")
+) %>%
+  patchwork::wrap_plots(ncol = 2) +
+  patchwork::plot_annotation(title = "Thin lines: DS1-DS4; thick lines: mean") +
+  patchwork::plot_layout(guides = "collect") &
+  theme(legend.position = "top")
+```
+
+
+# Cancer and absolute levels
+RMSE can be large although the changes between samples are right. The mean level of each component shows why.
+
+```{r, fig.width=14, fig.height=9}
+levels_data <- scores[init == "Random" & filter %in% FILTERS[c("all", "neither", "published")]]
+levels_data[["component"]] <- ifelse(levels_data$cell == "cancer", "cancer", "normal cell type")
+
+for (x in INPUTS) {
+  p <- ggplot(levels_data[input == x], aes(x = mean_true, y = mean_estimated, color = sums, shape = component)) +
+    geom_abline(color = "gray60") +
+    geom_point(size = 2.5) +
+    facet_grid(filter ~ dataset) +
+    scale_color_manual(values = SUM_COLORS) +
+    scale_shape_manual(values = c("cancer" = 17, "normal cell type" = 1)) +
+    coord_equal(xlim = c(0, 80), ylim = c(0, 80)) +
+    labs(title = x, x = "Mean true proportion (%)", y = "Mean estimated proportion (%)", color = NULL, shape = NULL) +
+    theme(legend.position = "top")
+  print(p)
+}
+```
+
+```{r}
+scores[init == "Random" & cell == "cancer", .(
+  true = round(mean(mean_true), 1),
+  estimated = round(mean(mean_estimated), 1)
+), by = .(input, group, filter, sums)] %>%
+  dcast(input + group + filter + true ~ sums, value.var = "estimated") %>%
+  knitr::kable(caption = "Cancer: mean true and estimated proportion (%)")
+```
+
+
+# Starts
+## How stable are the solutions?
+Every small circle is one random start, the large circle is the random start with the lowest loss (used above), and the cross is the extreme start.
+
+```{r, fig.width=14, fig.height=9}
+start_scores <- all_scores[
+  cell != "cancer",
+  .(value = median(one_minus_r2)),
+  by = .(id, input, dataset, filter, sums, init, seed)
+]
+best_start_scores <- start_scores[best_starts, on = c("id", "init", "seed")]
+
+for (x in INPUTS) {
+  p <- ggplot(start_scores[input == x & init == "Random"], aes(x = filter, y = value, color = sums)) +
+    geom_point(shape = 1, position = position_dodge(0.7)) +
+    geom_point(data = best_start_scores[input == x], aes(shape = init, group = sums), size = 3, position = position_dodge(0.7)) +
+    facet_wrap(~dataset, ncol = 2) +
+    scale_x_discrete(labels = wrap_label) +
+    scale_color_manual(values = SUM_COLORS) +
+    scale_shape_manual(values = c("Random" = 16, "Extreme" = 4), labels = c("Random" = "Random, lowest loss")) +
+    labs(title = x, x = NULL, y = "Median 1 - r²", color = NULL, shape = NULL) +
+    theme(legend.position = "top")
+  print(p)
+}
+```
+
+Two solutions agree when every matched component correlates above 0.95 across the samples (its level may still differ). The reference is the solution with the lowest loss among all starts.
+
+```{r}
+all_starts[["same"]] <- 0.95 < all_starts$agreement
+
+start_summary <- merge(
+  all_starts[init == "Random", .(random_same = sum(same)), by = .(id, input, group, filter, sums)],
+  start_scores[init == "Random", .(spread = max(value) - min(value)), by = id],
+  by = "id"
+)
+
+start_summary[, .(
+  `random starts that agree with the lowest-loss solution (of 8)` = round(mean(random_same), 1),
+  `spread of median 1 - r² over random starts` = round(mean(spread), 2)
+), by = .(input, group, sums)] %>%
+  knitr::kable(caption = "Stability over random starts, mean over filters and datasets")
+```
+
+
+## Random or extreme start?
+This compares two strategies, not single starts: the best of 8 random starts against one extreme start, which costs an eighth of the time.
+
+```{r, fig.width=14, fig.height=11}
+for (x in INPUTS) {
+  p <- ggplot(
+    metric_data[input == x & metric != METRICS[["subspace"]]],
+    aes(x = filter, y = value, color = sums)
+  ) +
+    geom_boxplot(outlier.size = 0.5, position = position_dodge(0.8), width = 0.7) +
+    facet_grid(
+      metric ~ init,
+      scales = "free_y",
+      switch = "y",
+      labeller = labeller(init = c("Random" = f("Random (best of {N_STARTS})"), "Extreme" = "Extreme"))
+    ) +
+    scale_x_discrete(labels = wrap_label) +
+    scale_color_manual(values = SUM_COLORS) +
+    labs(title = x, x = NULL, y = NULL, color = NULL) +
+    theme(
+      legend.position = "top",
+      strip.placement = "outside",
+      strip.background = element_blank(),
+      panel.grid.major.y = element_line(color = "gray92")
+    )
+  print(p)
+}
+```
+
+```{r}
+metric_data[metric != METRICS[["subspace"]], .(value = round(median(value), 2)), by = .(input, metric, filter, sums, init)] %>%
+  dcast(input + metric + filter ~ sums + init, value.var = "value", sep = " / ") %>%
+  knitr::kable(caption = "Median over 44 pairs, by kind of start")
+```
+
+```{r}
+start_losses <- best_starts[all_starts, on = c("id", "init", "seed"), nomatch = NULL] %>%
+  dcast(id + input + dataset + filter + sums ~ init, value.var = c("loss", "same"))
+start_losses[["ratio"]] <- start_losses$loss_Extreme / start_losses$loss_Random
+start_losses[["beaten"]] <- all_starts[, sum(loss[init == "Extreme"] < loss[init == "Random"]), by = id]$V1
+
+start_losses[, .(
+  `extreme has the lower loss` = sum(ratio < 0.999),
+  `same loss (within 0.1%)` = sum(0.999 <= ratio & ratio <= 1.001),
+  `random has the lower loss` = sum(1.001 < ratio),
+  `random starts with a higher loss than extreme (mean, of 8)` = round(mean(beaten), 1),
+  `extreme agrees with the lowest-loss solution` = sum(same_Extreme),
+  `conditions` = .N
+), by = .(input, sums)] %>%
+  knitr::kable(caption = "Extreme start against the best of the random starts")
+```
+
+
+# Name-based filters
+A common filter removes genes that are rarely informative, recognized by their names: non-coding genes, mitochondrial genes, ribosomal proteins and immune receptors. Two versions are compared:
+
+- **Regex:** the list as commonly used.
+- **Adapted regex:** also removes ribosomal RNA pseudogenes, other small RNA, nuclear copies of mitochondrial genes, and gamma/delta T cell receptors. It keeps real genes that the first list matches by accident (S6 kinases, MORF4L1/2, IGHMBP2, IGLON5).
+
+Neither version removes rare genes as such, so both are also combined with the filter for rare genes. They were run on raw counts only. To add TPM, set `NAME_FILTER_INPUTS <- c("counts", "TPM")`.
+
+```{r}
+regex_table <- data.table("regex" = c(REGEX_ORIGINAL, REGEX_ADDED))
+regex_table[["version"]] <- ifelse(regex_table$regex %in% REGEX_ORIGINAL, "Regex", "added")
+regex_table[["genes"]] <- sapply(regex_table$regex, \(pat) length(match_genes(genes, pat)))
+regex_table[["coding"]] <- sapply(regex_table$regex, \(pat) sum(match_genes(genes, pat) %in% genes_coding))
+for (x in NAME_FILTER_INPUTS) {
+  regex_table[[f("% of {x}")]] <- sapply(regex_table$regex, function(pat) {
+    mean_expr[[x]] %>%
+      sapply(\(means) 100 * sum(means[match_genes(genes, pat)]) / sum(means)) %>%
+      mean() %>%
+      round(2)
+  })
+}
+regex_table[["examples"]] <- sapply(regex_table$regex, \(pat) paste(head(match_genes(genes, pat), 3), collapse = ", "))
+regex_table[["regex"]] <- f("`{regex_table$regex}`")
+
+knitr::kable(regex_table, caption = "Genes matched by each expression, and their share of the total expression (mean over datasets). The expressions overlap.")
+```
+
+```{r}
+name_filters <- c(FILTERS[c("all", "no_rare", "coding", "neither")], NAME_FILTERS)[
+  c("all", "regex", "regex_adapted", "no_rare", "regex_no_rare", "regex_adapted_no_rare", "coding", "neither")
+]
+
+name_scores <- collect("scores", name_filters)[
+  find_best_starts(collect("starts", name_filters)),
+  on = c("id", "init", "seed")
+]
+name_data <- make_metric_data(name_scores, collect("subspace", name_filters))[input %in% NAME_FILTER_INPUTS]
+```
+
+```{r, fig.width=14, fig.height=13}
+for (x in NAME_FILTER_INPUTS) {
+  print(plot_metrics(name_data[input == x & init == "Random"]) + ggtitle(x))
+}
+```
+
+```{r}
+name_data[init == "Random", .(value = round(median(value), 2)), by = .(input, metric, filter, sums)] %>%
+  dcast(metric + filter ~ input + sums, value.var = "value", sep = " / ") %>%
+  knitr::kable(caption = "Median over 44 pairs (DS1-DS4)")
+```
+
+Each filter against the same gene set without the name-based step, paired by cell type and dataset:
+
+```{r}
+name_pairs <- data.table(
+  "filter" = NAME_FILTERS,
+  "reference" = FILTERS[c("all", "no_rare", "all", "no_rare")]
+)
+
+name_differences <- name_data[filter %in% NAME_FILTERS] %>%
+  merge(name_pairs, by = "filter") %>%
+  merge(
+    name_data[, .(reference = filter, input, init, metric, sums, dataset, cell, value_reference = value)],
+    by = c("reference", "input", "init", "metric", "sums", "dataset", "cell")
+  )
+name_differences[["difference"]] <- name_differences$value - name_differences$value_reference
+name_differences[["filter"]] %<>% factor(levels = NAME_FILTERS[c("regex", "regex_adapted", "regex_no_rare", "regex_adapted_no_rare")])
+
+name_summary <- name_differences[, paired_difference(difference, dataset), by = .(input, init, metric, filter, sums)]
+```
+
+```{r, fig.width=14, fig.height=1 + 4 * length(NAME_FILTER_INPUTS)}
+ggplot(name_summary[init == "Random"], aes(x = mean, y = filter, color = sums)) +
+  geom_vline(xintercept = 0, color = "gray60") +
+  geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(0.6)) +
+  facet_grid(input ~ metric, scales = "free_x") +
+  scale_y_discrete(limits = rev, labels = wrap_label) +
+  scale_color_manual(values = SUM_COLORS) +
+  labs(x = "Mean change from the name-based step (95% interval)", y = NULL, color = NULL) +
+  theme(legend.position = "top", panel.spacing = unit(1.5, "lines"))
+```
+
+Left of zero means that the name-based step helps for the first three metrics. For the subspace share, right of zero means that it helps.
+
+The changes are small. The adapted regex raises the mean subspace share by 0.04 to 0.05 for Expression and Landa, but this does not carry over to the deconvolution. For Uniform with rare genes kept, RMSE falls by about 0.6 points, from a high level.
+
+```{r}
+name_summary[, .(input, metric, filter, init, sums, difference = sprintf("%.2f (%.2f, %.2f)", mean, low, high))] %>%
+  dcast(input + metric + filter ~ init + sums, value.var = "difference", sep = " / ") %>%
+  knitr::kable(caption = "Mean change from the name-based step (95% interval), by kind of start")
+```
+
+
+# Raw counts or TPM?
+Same samples, filters and starts. The unit of the input changes, and with it the mean expression used by the filters, so the retained genes can differ.
+
+```{r, eval = "TPM" %in% INPUTS}
+top_share <- function(means, n_top) sum(sort(means, decreasing = T)[1:n_top]) / sum(means)
+
+CJ(input = INPUTS, dataset = DATASETS, n_top = c(1, 6, 50, 400), sorted = F) %>%
+  `[`(, .(share = round(100 * top_share(mean_expr[[input]][[dataset]], n_top))), by = .(input, dataset, n_top)) %>%
+  dcast(input + n_top ~ dataset, value.var = "share") %>%
+  knitr::kable(caption = "Share (%) of the total expression in the most abundant genes")
+
+lapply(mean_expr, \(x) sapply(x, \(means) names(which.max(means)))) %>%
+  do.call(rbind, .) %>%
+  knitr::kable(caption = "Most abundant gene")
+```
+
+The most abundant gene, a 5.8S ribosomal RNA pseudogene, holds almost half of the TPM but only 3% of the counts. Dividing by length can raise the relative abundance of short transcripts, and Expression and Landa give abundant genes the most weight. This gene alone explains only part of the difference. In the sweep above, removing it raises the mean subspace share with TPM from 0.50 to 0.55 for Expression and from 0.52 to 0.54 for Landa (counts: 0.62 for both). Removing the top 400 raises it to 0.72 for both (counts: 0.74), so most of the gap comes from the abundant genes as a group.
+
+```{r, eval = "TPM" %in% INPUTS}
+random_data[, .(value = round(median(value), 2)), by = .(input, metric, filter, sums)] %>%
+  dcast(metric + filter ~ sums + input, value.var = "value", sep = " / ") %>%
+  knitr::kable(caption = "Median over 44 pairs, by input")
+```
+
+```{r, eval = "TPM" %in% INPUTS, fig.width=14, fig.height=11}
+input_comparison <- random_data %>%
+  dcast(metric + filter + sums + dataset + cell ~ input, value.var = "value")
+input_comparison[["difference"]] <- input_comparison$TPM - input_comparison$counts
+
+input_summary <- input_comparison[, paired_difference(difference, dataset), by = .(metric, filter, sums)]
+
+ggplot(input_summary, aes(x = mean, y = filter, color = sums)) +
+  geom_vline(xintercept = 0, color = "gray60") +
+  geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(0.6)) +
+  facet_wrap(~metric, nrow = 2, scales = "free_x") +
+  scale_y_discrete(limits = rev, labels = wrap_label) +
+  scale_color_manual(values = SUM_COLORS) +
+  labs(x = "Mean difference, TPM - counts (95% interval)", y = NULL, color = NULL) +
+  theme(legend.position = "top")
+```
+
+Right of zero means that TPM is worse for the first three metrics. For the subspace share, left of zero means that TPM is worse.
+
+```{r, eval = "TPM" %in% INPUTS}
+input_summary[, .(metric, filter, sums, difference = sprintf("%.2f (%.2f, %.2f)", mean, low, high))] %>%
+  dcast(metric + filter ~ sums, value.var = "difference") %>%
+  knitr::kable(caption = "Mean difference, TPM - counts (95% interval)")
+```
+
+`r if (!"TPM" %in% INPUTS) "TPM has not been run yet. This section fills itself when TPM is added to INPUTS."`
+
+
+# Session
+```{r}
+f("GeneralDualSimplex {packageVersion('GeneralDualSimplex')}")
+
+file.path(DREAM_DIR, c("DREAM_datasets.rds", "DREAM_proportions.rds", "DREAM_GSE199324_symbol_counts.csv.gz", "DREAM_markers_lima_20.csv")) %>%
+  tools::sha256sum()
+
+sessionInfo()
+```

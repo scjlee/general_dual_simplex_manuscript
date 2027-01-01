@@ -1,0 +1,6 @@
+# Do the solver's many solutions under Expression drive the gap to Uniform? 40 starts; score of every start, in vitro. Saved after each gene set.
+source("analysis/dream/fun.R"); I <- readRDS(file.path(out, "input_s.rds")); R <- readRDS(file.path(out, "proj.rds")); R <- R[grepl("^DS. (paper|coding1|all|markers) (uniform|expression)$", names(R))]
+J <- CJ(set = c("paper", "coding1", "markers"), dataset = paste0("DS", 1:4), type = c("uniform", "expression"), start = 1:40, sorted = FALSE)
+A <- NULL; for (g in unique(J$set)) { A <- rbind(A, rbindlist(mclapply(which(J$set == g), function(i) {
+  H <- I$H[[J$dataset[i]]]; q <- R[[J[i, paste(dataset, set, type)]]]; f <- fit(q, J$start[i]); f$H <- calibrate(f$H, q, "rna")$H; s <- score_paper(f$H, H); data.table(J[i], loss = f$loss, min_mass = min(f$m), score = median(s$loss), rmse_full = sqrt(mean(score_full(f$H, H)$rmse^2))) }, mc.cores = as.integer(commandArgs(TRUE)[1]), mc.preschedule = FALSE))); fwrite(A, file.path(res, "starts.csv")) }
+print(A[, .(best_loss = min(loss), n_near_best = sum(loss < 1.01 * min(loss)), score_of_best = round(score[which.min(loss)], 2), score_median = round(median(score), 2), score_q10 = round(quantile(score, .1), 2), score_q90 = round(quantile(score, .9), 2), best_possible = round(min(score), 2)), by = .(set, dataset, type)], nrows = 40, digits = 4)

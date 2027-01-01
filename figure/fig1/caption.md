@@ -28,7 +28,7 @@ condition has 20 runs. Boxes, median and interquartile range (IQR); whiskers,
 furthest point within 1.5 IQR; points, runs.
 
 <!--
-Shortened from 529 words on 2026-12-27 at the author's request; previous text in Git and in out/round2_backup/caption1.md.
+Shortened from 529 words on 2026-12-27 at the author's request; previous text in Git and in out/archive/2026-12/round2_backup/caption1.md.
 Moved out of the caption, for Methods:
 - D: for the marginal-weighted matrix the first singular value is 1, so the denominator equals its squared Frobenius norm minus 1. This does not hold for unscaled data.
 - E, F: within each run, features are ranked by decreasing observed row total before scaling and divided into groups of 718, 718 and 717 (high, middle, low), held fixed across stages.

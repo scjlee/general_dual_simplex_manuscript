@@ -1,0 +1,662 @@
+---
+title: "TCGA-HNSC: how many corners are stable, and does the gene filter matter?"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-25"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+REPORT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc", "tables")
+DATA_DIR <- file.path(PROJ_DIR, "data")
+OUT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/stability")  # delete this folder to refit everything
+
+N_CORES <- 6
+K_RANGE <- c(12, 14, 16, 18)
+K_MAX <- 30
+N_SPLITS <- 5
+N_STARTS <- 4
+N_STARTS_HALF <- 2
+MAX_SMD <- 0.1
+R_FOUND <- 0.5
+
+SUMS <- c("Uniform" = "uniform", "Expression" = "expression")
+SUM_COLORS <- c("Unscaled" = "#595959", "Uniform" = "#D55E00", "Expression" = "#009E73")
+
+
+source(file.path(PROJ_DIR, "analysis/tcga-hnsc/shared/hnsc_functions.R"))
+dir.create(OUT_DIR, showWarnings = F, recursive = T)
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic())
+```
+
+
+# Summary
+
+- **Stability does not single out one k.** Singular values fall smoothly in this range. About 7 to 9 corners return in the other half of the tumours, at any k from 12 to 18.
+- **The rule for k failed its own check for Expression.** It returned k = 18, where the best fit lost three corners. Only k = 12 passes the check for Expression
+  (no lost corner, 3 of 4 starts agree), so the biology report uses k = 12. This fallback was chosen after seeing the sweep. For Uniform the rule returned k = 14, which passes.
+- **Uniform reproduces as many corners as Expression, or more.** On the expressed genes: 7.2 against 7.0 at k = 12, and 9.4 against 7.8 at k = 16. With the published genes: 9.4 against 6.8 at k = 12.
+- **Two other measures favour Expression.** Its two halves share more dimensions (8.1 against 6.1 of 11 at k = 12), and in most settings on the expressed genes more corners of its full fit
+  are found again in both halves (10 against 8 at k = 12). The first measure weights genes by each method's own sums, so the two numbers are not on the same scale.
+- **At k = 12 the gene filter matters for Uniform, not for Expression.** Going from the published to the expressed genes, Uniform drops from 9.4 to 7.2 reproduced corners and
+  gains a corner with 44% of its total in one tumour. Expression stays at 6.8 and 7.0. From k = 14 on, Uniform reproduces about as many corners with either filter.
+
+Limits: five splits of the same tumours, two starts per half, odd k not fitted, and the sweep starts at 12, so a smaller k is not excluded.
+At k = 16 and 18 the starts often disagree, so low counts there can come from the solver as well as from the data.
+
+To rerun from the repository root (about one hour on 8 processes; stored fits are used unless `OUT_DIR` is deleted):
+
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/tcga-hnsc/reports/261225_TCGA-HNSC_stability.Rmd", output_dir = "out/tcga-hnsc/reports")'`
+
+
+# Data
+```{r}
+expr_mtx <- file.path(DATA_DIR, "kleverov2026", "large", "x", "HNSC.Rda") %>%  # TPM matrix of Kleverov et al.
+  readRDS() %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+
+tumours <- colnames(expr_mtx)[substr(colnames(expr_mtx), 14, 15) == "01"]
+c("samples" = ncol(expr_mtx), "primary tumours" = length(tumours))
+```
+
+
+Two gene filters, always on the same 502 primary tumours:
+
+- **published**: genes kept by Kleverov et al. (their Table S1), chosen by variability, distance to housekeeping genes, gene class and outlier removal;
+- **expressed**: protein-coding and TPM >= 1 in at least 10% of the 548 samples.
+
+In each fit, genes seen in fewer than five of the fitted tumours are left out, because they cannot be scaled reliably.
+
+```{r}
+coding_genes <- file.path(DATA_DIR, "kleverov2026", "paper_repo", "data", "gene_annotation_lists", "CODING_ENSEMBL.txt") %>%
+  scan(what = "", quiet = T) %>%
+  intersect(rownames(expr_mtx))
+published_dt <- fread(file.path(DATA_DIR, "kleverov2026", "supp", "s1", "sheet1.xml.tsv"), skip = 1)
+
+gene_sets <- list(
+  "published" = intersect(published_dt[filtered_out == 0, gene_name], rownames(expr_mtx)),
+  "expressed" = coding_genes[rowMeans(expr_mtx[coding_genes, ] >= 1) >= 0.1]
+)
+tumour_mtx <- expr_mtx[, tumours]
+rm(expr_mtx)
+
+# corners of different filters are compared on the genes that both share
+shared_genes <- Reduce(intersect, gene_sets)
+
+data.table(
+  filter = names(gene_sets),
+  genes = lengths(gene_sets),
+  used_in_full_fit = sapply(gene_sets, \(x) sum(rowSums(tumour_mtx[x, ] > 0) >= 5)),
+  share_of_TPM = sapply(gene_sets, \(x) sum(tumour_mtx[x, ]) / sum(tumour_mtx))
+) %>%
+  knitr::kable(digits = 2)
+length(shared_genes)
+```
+
+
+
+# Stratified half splits
+The tumours are divided into two halves, and each half is scaled, projected and fitted alone.
+The draw is stratified by HPV status and tumour site. It is repeated when sex, age, stage, nodal status or grade differ
+between the halves by a standardized mean difference above `r MAX_SMD`.
+
+```{r}
+patient_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "patient.tsv"), na.strings = c("NA", ""))
+patient <- patient_dt[match(substr(tumours, 1, 12), patient)]
+
+clinical_dt <- data.table(tumour = tumours)
+clinical_dt[["hpv"]] <- fcase(
+  patient$SUBTYPE == "HNSC_HPV+", "HPV+",
+  patient$SUBTYPE == "HNSC_HPV-", "HPV-",
+  default = "HPV unknown"
+)
+clinical_dt[["site"]] <- fcase(
+  grepl("^C32", patient$ICD_10), "larynx",
+  grepl("^C01|^C09|^C10", patient$ICD_10), "oropharynx",
+  grepl("^C00|^C0[2-6]", patient$ICD_10), "oral cavity",
+  default = "other or unknown"
+)
+clinical_dt[["stratum"]] <- fcase(
+  clinical_dt$hpv == "HPV+", "HPV+",
+  clinical_dt$hpv == "HPV unknown", "HPV unknown",
+  default = paste("HPV-", clinical_dt$site)
+)
+
+# 1, 0 or NA; missing values are left out of the comparison and shown separately
+clinical_dt[["male"]] <- as.numeric(patient$SEX == "Male")
+clinical_dt[["age"]] <- as.numeric(patient$AGE)
+clinical_dt[["stage_IV"]] <- as.numeric(grepl("^STAGE IV", patient$AJCC_PATHOLOGIC_TUMOR_STAGE))
+clinical_dt[["stage_IV"]][is.na(patient$AJCC_PATHOLOGIC_TUMOR_STAGE)] <- NA
+clinical_dt[["node_positive"]] <- c("N0" = 0, "N1" = 1, "N2" = 1, "N3" = 1)[substr(patient$PATH_N_STAGE, 1, 2)]
+clinical_dt[["grade_3_4"]] <- c("G1" = 0, "G2" = 0, "G3" = 1, "G4" = 1)[patient$GRADE]
+
+BALANCED <- c("male", "age", "stage_IV", "node_positive", "grade_3_4")
+clinical_dt[, .N, by = stratum][order(-N)] %>%
+  knitr::kable()
+```
+
+```{r}
+# half of each stratum; in strata of odd size the extra tumour goes to either half in turn
+draw_half <- function() {
+  members <- split(clinical_dt$tumour, clinical_dt$stratum)
+  odd <- names(members)[lengths(members) %% 2 == 1]
+  gets_extra <- odd %in% sample(odd, length(odd) / 2)
+  size <- lengths(members) %/% 2
+  size[odd] <- size[odd] + gets_extra
+  unlist(Map(\(x, n) sample(x, n), members, size), use.names = F)
+}
+
+
+get_smd <- function(first) {
+  in_first <- clinical_dt$tumour %in% first
+  sapply(BALANCED, function(variable) {
+    x <- clinical_dt[[variable]]
+    (mean(x[in_first], na.rm = T) - mean(x[!in_first], na.rm = T)) / sd(x, na.rm = T)
+  })
+}
+
+
+draw_balanced_half <- function(split, max_draws = 1000) {
+  set.seed(split)
+  for (draw in seq_len(max_draws)) {
+    first <- draw_half()
+    smd <- get_smd(first)
+    if (max(abs(smd)) <= MAX_SMD) return(list("first" = first, "draws" = draw, "smd" = smd))
+  }
+  stop("no balanced split found")
+}
+
+
+splits <- lapply(seq_len(N_SPLITS), draw_balanced_half)
+
+lapply(splits, \(x) data.table(draws = x$draws, tumours_in_first = length(x$first), t(round(x$smd, 2)))) %>%
+  rbindlist(idcol = "split") %>%
+  knitr::kable(caption = "Standardized mean difference between the halves, and the number of draws needed")
+```
+
+```{r}
+# read by the informative-genes report
+lapply(splits, \(x) data.table(tumour = x$first)) %>%
+  rbindlist(idcol = "split") %>%
+  fwrite(file.path(OUT_DIR, "splits.csv"))
+```
+
+```{r}
+lapply(splits, function(x) {
+  in_first <- clinical_dt$tumour %in% x$first
+  counts <- function(is_class) paste(sum(is_class & in_first, na.rm = T), sum(is_class & !in_first, na.rm = T), sep = " / ")
+  data.table(
+    men = counts(clinical_dt$male == 1),
+    women = counts(clinical_dt$male == 0),
+    "HPV+" = counts(clinical_dt$hpv == "HPV+"),
+    "oral cavity" = counts(clinical_dt$site == "oral cavity"),
+    larynx = counts(clinical_dt$site == "larynx"),
+    oropharynx = counts(clinical_dt$site == "oropharynx"),
+    "stage IV" = counts(clinical_dt$stage_IV == 1),
+    "node-positive" = counts(clinical_dt$node_positive == 1),
+    "grade 3-4" = counts(clinical_dt$grade_3_4 == 1),
+    "median age" = paste(
+      median(clinical_dt$age[in_first], na.rm = T),
+      median(clinical_dt$age[!in_first], na.rm = T),
+      sep = " / "
+    )
+  )
+}) %>%
+  rbindlist(idcol = "split") %>%
+  knitr::kable(caption = "Tumours in the first / second half")
+```
+
+
+
+# Scaling and singular values
+```{r}
+input_dt <- CJ(filter = names(gene_sets), sums = names(SUMS), split = 0:N_SPLITS, half = 1:2, sorted = F)[split > 0 | half == 1]
+input_dt[["input"]] <- input_dt[, paste(filter, sums, split, half, sep = "_")]  # split 0 is the full cohort
+
+get_members <- function(split, half) {
+  if (split == 0) return(tumours)
+  first <- splits[[split]]$first
+  if (half == 1) first else setdiff(tumours, first)
+}
+
+inputs <- mclapply(
+  seq_len(nrow(input_dt)),
+  function(i) {
+    x <- input_dt[i]
+    project_expression(tumour_mtx[gene_sets[[x$filter]], get_members(x$split, x$half)], type = SUMS[[x$sums]], k = K_MAX)
+  },
+  mc.cores = 4,
+  mc.preschedule = F
+) %>%
+  setNames(nm = input_dt$input)
+```
+
+
+Singular values are normalized as in Figures 1 and 3: each is divided by $\lVert Z \rVert_F^2 - 1$, the total variance of the
+standardized matrix without its trivial first component. For the unscaled matrix all singular values are first divided by the largest.
+
+```{r}
+unscaled_dt <- names(gene_sets) %>%
+  setNames(nm = .) %>%
+  mclapply(function(filter) {
+    x <- tumour_mtx[gene_sets[[filter]], ]
+    d <- svd(crossprod(x), nu = 0, nv = 0)$d %>%  # squared singular values
+      sqrt()
+    d <- d / d[[1]]
+    data.table(sums = "Unscaled", axis = 2:K_MAX, sigma = d[2:K_MAX], normalized = d[2:K_MAX] / sum(d[-1]^2))
+  }, mc.cores = 2) %>%
+  rbindlist(idcol = "filter")
+
+spectrum_dt <- input_dt[split == 0] %>%
+  split(by = "input") %>%
+  lapply(function(x) {
+    projection <- inputs[[x$input]]$projection
+    data.table(
+      filter = x$filter,
+      sums = x$sums,
+      axis = 2:K_MAX,
+      sigma = projection$sigma[2:K_MAX],
+      normalized = projection$sigma[2:K_MAX] / inputs[[x$input]]$inertia
+    )
+  }) %>%
+  rbindlist() %>%
+  rbind(unscaled_dt, use.names = T)
+spectrum_dt[["filter"]] <- factor(spectrum_dt[["filter"]], levels = names(gene_sets))
+spectrum_dt[["sums"]] <- factor(spectrum_dt[["sums"]], levels = names(SUM_COLORS))
+```
+
+```{r, fig.width=10, fig.height=3.5}
+ggplot(spectrum_dt, mapping = aes(x = axis, y = normalized, color = sums)) +
+  annotate("rect", xmin = 12, xmax = 18, ymin = -Inf, ymax = Inf, fill = "gray92") +
+  geom_line() +
+  geom_point(size = 0.8) +
+  facet_wrap(vars(filter), scales = "free_y") +
+  scale_color_manual(values = SUM_COLORS) +
+  labs(x = "i", y = "Normalized singular value", color = NULL, title = "502 tumours; the sweep range is shaded")
+```
+
+```{r, fig.width=10, fig.height=3.5}
+ratio_dt <- spectrum_dt[, .(k = axis[-.N], ratio = sigma[-1] / sigma[-.N]), by = .(filter, sums)]
+
+ggplot(ratio_dt[k >= 3], mapping = aes(x = k, y = ratio, color = sums)) +
+  annotate("rect", xmin = 12, xmax = 18, ymin = -Inf, ymax = Inf, fill = "gray92") +
+  geom_line() +
+  geom_point(size = 0.8) +
+  facet_wrap(vars(filter)) +
+  scale_color_manual(values = SUM_COLORS) +
+  labs(x = "k", y = "singular value k+1 / k", color = NULL, title = "A clear rank would show as one low point")
+```
+
+```{r}
+ratio_dt[k %in% K_RANGE] %>%
+  dcast(filter + sums ~ k, value.var = "ratio") %>%
+  knitr::kable(digits = 2, caption = "Singular value k+1 divided by singular value k")
+```
+
+
+Is an axis carried by a single tumour? The table counts, among axes 2 to 18, those with more than 25% of their weight on one tumour or one gene.
+
+```{r}
+input_dt[split == 0] %>%
+  split(by = "input") %>%
+  lapply(function(x) {
+    projection <- inputs[[x$input]]$projection
+    by_tumour <- sweep(projection$Psi[2:18, ]^2, MARGIN = 2, STATS = projection$c, FUN = `*`)
+    by_gene <- sweep(projection$Phi[2:18, ]^2, MARGIN = 2, STATS = projection$r, FUN = `*`)
+    data.table(
+      filter = x$filter,
+      sums = x$sums,
+      axes_with_one_tumour = sum(apply(by_tumour, 1, max) > 0.25),
+      axes_with_one_gene = sum(apply(by_gene, 1, max) > 0.25),
+      largest_tumour_part = max(by_tumour),
+      largest_gene_part = max(by_gene),
+      gene = colnames(projection$Phi)[which(by_gene == max(by_gene), arr.ind = T)[1, 2]]
+    )
+  }) %>%
+  rbindlist() %>%
+  knitr::kable(digits = 2)
+```
+
+
+
+# Stability without the solver
+How many dimensions do the two halves share? For each k, the gene-side axes 2 to k of one half are compared with those of the other half on the genes both use.
+The sum of squared canonical correlations counts the shared dimensions: k - 1 if the subspaces are the same, near 0 if they are unrelated.
+
+```{r}
+shared_dimensions <- function(x, y) {
+  genes <- intersect(names(x$a), names(y$a))
+  axes <- lapply(list(x, y), function(z) {
+    t(sweep(z$projection$Phi[-1, genes], MARGIN = 2, STATS = sqrt(z$projection$r[match(genes, names(z$a))]), FUN = `*`))
+  })
+  overlap <- crossprod(axes[[1]], axes[[2]])^2
+  data.table(k = 2:K_MAX, shared = sapply(seq_len(K_MAX - 1), \(j) sum(overlap[1:j, 1:j])))
+}
+
+subspace_dt <- CJ(filter = names(gene_sets), sums = names(SUMS), split = 1:N_SPLITS, sorted = F) %>%
+  split(by = c("filter", "sums", "split")) %>%
+  lapply(function(x) {
+    x <- as.list(x)
+    ids <- f("{x$filter}_{x$sums}_{x$split}_{1:2}")
+    cbind(as.data.table(x), shared_dimensions(inputs[[ids[[1]]]], inputs[[ids[[2]]]]))
+  }) %>%
+  rbindlist()
+subspace_dt[["filter"]] <- factor(subspace_dt[["filter"]], levels = names(gene_sets))
+subspace_dt[["share"]] <- subspace_dt[["shared"]] / (subspace_dt[["k"]] - 1)
+```
+
+```{r, fig.width=10, fig.height=6}
+plot_subspace <- function(y, label) {
+  ggplot(subspace_dt, mapping = aes(x = k, y = .data[[y]], color = sums, fill = sums)) +
+    annotate("rect", xmin = 12, xmax = 18, ymin = -Inf, ymax = Inf, fill = "gray92") +
+    stat_summary(geom = "ribbon", fun.min = min, fun.max = max, alpha = 0.25, color = NA) +
+    stat_summary(geom = "line", fun = mean) +
+    facet_wrap(vars(filter)) +
+    scale_color_manual(values = SUM_COLORS) +
+    scale_fill_manual(values = SUM_COLORS) +
+    labs(y = label, color = NULL, fill = NULL)
+}
+
+plot_subspace("shared", "shared dimensions") / plot_subspace("share", "shared / (k - 1)") +
+  plot_annotation(title = "Mean and range over five splits")
+```
+
+```{r}
+subspace_dt[k %in% K_RANGE, .(shared = mean(shared)), by = .(filter, sums, k)] %>%
+  dcast(filter + sums ~ k, value.var = "shared") %>%
+  knitr::kable(digits = 1, caption = "Dimensions shared by the two halves, mean of five splits")
+```
+
+
+
+# Fits
+`r N_STARTS` starts on all tumours and `r N_STARTS_HALF` starts per half. The fit with the lowest loss is used. Every fit is stored
+when it finishes, so an interrupted run continues where it stopped; progress is in `OUT_DIR/progress.log`.
+
+```{r}
+job_dt <- CJ(filter = c("expressed", "published"), k = K_RANGE, sums = names(SUMS), split = 0:N_SPLITS, half = 1:2, seed = 1:N_STARTS, sorted = F) %>%
+  `[`(split > 0 | half == 1) %>%
+  `[`(split == 0 | seed <= N_STARTS_HALF)
+job_dt[["input"]] <- job_dt[, paste(filter, sums, split, half, sep = "_")]
+job_dt[["id"]] <- job_dt[, paste(input, k, seed, sep = "_")]
+
+run_one <- function(i) {
+  job <- job_dt[i]
+  x <- inputs[[job$input]]
+  fit <- fit_corners(x$projection, job$k, job$seed)
+  profile <- get_profile(fit, x$a)
+  list(
+    "mass" = fit$mass,
+    "H_tilde" = fit$H_tilde,
+    "profile" = if (job$split == 0) profile else profile[intersect(shared_genes, rownames(profile)), ],
+    "loss" = fit$loss,
+    "link_error" = fit$link_error
+  )
+}
+
+start_time <- Sys.time()
+fits <- run_jobs(
+  job_dt,
+  run_one,
+  fit_dir = file.path(OUT_DIR, "fits"),
+  log_path = file.path(OUT_DIR, "progress.log"),
+  n_cores = N_CORES
+) %>%
+  setNames(nm = job_dt$id)
+message(f("Optimization finished. {format(Sys.time() - start_time)} used."))
+```
+
+
+# Do different starts agree?
+Starts agree if every corner of the best fit is matched at r > 0.95 (corner shares over tumours). A corner with a mass below 0.001 is lost.
+
+```{r}
+full_shares <- job_dt[split == 0, id] %>%
+  setNames(nm = .) %>%
+  lapply(\(id) get_share(fits[[id]])[is_kept(fits[[id]]), ])
+
+job_dt[["loss"]] <- sapply(fits, `[[`, "loss")
+job_dt[["lost"]] <- sapply(fits, \(fit) sum(!is_kept(fit)))
+
+start_dt <- job_dt[split == 0] %>%
+  split(by = c("filter", "sums", "k")) %>%
+  lapply(function(jobs) {
+    best <- jobs$id[[which.min(jobs$loss)]]
+    worst_r <- sapply(jobs$id, function(id) {
+      if (nrow(full_shares[[id]]) < nrow(full_shares[[best]])) return(0)
+      min(match_corners(full_shares[[best]], full_shares[[id]])$r)
+    })
+    data.table(
+      filter = jobs$filter[[1]],
+      sums = jobs$sums[[1]],
+      k = jobs$k[[1]],
+      best = best,
+      best_loss = min(jobs$loss),
+      lost_in_best = jobs$lost[[which.min(jobs$loss)]],
+      starts_agreeing = sum(worst_r > 0.95),
+      largest_tumour = max(apply(pmax(full_shares[[best]], 0), 1, \(x) max(x) / sum(x)))
+    )
+  }) %>%
+  rbindlist()
+
+start_dt[, .(cell = paste0(starts_agreeing, "/", N_STARTS, ifelse(lost_in_best > 0, paste0(", ", lost_in_best, " lost"), ""))), by = .(filter, sums, k)] %>%
+  dcast(filter + sums ~ k, value.var = "cell", fill = "") %>%
+  knitr::kable(caption = "Starts that reach the best solution, and corners lost in it")
+```
+
+
+The same check inside the halves: do the two starts of a half agree, and how many corners are lost?
+
+```{r}
+half_start_dt <- job_dt[split > 0 & seed <= N_STARTS_HALF, {
+  best <- id[which.min(loss)]
+  shares <- lapply(c(best, setdiff(id, best)), \(x) get_share(fits[[x]])[is_kept(fits[[x]]), ])
+  worst_r <- sapply(shares[-1], \(x) min(fcoalesce(match_corners(shares[[1]], x)$r, 0)))
+  .(agree = all(worst_r > 0.95), lost = sum(!is_kept(fits[[best]])))
+}, by = .(filter, sums, k, split, half)]
+
+half_start_dt[, .(cell = paste0(sum(agree), "/", .N, ", ", sum(lost), " lost")), by = .(filter, sums, k)] %>%
+  dcast(filter + sums ~ k, value.var = "cell") %>%
+  knitr::kable(caption = "Halves (of ten) in which both starts agree, and lost corners summed over the ten best fits")
+```
+
+
+# How many corners return in the other half?
+The best fits of the two halves are matched one to one by their gene profiles, on the `r length(shared_genes)` genes shared by the two filters.
+A corner is reproduced if r >= `r R_FOUND`. The two halves share no tumour.
+
+```{r}
+half_best <- job_dt[split > 0, .(id = id[which.min(loss)]), by = .(filter, sums, k, split, half)]
+
+compare_halves <- function(ids) {
+  profiles <- lapply(fits[ids], \(fit) fit$profile[, is_kept(fit)])
+  genes <- Reduce(intersect, lapply(profiles, rownames))
+  logs <- lapply(profiles, \(x) centred_log(x[genes, ]))
+  matched <- match_corners(logs[[1]], logs[[2]], method = "pearson")
+  all_r <- cor(t(logs[[1]]), t(logs[[2]]))
+  is_pair <- cbind(matched$corner, matched$match)[!is.na(matched$match), ]
+  all_r[is_pair] <- NA
+  list("matched" = matched$r[!is.na(matched$match)], "other" = all_r[!is.na(all_r)])
+}
+
+half_pairs <- half_best[, .(first = id[half == 1], second = id[half == 2]), by = .(filter, sums, k, split)]
+half_matches <- Map(\(x, y) compare_halves(c(x, y)), half_pairs$first, half_pairs$second)
+
+half_pairs[["reproduced"]] <- sapply(half_matches, \(x) sum(x$matched >= R_FOUND))
+half_pairs[["reproduced_0.3"]] <- sapply(half_matches, \(x) sum(x$matched >= 0.3))
+half_pairs[["reproduced_0.7"]] <- sapply(half_matches, \(x) sum(x$matched >= 0.7))
+half_pairs[["chance"]] <- sapply(half_matches, \(x) mean(x$other >= R_FOUND))
+half_pairs[["filter"]] <- factor(half_pairs[["filter"]], levels = names(gene_sets))
+half_pairs[["share"]] <- half_pairs[["reproduced"]] / half_pairs[["k"]]
+
+half_pairs[, .("other pairs with r >= 0.5" = mean(chance)), by = .(filter, sums)] %>%
+  knitr::kable(digits = 4, caption = "How often two corners that were not matched pass the threshold")
+```
+
+```{r, fig.width=10, fig.height=6}
+plot_reproduced <- function(y, label) {
+  ggplot(half_pairs, mapping = aes(x = k, y = .data[[y]], color = sums)) +
+    geom_point(size = 1, alpha = 0.6, position = position_dodge(width = 0.4)) +
+    stat_summary(geom = "line", fun = mean) +
+    facet_wrap(vars(filter)) +
+    scale_color_manual(values = SUM_COLORS) +
+    scale_x_continuous(breaks = K_RANGE) +
+    expand_limits(y = 0) +
+    labs(y = label, color = NULL)
+}
+
+plot_reproduced("reproduced", "reproduced corners") / plot_reproduced("share", "reproduced / k") +
+  plot_annotation(title = "Points are the five splits, lines their mean")
+```
+
+```{r}
+reproduced_dt <- half_pairs[, .(mean = mean(reproduced), se = sd(reproduced) / sqrt(.N)), by = .(filter, sums, k)]
+
+reproduced_dt[, .(cell = sprintf("%.1f (%.1f)", mean, se)), by = .(filter, sums, k)] %>%
+  dcast(filter + sums ~ k, value.var = "cell", fill = "") %>%
+  knitr::kable(caption = "Reproduced corners, mean of five splits (standard error)")
+```
+
+
+
+# Choice of k
+The rule was written down before the fits (`00_plan.md`): on the expressed genes, take the smallest k whose mean number of reproduced corners
+is within one standard error of the highest mean. Then check that no corner is lost in the best full fit and that at least half of the starts agree with it.
+
+```{r}
+choose_k <- function(count) {
+  half_pairs[, .(mean = mean(.SD[[1]]), se = sd(.SD[[1]]) / sqrt(.N)), by = .(filter, sums, k), .SDcols = count] %>%
+    `[`(order(k)) %>%
+    `[`(, .(k = k[mean >= max(mean) - se[which.max(mean)]][1], best_k = k[which.max(mean)], best_mean = max(mean)), by = .(filter, sums))
+}
+
+choice_dt <- choose_k("reproduced")
+choice_dt[["filter"]] <- as.character(choice_dt[["filter"]])
+choice_dt <- merge(choice_dt, start_dt[, .(filter, sums, k, lost_in_best, starts_agreeing)], by = c("filter", "sums", "k"))
+choice_dt[["check"]] <- ifelse(choice_dt$lost_in_best == 0 & choice_dt$starts_agreeing >= N_STARTS / 2, "passed", "failed")
+choice_dt[["k with r >= 0.3"]] <- choose_k("reproduced_0.3")[match(paste(choice_dt$filter, choice_dt$sums), paste(filter, sums)), k]
+choice_dt[["k with r >= 0.7"]] <- choose_k("reproduced_0.7")[match(paste(choice_dt$filter, choice_dt$sums), paste(filter, sums)), k]
+
+choice_dt[order(match(filter, names(gene_sets)), sums)] %>%
+  knitr::kable(digits = 1)
+```
+
+
+For Expression the rule returns k = 18, and k = 18 fails the check: its best fit lost three corners. No fallback had been fixed.
+After seeing this, and before opening any biology of the sweep, the biology report was set to the only k at which Expression passes the check, k = 12.
+
+
+# Which corners are stable?
+Each corner of the full fit on the expressed genes, at the k chosen for its sums, is looked up in both halves of every split.
+It is found in a split if r >= `r R_FOUND` in both halves. Only marker genes are shown here; what the corners mean is in the biology report.
+
+```{r}
+find_corners <- function(filter, sums, k) {
+  condition <- list(filter, sums, k)
+  best <- start_dt[condition, on = c("filter", "sums", "k"), best]
+  profile <- fits[[best]]$profile[, is_kept(fits[[best]])]
+  fold_change <- get_fold_change(profile)
+  share <- full_shares[[best]]
+
+  found_dt <- half_best[condition, on = c("filter", "sums", "k")] %>%
+    split(by = "id") %>%
+    lapply(function(job) {
+      half_fit <- fits[[job$id]]
+      half_profile <- half_fit$profile[, is_kept(half_fit)]
+      genes <- intersect(rownames(profile), rownames(half_profile))
+      matched <- match_corners(centred_log(profile[genes, ]), centred_log(half_profile[genes, ]), method = "pearson")
+      data.table(corner = colnames(profile), split = job$split, r = fcoalesce(matched$r, 0))
+    }) %>%
+    rbindlist() %>%
+    `[`(, .(r = min(r)), by = .(corner, split)) %>%
+    `[`(, .(splits_found = sum(r >= R_FOUND), median_r = median(r)), by = corner)
+
+  data.table(
+    filter,
+    sums,
+    k,
+    found_dt,
+    mass = fits[[best]]$mass[is_kept(fits[[best]])],
+    largest_tumour = apply(pmax(share, 0), 1, \(x) max(x) / sum(x)),
+    markers = apply(fold_change, 2, \(x) paste(names(sort(x, decreasing = T))[1:8], collapse = " "))
+  )
+}
+
+K_CHOSEN <- choice_dt[filter == "expressed"] %>%
+  with(setNames(k, sums))
+
+corner_dt <- names(SUMS) %>%
+  lapply(\(sums) find_corners("expressed", sums, K_CHOSEN[[sums]])) %>%
+  rbindlist()
+
+corner_dt[sums == "Expression", -c("filter", "sums", "k")][order(-splits_found, -median_r)] %>%
+  knitr::kable(digits = 2, caption = f("Expression, k = {K_CHOSEN[['Expression']]}"))
+corner_dt[sums == "Uniform", -c("filter", "sums", "k")][order(-splits_found, -median_r)] %>%
+  knitr::kable(digits = 2, caption = f("Uniform, k = {K_CHOSEN[['Uniform']]}"))
+```
+
+```{r}
+# the same lookup for every condition: corners found in at least four of five splits
+all_corner_dt <- Map(find_corners, start_dt$filter, start_dt$sums, start_dt$k) %>%
+  rbindlist()
+
+all_corner_dt[, .(cell = paste0(sum(splits_found >= 4), " (", sum(largest_tumour > 0.25), ")")), by = .(filter, sums, k)] %>%
+  dcast(filter + sums ~ k, value.var = "cell", fill = "") %>%
+  knitr::kable(caption = "Corners of the full fit found in at least four splits; in brackets, corners with more than 25% of their total in one tumour")
+```
+
+
+
+# Does the gene filter change the corners?
+Best full fits on all 502 tumours, compared between the two filters by corner shares over the same tumours.
+
+```{r}
+filter_dt <- CJ(sums = names(SUMS), k = K_RANGE, sorted = F) %>%
+  split(by = c("sums", "k")) %>%
+  lapply(function(x) {
+    ids <- start_dt[list(names(gene_sets), x$sums, x$k), on = c("filter", "sums", "k"), best]
+    r <- match_corners(full_shares[[ids[[1]]]], full_shares[[ids[[2]]]])$r
+    r <- r[!is.na(r)]
+    data.table(sums = x$sums, k = x$k, same = sum(r >= 0.7), median_r = median(r))
+  }) %>%
+  rbindlist()
+
+filter_dt[, .(cell = sprintf("%d (%.2f)", same, median_r)), by = .(sums, k)] %>%
+  dcast(sums ~ k, value.var = "cell") %>%
+  knitr::kable(caption = "Corners matched at r >= 0.7 between the two filters (median r of all matched corners)")
+```
+
+```{r}
+fwrite(half_pairs, file.path(REPORT_DIR, "sweep_half_pairs.csv"))
+fwrite(start_dt, file.path(REPORT_DIR, "sweep_starts.csv"))
+fwrite(all_corner_dt, file.path(REPORT_DIR, "sweep_corners.csv"))
+fwrite(choice_dt, file.path(REPORT_DIR, "sweep_choice.csv"))
+fwrite(spectrum_dt, file.path(REPORT_DIR, "sweep_singular_values.csv"))
+fwrite(subspace_dt, file.path(REPORT_DIR, "sweep_subspace.csv"))
+fwrite(filter_dt, file.path(REPORT_DIR, "sweep_filter_pairs.csv"))
+```
+
+
+
+# Session
+```{r}
+sessionInfo()
+```

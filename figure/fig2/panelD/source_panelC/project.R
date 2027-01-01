@@ -6,7 +6,7 @@ suppressPackageStartupMessages({
   library(data.table)
   library(GeneralDualSimplex)
 })
-source("figure/fig1/simulation_helpers.R")
+source("figure/shared/simulation_helpers.R")
 
 read_seed_one <- function(archive) {
   saved <- readRDS(archive)

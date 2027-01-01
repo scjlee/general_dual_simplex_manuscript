@@ -52,6 +52,6 @@ key <- ggplot(kd, aes(x, 0, colour = type)) + geom_segment(aes(xend = x + 4, yen
   scale_colour_manual(values = COL) + scale_linetype_manual(values = c("solid", "solid", "22")) + scale_shape_manual(values = c(16, 16, 1)) + scale_size_manual(values = c(0.8, 0.8, 1.4)) + scale_x_continuous(limits = c(0, 50), expand = c(0, 0)) + theme_void() + theme(legend.position = "none")
 
 place <- \(plot, x, y, w, h) print(plot, vp = grid::viewport(x = unit(x, "mm"), y = unit(138 - y, "mm"), width = unit(w, "mm"), height = unit(h, "mm"), just = c("left", "top")))
-dir.create("out/fig4A_svg", showWarnings = F, recursive = T); svglite::svglite("out/fig4A_svg/raw.svg", width = 180 / 25.4, height = 138 / 25.4, fix_text_size = F)
+dir.create("out/figures/fig4A/svg", showWarnings = F, recursive = T); svglite::svglite("out/figures/fig4A/svg/raw.svg", width = 180 / 25.4, height = 138 / 25.4, fix_text_size = F)
 grid::grid.newpage(); place(pA1, 1, 6, 111, 39); place(pA2, 116, 6, 63, 39); place(pB, 1, 52, 78, 41); place(pC1, 84, 52, 49, 37.5); place(pC2, 133, 52, 46, 37.5)
 place(key, 109, 90, 50, 3); place(pD, 1, 99, 178, 38); invisible(dev.off())

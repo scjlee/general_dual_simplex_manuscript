@@ -1,0 +1,6 @@
+# Side check (not in the plan): do QVF and Homoskedastic sums avoid the choice? Subspace score, in vitro.
+source("analysis/dream/fun.R"); I <- readRDS(file.path(out, "input_s.rds")); g <- I$anno$coding & !I$anno$MT
+J <- CJ(unit = c("counts", "TPM"), set = c("all", "coding0", "coding1", "paper"), dataset = paste0("DS", 1:4), type = c("QVF", "homoskedastic"), sorted = FALSE)
+A <- rbindlist(mclapply(seq_len(nrow(J)), function(i) { n <- J$dataset[i]; V <- I$V[[n]]; D <- mean(colSums(I$counts[, colnames(V)])); if (J$unit[i] == "counts") { V <- I$counts[, colnames(V)]; V <- sweep(V, 2, colSums(V), "/") * D }; s <- colSums(V[g, ]); H <- I$H[[n]]; Y <- V[I$sets[[n]][[J$set[i]]] & rowSums(V) > 0, ]
+  q <- tryCatch(suppressWarnings(project(Y, J$type[i], nrow(H))), error = function(e) conditionMessage(e)); if (is.character(q)) { cat(J[i, paste(unit, set, dataset, type)], q, "\n"); return(NULL) }; data.table(J[i], cell = rownames(H), adj = subspace_r2(h_space(q, s / mean(s)), H)[, "adj"]) }, mc.cores = 5, mc.preschedule = FALSE)); fwrite(A, file.path(res, "qvf_side_check.csv"))
+print(dcast(A, unit + set ~ type, value.var = "adj", fun.aggregate = function(x) round(median(x), 2))); print(dcast(A, unit + set + type ~ dataset, value.var = "adj", fun.aggregate = function(x) round(mean(x), 2)))

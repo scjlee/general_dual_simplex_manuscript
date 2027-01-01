@@ -1,0 +1,748 @@
+---
+title: "TCGA-HNSC: choice of k and the plate effect"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-25"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+REPORT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc", "tables")
+DATA_DIR <- file.path(PROJ_DIR, "data")
+SWEEP_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/stability")  # splits
+REGEX_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/informative-genes")  # fits with the regex filter alone
+FILTER_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/expression-filter")  # fits with the suggested filter
+BIO_DIR <- file.path(DATA_DIR, "kleverov2026", "paper_repo", "data", "HNSC", "biomedical")
+
+N_CORES <- 5
+K <- 10
+K_MAX <- 20
+N_SPLITS <- 5
+N_STARTS <- 4
+N_PERMUTATIONS <- 1000
+MIN_PLATE <- 8  # smaller plates are left out of the plate R2
+DOMINANT_GENES <- c("FDCSP", "FABP4")  # found by `remove_dominant_genes` in the expression-filter report
+
+SUM_COLORS <- c("Unscaled" = "#595959", "Uniform" = "#D55E00", "Expression" = "#009E73")
+FILTER_NAMES <- c("regex" = "regex filter", "suggested" = "regex filter, without FDCSP and FABP4")
+
+
+source(file.path(PROJ_DIR, "analysis/tcga-hnsc/shared/hnsc_functions.R"))
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic())
+```
+
+
+# Summary
+
+- **k = 10 does not come from the scree plot.** The normalized singular values fall smoothly, with no clear drop between 6 and 20. k = 10 is 12 minus the two single-gene corners; only k = 10, 11 and 12 were tried with this filter.
+  Between halves of the tumours, each further dimension adds about 0.5 to 0.7 of a shared dimension up to k = 16 and about 0.3 after that, so the data do not exclude k from 11 to 16.
+- **The plate effect** of a corner is the adjusted R2 of the ranked shares on the sequencing plate. It is 0.31 for corner 4 and at most 0.05 for the other nine (95% limit after shuffling: 0.02).
+- **Corner 4 is linked to RNA quality and to one plate.** Its share correlates with RNA integrity (RIN) at -0.46, and at -0.39 within plates. On plate A31N its median share is 0.42, against 0.08 on the other plates,
+  and it is also higher there when tumours of the same hospital are compared. The plate R2 stays at 0.27 without A31N, so this plate is not the whole effect.
+- **Plates differ in the patients they hold:** hospital, tumour site, HPV, stage, node status, grade and RIN differ between plates; sex, age, purity and leukocyte fraction do not (5% after correction).
+  Patient variables alone explain 5% of corner 4. After patient variables, RNA quality and hospital the plate still adds 12 points (33% to 45%).
+- **Distance to zero against distance to the plane** shows FDCSP and FABP4 as separate points: far from zero (ranks 3 and 1), and FDCSP close to the plane.
+- **Quantile filter on either distance** (one pass, k = 10): 99.9% removes 26 genes, among them FDCSP and FABP4, and 9 muscle genes; 99.5% removes 134 genes, half of them muscle genes (68).
+  After either filter no gene holds more than 16% of a dimension, as after removing FDCSP and FABP4 alone. Neither filter weakens corner 4. The filtered data were not refitted.
+- **The group in the upper middle of that plot is skeletal muscle.** Of 159 genes in the gate, 151 belong to the muscle corner (corner 10), 6 to the mucosal corner and 2 to others. They form the ray along dimension 3.
+  The muscle share is above 10% in 20 of 147 tongue tumours and in 3 of 355 others, consistent with tongue muscle in the specimen.
+
+Limits: TCGA records do not show why A31N differs. The halves used for stability share the same plates, so a technical corner can be reproduced too. This report uses stored fits; nothing was refitted.
+
+To rerun from the repository root, after the expression-filter report (under one minute):
+
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/tcga-hnsc/reports/261225_TCGA-HNSC_rank-and-plate.Rmd", output_dir = "out/tcga-hnsc/reports")'`
+
+
+# Data
+`gene_regex_filter` is the one of the expression-filter report; its result is read from the stored fits.
+
+```{r}
+expr_mtx <- file.path(DATA_DIR, "kleverov2026", "large", "x", "HNSC.Rda") %>%  # TPM matrix of Kleverov et al.
+  readRDS() %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+tumours <- colnames(expr_mtx)[substr(colnames(expr_mtx), 14, 15) == "01"]
+
+regex_genes <- file.path(REGEX_DIR, "fits", "informative_Expression_0_1_12_1.rds") %>%
+  readRDS() %>%
+  `[[`("profile") %>%
+  rownames()
+gene_sets <- list(
+  "regex" = regex_genes,
+  "suggested" = setdiff(regex_genes, DOMINANT_GENES)
+)
+tumour_mtx <- expr_mtx[regex_genes, tumours]
+rm(expr_mtx)
+sapply(gene_sets, length)
+```
+
+
+
+# Normalized singular values
+As in Figures 1 and 3: each singular value is divided by $\lVert Z \rVert_F^2 - 1$, the total variance of the standardized matrix without its trivial first component.
+For the unscaled matrix all singular values are first divided by the largest.
+
+```{r}
+get_scaled_spectrum <- function(genes, type) {
+  x <- project_expression(tumour_mtx[genes, ], type = type, k = K_MAX)
+  data.table(i = 2:K_MAX, sigma = x$projection$sigma[2:K_MAX], normalized = x$projection$sigma[2:K_MAX] / x$inertia)
+}
+
+get_unscaled_spectrum <- function(genes) {
+  d <- sqrt(svd(crossprod(tumour_mtx[genes, ]), nu = 0, nv = 0)$d)
+  d <- d / d[[1]]
+  data.table(i = 2:K_MAX, sigma = d[2:K_MAX], normalized = d[2:K_MAX] / sum(d[-1]^2))
+}
+
+spectrum_dt <- lapply(gene_sets, function(genes) {
+  rbindlist(
+    list(
+      "Unscaled" = get_unscaled_spectrum(genes),
+      "Uniform" = get_scaled_spectrum(genes, "uniform"),
+      "Expression" = get_scaled_spectrum(genes, "expression")
+    ),
+    idcol = "sums"
+  )
+}) %>%
+  rbindlist(idcol = "filter")
+spectrum_dt[["sums"]] <- factor(spectrum_dt[["sums"]], levels = names(SUM_COLORS))
+```
+
+```{r scree, fig.width=9, fig.height=6.5, dpi=200}
+ratio_dt <- spectrum_dt[, .(k = i[-.N], ratio = sigma[-1] / sigma[-.N]), by = .(filter, sums)]
+label_filter <- as_labeller(FILTER_NAMES)
+
+scree_plot <- ggplot(spectrum_dt, mapping = aes(x = i, y = normalized, color = sums)) +
+  geom_vline(xintercept = K, linetype = "dashed", color = "gray60") +
+  geom_line() +
+  geom_point(size = 1.5) +
+  facet_wrap(vars(filter), labeller = label_filter) +
+  scale_color_manual(values = SUM_COLORS) +
+  scale_x_continuous(breaks = seq(2, K_MAX, 2)) +
+  expand_limits(y = 0) +
+  labs(x = "i", y = "Normalized singular value", color = NULL)
+
+ratio_plot <- ggplot(ratio_dt, mapping = aes(x = k, y = ratio, color = sums)) +
+  geom_vline(xintercept = K, linetype = "dashed", color = "gray60") +
+  geom_line() +
+  geom_point(size = 1.5) +
+  facet_wrap(vars(filter), labeller = label_filter) +
+  scale_color_manual(values = SUM_COLORS) +
+  scale_x_continuous(breaks = seq(2, K_MAX, 2)) +
+  labs(x = "k", y = "Singular value k+1 / k", color = NULL, title = "A clear rank would show as one low point")
+
+scree <- scree_plot / ratio_plot +
+  plot_layout(guides = "collect") +
+  plot_annotation(title = "502 primary tumours; the dashed line marks k = 10")
+scree
+ggsave(file.path(dirname(REPORT_DIR), "plots", "reports", "scree_expression_filter.png"), scree, width = 9, height = 6.5, dpi = 200)
+```
+
+```{r}
+spectrum_dt[filter == "suggested"] %>%
+  dcast(i ~ sums, value.var = "normalized") %>%
+  knitr::kable(digits = 4, caption = "Normalized singular values, suggested filter")
+
+ratio_dt[filter == "suggested" & k >= 5] %>%
+  dcast(k ~ sums, value.var = "ratio") %>%
+  knitr::kable(digits = 3, caption = "Singular value k+1 divided by singular value k, suggested filter")
+```
+
+Dimensions that both halves of the tumours share, Expression sums, mean of the five stratified splits: sum of squared canonical correlations of dimensions 2 to k.
+`gain` is what dimension k adds; 1 would be a fully shared dimension.
+
+```{r}
+split_dt <- fread(file.path(SWEEP_DIR, "splits.csv"))
+
+count_shared <- function(genes, split_now) {
+  first <- split_dt[split == split_now, tumour]
+  halves <- list(first, setdiff(tumours, first)) %>%
+    lapply(\(members) project_expression(tumour_mtx[genes, members], type = "expression", k = K_MAX))
+  common <- intersect(names(halves[[1]]$a), names(halves[[2]]$a))
+  axes <- lapply(halves, \(x) t(x$projection$Phi[2:K_MAX, common]) * sqrt(x$projection$r[match(common, names(x$a))]))
+  squared <- crossprod(axes[[1]], axes[[2]])^2
+  data.table(k = 2:K_MAX, shared = sapply(1:(K_MAX - 1), \(j) sum(squared[1:j, 1:j])))
+}
+
+shared_dt <- mclapply(1:N_SPLITS, \(s) count_shared(gene_sets[["suggested"]], s), mc.cores = N_CORES) %>%
+  rbindlist(idcol = "split") %>%
+  `[`(, .(shared = mean(shared), se = sd(shared) / sqrt(.N)), by = k)
+shared_dt[["maximum"]] <- shared_dt[["k"]] - 1
+shared_dt[["part"]] <- shared_dt[["shared"]] / shared_dt[["maximum"]]
+shared_dt[["gain"]] <- shared_dt[["shared"]] - shift(shared_dt[["shared"]], fill = 0)
+knitr::kable(shared_dt, digits = 2)
+```
+
+
+
+# What is known about each plate
+The plate is in characters 22 to 25 of the TCGA barcode of the RNA aliquot, the hospital (tissue source site) in characters 6 and 7.
+Shipment date and RNA quality come from the biospecimen tables of TCGA, matched by aliquot and by RNA extract.
+
+```{r}
+read_biospecimen <- function(name) {
+  file.path(BIO_DIR, f("nationwidechildrens.org_biospecimen_{name}_hnsc.txt")) %>%
+    fread(na.strings = c("", "[Not Available]", "[Not Applicable]", "[Unknown]", "[Not Evaluated]")) %>%
+    `[`(-1)
+}
+aliquot_dt <- read_biospecimen("aliquot")
+extract_dt <- read_biospecimen("analyte")
+
+meta_dt <- fread(file.path(REPORT_DIR, "sample_meta.csv"), na.strings = c("", "NA"))[match(tumours, barcode)]
+meta_dt[["plate"]] <- substr(tumours, 22, 25)
+meta_dt[["hospital"]] <- substr(tumours, 6, 7)
+meta_dt[["shipped"]] <- as.Date(aliquot_dt[match(tumours, bcr_aliquot_barcode), date_of_shipment])
+meta_dt[["RIN"]] <- as.numeric(extract_dt[match(substr(tumours, 1, 20), bcr_analyte_barcode), rinvalue])
+meta_dt[["ratio_28S_18S"]] <- as.numeric(extract_dt[match(substr(tumours, 1, 20), bcr_analyte_barcode), ratio_28s_18s])
+meta_dt[["HPV"]] <- sub("HNSC_", "", meta_dt[["SUBTYPE"]])
+meta_dt[["stage"]] <- sub("^STAGE (IV|III|II|I)[ABC]?$", "\\1", meta_dt[["AJCC_PATHOLOGIC_TUMOR_STAGE"]])
+meta_dt[["node"]] <- substr(meta_dt[["PATH_N_STAGE"]], 1, 2)
+
+plate_dt <- meta_dt[, .(
+  shipped = min(shipped),
+  tumours = .N,
+  hospitals = uniqueN(hospital),
+  largest_hospital = 100 * max(table(hospital)) / .N,
+  RIN = median(RIN),
+  HPV_pos = 100 * mean(HPV == "HPV+", na.rm = T),
+  female = 100 * mean(SEX == "Female", na.rm = T),
+  age = median(as.numeric(AGE), na.rm = T),
+  stage_IV = 100 * mean(stage == "IV", na.rm = T),
+  oral = 100 * mean(site == "oral", na.rm = T),
+  larynx = 100 * mean(site == "larynx", na.rm = T),
+  purity = median(purity, na.rm = T)
+), by = plate][order(shipped)]
+knitr::kable(plate_dt, digits = c(rep(0, 5), 1, rep(0, 6), 2), caption = "Plates in order of shipment; percentages except tumours, hospitals, RIN, age and purity")
+
+lapply(meta_dt[, .(HPV, SEX, stage, node, GRADE, site)], \(x) as.data.table(table(value = x, useNA = "ifany"))) %>%
+  rbindlist(idcol = "variable") %>%
+  knitr::kable(caption = "Categories")
+```
+
+Which variables differ between plates? Plates with at least `r MIN_PLATE` tumours. For categories: Cramer's V with bias correction, p by simulation. For numbers: adjusted R2 of the ranks on the plate, p of the Kruskal-Wallis test.
+
+```{r}
+has_plate <- meta_dt$plate %in% plate_dt[tumours >= MIN_PLATE, plate]
+sum(has_plate)
+kept_dt <- meta_dt[has_plate]
+
+test_category <- function(x) {
+  tab <- table(x, kept_dt$plate)
+  tab <- tab[rowSums(tab) > 0, ]
+  set.seed(1)
+  test <- chisq.test(tab, simulate.p.value = T, B = 10000)
+  n <- sum(tab)
+  size <- dim(tab) - 1
+  phi <- max(0, test$statistic / n - prod(size) / (n - 1))
+  corrected <- dim(tab) - size^2 / (n - 1)
+  data.table(measure = "Cramer's V", value = sqrt(phi / min(corrected - 1)), p = test$p.value)
+}
+
+test_number <- function(x) {
+  ok <- !is.na(x)
+  data.table(
+    measure = "adjusted R2",
+    value = summary(lm(rank(x[ok]) ~ kept_dt$plate[ok]))$adj.r.squared,
+    p = kruskal.test(x[ok], factor(kept_dt$plate[ok]))$p.value
+  )
+}
+
+association_dt <- rbind(
+  rbindlist(lapply(kept_dt[, .(hospital, site, HPV, sex = SEX, stage, node, grade = GRADE)], test_category), idcol = "variable"),
+  rbindlist(lapply(kept_dt[, .(RIN, ratio_28S_18S, age = AGE, purity, leukocyte)], test_number), idcol = "variable")
+)
+association_dt[["p_BH"]] <- p.adjust(association_dt[["p"]], method = "BH")
+association_dt[, .(variable, measure, value, p = signif(p, 2), p_BH = signif(p_BH, 2))] %>%
+  knitr::kable(digits = c(0, 0, 2, 6, 6))
+```
+
+
+
+# How the plate effect of a corner is measured
+For each corner the shares of the tumours are turned into ranks. A linear model with one mean per plate then predicts the rank. `plate` is its adjusted R2: the part of the variation in ranks that lies between plates,
+corrected for the number of plates. 0 means that plates do not differ, 1 that the plate fixes the rank. `null_95` is the 95th percentile after shuffling the plates `r N_PERMUTATIONS` times.
+
+- `hospital`: the same with the hospital instead of the plate (hospitals with fewer than `r MIN_PLATE` tumours together);
+- `plate_within`: shuffling only within hospitals, p-value: do plates differ among tumours of the same hospital?
+- `RIN`: Spearman correlation of the share with RNA integrity.
+
+```{r}
+best_dt <- data.table(path = file.path(FILTER_DIR, "fits", f("dominant-k-{K}_0_1_{1:N_STARTS}.rds")))
+fit <- best_fit(lapply(best_dt$path, readRDS))
+stopifnot(identical(sort(rownames(fit$profile)), sort(gene_sets[["suggested"]])), all(is_kept(fit)))
+share <- get_share(fit)[, has_plate]
+
+get_R2 <- function(y, ...) summary(lm(rank(y) ~ ., data = data.frame(...)))$adj.r.squared
+
+hospital_size <- table(kept_dt$hospital)
+kept_dt[["hospital_group"]] <- fifelse(kept_dt$hospital %in% names(which(hospital_size >= MIN_PLATE)), kept_dt$hospital, "other")
+
+shuffle_within <- function(x, group) ave(seq_along(x), group, FUN = \(i) i[sample.int(length(i))]) %>% `[`(x, .)
+
+measure_plate <- function(corner) {
+  y <- share[corner, ]
+  observed <- get_R2(y, plate = kept_dt$plate)
+  set.seed(1)
+  free <- replicate(N_PERMUTATIONS, get_R2(y, plate = sample(kept_dt$plate)))
+  within <- replicate(N_PERMUTATIONS, get_R2(y, plate = shuffle_within(kept_dt$plate, kept_dt$hospital)))
+  data.table(
+    corner,
+    plate = observed,
+    null_95 = quantile(free, 0.95),
+    p = (1 + sum(free >= observed)) / (1 + N_PERMUTATIONS),
+    hospital = get_R2(y, hospital = kept_dt$hospital_group),
+    plate_within = (1 + sum(within >= observed)) / (1 + N_PERMUTATIONS),
+    RIN = cor(y, kept_dt$RIN, method = "spearman")
+  )
+}
+effect_dt <- mclapply(seq_len(K), measure_plate, mc.cores = N_CORES) %>%
+  rbindlist()
+effect_dt[["markers"]] <- get_fold_change(fit$profile) %>%
+  apply(2, \(x) paste(names(sort(-x))[1:4], collapse = " "))
+knitr::kable(effect_dt, digits = c(0, 2, 2, 4, 2, 4, 2, 0))
+```
+
+
+## Do other variables explain the plate effect of corner 4?
+Adjusted R2 of the ranked share of corner 4. Variables are added in order; missing values form their own category, a missing age gets the median.
+
+```{r}
+TECHNICAL <- 4
+y <- share[TECHNICAL, ]
+as_category <- \(x) fcoalesce(as.character(x), "missing")
+patient_vars <- kept_dt[, .(HPV, SEX, AGE = fcoalesce(as.numeric(AGE), median(AGE, na.rm = T)), stage, node, GRADE, site)] %>%
+  lapply(\(x) if (is.numeric(x)) x else as_category(x)) %>%
+  as.data.frame()
+quality_vars <- kept_dt[, .(RIN, ratio_28S_18S)]
+hospital <- kept_dt$hospital_group
+plate <- kept_dt$plate
+
+data.table(
+  model = c(
+    "plate", "RIN and 28S/18S", "patient variables", "hospital",
+    "patient variables + RNA quality + hospital", "patient variables + RNA quality + hospital + plate"
+  ),
+  R2 = c(
+    get_R2(y, plate), get_R2(y, quality_vars), get_R2(y, patient_vars), get_R2(y, hospital),
+    get_R2(y, patient_vars, quality_vars, hospital), get_R2(y, patient_vars, quality_vars, hospital, plate)
+  )
+) %>%
+  knitr::kable(digits = 2)
+
+anova(
+  lm(rank(y) ~ ., data = data.frame(patient_vars, quality_vars, hospital)),
+  lm(rank(y) ~ ., data = data.frame(patient_vars, quality_vars, hospital, plate))
+)
+```
+
+```{r plate, fig.width=9, fig.height=6, dpi=200}
+draw_dt <- kept_dt[, .(plate = factor(plate, levels = plate_dt$plate), RIN, share = y)]
+box <- list(
+  geom_boxplot(outlier.shape = NA, fill = "gray92", color = "gray40"),
+  geom_jitter(width = 0.2, height = 0, size = 0.6, alpha = 0.6, color = "#2A78D6"),
+  labs(x = NULL)
+)
+plate_plot <- (ggplot(draw_dt, mapping = aes(x = plate, y = share)) + box + labs(y = "Share of corner 4")) /
+  (ggplot(draw_dt, mapping = aes(x = plate, y = RIN)) + box + labs(x = "Plate, in order of shipment", y = "RNA integrity (RIN)")) +
+  plot_annotation(title = "Corner 4 and RNA integrity by plate")
+plate_plot
+ggsave(file.path(dirname(REPORT_DIR), "plots", "reports", "plate_corner4.png"), plate_plot, width = 9, height = 6, dpi = 200)
+```
+
+One plate, A31N, stands out. Is this one plate the whole effect, and does it hold for tumours of the same hospital? Added after seeing the plot.
+
+```{r}
+corner_dt <- kept_dt[, .(plate, hospital, RIN, share = y)]
+is_other <- corner_dt$plate != "A31N"
+data.table(
+  measure = c("median share, A31N", "median share, other plates", "plate R2 without A31N", "RIN correlation without A31N", "RIN correlation within plates (ranks centred per plate)"),
+  value = c(
+    median(corner_dt[!is_other, share]),
+    median(corner_dt[is_other, share]),
+    get_R2(y[is_other], plate[is_other]),
+    cor(y[is_other], kept_dt$RIN[is_other], method = "spearman"),
+    corner_dt[, cor(rank(share) - ave(rank(share), plate), rank(RIN) - ave(rank(RIN), plate))]
+  )
+) %>%
+  knitr::kable(digits = 2)
+
+corner_dt[hospital %in% corner_dt[plate == "A31N", hospital], .(
+  tumours_A31N = sum(plate == "A31N"),
+  tumours_other = sum(plate != "A31N"),
+  median_A31N = median(share[plate == "A31N"]),
+  median_other = median(share[plate != "A31N"])
+), by = hospital][order(-tumours_A31N)] %>%
+  knitr::kable(digits = 2, caption = "Share of corner 4 by hospital, on plate A31N and on the other plates")
+```
+
+
+# Distance to the plane and distance to zero
+The two diagnostics of the DualSimplex package (`calc_dist_from_truncated_svd`, commit 089c982), for the genes and the tumours, written for any row and column sums:
+
+- `zero_distance`: distance of a point to the origin within dimensions 2 to k, $\sqrt{\sum_{i=2}^{k} \sigma_i^2 \Phi_{ig}^2}$;
+- `plane_distance`: distance of a point to the plane of the first k dimensions, $\sqrt{\sum_{i>k} \sigma_i^2 \Phi_{ig}^2}$.
+
+For tumours $\Psi$ replaces $\Phi$. With uniform sums these are the distances of the package up to a constant factor. k = `r K` in both rows, so only the two genes differ.
+
+```{r}
+get_distances <- function(genes) {
+  x <- tumour_mtx[genes, ]
+  projection <- project_expression(x, type = "expression", k = K)$projection
+  scaling <- ScaleDSO(x, type = "expression", max_iterations = 5000L, tolerance = 1e-8)
+  Z <- as.matrix(scaling$scale(x)) %>%
+    `/`(sqrt(projection$r)) %>%
+    sweep(MARGIN = 2, STATS = sqrt(projection$c), FUN = `/`)
+
+  measure <- function(coords, total, weight, names) {
+    zero <- colSums((projection$sigma[2:K] * coords[2:K, ])^2)
+    data.table(name = names, weight, zero_distance = sqrt(zero), plane_distance = sqrt(pmax(total / weight - 1 - zero, 0)))
+  }
+  list(
+    "genes" = measure(projection$Phi, rowSums(Z^2), projection$r, rownames(x)),
+    "tumours" = measure(projection$Psi, colSums(Z^2), projection$c, colnames(x))
+  )
+}
+distances <- lapply(gene_sets, get_distances)
+
+# check: weighted squared distances add up to the total variance of the standardized matrix
+sapply(distances, \(d) sapply(d, \(x) sum(x$weight * (x$zero_distance^2 + x$plane_distance^2))))
+sapply(gene_sets, \(genes) project_expression(tumour_mtx[genes, ], type = "expression", k = K)$inertia)
+```
+
+```{r distances, fig.width=9, fig.height=8, dpi=200}
+mean_TPM <- rowMeans(tumour_mtx)
+SHOWN <- c(DOMINANT_GENES, "KRT1", "KRT13", "COL1A1", "IFNG", "ACTA1", "UGT1A1", "ROMO1")
+
+plot_genes <- function(filter) {
+  dt <- distances[[filter]]$genes
+  dt[["TPM"]] <- mean_TPM[dt$name]
+  ggplot(dt[order(TPM)], mapping = aes(x = plane_distance, y = zero_distance)) +
+    ggrastr::geom_point_rast(aes(color = TPM), size = 0.4) +
+    geom_point(data = dt[name %in% SHOWN], shape = 21, size = 2) +
+    geom_text(data = dt[name %in% SHOWN], aes(label = name, vjust = fifelse(name == "UGT1A1", -0.7, 0.5)), size = 3, hjust = -0.15) +
+    scale_color_gradient(low = "#CDE2FB", high = "#0D366B", trans = "log10", name = "Mean TPM") +
+    scale_x_log10() +
+    scale_y_log10() +
+    labs(x = "Distance to the plane", y = "Distance to zero", title = f("Genes: {FILTER_NAMES[[filter]]}")) +
+    theme(plot.title = element_text(size = 10))
+}
+
+plot_tumours <- function(filter) {
+  dt <- distances[[filter]]$tumours
+  dt[["RIN"]] <- meta_dt$RIN
+  ggplot(dt, mapping = aes(x = plane_distance, y = zero_distance)) +
+    geom_point(aes(color = RIN), size = 1) +
+    scale_color_gradient(low = "#0D366B", high = "#B7D3F6") +
+    scale_x_log10() +
+    scale_y_log10() +
+    labs(x = "Distance to the plane", y = "Distance to zero", title = "Tumours") +
+    theme(plot.title = element_text(size = 10))
+}
+
+distance_plot <- (plot_genes("regex") | plot_tumours("regex")) / (plot_genes("suggested") | plot_tumours("suggested")) +
+  plot_annotation(title = "Expression sums, k = 10")
+distance_plot
+ggsave(file.path(dirname(REPORT_DIR), "plots", "reports", "zero_plane_distance.png"), distance_plot, width = 9, height = 8, dpi = 200)
+```
+
+Where do the two dominant genes and the markers lie? Quantile of each distance among all genes (1 is the farthest); `part_of_plane` is the mass-weighted part of dimensions 2 to k that the gene holds.
+
+```{r}
+place_genes <- function(filter) {
+  dt <- distances[[filter]]$genes
+  dt[["zero_quantile"]] <- frank(dt$zero_distance) / nrow(dt)
+  dt[["plane_quantile"]] <- frank(dt$plane_distance) / nrow(dt)
+  dt[["zero_rank"]] <- frank(-dt$zero_distance)
+  dt[["part_of_plane"]] <- dt$weight * dt$zero_distance^2 / sum(dt$weight * dt$zero_distance^2)
+  dt[["mean_TPM"]] <- mean_TPM[dt$name]
+  dt
+}
+place_dt <- place_genes("regex")
+place_dt[match(SHOWN, name), .(name, mean_TPM, zero_rank, zero_quantile, plane_quantile, part_of_plane)] %>%
+  knitr::kable(digits = c(0, 1, 0, 3, 3, 3), caption = "Regex filter; rank 1 is the farthest from zero")
+place_dt[order(-part_of_plane)][1:15, .(name, mean_TPM, zero_quantile, plane_quantile, part_of_plane)] %>%
+  knitr::kable(digits = c(0, 1, 3, 3, 3), caption = "Regex filter: genes that hold most of dimensions 2 to 10")
+
+place_dt[, .(
+  cor_TPM_plane = cor(mean_TPM, plane_distance, method = "spearman"),
+  cor_TPM_zero = cor(mean_TPM, zero_distance, method = "spearman"),
+  cor_zero_plane = cor(zero_distance, plane_distance, method = "spearman")
+)] %>%
+  knitr::kable(digits = 2)
+```
+
+What would a quantile filter remove? Markers (of 100) of each corner of the suggested k = 10 fit among the 5% of genes farthest from zero or from the plane, and the median quantiles.
+
+```{r}
+place_dt <- place_genes("suggested")
+fold_change <- get_fold_change(fit$profile)
+marker_dt <- lapply(seq_len(K), function(j) {
+  markers <- names(sort(fold_change[, j], decreasing = T))[1:100]
+  x <- place_dt[match(markers, name)]
+  data.table(
+    corner = j,
+    far_from_zero = sum(x$zero_quantile > 0.95),
+    far_from_plane = sum(x$plane_quantile > 0.95),
+    median_zero_quantile = median(x$zero_quantile),
+    median_plane_quantile = median(x$plane_quantile),
+    markers = paste(markers[1:4], collapse = " ")
+  )
+}) %>%
+  rbindlist()
+knitr::kable(marker_dt, digits = 2)
+
+tumour_dt <- distances[["suggested"]]$tumours
+tumour_dt[["RIN"]] <- meta_dt$RIN
+tumour_dt[["corner_4"]] <- get_share(fit)[4, ]
+tumour_dt[, .(
+  zero_RIN = cor(zero_distance, RIN, method = "spearman"),
+  plane_RIN = cor(plane_distance, RIN, method = "spearman"),
+  zero_corner_4 = cor(zero_distance, corner_4, method = "spearman"),
+  plane_corner_4 = cor(plane_distance, corner_4, method = "spearman")
+)] %>%
+  knitr::kable(digits = 2, caption = "Tumours: Spearman correlations")
+```
+
+
+
+# Quantile filter on either distance
+The filter used before: a gene is removed if its distance to zero or its distance to the plane is above the given quantile. Regex-filtered genes, Expression sums, k = `r K`, one pass.
+
+```{r quantile_filter, fig.width=9, fig.height=5, dpi=200}
+QUANTILES <- c(0.995, 0.999)
+REASONS <- c("distance to zero", "distance to the plane", "both")
+REASON_COLORS <- setNames(c("#2A78D6", "#EB6834", "#1BAF7A"), REASONS)
+
+gene_dt <- place_genes("regex")
+fold_change_all <- get_fold_change(fit$profile)
+gene_dt[["corner"]] <- max.col(fold_change_all)[match(gene_dt$name, rownames(fold_change_all))]  # corner with the highest profile
+
+limits <- lapply(setNames(QUANTILES, QUANTILES), \(q) sapply(gene_dt[, .(zero_distance, plane_distance)], quantile, probs = q, names = F))
+get_reason <- function(limit) {
+  far_zero <- gene_dt$zero_distance > limit[["zero_distance"]]
+  far_plane <- gene_dt$plane_distance > limit[["plane_distance"]]
+  fcase(far_zero & far_plane, "both", far_zero, "distance to zero", far_plane, "distance to the plane")
+}
+reasons <- lapply(limits, get_reason)
+
+plot_filter <- function(q) {
+  dt <- copy(gene_dt)
+  dt[["reason"]] <- factor(reasons[[q]], levels = REASONS)
+  limit <- limits[[q]]
+  ggplot(dt[order(!is.na(reason))], mapping = aes(x = plane_distance, y = zero_distance)) +
+    ggrastr::geom_point_rast(aes(color = reason), size = 0.5, show.legend = T) +
+    geom_hline(yintercept = limit[["zero_distance"]], linetype = "dashed", color = "gray40") +
+    geom_vline(xintercept = limit[["plane_distance"]], linetype = "dashed", color = "gray40") +
+    geom_point(data = dt[name %in% c(DOMINANT_GENES, "ACTA1", "KRT13", "KRT4")], shape = 21, size = 2) +
+    geom_text(data = dt[name %in% c(DOMINANT_GENES, "ACTA1", "KRT13", "KRT4")], aes(label = name), size = 3, hjust = -0.15) +
+    scale_color_manual(values = REASON_COLORS, na.value = "gray80", breaks = REASONS, drop = F) +
+    scale_x_log10() +
+    scale_y_log10() +
+    labs(x = "Distance to the plane", y = "Distance to zero", color = "Removed by", title = f("{100 * as.numeric(q)}% quantile: {sum(!is.na(dt$reason))} genes removed")) +
+    guides(color = guide_legend(override.aes = list(size = 2)))
+}
+filter_plot <- wrap_plots(lapply(names(limits), plot_filter)) +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "bottom", plot.title = element_text(size = 11))
+filter_plot
+ggsave(file.path(dirname(REPORT_DIR), "plots", "reports", "quantile_filter.png"), filter_plot, width = 9, height = 5, dpi = 200)
+```
+
+```{r}
+for (q in names(limits)) {
+  cat("\n", q, "\n")
+  for (reason in REASONS) {
+    x <- gene_dt[which(reasons[[q]] == reason)]
+    cat(f("{reason} ({nrow(x)}): {paste(x[order(-zero_distance), name], collapse = ' ')}"), "\n")
+  }
+}
+```
+
+Removed genes by the corner of the suggested k = 10 fit in which their profile is highest:
+
+```{r}
+corner_names <- setNames(paste0(seq_len(K), " (", apply(fold_change_all, 2, \(x) paste(names(sort(-x))[1:2], collapse = " ")), ")"), seq_len(K))
+removed_dt <- lapply(names(limits), \(q) gene_dt[!is.na(reasons[[q]]), .(quantile = q, corner = fcoalesce(corner_names[as.character(corner)], "dominant genes"))]) %>%
+  rbindlist()
+dcast(removed_dt, corner ~ quantile, value.var = "corner", fun.aggregate = length) %>%
+  knitr::kable()
+```
+
+What does each filter do to the dimensions? `largest_part` is the largest part of one gene on any of dimensions 2 to k; `muscle` and `corner_4` are the largest R2 between the
+centred log expression score of a marker set and dimensions 2 to k together.
+
+```{r}
+marker_score <- function(j) {
+  markers <- names(sort(fold_change_all[, j], decreasing = T))[1:100]
+  x <- log2(tumour_mtx[markers, ] + 1)
+  colMeans(x - rowMeans(x))
+}
+scores <- lapply(c("muscle" = 10, "corner_4" = 4, "fibroblast" = 7), marker_score)
+
+candidate_sets <- list(
+  "regex" = gene_dt$name,
+  "without FDCSP and FABP4" = setdiff(gene_dt$name, DOMINANT_GENES),
+  "99.9% quantiles" = gene_dt[is.na(reasons[["0.999"]]), name],
+  "99.5% quantiles" = gene_dt[is.na(reasons[["0.995"]]), name]
+)
+
+lapply(candidate_sets, function(genes) {
+  x <- project_expression(tumour_mtx[genes, ], type = "expression", k = K)
+  projection <- x$projection
+  part <- sweep(projection$Phi[2:K, ]^2, MARGIN = 2, STATS = projection$r, FUN = `*`)
+  top <- which(part == max(part), arr.ind = T)[1, ]
+  data.table(
+    genes = length(genes),
+    largest_part = max(part),
+    gene = colnames(part)[[top[[2]]]],
+    dimension = top[[1]] + 1,
+    genes_above_20 = sum(apply(part, 2, max) > 0.2),
+    as.data.table(lapply(scores, \(score) summary(lm(score ~ t(projection$Psi[2:K, ])))$r.squared))
+  )
+}) %>%
+  rbindlist(idcol = "filter") %>%
+  knitr::kable(digits = 2)
+```
+
+
+
+# Who are the genes in the upper middle?
+Gate: distance to zero between `r (GATE_ZERO <- c(1.9, 5.5))[[1]]` and `r GATE_ZERO[[2]]`, distance to the plane below `r (GATE_PLANE <- 3)`. The lower limit lies in the gap of the histogram; the upper limit leaves out FDCSP and FABP4.
+
+```{r gate, fig.width=9, fig.height=4.5, dpi=200}
+GROUP_COLORS <- c("muscle" = "#2A78D6", "mucosal" = "#EB6834", "other" = "#1BAF7A")
+MUSCLE <- 10
+MUCOSAL <- 8
+
+is_gated <- gene_dt$zero_distance > GATE_ZERO[[1]] & gene_dt$zero_distance < GATE_ZERO[[2]] & gene_dt$plane_distance < GATE_PLANE
+gene_dt[["group"]] <- fcase(
+  is_gated & gene_dt$corner == MUSCLE, "muscle",
+  is_gated & gene_dt$corner == MUCOSAL, "mucosal",
+  is_gated, "other"
+) %>%
+  factor(levels = names(GROUP_COLORS))
+
+gate_scatter <- ggplot(gene_dt[order(!is.na(group))], mapping = aes(x = plane_distance, y = zero_distance)) +
+  ggrastr::geom_point_rast(aes(color = group), size = 0.5) +
+  annotate("rect", xmin = min(gene_dt$plane_distance[is_gated]) * 0.9, xmax = GATE_PLANE, ymin = GATE_ZERO[[1]], ymax = GATE_ZERO[[2]], fill = NA, color = "gray30") +
+  scale_color_manual(values = GROUP_COLORS, na.value = "gray80", breaks = names(GROUP_COLORS)) +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(x = "Distance to the plane", y = "Distance to zero", color = NULL, title = f("{sum(is_gated)} genes in the gate")) +
+  guides(color = guide_legend(override.aes = list(size = 2)))
+
+gate_histogram <- ggplot(gene_dt[plane_distance < GATE_PLANE & zero_distance > 1], mapping = aes(x = zero_distance)) +
+  geom_histogram(bins = 45, fill = "gray60") +
+  geom_vline(xintercept = GATE_ZERO, linetype = "dashed") +
+  scale_x_log10() +
+  labs(x = "Distance to zero", y = "Genes", title = f("Genes closer than {GATE_PLANE} to the plane"))
+
+(gate_scatter | gate_histogram) & theme(plot.title = element_text(size = 11))
+```
+
+```{r}
+for (g in names(GROUP_COLORS)) {
+  x <- gene_dt[group == g]
+  cat(f("{g} ({nrow(x)}): {paste(x[order(-zero_distance), name], collapse = ' ')}"), "\n\n")
+}
+gene_dt[group == "other", .(name, corner = corner_names[as.character(corner)], zero_distance, plane_distance)] %>%
+  knitr::kable(digits = 2)
+```
+
+Enriched gene sets (MSigDB 2023.2: hallmark, GO cellular component and cell types; hypergeometric test against all `r nrow(gene_dt)` genes, BH correction):
+
+```{r}
+gene_set_list <- c("h.all", "c5.go.cc", "c8.all") %>%
+  lapply(\(x) readLines(file.path(DATA_DIR, "msigdb", f("{x}.v2023.2.Hs.symbols.gmt")))) %>%
+  unlist() %>%
+  strsplit("\t") %>%
+  (\(x) setNames(lapply(x, \(y) intersect(y[-(1:2)], gene_dt$name)), sapply(x, `[[`, 1)))
+gated <- gene_dt$name[is_gated]
+enriched_dt <- data.table(set = names(gene_set_list), size = lengths(gene_set_list), hits = sapply(gene_set_list, \(x) sum(gated %in% x)))[size >= 10]
+enriched_dt[["p_BH"]] <- p.adjust(phyper(enriched_dt$hits - 1, enriched_dt$size, nrow(gene_dt) - enriched_dt$size, length(gated), lower.tail = F), method = "BH")
+enriched_dt[order(p_BH)][1:10, .(set, size, hits, p_BH = format(p_BH, digits = 2))] %>%
+  knitr::kable()
+```
+
+The gated genes on the dimensions of the suggested fit (k = 10, without FDCSP and FABP4), corners numbered:
+
+```{r gated_dimensions, fig.width=10, fig.height=7, dpi=200}
+projection <- project_expression(tumour_mtx[gene_sets[["suggested"]], ], type = "expression", k = K)$projection
+points <- as.data.table(t(projection$sigma[1:K] * projection$Phi[1:K, ]))
+setnames(points, paste0("dim_", 1:K))
+points[["name"]] <- colnames(projection$Phi)
+points[["group"]] <- gene_dt$group[match(points$name, gene_dt$name)]
+corners <- as.data.table(fit$X)
+setnames(corners, paste0("dim_", 1:K))
+corners[["corner"]] <- seq_len(K)
+
+plot_pair <- function(dims) {
+  ggplot(points[order(!is.na(group))], mapping = aes(x = .data[[paste0("dim_", dims[[1]])]], y = .data[[paste0("dim_", dims[[2]])]])) +
+    ggrastr::geom_point_rast(aes(color = group), size = 0.4) +
+    geom_label(data = corners, aes(label = corner), size = 3, label.padding = unit(0.1, "lines"), alpha = 0.8) +
+    scale_color_manual(values = GROUP_COLORS, na.value = "gray80", breaks = names(GROUP_COLORS)) +
+    guides(color = guide_legend(override.aes = list(size = 2))) +
+    labs(color = "Genes in the gate")
+}
+dimension_plot <- list(2:3, 4:5, 6:7, 8:9, 9:10) %>%
+  lapply(plot_pair) %>%
+  c(list(gate_scatter + labs(title = NULL) + guides(color = "none"))) %>%
+  wrap_plots(ncol = 3) +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "bottom")
+dimension_plot
+ggsave(file.path(dirname(REPORT_DIR), "plots", "reports", "gated_genes_dimensions.png"), dimension_plot, width = 10, height = 7, dpi = 200)
+
+```
+
+Which tumours carry the muscle corner?
+
+```{r}
+muscle_dt <- meta_dt[, .(ICD_10, site, share = get_share(fit)[MUSCLE, ])]
+muscle_dt[["place"]] <- fcase(
+  substr(muscle_dt$ICD_10, 1, 3) %in% c("C01", "C02"), "tongue",
+  muscle_dt$site == "oral", "oral cavity without tongue",
+  default = "other"
+)
+muscle_dt[, .(tumours = .N, median_share = median(share), above_10_percent = sum(share > 0.1), part_above = mean(share > 0.1)), by = place] %>%
+  knitr::kable(digits = 3)
+kruskal.test(share ~ factor(place), data = muscle_dt)
+muscle_dt[, sum(sort(share, decreasing = T)[1:25]) / sum(pmax(share, 0))]  # part of the total held by the 25 highest tumours
+```
+
+
+
+```{r}
+fwrite(spectrum_dt, file.path(REPORT_DIR, "plate_singular_values.csv"))
+fwrite(shared_dt, file.path(REPORT_DIR, "plate_shared_dimensions.csv"))
+fwrite(distances[["suggested"]]$genes, file.path(REPORT_DIR, "plate_gene_distances.csv"))
+fwrite(gene_dt[, .(name, mean_TPM, zero_distance, plane_distance, corner, group, removed_0.995 = reasons[["0.995"]], removed_0.999 = reasons[["0.999"]])], file.path(REPORT_DIR, "plate_quantile_filter.csv"))
+fwrite(plate_dt, file.path(REPORT_DIR, "plate_metadata.csv"))
+fwrite(association_dt, file.path(REPORT_DIR, "plate_associations.csv"))
+fwrite(effect_dt, file.path(REPORT_DIR, "plate_effects.csv"))
+```
+
+
+
+# Session
+```{r}
+sessionInfo()
+```

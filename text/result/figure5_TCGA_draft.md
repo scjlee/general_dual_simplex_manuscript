@@ -59,13 +59,13 @@ These comparisons are exploratory; the intervals hold the fits fixed and are not
 Caption: `figure/fig5/caption.md`.
 
 <!--
-Sources. GeneralDualSimplex 0.49.0, 69f2b577787720e0595f7cd17d2318c22e84a67e. "Tables" are in out/20261228_fig5_tumor-normal/, made by figure/fig5/source/tables_tumor_normal.R; "log" is text_numbers.log there, made by figure/fig5/source/text_numbers.R. Both use stored fits only.
+Sources. GeneralDualSimplex 0.49.0, 69f2b577787720e0595f7cd17d2318c22e84a67e. "Tables" are in out/figures/fig5/tables/, made by figure/fig5/source/tables_tumor_normal.R; "log" is text_numbers.log there, made by analysis/tcga-hnsc/paper-text/figure5_text_numbers.R. Both use stored fits only.
 
-- Fit: out/20261228_TCGA-HNSC_tumor-normal_q99_small-steps/fits/ (artifact/20261224_fig5_tcga_hnsc/67_fit_small_steps_ks.R, k = 9 to 14, 16, 18). Agreement of starts: out/20261228_tcga-hnsc_tumor-normal_q99_small-steps/04_starts.csv. Seven starts match every corner of the start with the lowest loss (Spearman correlation above 0.95); start 7 was still falling late in the run.
+- Fit: out/tcga-hnsc/fits/tumor-normal_q99_empirical/fits/ (analysis/tcga-hnsc/48-84_fit-settings/67_fit_small_steps_ks.R, k = 9 to 14, 16, 18). Agreement of starts: out/tcga-hnsc/plots/tumor-normal_q99_empirical/04_starts.csv. Seven starts match every corner of the start with the lowest loss (Spearman correlation above 0.95); start 7 was still falling late in the run.
 - Panels B and F, SOX2, all measurements: readouts.csv, readouts_all.csv, plate.csv; r = 0.76 (all 132 pairs), 0.82 (five shown), 0.69 (six others): log.
 - Panel C: cell_types.csv. Panel E: hpv_tumors.csv, hpv_cells.csv. AUC 0.86 per sample (9 HPV+ from 6 patients, 14 HPV- from 13 patients; two-sided Wilcoxon p = 0.003), 0.88 per patient (p = 0.007): log. 16 of 413 HPV-negative tumors lie above the median of the HPV-positive tumors.
 - Normal tissue: log. In 43 patients with both samples: C6 0.33 in normal and 0.03 in tumor, C5 0.13 and 0.03, muscle 0.12 and 0.03. CPTAC, 53 pairs, TCGA profiles held fixed: C6 0.42 and 0.02, C5 0.16 and 0.04, muscle 0.10 and 0.03 (cptac_normals.csv).
-- Proteins: proteins.csv. CPTAC fitted alone: cptac_own_match.csv (r 0.53 to 0.67 for the five matches; 13,617 shared genes), stored fit out/261226_CPTAC-HNSC_k12/. Proliferation: log.
+- Proteins: proteins.csv. CPTAC fitted alone: cptac_own_match.csv (r 0.53 to 0.67 for the five matches; 13,617 shared genes), stored fit out/tcga-hnsc/fits/cptac_k12/. Proliferation: log.
 - Comparison of marginals: text/result/supplementary_table1_draft.md. Its Empirical fit against the fit of Figure 5 (Spearman correlation of proportions, 502 tumors): 0.79 to 0.99 for 11 corners (NRF2 0.79, muscle 0.84); its gland/airway corner has no counterpart (C5: 0.33): log.
 
 For Methods (not written yet)
@@ -79,7 +79,7 @@ For Methods (not written yet)
 - Reference-based deconvolution: weighted least squares on 13,697 shared genes, weights 1/sqrt(mean expression in CPTAC), CPTAC RNA divided by gene length estimated from TCGA counts and TPM.
 - Protein score: marker proteins measured in at least 60 tumors, standardized per protein, then averaged.
 - Corner match between cohorts: greedy one-to-one Pearson correlation of log2 profiles centered per gene.
-- Proliferation: 20 genes, none on 17q12-q21, listed in text_numbers.R.
+- Proliferation: 20 genes, none on 17q12-q21, listed in figure5_text_numbers.R.
 
 Limits to keep in mind
 
@@ -94,5 +94,5 @@ Limits to keep in mind
 - HPV markers are weakly detected in single cells; the HPV claim rests on Panel E, not on the heatmap in C.
 - Supplementary Table 1 uses tumors only, a 99.9% filter and 13,934 common genes. On single measurements Uniform is ahead: do not claim that Empirical marginals improve results on real tumors. "Not apparent" means that Uniform marginals kept clear associations, not that they lost no signal.
 - Don't credit GDS for the larger number of components: the original method can also run at k = 12.
-- Checks of the former version that were not repeated for this fit: proliferation adjusted for grade and purity, and the permutation test of the agreement between cohorts (46_hpv_proliferation.R, 44_shared_readouts.R in artifact/20261224_fig5_tcga_hnsc/).
+- Checks of the former version that were not repeated for this fit: proliferation adjusted for grade and purity, and the permutation test of the agreement between cohorts (46_hpv_proliferation.R, 44_shared_readouts.R in analysis/tcga-hnsc/).
 -->

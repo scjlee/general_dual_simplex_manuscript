@@ -1,0 +1,1152 @@
+---
+title: "DREAM benchmark: regex and distance filter of the TCGA analysis"
+author: "Chia-Jung Lee"
+date: "2026-12-26"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+Question: does the gene filter used for TCGA-HNSC (expressed coding genes, name filter, distance filter) improve the deconvolution when the proportions are known? What do the projections look like?
+
+It follows `artifact/tcga-hnsc/20261226_gene-filters_dream-and-tcga.md` and uses the same data, solver, starts and scores as `261225_DREAM-benchmark_filters-and-metrics.Rmd`. Render from the repository root:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/dream/reports/261226_DREAM-benchmark_distance-filter.Rmd", output_dir = "out/dream/reports")'
+```
+
+Finished conditions are read from `OUT_DIR`. Delete that folder to run everything again.
+
+
+# Summary
+
+Raw counts, k = 12, four datasets, lowest-loss random start. Written after seeing the results; mathematics and wording checked by `codex/gpt-6.3-astra`, except the section "Two checks of the scores", which was added on its advice. The procedure follows the TCGA note; the common filter here also includes the genes flagged by Landa.
+
+**Filter**
+
+- **The distance filter makes no clear difference here.** After the expressed coding and regex filters, the common 99.9% filter removes 31-39 more genes. The mean 1 - r² changes by +0.003 to +0.014, and all three intervals include 0. The change is smaller than the spread between random starts for Expression and Landa. The mean subspace share drops by 0.012-0.016. One small gain: the RMSE of Uniform improves by 0.27 percentage points (interval 0.03-0.56). The 99.5% filter shows no clear improvement in any score.
+- **It does not replace the filter for expressed coding genes.** Without that filter, the subspace share of Uniform stays at 0.32 with a 99.9% distance filter, and reaches only 0.59 at 90%. With it, the share is 0.79 before any distance filter.
+- **For Expression and Landa, the previous filter without rare and abundant genes may be better** than the full procedure: mean 1 - r² lower by 0.055 and subspace share higher by 0.08. With signed matching the gain in correlation is 0.03-0.04, and the intervals include 0. For Uniform the two filters are similar.
+
+**Projections**
+
+- **All genes, Uniform:** the outermost 1% of genes are typically detected in one sample only. The estimated corners extend towards these sparse arms of the gene cloud. In DS1-2 their median distance from the origin is 4.5 times that of the true corners. Several samples get close to 100% of one component.
+- **DS3-4 (balanced), after filtering:** the corners of cancer, fibroblasts, endothelial cells, macrophages and dendritic cells point in the right direction with all three sums (cosine at least 0.92 in the gene space), but lie 1.2-1.7 times too far out. Several T cell subsets agree less well.
+- **DS1-2 (74% cancer), after filtering:** in the sample space, most corners of normal cell types lie far inside the pure samples (median 0.3-0.4 of the distance). The mean estimated proportions of normal cell types are 5-10%, against 2-3% in the mixtures, and cancer is 19-23%, against 74%. In the plots this is seen with every filter. This is consistent with mixtures that never come close to a pure normal cell type, but the plots do not prove this cause.
+
+**Metric**
+
+- The published score matches components by |r| without cancer and ignores the sign of r. After its normalization, 2-6 of the 44 correlations are negative. The plots below match all 12 components by signed correlation.
+
+**Limits**
+
+- In DS1-2, only about 1 of 8 random starts of Expression and Landa agrees with the lowest-loss solution (over all starts, including the extreme one).
+- Intervals treat cell types as independent and the fits as fixed. Many comparisons were made without correction.
+- TCGA used TPM and the `coordinate_descent` solver; here raw counts and `positivity` were used.
+- The true corners are references, not observations: they depend on the estimated size factors (gene space) or are pure samples projected to the estimated plane (sample space). After filtering, the plane keeps 55-92% of the squared distance of a pure sample from the centre (medians over datasets).
+- Estimated proportions are shares of RNA over the genes used in the fit.
+
+
+# Setup
+```{r setup}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_ROOT_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+OUT_DIR <- file.path(PROJ_ROOT_DIR, "out", "dream/distance-filter")
+PREVIOUS_FIT_DIR <- file.path(PROJ_ROOT_DIR, "out", "dream/benchmark", "fits")
+
+DREAM_DIR <- file.path(PROJ_ROOT_DIR, "data/dream_deconv")
+GENE_LIST_DIR <- file.path(PROJ_ROOT_DIR, "data/kleverov2026/paper_repo/data/gene_annotation_lists")
+
+
+INPUTS <- "counts"  # or c("counts", "TPM")
+DATASETS <- paste0("DS", 1:4)
+K <- 12  # 11 normal cell types and cancer
+QUANTILES <- c("99.9%" = 0.999, "99.5%" = 0.995)
+
+N_CORES <- 6
+N_STARTS <- 8
+
+SUMS <- c("uniform" = "Uniform", "expression" = "Expression", "Landa" = "Landa")
+SUM_COLORS <- c("Uniform" = "#D55E00", "Expression" = "#009E73", "Landa" = "#4B2E83")
+
+
+FIT_DIR <- file.path(OUT_DIR, "fits")
+dir.create(FIT_DIR, showWarnings = F, recursive = T)
+knitr::opts_knit$set(root.dir = PROJ_ROOT_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic(base_size = 12))
+```
+
+
+# Functions
+
+## Gene filter
+```{r}
+read_gene_list <- function(fname) scan(file.path(GENE_LIST_DIR, fname), what = "", quiet = T)
+
+
+per_million <- function(expr_mtx) {
+  sweep(
+    expr_mtx,
+    MARGIN = 2,
+    STATS = colSums(expr_mtx) / 1e6,
+    FUN = `/`
+  )
+}
+
+
+# Name filter used in the TCGA analysis
+REGEX_ORIGINAL <- c(
+  # Non-coding genes
+  "^LOC\\d+",
+  "^C\\w+orf\\d+",
+  "orf",
+  "^SNOR.+",
+  "^LINC\\d+",
+  "^AC\\d+\\.\\d+",
+  "^AF\\d+\\.\\d+",
+  "^AL\\d+\\.\\d+",
+  "^AP\\d+\\.\\d+",
+  "^FP\\d+\\.\\d+",
+  "-AS\\d$",
+
+  # mito
+  "^MT-.+",
+  "^(MRPL|MRPS).+",
+
+  # rRNA
+  ".+rRNA$",
+  "^(RPL|RPS).+",
+
+  # Immune receptors
+  "^IG[H|K|L]",
+  "^TRA[V|J|C]",
+  "^TRB[V|D|J|C]"
+)
+
+REGEX_PROTECTED <- "^RPS6K|^MORF4|^IGHMBP2$|^IGLON5$"  # real genes matched by accident
+
+
+match_genes <- function(gnames, regexs, ignore.case = T) {
+  regexs %>%
+    lapply(\(pat) grep(pat, gnames, ignore.case = ignore.case, value = T)) %>%
+    unlist() %>%
+    unique()
+}
+
+
+# Points of the genes and samples, and their distances:
+# zero_distance:  to the origin within dimensions 2 to k
+# plane_distance: to the plane of the first k dimensions
+get_geometry <- function(expr_mtx, sums, k = K) {
+  dso <- expr_mtx %>%
+    CreateDSO() %>%
+    ScaleDSO(type = sums, max_iterations = 20000L, tolerance = 1e-8) %>%
+    FindProjection(k = k, method = "svd")
+  projection <- dso@projection
+
+  Z <- as.matrix(GetData(dso, "scaled")) %>%
+    `/`(sqrt(projection$r)) %>%
+    sweep(MARGIN = 2, STATS = sqrt(projection$c), FUN = `/`)
+  gene_points <- t(projection$sigma[1:k] * projection$Phi[1:k, ])
+  zero <- rowSums(gene_points[, -1]^2)
+
+  list(
+    "dso" = dso,
+    "genes" = gene_points,
+    "samples" = t(projection$sigma[1:k] * projection$Psi[1:k, ]),
+    "distances" = data.table(
+      "gene" = rownames(expr_mtx),
+      "zero_distance" = sqrt(zero),
+      "plane_distance" = sqrt(pmax(rowSums(Z^2) / projection$r - 1 - zero, 0)),
+      "weight" = projection$r
+    ),
+    "inertia" = sum(Z^2) - 1
+  )
+}
+
+
+flag_genes <- function(distances, q) {
+  limits <- sapply(distances[, .(zero_distance, plane_distance)], quantile, probs = q, names = F)
+  far_zero <- limits[["zero_distance"]] < distances$zero_distance
+  far_plane <- limits[["plane_distance"]] < distances$plane_distance
+  fcase(
+    far_zero & far_plane, "both",
+    far_zero, "distance to zero",
+    far_plane, "distance to the plane",
+    default = "kept"
+  )
+}
+```
+
+
+## Metrics
+```{r}
+# rRNA content and library size differ between samples and are not part of the true proportions
+size_factor <- function(expr_mtx) {  #: mtx{m, n} -> vec{n}
+  s <- colSums(expr_mtx[genes_size_factor, ])
+  s / mean(s)
+}
+
+
+col_normalize <- function(x) sweep(x, MARGIN = 2, STATS = colSums(x), FUN = `/`)
+
+
+min_max <- function(x) (x - min(x)) / (max(x) - min(x))
+
+
+match_rows <- function(similarity) {  #: mtx{k estimated, k true} -> estimated row for each true row
+  lpSolve::lp.assign(t(similarity), direction = "max")$solution %>%
+    apply(MARGIN = 1, FUN = which.max)
+}
+
+
+cor_rows <- function(x, ref) {  # a constant row has no correlation; count it as 0
+  r <- suppressWarnings(cor(t(x), t(ref)))
+  r[is.na(r)] <- 0
+  r
+}
+
+
+# Scores of Kleverov et al. 2026: cancer is left out, so one estimated component stays unmatched
+score_published <- function(H_hat, H) {
+  H <- H[rownames(H) != "cancer", ]
+  matched <- cor_rows(H_hat, H) %>%
+    abs() %>%
+    cbind(0) %>%
+    match_rows() %>%
+    head(nrow(H))
+
+  H_hat <- col_normalize(H_hat[matched, ])
+  H_hat[!is.finite(H_hat)] <- 0
+  H <- col_normalize(H)
+
+  r <- diag(cor_rows(H_hat, H))
+  data.table(
+    "cell" = rownames(H),
+    "r" = r,
+    "one_minus_r2" = 1 - r^2,
+    "rmse_minmax" = sapply(
+      seq_len(nrow(H)),
+      \(i) sqrt(mean((min_max(H_hat[i, ]) - min_max(H[i, ]))^2))
+    )
+  )
+}
+
+
+# All components including cancer, matched by squared error, in percentage points
+score_absolute <- function(H_hat, H) {
+  H_hat <- 100 * col_normalize(H_hat)
+  H <- 100 * H
+
+  squared_error <- sapply(
+    seq_len(nrow(H)),
+    \(j) colSums((t(H_hat) - H[j, ])^2)
+  )
+  H_hat <- H_hat[match_rows(max(squared_error) - squared_error), ]
+
+  data.table(
+    "cell" = rownames(H),
+    "rmse" = sqrt(rowMeans((H_hat - H)^2)),
+    "mean_true" = rowMeans(H),
+    "mean_estimated" = rowMeans(H_hat)
+  )
+}
+
+
+score_solution <- function(H_hat, H, s) {
+  H_hat <- pmax(H_hat, 0)
+  merge(
+    score_absolute(H_hat, H),
+    score_published(sweep(H_hat, MARGIN = 2, STATS = s, FUN = `/`), H),
+    by = "cell",
+    all.x = T
+  )
+}
+
+
+# Share of the variance of each true proportion that lies in the k-dimensional subspace.
+# k of n dimensions hold some of any vector, so this is adjusted as in an adjusted R². The adjustment is
+# approximate, because the subspace need not contain the constant vector. No solver is involved.
+score_subspace <- function(dso, H, s) {
+  k <- nrow(H)
+  n <- ncol(H)
+  basis <- (t(dso@projection$Psi[1:k, ]) * (dso@projection$c / dso@scaling$b) / s) %>%
+    qr() %>%
+    qr.Q()
+
+  rss <- rowSums((H - H %*% basis %*% t(basis))^2)
+  tss <- rowSums((H - rowMeans(H))^2)
+  data.table(
+    "cell" = rownames(H),
+    "subspace" = 1 - (rss / (n - k)) / (tss / (n - 1))
+  )
+}
+
+
+# Lowest correlation between matched components: near 1 only if two solutions are the same
+agreement <- function(H_hat, H_ref) {
+  r <- cor_rows(H_hat, H_ref)
+  min(r[cbind(match_rows(r), seq_len(nrow(H_ref)))])
+}
+
+
+paired_difference <- function(x, dataset, n_boot = 4000) {
+  set.seed(1)
+  boot <- replicate(
+    n_boot,
+    split(x, dataset) %>%
+      lapply(\(v) sample(v, replace = T)) %>%
+      unlist() %>%
+      mean()
+  )
+  list("mean" = mean(x), "low" = quantile(boot, 0.025), "high" = quantile(boot, 0.975))
+}
+```
+
+
+## Corners
+```{r}
+# A corner of the gene space is the profile of one component over the samples (row of the scaled H, sum 1).
+# A corner of the sample space is the profile of one component over the genes (column of the scaled W, sum 1).
+project_H <- function(H, geometry) {  #: mtx{k, n} -> mtx{k, k}
+  H <- sweep(H, MARGIN = 2, STATS = geometry$dso@scaling$b, FUN = `*`)
+  (H / rowSums(H)) %*% t(geometry$dso@projection$Psi[1:K, ])
+}
+
+
+project_W <- function(W, geometry) {  #: mtx{m, k} -> mtx{k, k}
+  W <- W * geometry$dso@scaling$a
+  t(geometry$dso@projection$Phi[1:K, ] %*% col_normalize(W))
+}
+
+
+# Part of a pure profile that lies in the plane of the first k dimensions
+plane_share <- function(W, geometry) {
+  W <- col_normalize(W * geometry$dso@scaling$a)
+  inside <- rowSums(t(geometry$dso@projection$Phi[1:K, ] %*% W)^2) - 1
+  inside / (colSums(W^2 / geometry$dso@projection$r) - 1)
+}
+
+
+# Row of H_hat for each true component, for the plots. All components including cancer, by signed correlation.
+# The published score leaves cancer out and uses |r|, so there cancer can be taken for another cell type.
+match_components <- function(H_hat, H) {
+  col_normalize(pmax(H_hat, 0)) %>%
+    cor_rows(H) %>%
+    `+`(1) %>%
+    match_rows() %>%
+    setNames(rownames(H))
+}
+```
+
+
+# Data
+```{r}
+genes_coding <- read_gene_list("CODING_ENSEMBL.txt")
+
+tpm <- readRDS(file.path(DREAM_DIR, "DREAM_datasets.rds")) %>%
+  `[`(DATASETS) %>%
+  lapply(as.matrix)
+genes <- rownames(tpm[["DS1"]])
+genes_size_factor <- intersect(genes, genes_coding) %>%
+  grep("^MT-", ., value = T, invert = T)
+
+counts <- file.path(DREAM_DIR, "DREAM_GSE199324_symbol_counts.csv.gz") %>%
+  read.csv(row.names = 1) %>%
+  as.matrix() %>%
+  `[`(genes, )
+
+# the published truth lists the 11 normal cell types; the rest is cancer
+truth <- readRDS(file.path(DREAM_DIR, "DREAM_proportions.rds")) %>%
+  `[`(DATASETS) %>%
+  lapply(as.matrix)
+for (dataset in DATASETS) {
+  H <- truth[[dataset]][, colnames(tpm[[dataset]])]
+  truth[[dataset]] <- rbind(H, "cancer" = 1 - colSums(H))
+}
+CELLS <- rownames(truth[["DS1"]])
+
+expr <- list(
+  "counts" = lapply(tpm, \(x) counts[, colnames(x)]),
+  "TPM" = tpm
+)
+
+# pure samples, sequenced with the mixtures; used only to draw the true corners of the sample space
+PURE_SAMPLES <- list(
+  "naive.B.cells" = "Naive_B_cells",
+  "memory.CD4.T.cells" = "Memory_CD4_T_cells",
+  "naive.CD4.T.cells" = "Naive_CD4_T_cells",
+  "regulatory.T.cells" = "Tregs",
+  "memory.CD8.T.cells" = "Memory_CD8_T_cells",
+  "NK.cells" = "NK_cells",
+  "monocytes" = "Monocytes",
+  "myeloid.dendritic.cells" = "Dendritic_cells",
+  "macrophages" = "Macrophages",
+  "fibroblasts" = "Fibroblasts",
+  "endothelial.cells" = "Endothelial_cells"
+)
+get_pure <- function(dataset) {  #: -> mtx{m, k}, counts per million
+  cancer <- ifelse(dataset %in% c("DS1", "DS3"), "Breast", "CRC")
+  c(PURE_SAMPLES, "cancer" = cancer)[CELLS] %>%
+    sapply(\(name) rowMeans(per_million(counts[, grepl(f("^{name}(_\\d)?$"), colnames(counts)), drop = F])))
+}
+
+marker_table <- fread(file.path(DREAM_DIR, "DREAM_markers_lima_20.csv"))
+get_markers <- function(dataset) {  #: -> vec, cell type named by gene
+  cancer <- ifelse(dataset %in% c("DS1", "DS3"), "Breast_C", "CRC_C")
+  columns <- c(setdiff(CELLS, "cancer"), cancer)
+  setNames(rep(c(setdiff(CELLS, "cancer"), "cancer"), each = nrow(marker_table)), unlist(marker_table[, ..columns]))
+}
+```
+
+
+# Gene filter
+The steps of the TCGA analysis, applied to each dataset:
+
+1. **Expressed coding:** protein coding, at least 1 per million (counts) or 1 TPM in at least 10% of the samples (3 of 30, or 2 of 18).
+2. **Regex:** without non-informative genes, recognized by name.
+3. **Distance filter:** without genes above the 99.9% (or 99.5%) quantile of either distance, one pass, at the k of the fit (12).
+    - **Own:** each choice of sums removes the genes that it flags itself.
+    - **Common:** genes flagged by any of the three are removed for all, so the filter cannot explain a difference between the sums.
+
+```{r}
+base_sets <- lapply(expr[INPUTS], lapply, function(x) {
+  expressed <- rownames(x)[0.1 <= rowMeans(1 <= per_million(x))]
+  coding <- intersect(expressed, genes_coding)
+  informative <- match_genes(coding, REGEX_ORIGINAL) %>%
+    grep(REGEX_PROTECTED, ., value = T, invert = T) %>%
+    setdiff(coding, .)
+  detected <- rownames(x)[0 < rowSums(x)]
+  detected_informative <- match_genes(detected, REGEX_ORIGINAL) %>%
+    grep(REGEX_PROTECTED, ., value = T, invert = T) %>%
+    setdiff(detected, .)
+  list("coding" = coding, "regex" = informative, "regex_all" = detected_informative)
+})
+
+grid <- CJ(input = INPUTS, dataset = DATASETS, sums = names(SUMS), sorted = F)
+geometry_before <- lapply(seq_len(nrow(grid)), function(i) {
+  x <- grid[i]
+  get_geometry(expr[[x$input]][[x$dataset]][base_sets[[x$input]][[x$dataset]]$regex, ], x$sums)
+})
+
+# check: the weighted squared distances add up to the inertia
+stopifnot(all(sapply(geometry_before, \(g) {
+  abs(g$distances[, sum(weight * (zero_distance^2 + plane_distance^2))] / g$inertia - 1) < 1e-8
+})))
+
+distances <- seq_len(nrow(grid)) %>%
+  lapply(\(i) data.table(grid[i], geometry_before[[i]]$distances)) %>%
+  rbindlist()
+for (q in names(QUANTILES)) {
+  distances[[q]] <- distances[, .(flag = flag_genes(.SD, QUANTILES[[q]])), by = .(input, dataset, sums)]$flag
+}
+distances[["mean_expr"]] <- distances[, .(m = rowMeans(per_million(expr[[input]][[dataset]]))[gene]), by = .(input, dataset, sums)]$m
+```
+
+```{r}
+make_filters <- function(x) {  # one input, dataset and choice of sums
+  base <- base_sets[[x$input]][[x$dataset]]
+  here <- distances[input == x$input & dataset == x$dataset]
+  own <- lapply(QUANTILES, \(q) here[sums == x$sums][flag_genes(here[sums == x$sums], q) != "kept", gene])
+  common <- lapply(names(QUANTILES), \(q) unique(here$gene[here[[q]] != "kept"])) %>%
+    setNames(names(QUANTILES))
+  list(
+    "coding" = base$coding,
+    "regex" = base$regex,
+    "own999" = setdiff(base$regex, own[["99.9%"]]),
+    "common999" = setdiff(base$regex, common[["99.9%"]]),
+    "common995" = setdiff(base$regex, common[["99.5%"]])
+  )
+}
+FILTERS <- c(
+  "coding" = "Expressed coding",
+  "regex" = "+ regex",
+  "own999" = "+ own 99.9%",
+  "common999" = "+ common 99.9%",
+  "common995" = "+ common 99.5%"
+)
+REFERENCES <- c("all" = "All genes", "neither" = "No rare, no abundant")  # of the previous report
+filter_sets <- lapply(seq_len(nrow(grid)), \(i) make_filters(grid[i]))
+
+seq_len(nrow(grid)) %>%
+  lapply(\(i) data.table(grid[i], t(lengths(filter_sets[[i]])))) %>%
+  rbindlist() %>%
+  setnames(names(FILTERS), FILTERS) %>%
+  knitr::kable(caption = "Number of genes")
+```
+
+Which genes does the 99.9% filter remove? Markers are among the 20 markers per cell type found in the pure samples.
+
+```{r}
+removed <- distances[`99.9%` != "kept"]
+removed[["marker"]] <- removed[, .(m = get_markers(dataset)[gene]), by = .(input, dataset, sums)]$m
+
+removed[, .(
+  genes = .N,
+  markers = sum(!is.na(marker)),
+  `median expression` = round(median(mean_expr), 1),
+  names = paste(gene[order(-zero_distance)], collapse = " ")
+), by = .(input, sums, dataset, removed_by = `99.9%`)][order(input, sums, dataset, removed_by)] %>%
+  knitr::kable(caption = "Genes removed by the 99.9% filter, farthest from zero first")
+```
+
+
+## Distance to the plane and distance to zero
+Each point is one gene after the regex filter. Dashed lines are the 99.9% quantiles.
+
+```{r, fig.width=14, fig.height=14, dpi=110}
+REASON_COLORS <- c("kept" = "gray80", "distance to zero" = "#2A78D6", "distance to the plane" = "#EB6834", "both" = "#1BAF7A")
+
+plot_distances <- function(dt) {
+  dt[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+  limits <- dt[, .(zero = quantile(zero_distance, 0.999), plane = quantile(plane_distance, 0.999)), by = .(dataset, sums)]
+  shown <- dt[`99.9%` != "kept"][order(-zero_distance), head(.SD, 5), by = .(dataset, sums)]
+
+  ggplot(dt[order(`99.9%` != "kept")], aes(x = plane_distance, y = zero_distance)) +
+    ggrastr::geom_point_rast(aes(color = `99.9%`), size = 0.5) +
+    geom_hline(data = limits, aes(yintercept = zero), linetype = "dashed", color = "gray40") +
+    geom_vline(data = limits, aes(xintercept = plane), linetype = "dashed", color = "gray40") +
+    geom_text(data = shown, aes(label = gene), size = 3, hjust = 1.1, check_overlap = T) +
+    facet_grid(dataset ~ sums) +
+    scale_color_manual(values = REASON_COLORS) +
+    scale_x_log10() +
+    scale_y_log10() +
+    labs(x = "Distance to the plane", y = "Distance to zero", color = "99.9% filter") +
+    guides(color = guide_legend(override.aes = list(size = 3))) +
+    theme(legend.position = "top")
+}
+
+for (x in INPUTS) print(plot_distances(distances[input == x]) + ggtitle(x))
+```
+
+The same points by mean expression:
+
+```{r, fig.width=14, fig.height=14, dpi=110}
+plot_expression <- function(dt) {
+  dt[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+  ggplot(dt[order(mean_expr)], aes(x = plane_distance, y = zero_distance)) +
+    ggrastr::geom_point_rast(aes(color = mean_expr), size = 0.5) +
+    facet_grid(dataset ~ sums) +
+    scale_color_viridis_c(trans = "log10") +
+    scale_x_log10() +
+    scale_y_log10() +
+    labs(x = "Distance to the plane", y = "Distance to zero", color = "Mean expression\n(per million)") +
+    theme(legend.position = "top", legend.key.width = unit(2, "cm"))
+}
+
+for (x in INPUTS) print(plot_expression(distances[input == x]) + ggtitle(x))
+```
+
+
+# How strong should the distance filter be?
+Subspace share (no solver) after one pass of the own filter at different quantiles. It starts from the expressed coding genes after the regex filter, or from all detected genes after the regex filter.
+
+```{r}
+sweep_rds <- file.path(OUT_DIR, "quantile_sweep.rds")
+if (!file.exists(sweep_rds)) {
+  sweep_grid <- CJ(input = INPUTS, dataset = DATASETS, sums = names(SUMS), start = c("regex", "regex_all"), sorted = F)
+  parallel::mclapply(
+    seq_len(nrow(sweep_grid)),
+    function(i) {
+      x <- sweep_grid[i]
+      expr_mtx <- expr[[x$input]][[x$dataset]]
+      s <- size_factor(expr_mtx)
+      start_set <- base_sets[[x$input]][[x$dataset]][[x$start]]
+      d <- get_geometry(expr_mtx[start_set, ], x$sums)$distances
+
+      lapply(c(1, 0.999, 0.995, 0.99, 0.98, 0.95, 0.9), function(q) {
+        kept <- d[flag_genes(d, q) == "kept", gene]
+        dso <- get_geometry(expr_mtx[kept, ], x$sums)$dso
+        data.table(x, q = q, genes = length(kept), score_subspace(dso, truth[[x$dataset]], s))
+      }) %>%
+        rbindlist()
+    },
+    mc.cores = N_CORES
+  ) %>%
+    rbindlist() %>%
+    saveRDS(sweep_rds)
+}
+quantile_sweep <- readRDS(sweep_rds)
+quantile_sweep[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+quantile_sweep[["start"]] %<>% factor(levels = c("regex", "regex_all"), labels = c("Expressed coding, regex", "All detected, regex"))
+quantile_sweep[["quantile"]] <- quantile_sweep$q %>%
+  factor(levels = sort(unique(.), decreasing = T), labels = paste0(100 * sort(unique(.), decreasing = T), "%"))
+```
+
+```{r, fig.width=12, fig.height=1 + 4 * length(INPUTS)}
+quantile_sweep[cell != "cancer", .(subspace = mean(subspace)), by = .(input, start, dataset, sums, quantile)] %>%
+  ggplot(aes(x = quantile, y = subspace, color = sums, group = interaction(sums, dataset))) +
+  geom_line(alpha = 0.3) +
+  stat_summary(aes(group = sums), fun = mean, geom = "line", linewidth = 1) +
+  stat_summary(aes(group = sums, shape = sums), fun = mean, geom = "point", size = 3) +
+  facet_grid(input ~ start) +
+  coord_cartesian(ylim = c(0, 1)) +
+  scale_color_manual(values = SUM_COLORS) +
+  scale_shape_manual(values = c(16, 16, 1)) +
+  labs(x = "Quantile kept for each distance (100%: no distance filter)", y = "Subspace share", color = NULL, shape = NULL, title = "Thin lines: DS1-DS4; thick lines: mean") +
+  theme(legend.position = "top")
+```
+
+```{r}
+quantile_sweep[cell != "cancer", .(subspace = round(mean(subspace), 2)), by = .(input, start, quantile, sums)] %>%
+  dcast(input + start + quantile ~ sums, value.var = "subspace") %>%
+  knitr::kable(caption = "Mean subspace share")
+```
+
+
+# Fits
+Same solver (`positivity`) and starts as before: 8 random and 1 extreme.
+
+```{r}
+starts <- data.table(
+  "init" = c(rep("random_invertible", N_STARTS), "extreme"),
+  "seed" = c(seq_len(N_STARTS), 1)
+)
+
+conditions <- grid[rep(seq_len(nrow(grid)), each = length(FILTERS))]
+conditions[["filter"]] <- rep(names(FILTERS), times = nrow(grid))
+conditions[["grid_id"]] <- rep(seq_len(nrow(grid)), each = length(FILTERS))
+
+
+run_condition <- function(cond) {
+  expr_mtx <- expr[[cond$input]][[cond$dataset]]
+  H <- truth[[cond$dataset]]
+  s <- size_factor(expr_mtx)
+  genes_used <- filter_sets[[cond$grid_id]][[cond$filter]]
+  dso <- get_geometry(expr_mtx[genes_used, ], cond$sums)$dso
+
+  solutions <- mapply(
+    function(init, seed) {
+      fit <- FindSolution(dso, solver = "positivity", init = init, seed = seed, max_iter = 15000L)
+      factors <- GetFactors(fit, type = "original")
+      # weights that make every profile (column of W) sum to 1
+      list(
+        "loss" = fit@optimization@loss,
+        "H" = colSums(factors$W) * factors$H,
+        "X" = fit@optimization@solution$X,
+        "Omega" = fit@optimization@solution$Omega
+      )
+    },
+    init = starts$init,
+    seed = starts$seed,
+    SIMPLIFY = F
+  )
+
+  losses <- sapply(solutions, `[[`, "loss")
+  H_hats <- lapply(solutions, \(x) sweep(x$H, MARGIN = 2, STATS = s, FUN = `/`))
+  start_table <- data.table(
+    starts,
+    "loss" = losses,
+    "agreement" = sapply(H_hats, agreement, H_ref = H_hats[[which.min(losses)]])
+  )
+
+  list(
+    "starts" = start_table,
+    "scores" = solutions %>%
+      lapply(\(x) score_solution(x$H, H, s)) %>%
+      mapply(\(i, x) data.table(start_table[i], x), i = seq_along(.), x = ., SIMPLIFY = F) %>%
+      rbindlist(),
+    "subspace" = score_subspace(dso, H, s),
+    "H" = lapply(solutions, `[[`, "H"),
+    "X" = lapply(solutions, `[[`, "X"),
+    "Omega" = lapply(solutions, `[[`, "Omega"),
+    "genes" = genes_used
+  )
+}
+
+
+fit_file <- function(cond) {
+  file.path(FIT_DIR, f("{cond$input}_{cond$dataset}_{cond$filter}_{cond$sums}.rds"))
+}
+```
+
+```{r}
+to_run <- which(!file.exists(fit_file(conditions)))
+status <- parallel::mclapply(
+  to_run,
+  function(i) {
+    start_time <- Sys.time()
+    path <- fit_file(conditions[i])
+    saveRDS(run_condition(conditions[i]), paste0(path, ".tmp"))
+    file.rename(paste0(path, ".tmp"), path)
+    cat(f("{format(Sys.time(), '%H:%M:%S')} {basename(path)} {format(Sys.time() - start_time)}"), "\n", file = file.path(OUT_DIR, "progress.log"), append = T)
+    TRUE
+  },
+  mc.cores = N_CORES,
+  mc.preschedule = F
+)
+failed <- !sapply(status, isTRUE)
+if (any(failed)) stop(status[failed][[1]])
+f("{length(to_run)} of {nrow(conditions)} conditions were run now, the others were read from {FIT_DIR}.")
+
+fits <- lapply(fit_file(conditions), readRDS)
+for (i in seq_len(nrow(conditions))) {  # stop if a saved fit does not belong to the current settings
+  stopifnot(
+    identical(fits[[i]]$genes, filter_sets[[conditions$grid_id[i]]][[conditions$filter[i]]]),
+    all.equal(fits[[i]]$starts[, .(init, seed)], starts)
+  )
+}
+```
+
+
+# Scores
+`All genes` and `No rare, no abundant` are the reference filters of the previous report. Everything uses the random start with the lowest loss.
+
+```{r}
+METRICS <- c(
+  "one_minus_r2" = "1 - r²",
+  "rmse_minmax" = "Min-max RMSE",
+  "rmse" = "RMSE (% points)",
+  "subspace" = "Subspace share"
+)
+
+reference_conditions <- CJ(input = INPUTS, dataset = DATASETS, sums = names(SUMS), filter = names(REFERENCES), sorted = F)
+reference_fits <- lapply(
+  file.path(PREVIOUS_FIT_DIR, reference_conditions[, paste0(input, "_", dataset, "_", filter, "_", sums, ".rds")]),
+  readRDS
+)
+
+get_best <- function(fit) {  # index of the best random start
+  random <- which(fit$starts$init == "random_invertible")
+  random[which.min(fit$starts$loss[random])]
+}
+
+collect <- function(conditions, fits) {
+  seq_along(fits) %>%
+    lapply(function(i) {
+      best <- fits[[i]]$starts[get_best(fits[[i]])]
+      fits[[i]]$scores[best[, .(init, seed)], on = c("init", "seed")] %>%
+        merge(fits[[i]]$subspace, by = "cell") %>%
+        data.table(conditions[i, .(input, dataset, sums, filter)], .)
+    }) %>%
+    rbindlist()
+}
+
+scores <- rbind(collect(reference_conditions, reference_fits), collect(conditions, fits))
+scores[["filter"]] %<>% factor(levels = names(c(REFERENCES, FILTERS)), labels = c(REFERENCES, FILTERS))
+scores[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+scores[["group"]] <- ifelse(scores$dataset %in% c("DS1", "DS2"), "DS1-2: 74% cancer", "DS3-4: balanced")
+
+metric_data <- scores[cell != "cancer"] %>%
+  melt(
+    id.vars = c("input", "dataset", "group", "filter", "sums", "cell"),
+    measure.vars = names(METRICS),
+    variable.name = "metric"
+  )
+metric_data[["metric"]] %<>% factor(levels = names(METRICS), labels = METRICS)
+```
+
+```{r, fig.width=14, fig.height=13}
+for (x in INPUTS) {
+  p <- ggplot(metric_data[input == x], aes(x = filter, y = value, color = sums)) +
+    geom_boxplot(outlier.size = 0.5, position = position_dodge(0.8), width = 0.7) +
+    facet_grid(metric ~ group, scales = "free_y", switch = "y") +
+    scale_x_discrete(labels = scales::label_wrap(12)) +
+    scale_color_manual(values = SUM_COLORS) +
+    labs(title = x, x = NULL, y = NULL, color = NULL) +
+    theme(
+      legend.position = "top",
+      strip.placement = "outside",
+      strip.background = element_blank(),
+      panel.grid.major.y = element_line(color = "gray92")
+    )
+  print(p)
+}
+```
+
+```{r}
+metric_data[, .(value = round(median(value), 2)), by = .(input, metric, filter, sums)] %>%
+  dcast(input + metric + filter ~ sums, value.var = "value") %>%
+  knitr::kable(caption = "Median over 44 cell type-dataset pairs")
+```
+
+Change from each step, paired by cell type and dataset (95% bootstrap interval over cell types, fits held fixed):
+
+```{r}
+steps <- data.table(
+  "filter" = c(FILTERS[c("regex", "own999", "common999", "common995")], REFERENCES[["neither"]]),
+  "reference" = FILTERS[c("coding", "regex", "regex", "regex", "common999")]
+)
+step_data <- metric_data %>%
+  merge(steps, by = "filter") %>%
+  merge(
+    metric_data[, .(input, metric, dataset, cell, sums, reference = filter, value_reference = value)],
+    by = c("input", "metric", "dataset", "cell", "sums", "reference")
+  )
+step_data[["difference"]] <- step_data$value - step_data$value_reference
+
+step_data[, paired_difference(difference, dataset), by = .(input, metric, filter, reference, sums)] %>%
+  `[`(, .(input, metric, filter, reference, sums, difference = sprintf("%.3f (%.3f, %.3f)", mean, low, high))) %>%
+  dcast(input + metric + filter + reference ~ sums, value.var = "difference") %>%
+  knitr::kable(caption = "Mean change against the reference filter. Negative is better, except for the subspace share.")
+```
+
+Uniform against the others, on the same genes (common filters) or not:
+
+```{r}
+sums_data <- metric_data %>%
+  dcast(input + metric + filter + dataset + cell ~ sums, value.var = "value") %>%
+  melt(measure.vars = c("Expression", "Landa"), variable.name = "sums")
+sums_data[["difference"]] <- sums_data$value - sums_data$Uniform
+
+sums_data[, paired_difference(difference, dataset), by = .(input, metric, filter, sums)] %>%
+  `[`(, .(input, metric, filter, sums, difference = sprintf("%.2f (%.2f, %.2f)", mean, low, high))) %>%
+  dcast(input + metric + filter ~ sums, value.var = "difference") %>%
+  knitr::kable(caption = "Mean difference to Uniform (95% interval)")
+```
+
+```{r}
+start_data <- rbindlist(lapply(seq_along(fits), \(i) data.table(conditions[i], fits[[i]]$starts)))
+start_data[["filter"]] %<>% factor(levels = names(FILTERS), labels = FILTERS)
+start_data[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+start_data[["group"]] <- ifelse(start_data$dataset %in% c("DS1", "DS2"), "DS1-2", "DS3-4")
+
+start_data[init == "random_invertible", .(same = sum(0.95 < agreement)), by = .(input, dataset, group, sums, filter)] %>%
+  `[`(, .(same = mean(same)), by = .(input, group, sums, filter)) %>%
+  dcast(input + group + filter ~ sums, value.var = "same") %>%
+  knitr::kable(caption = "Random starts (of 8) that agree with the lowest-loss solution, mean of two datasets")
+```
+
+The published score counts a negative correlation as a match, because it uses r². How often does that happen?
+
+```{r}
+scores[cell != "cancer", .(negative = sum(r < 0)), by = .(input, filter, sums)] %>%
+  dcast(input + filter ~ sums, value.var = "negative") %>%
+  knitr::kable(caption = "Negative correlations among the 44 matched pairs")
+```
+
+
+
+# Two checks of the scores
+**Does the conclusion depend on the matching?** Correlation after matching all 12 components by signed correlation, cancer included:
+
+```{r}
+all_conditions <- rbind(reference_conditions, conditions[, .(input, dataset, sums, filter)])
+all_fits <- c(reference_fits, fits)
+
+signed <- seq_along(all_fits) %>%
+  lapply(function(i) {
+    H <- truth[[all_conditions$dataset[i]]]
+    H_hat <- all_fits[[i]]$H[[get_best(all_fits[[i]])]]
+    matched <- match_components(H_hat, H)
+    H_hat <- col_normalize(pmax(H_hat, 0))
+    data.table(all_conditions[i], cell = CELLS, value = diag(cor_rows(H_hat[matched, ], H)))
+  }) %>%
+  rbindlist() %>%
+  `[`(cell != "cancer")
+signed[["filter"]] %<>% factor(levels = names(c(REFERENCES, FILTERS)), labels = c(REFERENCES, FILTERS))
+signed[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+
+signed[, .(value = sprintf("%.2f (%d)", mean(value), sum(value < 0))), by = .(input, filter, sums)] %>%
+  dcast(input + filter ~ sums, value.var = "value") %>%
+  knitr::kable(caption = "Mean correlation (number of negative ones among 44)")
+```
+
+```{r}
+signed %>%
+  merge(steps, by = "filter", allow.cartesian = T) %>%
+  merge(
+    signed[, .(input, dataset, cell, sums, reference = filter, value_reference = value)],
+    by = c("input", "dataset", "cell", "sums", "reference")
+  ) %>%
+  `[`(, paired_difference(value - value_reference, dataset), by = .(input, filter, reference, sums)) %>%
+  `[`(, .(input, filter, reference, sums, difference = sprintf("%.3f (%.3f, %.3f)", mean, low, high))) %>%
+  dcast(input + filter + reference ~ sums, value.var = "difference") %>%
+  knitr::kable(caption = "Mean change of this correlation against the reference filter (95% interval). Positive is better.")
+```
+
+**How much do the scores differ between random starts?** For each dataset, the mean 1 - r² of every random start; then its standard deviation over the 8 starts.
+
+```{r}
+start_scores <- seq_along(all_fits) %>%
+  lapply(\(i) data.table(all_conditions[i], all_fits[[i]]$scores)) %>%
+  rbindlist() %>%
+  `[`(init == "random_invertible" & cell != "cancer", .(value = mean(one_minus_r2)), by = .(input, dataset, sums, filter, seed))
+start_scores[["filter"]] %<>% factor(levels = names(c(REFERENCES, FILTERS)), labels = c(REFERENCES, FILTERS))
+start_scores[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+
+start_scores[, .(mean = mean(value), sd = sd(value)), by = .(input, dataset, group = ifelse(dataset %in% c("DS1", "DS2"), "DS1-2", "DS3-4"), sums, filter)] %>%
+  `[`(, .(value = sprintf("%.2f ± %.3f", mean(mean), mean(sd))), by = .(input, group, sums, filter)) %>%
+  dcast(input + group + filter ~ sums, value.var = "value") %>%
+  knitr::kable(caption = "Mean 1 - r² over all random starts ± SD between starts (mean of two datasets)")
+```
+
+
+# True against estimated proportions {.tabset}
+```{r}
+SHOWN_FILTERS <- c("all", "neither", "regex", "common999")
+estimates <- which(all_conditions$filter %in% SHOWN_FILTERS) %>%
+  lapply(function(i) {
+    cond <- all_conditions[i]
+    fit <- all_fits[[i]]
+    H <- truth[[cond$dataset]]
+    H_hat <- fit$H[[get_best(fit)]]
+    matched <- match_components(H_hat, H)
+    H_hat <- col_normalize(pmax(H_hat, 0))[matched, ]
+    data.table(cond, cell = rep(CELLS, ncol(H)), sample = rep(colnames(H), each = K), true = 100 * c(H), estimated = 100 * c(H_hat))
+  }) %>%
+  rbindlist()
+estimates[["filter"]] %<>% factor(levels = SHOWN_FILTERS, labels = c(REFERENCES, FILTERS)[SHOWN_FILTERS])
+estimates[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+estimates[["cell"]] %<>% factor(levels = CELLS)
+
+plot_estimates <- function(plot_data) {
+  labels <- plot_data[, .(r = suppressWarnings(cor(true, estimated))), by = .(cell, filter, sums)]
+  labels[["label"]] <- f("{substr(labels$sums, 1, 1)} {sprintf('%.2f', labels$r)}")
+  labels[["vjust"]] <- 1.2 * as.integer(labels$sums)
+
+  ggplot(plot_data, aes(x = true, y = estimated, color = sums)) +
+    geom_abline(color = "gray70") +
+    geom_point(size = 0.9, alpha = 0.8) +
+    geom_text(data = labels, aes(label = label, vjust = vjust), x = -Inf, y = Inf, hjust = -0.1, size = 3, show.legend = F) +
+    facet_grid(cell ~ filter, scales = "free") +
+    scale_y_continuous(expand = expansion(mult = c(0.05, 0.5))) +
+    guides(color = guide_legend(override.aes = list(size = 3))) +
+    scale_color_manual(values = SUM_COLORS) +
+    labs(x = "True proportion (%)", y = "Estimated proportion (%)", color = NULL) +
+    theme(legend.position = "top", strip.text.y = element_text(angle = 0))
+}
+```
+
+One point is one sample. The gray line marks a perfect estimate. Numbers are correlations (U: Uniform, E: Expression, L: Landa). All 12 components are matched to the truth by signed correlation, unlike the published score, which leaves cancer out and uses |r|.
+
+```{r, results='asis', fig.width=12, fig.height=18, dpi=100}
+for (x in INPUTS) {
+  for (d in DATASETS) {
+    cat(f("\n\n## {x}, {d}\n\n"))
+    print(plot_estimates(estimates[input == x & dataset == d]))
+  }
+}
+```
+
+
+
+# Level and ranking by cell type
+A solution can rank the samples well (high correlation) and still have the wrong level. After the common 99.9% filter:
+
+```{r}
+estimates[filter == FILTERS[["common999"]], .(
+  r = cor(true, estimated),
+  true = mean(true),
+  estimated = mean(estimated)
+), by = .(input, dataset, sums, cell)] %>%
+  `[`(, .(value = sprintf("%.2f, %.0f%%", mean(r), mean(estimated)), true = sprintf("%.0f%%", mean(true))), by = .(input, group = ifelse(dataset %in% c("DS1", "DS2"), "DS1-2", "DS3-4"), sums, cell)) %>%
+  dcast(input + group + cell + true ~ sums, value.var = "value") %>%
+  knitr::kable(caption = "Correlation and mean estimated proportion (mean of two datasets)")
+```
+
+
+# Projections
+```{r}
+CELL_COLORS <- c(
+  "naive.B.cells" = "#E6194B", "memory.CD4.T.cells" = "#3CB44B", "naive.CD4.T.cells" = "#AAD400",
+  "regulatory.T.cells" = "#008080", "memory.CD8.T.cells" = "#46C7F0", "NK.cells" = "#4363D8",
+  "monocytes" = "#F58231", "myeloid.dendritic.cells" = "#9A6324", "macrophages" = "#800000",
+  "fibroblasts" = "#F032E6", "endothelial.cells" = "#911EB4", "cancer" = "#000000"
+)
+DIM_PAIRS <- list(2:3, 4:5, 6:7, 8:9, 10:11, 11:12)
+PROJECTED_FILTERS <- c("all", "regex", "common999")
+
+# points, true corners and estimated corners of one condition
+get_projection <- function(cond) {
+  i <- all_conditions[, which(input == cond$input & dataset == cond$dataset & sums == cond$sums & filter == cond$filter)]
+  fit <- all_fits[[i]]
+  best <- get_best(fit)
+  expr_mtx <- expr[[cond$input]][[cond$dataset]]
+  s <- size_factor(expr_mtx)
+  H <- truth[[cond$dataset]]
+  geometry <- get_geometry(expr_mtx[fit$genes, ], cond$sums)
+  sigma <- geometry$dso@projection$sigma[1:K]
+
+  X <- project_H(fit$H[[best]], geometry)
+  # Omega M X = Sigma; the first row of Omega is 1
+  Omega <- diag(sigma) %*% solve(X)
+  Omega <- t(sweep(Omega, MARGIN = 2, STATS = Omega[1, ], FUN = `/`))
+  matched <- match_components(fit$H[[best]], H)
+
+  name <- \(x) `dimnames<-`(x, list(CELLS, paste0("dim_", 1:K)))
+  result <- list(
+    "gene_points" = `colnames<-`(geometry$genes, paste0("dim_", 1:K)),
+    "sample_points" = `colnames<-`(geometry$samples, paste0("dim_", 1:K)),
+    "gene_corners" = list("true" = name(project_H(sweep(H, 2, s, `*`), geometry)), "estimated" = name(X[matched, ])),
+    "sample_corners" = list("estimated" = name(Omega[matched, ])),
+    "outer" = geometry$distances[order(-zero_distance)] %>%
+      head(0.01 * nrow(.)) %>%
+      `[`(, .(
+        `samples with counts` = median(rowSums(0 < expr_mtx[gene, ])),
+        `mean per million` = median(rowMeans(per_million(expr_mtx))[gene]),
+        `share in one sample` = median(apply(expr_mtx[gene, ], 1, \(x) max(x) / sum(x)))
+      ))
+  )
+  if (cond$input == "counts") {  # the pure samples exist only as counts
+    pure <- get_pure(cond$dataset)[fit$genes, ]
+    result[["sample_corners"]][["true"]] <- name(project_W(pure, geometry))
+    result[["plane_share"]] <- plane_share(pure, geometry)
+  }
+  if (!is.null(fit$X)) {  # check against the corners of the solver
+    result[["check"]] <- c(max(abs(X - fit$X[[best]])), max(abs(Omega - t(fit$Omega[[best]]))))
+  }
+  result
+}
+
+projection_grid <- CJ(input = INPUTS, dataset = DATASETS, filter = PROJECTED_FILTERS, sums = names(SUMS), sorted = F)
+projections <- parallel::mclapply(seq_len(nrow(projection_grid)), \(i) get_projection(projection_grid[i]), mc.cores = N_CORES)
+stopifnot(all(sapply(projections, is.list)))
+f("Largest difference between recomputed corners and corners of the solver: {signif(max(unlist(lapply(projections, `[[`, 'check'))), 2)}")
+```
+
+```{r}
+as_long <- function(corners) {
+  names(corners) %>%
+    lapply(\(kind) data.table("kind" = kind, as.data.table(corners[[kind]], keep.rownames = "cell"))) %>%
+    rbindlist()
+}
+
+plot_pairs <- function(points, corners, title, colored = NULL, point_size = 0.3) {
+  corners <- as_long(corners)
+  lapply(DIM_PAIRS, function(dims) {
+    axes <- paste0("dim_", dims)
+    pairs <- dcast(corners, cell ~ kind, value.var = axes)
+    p <- ggplot(points, aes(x = .data[[axes[1]]], y = .data[[axes[2]]])) +
+      ggrastr::geom_point_rast(color = "gray80", size = point_size)
+    if (!is.null(colored)) p <- p + geom_point(data = points[!is.na(cell)], aes(color = cell), size = 0.6)
+    if (all(c("true", "estimated") %in% corners$kind)) {
+      p <- p + geom_segment(
+        data = pairs,
+        aes(
+          x = .data[[paste0(axes[1], "_true")]], y = .data[[paste0(axes[2], "_true")]],
+          xend = .data[[paste0(axes[1], "_estimated")]], yend = .data[[paste0(axes[2], "_estimated")]],
+          color = cell
+        ),
+        linewidth = 0.4
+      )
+    }
+    p +
+      geom_point(data = corners, aes(color = cell, shape = kind), size = 2.5, stroke = 1) +
+      scale_color_manual(values = CELL_COLORS, breaks = names(CELL_COLORS)) +
+      scale_shape_manual(values = c("true" = 17, "estimated" = 1)) +
+      labs(x = paste("dim", dims[1]), y = paste("dim", dims[2]), color = NULL, shape = NULL)
+  }) %>%
+    wrap_plots(nrow = 1) +
+    plot_annotation(title = title)
+}
+
+plot_space <- function(x, d, filter_name, space) {
+  rows <- names(SUMS) %>%
+    lapply(function(type) {
+      projection <- projections[[projection_grid[, which(input == x & dataset == d & filter == filter_name & sums == type)]]]
+      points <- as.data.table(projection[[f("{space}_points")]], keep.rownames = "name")
+      if (space == "gene") points[["cell"]] <- get_markers(d)[points$name]
+      p <- plot_pairs(points, projection[[f("{space}_corners")]], title = NULL, colored = if (space == "gene") T, point_size = if (space == "gene") 0.3 else 1.5)
+      p[[1]] <- p[[1]] + ggtitle(SUMS[[type]])
+      p
+    })
+  wrap_plots(rows, ncol = 1) +
+    plot_layout(guides = "collect") +
+    plot_annotation(title = f("{space} space: {x}, {d}, {c(REFERENCES, FILTERS)[[filter_name]]}")) &
+    theme(legend.position = "bottom")
+}
+```
+
+Each line joins the true corner (triangle) of a cell type to the estimated corner (circle). Short lines are good.
+
+- **Gene space:** gray points are genes, coloured points are the 20 markers of each cell type. The true corner is the known proportion of the cell type across the samples.
+- **Sample space:** gray points are the mixtures. The true corner is the pure sample of the cell type, which was not used in the fit.
+
+## Gene space {.tabset}
+```{r, results='asis', fig.width=20, fig.height=11, dpi=130, fig.retina=1}
+for (x in INPUTS) for (filter_name in PROJECTED_FILTERS) for (d in DATASETS) {
+  cat(f("\n\n### {if (length(INPUTS) > 1) x else ''} {d}, {c(REFERENCES, FILTERS)[[filter_name]]}\n\n"))
+  print(plot_space(x, d, filter_name, "gene"))
+}
+```
+
+## Sample space {.tabset}
+```{r, results='asis', fig.width=20, fig.height=11, dpi=130, fig.retina=1}
+for (x in INPUTS) for (filter_name in PROJECTED_FILTERS) for (d in DATASETS) {
+  cat(f("\n\n### {if (length(INPUTS) > 1) x else ''} {d}, {c(REFERENCES, FILTERS)[[filter_name]]}\n\n"))
+  print(plot_space(x, d, filter_name, "sample"))
+}
+```
+
+## How far are the corners from the truth?
+Position within dimensions 2 to k, seen from the origin:
+
+- **Direction:** cosine of the angle between the true and the estimated corner; 1 is perfect.
+- **Distance:** distance of the estimated corner from the origin, divided by that of the true corner; 1 is perfect, above 1 is too far out.
+
+```{r}
+corner_errors <- seq_len(nrow(projection_grid)) %>%
+  lapply(function(i) {
+    lapply(c("gene", "sample"), function(space) {
+      corners <- projections[[i]][[f("{space}_corners")]] %>%
+        lapply(\(x) x[, -1])
+      if (is.null(corners$true)) return(NULL)
+      radius <- lapply(corners, \(x) sqrt(rowSums(x^2)))
+      data.table(
+        projection_grid[i],
+        space,
+        cell = CELLS,
+        direction = rowSums(corners$true * corners$estimated) / (radius$true * radius$estimated),
+        distance = radius$estimated / radius$true
+      )
+    }) %>%
+      rbindlist()
+  }) %>%
+  rbindlist()
+corner_errors[["filter"]] %<>% factor(levels = PROJECTED_FILTERS, labels = c(REFERENCES, FILTERS)[PROJECTED_FILTERS])
+corner_errors[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+corner_errors[["group"]] <- ifelse(corner_errors$dataset %in% c("DS1", "DS2"), "DS1-2", "DS3-4")
+
+corner_errors[, .(value = sprintf("%.2f, %.1fx", median(direction), median(distance))), by = .(input, space, filter, group, sums)] %>%
+  dcast(input + space + group + filter ~ sums, value.var = "value") %>%
+  knitr::kable(caption = "Median direction and distance, cancer included")
+```
+
+```{r}
+corner_errors[filter == FILTERS[["common999"]], .(value = sprintf("%.2f, %.1fx", mean(direction), mean(distance))), by = .(input, space, group, cell, sums)] %>%
+  dcast(input + space + cell ~ group + sums, value.var = "value", sep = " / ") %>%
+  knitr::kable(caption = "By cell type after the common 99.9% filter: direction and distance, mean of two datasets")
+```
+
+What are the genes at the outside of the cloud? The 1% of genes farthest from zero:
+
+```{r}
+seq_len(nrow(projection_grid)) %>%
+  lapply(\(i) data.table(projection_grid[i], projections[[i]]$outer)) %>%
+  rbindlist() %>%
+  `[`(, lapply(.SD, \(x) round(mean(x), 2)), by = .(input, filter = c(REFERENCES, FILTERS)[filter], group = ifelse(dataset %in% c("DS1", "DS2"), "DS1-2 (30 samples)", "DS3-4 (18 samples)"), sums), .SDcols = names(projections[[1]]$outer)) %>%
+  knitr::kable(caption = "Medians over the genes, mean of two datasets")
+```
+
+How much of each pure profile lies in the estimated plane? This does not involve the solver.
+
+```{r}
+plane_shares <- which(projection_grid$input == "counts") %>%
+  lapply(\(i) data.table(projection_grid[i], cell = CELLS, share = projections[[i]]$plane_share)) %>%
+  rbindlist()
+plane_shares[["filter"]] %<>% factor(levels = PROJECTED_FILTERS, labels = c(REFERENCES, FILTERS)[PROJECTED_FILTERS])
+plane_shares[["sums"]] %<>% factor(levels = names(SUMS), labels = SUMS)
+
+plane_shares[, .(share = round(100 * median(share))), by = .(filter, cell, sums)] %>%
+  dcast(cell ~ filter + sums, value.var = "share", sep = " / ") %>%
+  knitr::kable(caption = "Share (%) of the pure profile inside the plane, median over datasets")
+```
+
+
+# Session
+```{r}
+f("GeneralDualSimplex {packageVersion('GeneralDualSimplex')}")
+sessionInfo()
+```

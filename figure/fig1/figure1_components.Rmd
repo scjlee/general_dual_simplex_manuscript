@@ -49,7 +49,7 @@ update_geom_defaults("boxplot", list(linewidth = 0.15, size = 0.3))
 noise_strip_labels <- c(none = "<span style='font-family:DejaVu Sans'>∅</span>",
   Normal = "Normal", Poisson = "Poisson", NB = "NB", Gamma = "Mul")
 inputs <- list()
-source("figure/fig1/simulation_helpers.R", local = TRUE)
+source("figure/shared/simulation_helpers.R", local = TRUE)
 source("figure/fig1/export_helpers.R", local = TRUE)
 figure_dir <- "figure/fig1"
 slots <- fread(file.path(figure_dir, "plot-slots.csv"))

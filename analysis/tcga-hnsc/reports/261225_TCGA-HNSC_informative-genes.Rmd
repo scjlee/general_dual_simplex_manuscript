@@ -1,0 +1,682 @@
+---
+title: "TCGA-HNSC without ribosomal and mitochondrial genes, and UMAPs of both spaces"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-25"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+library(Matrix)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+REPORT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc", "tables")
+DATA_DIR <- file.path(PROJ_DIR, "data")
+SWEEP_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/stability")  # splits and fits of the stability report
+BIOLOGY_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/biology_k12")  # fits of the biology report
+OUT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/informative-genes")  # delete this folder to refit everything
+
+N_CORES <- 6
+K_RANGE <- c(12, 18)
+N_SPLITS <- 5
+N_STARTS <- 4
+N_STARTS_HALF <- 2
+N_MARKERS <- 100
+R_FOUND <- 0.5
+
+SUMS <- c("Expression" = "expression", "Uniform" = "uniform")
+SUM_COLORS <- c("Uniform" = "#D55E00", "Expression" = "#009E73")
+FILTERS <- c("published", "expressed", "informative")
+
+
+source(file.path(PROJ_DIR, "analysis/tcga-hnsc/shared/hnsc_functions.R"))
+dir.create(OUT_DIR, showWarnings = F, recursive = T)
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic())
+```
+
+
+# Summary
+
+Filter: the 14,305 expressed coding genes without ribosomal, mitochondrial-genome, mitochondrial-ribosome and unnamed open-reading-frame genes.
+It removes 336 genes (2.3%) that hold 17.5% of the TPM, and leaves 13,969.
+
+- **The filter changes Expression, not Uniform.** At k = 12 all 12 Uniform corners return almost unchanged (r >= 0.91). With Expression, the mitochondrial corner disappears and
+  the epidermal corner splits in two: cornified (KRT1, KRT2, LCE1D) and KLK6/S100A12/PI3. This fits the way Expression weights genes by abundance.
+- **The ribosomal corner does not disappear, and it looks technical.** Without ribosomal genes it is led by POLR2L, NDUFB8 and PSMA1 and has nearly the same shares (r = 0.93).
+  Its markers are short (0.38 times the median length), and the sequencing plate explains 27% of its variation. Uniform has the same kind of corner (FABP4, HRAS: 0.39 and 30%).
+  The next strongest plate effect of any corner is 10%.
+- **Stability does not clearly improve.** Reproduced corners at k = 12: Expression 7.0 to 7.6, Uniform 7.2 to 7.4, both within the error. At k = 18 both give 8.4, slightly less than before.
+- **k = 18 still fails for Expression:** two corners are lost in the best fit (three before), and 2 of 4 starts agree. At k = 12 all four starts agree for both choices of sums.
+- **Most supported Expression corners stay stable** (five of five splits): T cells, epidermal, fibroblast, mucosal and muscle. The invasive-edge corner drops from five to three splits.
+
+Limits: the technical check was added after seeing the results, and plates also differ in the hospitals that sent the tumours, so the plate effect is not purely technical by proof.
+Two starts per half; five splits of the same tumours. In this report the cell-type column gives only the first of the two single-cell criteria.
+
+To rerun from the repository root, after the stability and biology reports (about 40 minutes of fitting on 6 processes if nothing else runs; stored fits are used unless `OUT_DIR` is deleted):
+
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/tcga-hnsc/reports/261225_TCGA-HNSC_informative-genes.Rmd", output_dir = "out/tcga-hnsc/reports")'`
+
+
+# Gene filter
+```{r}
+gene_regex_filter <- function(gnames, invert = T, ignore.case = T) {
+  regexs <- list(
+    # Non-coding genes
+    "^LOC\\d+",
+    "^C\\w+orf\\d+",
+    "orf",
+    "^SNOR.+",
+    "^LINC\\d+",
+    "^AC\\d+\\.\\d+",
+    "^AF\\d+\\.\\d+",
+    "^AL\\d+\\.\\d+",
+    "^AP\\d+\\.\\d+",
+    "^FP\\d+\\.\\d+",
+    "-AS\\d$",
+
+    # mito
+    "^MT-.+",
+    "^(MRPL|MRPS).+",
+
+    # rRNA
+    ".+rRNA$",
+    "^(RPL|RPS).+",
+
+    # Immune receptors
+    "^IG[H|K|L]",
+    "^TRA[V|J|C]",
+    "^TRB[V|D|J|C]"
+  )
+
+  # matched by accident: RPS6 kinases, MORF4-like genes, a DNA helicase and a cell adhesion gene
+  keep <- "^RPS6K|^MORF4|^IGHMBP2$|^IGLON5$"
+
+  matched <- unique(unlist(lapply(
+    regexs,
+    \(pat) grep(pat, gnames, ignore.case = ignore.case, value = T)
+  )))
+  matched <- grep(keep, matched, invert = T, value = T)
+
+
+  if (invert) {
+    return(setdiff(gnames, matched))
+  } else {
+    return(matched)
+  }
+}
+```
+
+```{r}
+expr_mtx <- file.path(DATA_DIR, "kleverov2026", "large", "x", "HNSC.Rda") %>%  # TPM matrix of Kleverov et al.
+  readRDS() %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+coding_genes <- file.path(DATA_DIR, "kleverov2026", "paper_repo", "data", "gene_annotation_lists", "CODING_ENSEMBL.txt") %>%
+  scan(what = "", quiet = T) %>%
+  intersect(rownames(expr_mtx))
+expressed_genes <- coding_genes[rowMeans(expr_mtx[coding_genes, ] >= 1) >= 0.1]
+informative_genes <- gene_regex_filter(expressed_genes)
+removed_genes <- gene_regex_filter(expressed_genes, invert = F)
+
+tumours <- colnames(expr_mtx)[substr(colnames(expr_mtx), 14, 15) == "01"]
+tumour_mtx <- expr_mtx[expressed_genes, tumours]
+rm(expr_mtx)
+
+groups <- fcase(
+  grepl("^MT-", removed_genes), "mitochondrial genome",
+  grepl("^MRP[LS]", removed_genes), "mitochondrial ribosome",
+  grepl("^RP[LS]", removed_genes), "cytosolic ribosome",
+  grepl("orf", removed_genes), "open reading frames without a name",
+  default = "other"
+)
+data.table(gene = removed_genes, group = groups)[, .(
+  genes = .N,
+  share_of_TPM = sum(tumour_mtx[gene, ]) / sum(tumour_mtx),
+  examples = paste(head(gene, 5), collapse = " ")
+), by = group] %>%
+  knitr::kable(digits = 3, caption = f("Removed: {length(removed_genes)} of {length(expressed_genes)} expressed coding genes; {length(informative_genes)} stay"))
+```
+
+
+
+# Scaling and fits
+Same 502 tumours, stratified splits, starts and solver as in the stability report.
+
+```{r}
+split_dt <- fread(file.path(SWEEP_DIR, "splits.csv"))
+
+input_dt <- CJ(sums = names(SUMS), split = 0:N_SPLITS, half = 1:2, sorted = F)[split > 0 | half == 1]
+input_dt[["input"]] <- input_dt[, paste("informative", sums, split, half, sep = "_")]  # split 0 is the full cohort
+
+inputs <- mclapply(
+  seq_len(nrow(input_dt)),
+  function(i) {
+    x <- input_dt[i]
+    first <- split_dt[split == x$split, tumour]
+    members <- if (x$split == 0) tumours else if (x$half == 1) first else setdiff(tumours, first)
+    project_expression(tumour_mtx[informative_genes, members], type = SUMS[[x$sums]], k = 30)
+  },
+  mc.cores = 4,
+  mc.preschedule = F
+) %>%
+  setNames(nm = input_dt$input)
+
+job_dt <- CJ(filter = "informative", k = K_RANGE, sums = names(SUMS), split = 0:N_SPLITS, half = 1:2, seed = 1:N_STARTS, sorted = F) %>%
+  `[`(split > 0 | half == 1) %>%
+  `[`(split == 0 | seed <= N_STARTS_HALF)
+job_dt[["input"]] <- job_dt[, paste(filter, sums, split, half, sep = "_")]
+job_dt[["id"]] <- job_dt[, paste(input, k, seed, sep = "_")]
+
+run_one <- function(i) {
+  job <- job_dt[i]
+  x <- inputs[[job$input]]
+  fit <- fit_corners(x$projection, job$k, job$seed)
+  fit[["profile"]] <- get_profile(fit, x$a)
+  fit[["W_tilde"]] <- NULL
+  fit
+}
+
+start_time <- Sys.time()
+fits <- run_jobs(
+  job_dt,
+  run_one,
+  fit_dir = file.path(OUT_DIR, "fits"),
+  log_path = file.path(OUT_DIR, "progress.log"),
+  n_cores = N_CORES
+) %>%
+  setNames(nm = job_dt$id)
+message(f("Optimization finished. {format(Sys.time() - start_time)} used."))
+```
+
+
+# Is the solution more stable?
+## Starts
+Starts agree if every corner of the best fit is matched at r > 0.95. A corner with a mass below 0.001 is lost.
+
+```{r}
+get_kept_share <- function(fit) get_share(fit)[is_kept(fit), ]
+
+job_dt[["loss"]] <- sapply(fits, `[[`, "loss")
+start_dt <- job_dt[split == 0] %>%
+  split(by = c("sums", "k")) %>%
+  lapply(function(jobs) {
+    best <- jobs$id[[which.min(jobs$loss)]]
+    reference <- get_kept_share(fits[[best]])
+    worst_r <- sapply(jobs$id, \(id) min(fcoalesce(match_corners(reference, get_kept_share(fits[[id]]))$r, 0)))
+    data.table(
+      filter = "informative",
+      sums = jobs$sums[[1]],
+      k = jobs$k[[1]],
+      best,
+      lost_in_best = sum(!is_kept(fits[[best]])),
+      starts_agreeing = sum(worst_r > 0.95),
+      largest_tumour = max(apply(pmax(reference, 0), 1, \(x) max(x) / sum(x)))
+    )
+  }) %>%
+  rbindlist()
+
+sweep_start_dt <- fread(file.path(REPORT_DIR, "sweep_starts.csv"))[k %in% K_RANGE]
+all_start_dt <- rbind(sweep_start_dt[, names(start_dt), with = F], start_dt)
+all_start_dt[["filter"]] <- factor(all_start_dt[["filter"]], levels = FILTERS)
+
+all_start_dt[order(k, sums, filter), .(k, sums, filter, starts_agreeing = paste0(starts_agreeing, "/", N_STARTS), lost_in_best, largest_tumour)] %>%
+  knitr::kable(digits = 2, caption = "largest_tumour: the largest part of any corner's total that one tumour holds")
+```
+
+
+## Corners that return in the other half
+All three filters are scored on the same genes, those they share.
+
+```{r}
+published_dt <- fread(file.path(DATA_DIR, "kleverov2026", "supp", "s1", "sheet1.xml.tsv"), skip = 1)
+shared_genes <- intersect(published_dt[filtered_out == 0, gene_name], informative_genes)
+length(shared_genes)
+
+half_job_dt <- CJ(filter = FILTERS, sums = names(SUMS), k = K_RANGE, split = 1:N_SPLITS, half = 1:2, seed = 1:N_STARTS_HALF, sorted = F)
+half_job_dt[["id"]] <- half_job_dt[, paste(filter, sums, split, half, k, seed, sep = "_")]
+half_fits <- half_job_dt$id %>%
+  setNames(nm = .) %>%
+  lapply(\(id) if (id %in% names(fits)) fits[[id]] else readRDS(file.path(SWEEP_DIR, "fits", f("{id}.rds"))))
+half_job_dt[["loss"]] <- sapply(half_fits, `[[`, "loss")
+half_best <- half_job_dt[, .(id = id[which.min(loss)]), by = .(filter, sums, k, split, half)]
+
+get_shared_log <- function(fit) centred_log(fit$profile[shared_genes, is_kept(fit)])
+
+half_pairs <- half_best[, .(first = id[half == 1], second = id[half == 2]), by = .(filter, sums, k, split)]
+half_pairs[["reproduced"]] <- mapply(function(x, y) {
+  matched <- match_corners(get_shared_log(half_fits[[x]]), get_shared_log(half_fits[[y]]), method = "pearson")
+  sum(matched$r >= R_FOUND, na.rm = T)
+}, half_pairs$first, half_pairs$second)
+half_pairs[["filter"]] <- factor(half_pairs[["filter"]], levels = FILTERS)
+
+half_pairs[, .(cell = sprintf("%.1f (%.1f)", mean(reproduced), sd(reproduced) / sqrt(.N))), by = .(k, sums, filter)] %>%
+  dcast(k + sums ~ filter, value.var = "cell") %>%
+  knitr::kable(caption = "Reproduced corners, mean of five splits (standard error)")
+```
+
+```{r, fig.width=8, fig.height=3.5}
+ggplot(half_pairs, mapping = aes(x = filter, y = reproduced, color = sums, group = interaction(sums, split))) +
+  geom_line(alpha = 0.3, position = position_dodge(width = 0.3)) +
+  geom_point(size = 1.5, position = position_dodge(width = 0.3)) +
+  facet_wrap(vars(k), labeller = label_both) +
+  scale_color_manual(values = SUM_COLORS) +
+  expand_limits(y = 0) +
+  labs(x = NULL, y = "reproduced corners", color = NULL, title = "Lines join the same split")
+```
+
+
+
+# Which corners remain?
+`splits_found`: splits (of five) in which the corner returned in both halves. `expressed_corner`: closest corner, by share over the tumours, of the biology report
+(k = 12, all expressed genes, same sums). `respiratory`: markers among the 100 that belong to the nuclear-encoded respiratory chain, which the regex does not remove.
+The cell type is the best match in GSE181919, with its AUC and the part of samples in which it has the highest score.
+
+```{r}
+cell_dt <- fread(cmd = f("zcat {file.path(DATA_DIR, 'gse181919', 'GSE181919_Barcode_metadata.txt.gz')} | tail -n +2"), header = F)
+setnames(cell_dt, c("cell", "patient", "sample", "sex", "age", "tissue", "subsite", "hpv", "type"))
+cell_dt[["cell"]] <- gsub("-", ".", cell_dt[["cell"]], fixed = T)
+cell_dt[["type"]] <- gsub(".", " ", cell_dt[["type"]], fixed = T)
+sc_mtx <- readRDS(file.path(PROJ_DIR, "out", "shared/gse181919_lognorm.rds"))[, cell_dt$cell]  # written by the biology report
+
+# Seurat's AddModuleScore: 24 expression bins, 100 control genes per marker from the same bin
+gene_bin <- cut(rank(Matrix::rowMeans(sc_mtx), ties.method = "first"), breaks = 24, labels = F) %>%
+  setNames(nm = rownames(sc_mtx))
+genes_by_bin <- split(names(gene_bin), gene_bin)
+
+module_score <- function(genes) {
+  set.seed(1)
+  genes <- intersect(genes, rownames(sc_mtx))
+  controls <- unique(unlist(lapply(genes, \(gene) sample(genes_by_bin[[gene_bin[[gene]]]], 100))))
+  Matrix::colMeans(sc_mtx[genes, ]) - Matrix::colMeans(sc_mtx[controls, ])
+}
+
+find_cell_type <- function(genes) {
+  score <- module_score(genes)
+  best <- names(which.max(tapply(score, cell_dt$type, mean)))
+  is_type <- cell_dt$type == best
+  sample_dt <- cell_dt[, .(sample, type, score = score)][, .(score = mean(score), n = .N), by = .(sample, type)][n >= 20]
+  usable <- sample_dt[, .(ok = best %in% type & .N >= 3), by = sample][ok == T, sample]
+  data.table(
+    best_type = best,
+    auc = (mean(rank(score)[is_type]) - (sum(is_type) + 1) / 2) / sum(!is_type),
+    samples_top = mean(sapply(usable, \(s) sample_dt[sample == s][which.max(score), type] == best))
+  )
+}
+
+get_markers <- function(fit) {
+  fold_change <- get_fold_change(fit$profile[, is_kept(fit)])
+  colnames(fold_change) %>%
+    setNames(nm = .) %>%
+    lapply(\(j) names(sort(fold_change[, j], decreasing = T))[1:N_MARKERS])
+}
+
+biology_fits <- lapply(setNames(nm = names(SUMS)), function(s) {
+  list.files(file.path(BIOLOGY_DIR, "fits"), pattern = f("^{s}_"), full.names = T) %>%
+    lapply(readRDS) %>%
+    best_fit()
+})
+
+describe_corners <- function(s, k_now) {
+  best <- start_dt[sums == s & k == k_now, best]
+  fit <- fits[[best]]
+  share <- get_kept_share(fit)
+  markers <- get_markers(fit)
+  similarity <- cor(t(share), t(get_share(biology_fits[[s]])), method = "spearman")
+
+  found <- half_best[filter == "informative" & sums == s & k == k_now] %>%
+    split(by = "id") %>%
+    lapply(function(job) {
+      matched <- match_corners(get_shared_log(fit), get_shared_log(half_fits[[job$id]]), method = "pearson")
+      data.table(corner = seq_along(markers), split = job$split, r = fcoalesce(matched$r, 0))
+    }) %>%
+    rbindlist() %>%
+    `[`(, .(r = min(r)), by = .(corner, split)) %>%
+    `[`(, .(splits_found = sum(r >= R_FOUND)), by = corner)
+
+  data.table(
+    sums = s,
+    k = k_now,
+    corner = as.integer(names(markers)),
+    mass = fit$mass[is_kept(fit)],
+    largest_tumour = apply(pmax(share, 0), 1, \(x) max(x) / sum(x)),
+    splits_found = found$splits_found,
+    expressed_corner = apply(similarity, 1, which.max),
+    r = apply(similarity, 1, max),
+    respiratory = sapply(markers, \(x) sum(grepl("^(NDUF|COX[0-9]|UQCR|ATP5)", x))),
+    rbindlist(mclapply(markers, find_cell_type, mc.cores = 4)),
+    markers = sapply(markers, \(x) paste(x[1:8], collapse = " "))
+  )
+}
+
+corner_dt <- CJ(s = names(SUMS), k_now = K_RANGE, sorted = F) %>%
+  with(Map(describe_corners, s, k_now)) %>%
+  rbindlist()
+```
+
+```{r, results='asis'}
+for (k_now in K_RANGE) {
+  for (s in names(SUMS)) {
+    corner_dt[sums == s & k == k_now, -c("sums", "k")] %>%
+      knitr::kable(digits = 2, caption = f("{s}, k = {k_now}")) %>%
+      print()
+    cat("\n\n")
+  }
+}
+```
+
+
+What became of the corners of the biology report (k = 12, all expressed genes)? One-to-one matching by share over the tumours, at k = 12.
+
+```{r}
+lapply(names(SUMS), function(s) {
+  old <- biology_fits[[s]]
+  new <- fits[[start_dt[sums == s & k == 12, best]]]
+  matched <- match_corners(get_share(old), get_kept_share(new))
+  data.table(
+    sums = s,
+    old_corner = matched$corner,
+    old_markers = sapply(get_markers(c(old, list(profile = get_profile(old, project_expression(tumour_mtx, SUMS[[s]], k = 12)$a)))), \(x) paste(x[1:5], collapse = " ")),
+    new_corner = matched$match,
+    r = matched$r,
+    new_markers = corner_dt[sums == s & k == 12][match(matched$match, seq_len(.N)), sub("^((\\S+ ){4}\\S+).*", "\\1", markers)]
+  )
+}) %>%
+  rbindlist() %>%
+  knitr::kable(digits = 2)
+```
+
+
+
+# Does a corner look technical?
+Added after seeing that the ribosomal-type corner survives the filter. Two readouts per corner at k = 12:
+
+- `relative_length`: median transcript length of its 100 markers divided by the median of all genes, estimated from TCGA counts and TPM;
+- `plate_R2`: part of the variation of its share (ranked, adjusted R2) that the sequencing plate in the TCGA barcode explains, for plates with at least eight tumours.
+
+```{r}
+count_mtx <- read_matrix(file.path(DATA_DIR, "tcga_hnsc", "TCGA-HNSC.star_counts.tsv.gz"))
+probe_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "gencode.v36.annotation.gtf.gene.probemap"))
+symbols <- probe_dt[match(rownames(count_mtx), id), gene]
+shared_tumours <- tumours[substr(tumours, 1, 16) %in% colnames(count_mtx)]
+ratio <- (2^count_mtx[match(informative_genes, symbols), substr(shared_tumours, 1, 16)] - 1) / tumour_mtx[informative_genes, shared_tumours]
+ratio[!is.finite(ratio) | ratio == 0] <- NA
+gene_length <- ratio %>%
+  sweep(MARGIN = 2, STATS = matrixStats::colMedians(., na.rm = T), FUN = `/`) %>%
+  matrixStats::rowMedians(na.rm = T) %>%
+  setNames(nm = informative_genes)
+rm(count_mtx, ratio)
+
+plate <- substr(tumours, 22, 25)
+has_plate <- plate %in% names(which(table(plate) >= 8))
+
+technical_dt <- lapply(names(SUMS), function(s) {
+  fit <- fits[[start_dt[sums == s & k == 12, best]]]
+  share <- get_kept_share(fit)
+  markers <- get_markers(fit)
+  data.table(
+    sums = s,
+    corner = as.integer(names(markers)),
+    relative_length = sapply(markers, \(x) median(gene_length[x], na.rm = T)) / median(gene_length, na.rm = T),
+    plate_R2 = apply(share[, has_plate], 1, \(x) summary(lm(rank(x) ~ plate[has_plate]))$adj.r.squared),
+    markers = sapply(markers, \(x) paste(x[1:5], collapse = " "))
+  )
+}) %>%
+  rbindlist()
+
+technical_dt[order(-plate_R2)][1:8] %>%
+  knitr::kable(digits = 2, caption = f("Eight corners with the strongest plate effect, {uniqueN(plate[has_plate])} plates"))
+```
+
+
+
+## The short-gene corner on the dimension plots
+Corner 5 with Expression sums and corner 3 with Uniform sums, k = 12. The table shows, for each dimension, where the corner lies (genes: X; tumours: Omega), how the
+gene coordinates follow transcript length (Spearman), and how much of the tumour coordinates the sequencing plate explains (adjusted R2 of ranks).
+
+```{r}
+SHORT_CORNER <- c("Expression" = 5, "Uniform" = 3)
+
+spaces <- lapply(setNames(nm = names(SUMS)), function(s) {
+  fit <- fits[[start_dt[sums == s & k == 12, best]]]
+  projection <- inputs[[f("informative_{s}_0_1")]]$projection
+  as_points <- \(x) as.data.table(`colnames<-`(x, paste0("dim_", 1:12)), keep.rownames = "rn")
+  list(
+    "genes" = as_points(t(projection$sigma[1:12] * projection$Phi[1:12, ])),
+    "tumours" = as_points(`rownames<-`(t(projection$sigma[1:12] * projection$Psi[1:12, ]), tumours)),
+    "gene_corners" = as_points(`rownames<-`(fit$X, 1:12)),
+    "tumour_corners" = as_points(`rownames<-`(t(fit$Omega), 1:12)),
+    "markers" = get_markers(fit)[[as.character(SHORT_CORNER[[s]])]],
+    "share" = get_share(fit)[SHORT_CORNER[[s]], ]
+  )
+})
+
+dimension_dt <- lapply(names(SUMS), function(s) {
+  space <- spaces[[s]]
+  lapply(paste0("dim_", 2:12), function(d) {
+    data.table(
+      sums = s,
+      dimension = d,
+      corner_in_X = space$gene_corners[[d]][SHORT_CORNER[[s]]],
+      corner_in_Omega = space$tumour_corners[[d]][SHORT_CORNER[[s]]],
+      rho_gene_length = cor(space$genes[[d]], gene_length[space$genes$rn], method = "spearman", use = "complete.obs"),
+      plate_R2 = summary(lm(rank(space$tumours[[d]][has_plate]) ~ plate[has_plate]))$adj.r.squared
+    )
+  }) %>%
+    rbindlist()
+}) %>%
+  rbindlist()
+
+dimension_dt %>%
+  knitr::kable(digits = 2)
+```
+
+```{r, fig.width=13, fig.height=8.5}
+plot_dimensions <- function(s, pairs = list(2:3, 4:5, 6:7, 8:9, 10:11, 11:12)) {
+  space <- spaces[[s]]
+  own <- as.character(SHORT_CORNER[[s]])
+
+  plot_one <- function(points, corners, dims, color, scale) {
+    dt <- copy(points)
+    dt[["color"]] <- color
+    dt <- dt[order(!is.na(color), abs(color))]
+    x <- paste0("dim_", dims[[1]])
+    y <- paste0("dim_", dims[[2]])
+    ggplot(dt, mapping = aes(x = .data[[x]], y = .data[[y]])) +
+      ggrastr::geom_point_rast(aes(color = color), size = if (nrow(dt) > 1000) 0.3 else 0.8) +
+      geom_text(data = corners[rn != own], aes(label = rn), size = 3, color = "gray30") +
+      geom_label(data = corners[rn == own], aes(label = rn), size = 4, fontface = "bold", label.padding = unit(0.12, "lines")) +
+      scale +
+      labs(color = NULL)
+  }
+
+  relative_length <- log2(gene_length[space$genes$rn] / median(gene_length, na.rm = T))
+  is_marker <- ifelse(space$genes$rn %in% space$markers, 1, NA)
+  length_scale <- scale_color_gradient2(low = "#B2182B", mid = "gray90", high = "#2166AC", limits = c(-2, 2), oob = scales::squish, na.value = "gray90")
+  marker_scale <- scale_color_gradient(low = "#B2182B", high = "#B2182B", na.value = "gray85", guide = "none")
+  share_scale <- scale_color_viridis_c(limits = c(0, quantile(space$share, 0.98)), oob = scales::squish)
+
+  rows <- list(
+    "genes, 100 markers in red" = lapply(pairs, \(d) plot_one(space$genes, space$gene_corners, d, is_marker, marker_scale)),
+    "genes, transcript length" = lapply(pairs, \(d) plot_one(space$genes, space$gene_corners, d, relative_length, length_scale)),
+    "tumours, share of the corner" = lapply(pairs, \(d) plot_one(space$tumours, space$tumour_corners, d, space$share, share_scale))
+  )
+  lapply(names(rows), function(name) {
+    wrap_plots(rows[[name]], ncol = 3) +
+      plot_layout(guides = "collect") +
+      plot_annotation(title = f("{s} sums, corner {own}: {name}"))
+  })
+}
+
+# the two dimensions in which the corner lies farthest out
+best_view <- c(
+  plot_dimensions("Expression", pairs = list(c(6, 9))),
+  plot_dimensions("Uniform", pairs = list(c(5, 7)))
+)
+titles <- c("genes: 100 markers in red", "genes: log2 relative transcript length", "tumours: share of the corner")
+view_plot <- Map(
+  \(p, title) p + labs(title = title) + theme(plot.title = element_text(size = 11)),
+  lapply(best_view, `[[`, 1),
+  c(paste("Expression,", titles), paste("Uniform,", titles))
+) %>%
+  wrap_plots(ncol = 3)
+ggsave(file.path(dirname(REPORT_DIR), "plots", "reports", "short_gene_corner.png"), view_plot, width = 13, height = 8, dpi = 150)
+view_plot
+```
+
+All neighbouring pairs of dimensions:
+
+```{r, fig.width=13, fig.height=8.5}
+expression_plots <- plot_dimensions("Expression")
+expression_plots[[1]]
+expression_plots[[2]]
+expression_plots[[3]]
+```
+
+```{r, fig.width=13, fig.height=8.5}
+uniform_plots <- plot_dimensions("Uniform")
+uniform_plots[[1]]
+uniform_plots[[2]]
+uniform_plots[[3]]
+```
+
+
+
+# UMAPs of both spaces
+As in the published paper (Fig. 5c) and its code: UMAP on dimensions 2 to k of the projected points with 10 neighbours, genes and tumours separately; the corners are then placed into
+the finished map. The paper colours points by their distance from the origin and highlights 100 marker genes per corner; both are shown.
+The mean expression of the genes, the leading corner of each tumour and HPV status are added.
+
+UMAP bends distances, so the position of a corner is only approximate: a few corners land away from the points or in the middle of them.
+
+```{r}
+patient_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "patient.tsv"), na.strings = c("NA", ""))
+hpv <- patient_dt[match(substr(tumours, 1, 12), patient), fcase(
+  SUBTYPE == "HNSC_HPV+", "HPV+",
+  SUBTYPE == "HNSC_HPV-", "HPV-",
+  default = "unknown"
+)]
+
+run_umap <- function(points, corners) {
+  set.seed(4)
+  model <- uwot::umap(points, nn_method = "annoy", n_neighbors = 10, ret_model = T, n_threads = 1)
+  placed <- uwot::umap_transform(corners, model = model, n_epochs = 100, learning_rate = 0.001, n_threads = 1)
+  list(
+    "points" = data.table(rn = rownames(points), umap_1 = model$embedding[, 1], umap_2 = model$embedding[, 2], distance = sqrt(rowSums(points^2))),
+    "corners" = data.table(corner = rownames(corners), umap_1 = placed[, 1], umap_2 = placed[, 2])
+  )
+}
+
+get_umaps <- function(projection, fit, k) {
+  axes <- 2:k
+  kept <- is_kept(fit)
+  genes <- t(projection$sigma[axes] * projection$Phi[axes, ])
+  samples <- t(projection$sigma[axes] * projection$Psi[axes, ])
+  gene_corners <- fit$X[kept, axes]
+  sample_corners <- t(fit$Omega)[kept, axes]
+  rownames(gene_corners) <- which(kept)
+  rownames(sample_corners) <- which(kept)
+  rownames(samples) <- tumours
+  list("genes" = run_umap(genes, gene_corners), "tumours" = run_umap(samples, sample_corners))
+}
+
+plot_umap <- function(umap, color, title, scale) {
+  dt <- umap$points
+  dt[["color"]] <- color
+  dt <- dt[order(!is.na(color))]
+  ggplot(dt, mapping = aes(x = umap_1, y = umap_2)) +
+    ggrastr::geom_point_rast(aes(color = color), size = if (nrow(dt) > 1000) 0.2 else 0.9) +
+    geom_label(data = umap$corners, aes(label = corner), size = 2.8, label.padding = unit(0.1, "lines"), alpha = 0.8) +
+    scale +
+    labs(title = title, color = NULL) +
+    theme(
+      axis.text = element_blank(),
+      axis.ticks = element_blank(),
+      plot.title = element_text(size = 10),
+      legend.key.height = unit(4, "mm")
+    )
+}
+
+plot_both_spaces <- function(umaps, fit, markers, title) {
+  k <- length(fit$mass)
+  corner_scale <- scale_color_manual(values = setNames(scales::hue_pal()(k), seq_len(k)), na.value = "gray85", guide = "none")
+  distance_scale <- \(x) scale_color_viridis_c(limits = c(0, quantile(x, 0.99)), oob = scales::squish)
+
+  genes <- umaps$genes$points
+  marker_dt <- data.table(gene = unlist(markers), corner = rep(names(markers), lengths(markers)))
+  share <- get_kept_share(fit)
+
+  plots <- list(
+    plot_umap(umaps$genes, genes$distance, "genes: distance from the origin", distance_scale(genes$distance)),
+    plot_umap(umaps$genes, marker_dt[match(genes$rn, gene), corner], "genes: 100 markers per corner", corner_scale),
+    plot_umap(umaps$genes, log2(rowMeans(tumour_mtx[genes$rn, ]) + 1), "genes: mean expression, log2(TPM + 1)", scale_color_viridis_c()),
+    plot_umap(umaps$tumours, umaps$tumours$points$distance, "tumours: distance from the origin", distance_scale(umaps$tumours$points$distance)),
+    plot_umap(umaps$tumours, rownames(share)[apply(share, 2, which.max)], "tumours: corner with the largest share", corner_scale),
+    plot_umap(umaps$tumours, hpv, "tumours: HPV status", scale_color_manual(values = c("HPV+" = "#CC3311", "HPV-" = "#88AACC", "unknown" = "gray85")))
+  )
+  wrap_plots(plots, ncol = 3) +
+    plot_annotation(title = title)
+}
+```
+
+
+## Without the removed genes, k = 12
+```{r, fig.width=13, fig.height=8}
+plot_informative <- function(s, k_now) {
+  fit <- fits[[start_dt[sums == s & k == k_now, best]]]
+  umaps <- get_umaps(inputs[[f("informative_{s}_0_1")]]$projection, fit, k_now)
+  plot_both_spaces(umaps, fit, get_markers(fit), f("{s} sums, k = {k_now}, {length(informative_genes)} genes"))
+}
+
+plot_informative("Expression", 12)
+plot_informative("Uniform", 12)
+```
+
+
+## Without the removed genes, k = 18
+```{r, fig.width=13, fig.height=8}
+plot_informative("Expression", 18)
+plot_informative("Uniform", 18)
+```
+
+
+## All expressed genes, k = 12 (fits of the biology report)
+```{r, fig.width=13, fig.height=8}
+plot_expressed <- function(s) {
+  fit <- biology_fits[[s]]
+  x <- project_expression(tumour_mtx, type = SUMS[[s]], k = 30)
+  fit[["profile"]] <- get_profile(fit, x$a)
+  plot_both_spaces(get_umaps(x$projection, fit, 12), fit, get_markers(fit), f("{s} sums, k = 12, {length(expressed_genes)} genes"))
+}
+
+plot_expressed("Expression")
+plot_expressed("Uniform")
+```
+
+```{r}
+fwrite(corner_dt, file.path(REPORT_DIR, "informative_corners.csv"))
+fwrite(technical_dt, file.path(REPORT_DIR, "informative_technical.csv"))
+fwrite(half_pairs, file.path(REPORT_DIR, "informative_half_pairs.csv"))
+fwrite(all_start_dt, file.path(REPORT_DIR, "informative_starts.csv"))
+```
+
+
+
+# Session
+```{r}
+sessionInfo()
+```

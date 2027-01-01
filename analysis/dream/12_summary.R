@@ -1,0 +1,3 @@
+# Agreement between starts, and score against chance for the unfiltered fits.
+source("analysis/dream/fun.R"); f <- fread(file.path(res, "fit_runs.csv")); print(dcast(f[, .(a = sum(min_r > .95)), by = .(set, dataset, type)], set ~ type, value.var = "a", fun.aggregate = median)); print(f[, .N, by = stop])
+S <- fread(file.path(res, "deconvolution_rescored.csv"))[cell != "cancer" & !is.na(chance), .(loss = round(median(loss), 2), chance = round(chance[1], 2)), by = .(unit, set, type, dataset)]; print(dcast(S[set %in% c("all", "paper")], unit + set + type ~ dataset, value.var = c("loss", "chance")))

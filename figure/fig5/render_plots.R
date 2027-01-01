@@ -2,9 +2,9 @@
 #   Rscript figure/fig5/render_plots.R && python3 -B figure/fig5/assemble.py
 # Layout approved by the author as draft version 13 (2026-12-27). A number is printed in B and F if |rho| >= 0.3 and FDR < 0.05; exceptions: SOX2 amp. for the NRF2 corner in TCGA (0.28), and all plate values.
 suppressPackageStartupMessages({library(data.table); library(magrittr); library(ggplot2); library(patchwork)})
-f <- glue::glue; IN <- "figure/fig5/data"; RAW <- "out/fig5_svg/raw.svg"; read_in <- \(file) fread(file.path(IN, file))
+f <- glue::glue; IN <- "figure/fig5/data"; RAW <- "out/figures/fig5/svg/raw.svg"; read_in <- \(file) fread(file.path(IN, file))
 FONT <- "Liberation Sans"; INK <- "#202b3a"; GREY <- "#555555"; LW <- 0.18; mm <- \(pt) pt / .pt; minus <- \(x) sub("-", "−", x)
-# Corners in the order of the fit. C1 to C4 and C6: corners without a clear identity (C1, C3, C6, C9 and C10 in artifact/20261224_fig5_tcga_hnsc/). C5 was named Epithelial on 2026-12-30 (C11 there); C6 keeps its number.
+# Corners in the order of the fit. C1 to C4 and C6: corners without a clear identity (C1, C3, C6, C9 and C10 in the exploratory analyses). C5 was named Epithelial on 2026-12-30 (C11 there); C6 keeps its number.
 NAMES <- c("C1", "HPV-associated", "Technical", "C2", "NRF2", "Immune", "C3", "Fibroblast", "C4", "C6", "Epithelial", "Muscle")
 CCOL <- c("#7B4B2A", "#D62728", "#4D4D4D", "#F28E1C", "#8E5BBF", "#1F77B4", "#D9B300", "#2CA02C", "#E377C2", "#17BECF", "#00806A", "#8B0000")
 GROUPS <- list("Normal" = c(6, 8, 12, 11), "Tumor" = c(2, 5), "Other" = c(1, 4, 7, 9, 10, 3)); ORDER <- unlist(GROUPS, use.names = F); stopifnot(setequal(ORDER, 1:12))

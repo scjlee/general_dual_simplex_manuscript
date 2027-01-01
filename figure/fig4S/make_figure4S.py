@@ -4,6 +4,7 @@ import csv, os, sys
 from xml.sax.saxutils import escape
 D = "figure/fig4S/"; OUT = sys.argv[1] if len(sys.argv) > 1 else D + "figure4S.svg"
 if os.path.exists(OUT): sys.exit(OUT + " exists; pass another output path")
+os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
 rd = lambda f: list(csv.DictReader(open(D + "data/" + f)))
 points, corners, nearest = rd("points.csv"), rd("corners.csv"), rd("nearest.csv")
 W, H = 180, 96

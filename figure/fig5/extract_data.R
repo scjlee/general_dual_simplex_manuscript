@@ -1,7 +1,7 @@
 # Plotted values of Figure 5, reduced from the analysis tables. No tumor or cell identifiers are written. Nothing is fitted.
 # Run from the repository root. The input tables are made by figure/fig5/source/tables_tumor_normal.R (see README.md).
 suppressPackageStartupMessages({library(data.table); library(magrittr)})
-IN <- "out/20261228_fig5_tumor-normal"; MAPS <- "out/20261226_fig5_draft"; TO <- "figure/fig5/data"
+IN <- "out/figures/fig5/tables"; MAPS <- "out/figures/fig5/kleverov-maps"; TO <- "figure/fig5/data"
 read_in <- \(file) fread(file.path(IN, file)); save <- \(d, file) fwrite(d, file.path(TO, file))
 round_to <- \(d) d[, lapply(.SD, \(v) if (is.double(v)) signif(v, 6) else v)]
 

@@ -1,0 +1,620 @@
+---
+title: "TCGA-HNSC: biology of the corners at k = 12 and 13"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-26"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+library(Matrix)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+REPORT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc", "tables")
+DATA_DIR <- file.path(PROJ_DIR, "data")
+
+N_CORES <- 6
+SETTINGS <- c("k = 12" = 12, "k = 13" = 13)
+N_STARTS <- 8
+N_MARKERS <- 100
+FIT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/tumor_q99.9_empirical", "fits")  # stored fits, 99.9% filter at the k of the fit
+
+
+source(file.path(PROJ_DIR, "analysis/tcga-hnsc/shared/hnsc_functions.R"))
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic())
+```
+
+
+# Summary
+
+Expression sums, 502 TCGA tumours, plain 99.9% distance filter at the k of the fit, best of 8 stored starts. Checked in single cells (GSE181919) and in CPTAC (RNA, protein, mutations).
+
+- **Both tests written down beforehand passed, outside TCGA and at both k.** The HPV corner is higher in malignant cells of HPV+ samples (k = 12: AUC 0.93, p = 0.0004; one mean per patient: p = 0.001).
+  The NRF2 corner is higher in CPTAC tumours with a mutation in NFE2L2, KEAP1 or CUL3 (12 of 109; k = 12: AUC 0.79, p = 0.0006). In each test the predicted corner ranks first of 12.
+- **k = 12 and k = 13 tell the same story.** The best k = 13 fit has a lost corner, so both have 12, and 11 of them match (r >= 0.96). The exception is the gland corner (0.57), which is not reproduced at either k.
+- **Seven corners at k = 12 are both stable and supported by cell type:** basal edge (1), keratinizing (3), interferon-gamma and immune (5; highest in macrophages, T-cell markers), fibroblast (7), late epidermal (9), mucosal (11), muscle (12). At k = 13 six are: corner 5 misses the cell-type criterion.
+- **The HPV and NRF2 corners fail the cell-type criterion.** The markers of the HPV corner are not specific to malignant cells (best type B and plasma cells, AUC 0.67). The NRF2 corner is highest in malignant cells (0.77), but only in 70% of the samples (80% needed).
+  Both corners separate tumours from tumours, which this criterion does not measure.
+- **Not supported:** the technical corner (4; protein rho 0.17), the S100A7 corner (6; malignant 0.87, but highest in 70% of the samples; protein 0.72) and the gland corner (10).
+- **TCGA readouts not taken from the RNA matrix (k = 12):** corner 5 with T-cell receptor reads (0.72) and leukocyte fraction (0.45); HPV corner with HPV status (0.49); NRF2 corner with NRF2 pathway mutations (0.39) and 3q (SOX2) amplification (0.31); keratinizing corner with lower grade (-0.43).
+
+Limits: GSE181919 and CPTAC had been used to describe corners of earlier fits, so these checks are outside TCGA but not blind. The choice of k = 12 was made after NRF2 and HPV had been seen to separate in TCGA. Only 6 HPV+ patients and 12 mutated tumours.
+3 of 8 starts agree at k = 12. T-cell receptor reads come from the same RNA sequencing, though not from the expression matrix. Names of corners are our reading of the markers.
+
+To rerun from the repository root, after the k = 9 to 13 report and the first biology report (under two minutes; nothing is fitted):
+
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/tcga-hnsc/reports/261226_TCGA-HNSC_biology_k12-k13.Rmd", output_dir = "out/tcga-hnsc/reports")'`
+
+
+# Fits
+All 502 primary tumours, Expression sums, regex filter and one pass of the 99.9% distance filter at the k of the fit. The best of `r N_STARTS` stored starts is used; nothing is refitted.
+Corner numbers are those of the k = 9 to 13 report. A lost corner is left out.
+
+```{r}
+expr_mtx <- file.path(DATA_DIR, "kleverov2026", "large", "x", "HNSC.Rda") %>%  # TPM matrix of Kleverov et al.
+  readRDS() %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+tumours <- colnames(expr_mtx)[substr(colnames(expr_mtx), 14, 15) == "01"]
+
+all_fits <- lapply(SETTINGS, \(k) lapply(file.path(FIT_DIR, f("{k}_0_1_{1:N_STARTS}.rds")), readRDS))
+fits <- lapply(all_fits, best_fit)
+fitted_genes <- Reduce(union, lapply(fits, \(fit) rownames(fit$profile)))
+tumour_mtx <- expr_mtx[fitted_genes, tumours]
+rm(expr_mtx)
+dim(tumour_mtx)
+```
+
+```{r}
+shares <- lapply(fits, \(fit) get_share(fit)[is_kept(fit), ])
+profiles <- lapply(fits, \(fit) fit$profile[, is_kept(fit)])
+markers <- lapply(profiles, function(profile) {
+  fold_change <- get_fold_change(profile)
+  colnames(fold_change) %>%
+    setNames(nm = .) %>%
+    lapply(\(j) names(sort(fold_change[, j], decreasing = T))[1:N_MARKERS])
+})
+corner_ids <- lapply(markers, \(x) as.integer(names(x)))
+
+names(SETTINGS) %>%
+  lapply(\(s) data.table(
+    setting = s,
+    genes = nrow(profiles[[s]]),
+    best_loss = fits[[s]]$loss,
+    lost_corners = sum(!is_kept(fits[[s]])),
+    starts_agreeing = sum(sapply(all_fits[[s]], \(fit) min(fcoalesce(match_corners(shares[[s]], get_share(fit)[is_kept(fit), ])$r, 0)) > 0.95))
+  )) %>%
+  rbindlist() %>%
+  knitr::kable(digits = 4, caption = f("Starts agreeing with the best of {N_STARTS}"))
+```
+
+Do the two fits describe the same corners? Spearman correlation of the shares, matched one to one:
+
+```{r}
+k_match <- match_corners(shares[["k = 13"]], shares[["k = 12"]])
+k_match <- data.table(
+  corner_k13 = corner_ids[["k = 13"]],
+  corner_k12 = corner_ids[["k = 12"]][k_match$match],
+  r = k_match$r,
+  common_markers = mapply(\(x, j) length(intersect(x, markers[["k = 12"]][[j]])), markers[["k = 13"]], k_match$match)
+)
+knitr::kable(k_match[order(corner_k12)], digits = 2, caption = "common_markers: of 100")
+```
+
+
+
+# Corners
+`splits_found` comes from the k = 9 to 13 report: in how many of five stratified half splits the corner returned in both halves.
+`top_set` names the three most enriched gene sets (hallmark, GO biological process, cell types), `largest_tumour` is the part of the corner's total held by one tumour.
+
+```{r}
+msigdb <- c("h.all", "c5.go.bp", "c8.all") %>%
+  lapply(\(x) readLines(path.expand(file.path(DATA_DIR, "msigdb", f("{x}.v2023.2.Hs.symbols.gmt"))))) %>%
+  unlist() %>%
+  strsplit("\t") %>%
+  setNames(nm = sapply(., `[`, 1)) %>%
+  lapply(\(x) intersect(x[-(1:2)], rownames(tumour_mtx))) %>%
+  `[`(lengths(.) >= 15 & lengths(.) <= 500)
+
+stability_dt <- fread(file.path(REPORT_DIR, "own_k_corners.csv"))
+
+describe_corners <- function(s) {
+  lead <- sapply(markers[[s]], \(x) paste(x[1:8], collapse = " "))
+  sets <- lapply(markers[[s]], function(x) {
+    overlap <- sapply(msigdb, \(set) sum(x %in% set))
+    p <- phyper(overlap - 1, lengths(msigdb), nrow(tumour_mtx) - lengths(msigdb), N_MARKERS, lower.tail = F)
+    fdr <- p.adjust(p, method = "BH")
+    data.table(top_set = paste(names(msigdb)[order(p)[1:3]], collapse = "; "), set_fdr = format(min(fdr), digits = 1))
+  })
+  data.table(
+    corner = corner_ids[[s]],
+    mass = fits[[s]]$mass[is_kept(fits[[s]])],
+    largest_tumour = apply(pmax(shares[[s]], 0), 1, \(x) max(x) / sum(x)),
+    splits_found = stability_dt[k == SETTINGS[[s]]][match(corner_ids[[s]], corner), splits_found],
+    markers = lead,
+    rbindlist(sets)
+  )
+}
+
+corner_dts <- lapply(setNames(nm = names(SETTINGS)), describe_corners)
+
+```
+
+```{r, results='asis'}
+for (s in names(SETTINGS)) {
+  print(knitr::kable(corner_dts[[s]], digits = 3, caption = s))
+  cat("\n\n")
+}
+```
+
+```{r, fig.width=11, fig.height=11}
+plot_specificity <- function(s) {
+  gene_dt <- names(markers[[s]]) %>%
+    lapply(\(j) data.table(gene = markers[[s]][[j]][1:5], own = as.integer(j))) %>%
+    rbindlist()
+  tile_dt <- profiles[[s]][gene_dt$gene, ] %>%
+    `/`(rowSums(.)) %>%
+    as.data.table(keep.rownames = "gene") %>%
+    melt(id.vars = "gene", variable.name = "corner", value.name = "specificity")
+  tile_dt[["gene"]] <- factor(tile_dt[["gene"]], levels = rev(unique(gene_dt$gene)))
+
+  ggplot(tile_dt, mapping = aes(x = corner, y = gene, fill = specificity)) +
+    geom_tile() +
+    scale_fill_viridis_c(limits = c(0, 1)) +
+    labs(title = f("{s}: five top markers per corner"), y = NULL)
+}
+wrap_plots(lapply(names(SETTINGS), plot_specificity), guides = "collect")
+```
+
+
+
+# Validation in single cells (GSE181919)
+Kleverov et al. validated their corners in this cohort: 54,239 cells of 37 samples from 23 patients (Choi et al. 2023), none of them in TCGA.
+Each marker set gets the Seurat module score they used: its mean log expression minus that of control genes with similar expression.
+
+The criteria were fixed before the fits were opened (`00_plan.md`):
+
+- **Cell type**: the best type separates from all other cells with AUC >= 0.7, and it has the highest mean score of all types in at least 80% of the samples that hold >= 20 cells of it and of at least two other types.
+- **Tumour programme** (best type malignant or epithelial): in addition, its markers rise and fall together within the malignant cells of single tumours,
+  more than 95% of 200 expression-matched random sets do, in at least half of the samples with >= 100 malignant cells.
+
+```{r}
+cell_dt <- fread(cmd = f("zcat {file.path(DATA_DIR, 'gse181919', 'GSE181919_Barcode_metadata.txt.gz')} | tail -n +2"), header = F)
+setnames(cell_dt, c("cell", "patient", "sample", "sex", "age", "tissue", "subsite", "hpv", "type"))
+cell_dt[["cell"]] <- gsub("-", ".", cell_dt[["cell"]], fixed = T)
+cell_dt[["type"]] <- gsub(".", " ", cell_dt[["type"]], fixed = T)
+
+# log1p of counts per 10,000, stored once as a sparse matrix
+sc_path <- file.path(PROJ_DIR, "out", "shared/gse181919_lognorm.rds")
+if (!file.exists(sc_path)) {
+  count_path <- file.path(DATA_DIR, "gse181919", "GSE181919_UMI_counts.txt.gz")
+  cells <- scan(pipe(f("zcat {count_path} | head -1")), what = "", quiet = T)
+  count_dt <- fread(cmd = f("zcat {count_path}"), skip = 1, header = F)
+  count_mtx <- Matrix(as.matrix(count_dt[, -1]), sparse = T)
+  dimnames(count_mtx) <- list(count_dt[[1]], gsub("-", ".", tail(cells, ncol(count_mtx)), fixed = T))
+  count_mtx@x <- log1p(count_mtx@x / rep(colSums(count_mtx), diff(count_mtx@p)) * 1e4)
+  saveRDS(count_mtx, sc_path)
+  rm(count_dt, count_mtx)
+}
+sc_mtx <- readRDS(sc_path)
+sc_mtx <- sc_mtx[, cell_dt$cell]
+
+table(cell_dt$type, cell_dt$tissue) %>%
+  knitr::kable(caption = "Cells by type and tissue: CA primary cancer, LN lymph-node metastasis, LP leukoplakia, NL normal")
+```
+
+```{r}
+# Seurat's AddModuleScore: 24 expression bins, 100 control genes per marker from the same bin
+gene_mean <- Matrix::rowMeans(sc_mtx)
+gene_bin <- cut(rank(gene_mean, ties.method = "first"), breaks = 24, labels = F) %>%
+  setNames(nm = names(gene_mean))
+genes_by_bin <- split(names(gene_bin), gene_bin)
+
+module_score <- function(genes) {
+  set.seed(1)
+  genes <- intersect(genes, rownames(sc_mtx))
+  controls <- unique(unlist(lapply(genes, \(gene) sample(genes_by_bin[[gene_bin[[gene]]]], 100))))
+  Matrix::colMeans(sc_mtx[genes, ]) - Matrix::colMeans(sc_mtx[controls, ])
+}
+
+scores <- lapply(markers, \(sets) sapply(sets, module_score))
+
+get_auc <- function(x, is_type) {
+  r <- rank(x)
+  (mean(r[is_type]) - (sum(is_type) + 1) / 2) / sum(!is_type)
+}
+
+validate_cell_type <- function(score) {
+  type_mean <- tapply(score, cell_dt$type, mean)
+  best <- names(which.max(type_mean))
+  sample_dt <- cell_dt[, .(sample, type, score = score)][, .(score = mean(score), n = .N), by = .(sample, type)][n >= 20]
+  usable <- sample_dt[, .(ok = best %in% type & .N >= 3), by = sample][ok == T, sample]
+  is_top <- sapply(usable, \(s) sample_dt[sample == s][which.max(score), type] == best)
+  data.table(
+    best_type = best,
+    auc = get_auc(score, cell_dt$type == best),
+    samples = length(usable),
+    samples_top = mean(is_top)
+  )
+}
+
+cell_type_dts <- lapply(scores, \(x) rbindlist(lapply(seq_len(ncol(x)), \(j) validate_cell_type(x[, j]))))
+```
+
+```{r}
+malignant_samples <- cell_dt[type == "Malignant cells", .N, by = sample][N >= 100, sample]
+
+# mean pairwise correlation of standardized genes, from the variance of their sum
+pair_correlation <- function(z) {
+  n <- nrow(z)
+  (var(colSums(z)) - n) / (n * (n - 1))
+}
+
+coherence <- mclapply(malignant_samples, function(s) {
+  x <- as.matrix(sc_mtx[, cell_dt$sample == s & cell_dt$type == "Malignant cells"])
+  x <- x[rowMeans(x > 0) >= 0.05, ]
+  z <- (x - rowMeans(x)) / matrixStats::rowSds(x)
+  bin <- cut(rank(rowMeans(x), ties.method = "first"), breaks = 24, labels = F)
+  bins <- split(seq_len(nrow(z)), bin)
+  set.seed(1)
+  lapply(names(markers), function(sums) {
+    lapply(names(markers[[sums]]), function(j) {
+      own <- match(intersect(markers[[sums]][[j]], rownames(z)), rownames(z))
+      if (length(own) < 10) return(NULL)
+      random <- replicate(200, {
+        drawn <- unlist(lapply(names(table(bin[own])), \(b) sample(bins[[b]], table(bin[own])[[b]])))
+        pair_correlation(z[drawn, ])
+      })
+      observed <- pair_correlation(z[own, ])
+      data.table(sums, corner = as.integer(j), sample = s, genes = length(own), observed, random = median(random), above = mean(observed > random))
+    }) %>%
+      rbindlist()
+  }) %>%
+    rbindlist()
+}, mc.cores = N_CORES) %>%
+  rbindlist()
+
+coherence_dt <- coherence[, .(
+  samples_coherent = paste0(sum(above > 0.95), "/", length(malignant_samples)),
+  coherent = sum(above > 0.95) >= length(malignant_samples) / 2,
+  coherence = median(observed),
+  coherence_random = median(random)
+), by = .(sums, corner)]
+```
+
+```{r}
+validation_dt <- names(SETTINGS) %>%
+  lapply(\(s) data.table(sums = s, corner = corner_ids[[s]], cell_type_dts[[s]])) %>%
+  rbindlist() %>%
+  merge(coherence_dt, by = c("sums", "corner"), all.x = T, sort = F)
+is_epithelial <- validation_dt$best_type %in% c("Malignant cells", "Epithelial cells")
+type_ok <- validation_dt$auc >= 0.7 & validation_dt$samples_top >= 0.8
+validation_dt[["verdict"]] <- fcase(
+  is_epithelial & type_ok & validation_dt$coherent %in% T, "supported tumour programme",
+  is_epithelial & type_ok, "epithelial, not coherent",
+  !is_epithelial & type_ok, "supported cell type",
+  default = "not supported"
+)
+
+lead_markers <- lapply(corner_dts, \(x) setNames(sub("^((\\S+ ){3}\\S+).*", "\\1", x$markers), x$corner))
+validation_dt[["markers"]] <- mapply(\(s, j) lead_markers[[s]][[as.character(j)]], validation_dt$sums, validation_dt$corner)
+
+validation_dt[, .(sums, corner, markers, best_type, auc, samples, samples_top, samples_coherent, coherence, coherence_random, verdict)] %>%
+  knitr::kable(digits = 2, caption = "Support in GSE181919")
+```
+
+```{r, fig.width=11, fig.height=4.5}
+# readouts of Kleverov et al. (their Fig. 5c): mean score, and mean of the 1,000 highest cells, scaled to 0-1 within each corner
+summarize_type <- function(score, how) {
+  tapply(score, cell_dt$type, if (how == "all cells") mean else \(x) mean(tail(sort(x), 1000)))
+}
+rescale <- \(x) (x - min(x)) / (max(x) - min(x))
+
+plot_types <- function(sums) {
+  dt <- CJ(corner = names(lead_markers[[sums]]), how = c("all cells", "1,000 highest cells"), sorted = F)[, {
+    x <- summarize_type(scores[[sums]][, corner], how)
+    .(type = names(x), score = rescale(x))
+  }, by = .(corner, how)]
+  dt[["corner"]] <- factor(dt[["corner"]], levels = names(lead_markers[[sums]]), labels = paste(names(lead_markers[[sums]]), sub(" .*", "", lead_markers[[sums]])))
+  ggplot(dt, mapping = aes(x = corner, y = type, fill = score)) +
+    geom_tile() +
+    facet_wrap(vars(how)) +
+    scale_fill_viridis_c() +
+    labs(x = NULL, y = NULL, title = f("{sums}: marker score by cell type")) +
+    theme(axis.text.x = element_text(angle = 60, hjust = 1))
+}
+
+plot_types("k = 12")
+plot_types("k = 13")
+```
+
+
+## Within malignant cells
+k = 12. The embedding is the authors' own (their Fig. 5e). Shown are all corners except the supported non-tumour cell types. Colours run from the 5th to the 95th percentile of each score.
+
+```{r malignant, fig.width=12, fig.height=10, dpi=150}
+malignant <- attributes(readRDS(path.expand(file.path(DATA_DIR, "kleverov2026", "large", "x", "GSE181919_malignant_integrated.rds"))))
+umap_dt <- as.data.table(attributes(malignant$reductions$umap)$cell.embeddings, keep.rownames = "cell")
+umap_dt[["hpv"]] <- malignant$meta.data$hpv
+umap_dt[["sample"]] <- malignant$meta.data$sample.id
+
+tumour_corners <- validation_dt[sums == "k = 12" & verdict != "supported cell type", corner]
+plots <- lapply(tumour_corners, function(j) {
+  dt <- copy(umap_dt)
+  dt[["score"]] <- scores[["k = 12"]][match(dt$cell, cell_dt$cell), as.character(j)]
+  ggplot(dt, mapping = aes(x = UMAP_1, y = UMAP_2, color = score)) +
+    ggrastr::geom_point_rast(size = 0.3) +
+    scale_color_viridis_c(limits = quantile(dt$score, c(0.05, 0.95)), oob = scales::squish) +
+    theme_void() +
+    theme(legend.position = "none", plot.title = element_text(size = 9)) +
+    labs(title = f("{j}: {lead_markers[['k = 12']][[as.character(j)]]}"))
+})
+hpv_plot <- ggplot(umap_dt, mapping = aes(x = UMAP_1, y = UMAP_2, color = hpv)) +
+  ggrastr::geom_point_rast(size = 0.3) +
+  theme_void() +
+  labs(title = "HPV status of the patient")
+
+wrap_plots(c(plots, list(hpv_plot)), ncol = 4)
+```
+
+
+## Is the HPV corner higher in HPV+ tumours?
+Test 1 of the plan. One mean per sample over its malignant cells (at least 20); `p` is one-sided for "higher in HPV+". `patient_p` repeats it with one mean per patient, because some patients gave two samples.
+
+```{r}
+test_hpv <- function(s, j) {
+  dt <- cell_dt[, .(patient, sample, hpv, type, score = scores[[s]][, as.character(j)])][type == "Malignant cells"]
+  by_sample <- dt[, .(score = mean(score), n = .N), by = .(patient, sample, hpv)][n >= 20]
+  by_patient <- by_sample[, .(score = mean(score)), by = .(patient, hpv)]
+  higher_p <- \(x) wilcox.test(x[hpv == "HPV+", score], x[hpv == "HPV-", score], alternative = "greater", exact = F)$p.value
+  data.table(
+    sums = s, corner = j, markers = lead_markers[[s]][[as.character(j)]],
+    positive = by_sample[, sum(hpv == "HPV+")], negative = by_sample[, sum(hpv == "HPV-")],
+    auc = get_auc(by_sample$score, by_sample$hpv == "HPV+"),
+    p = higher_p(by_sample),
+    positive_patients = by_patient[, sum(hpv == "HPV+")],
+    patient_p = higher_p(by_patient)
+  )
+}
+hpv_dt <- lapply(names(SETTINGS), \(s) rbindlist(lapply(corner_ids[[s]], \(j) test_hpv(s, j)))) %>%
+  rbindlist()
+hpv_dt[order(sums, -auc), head(.SD, 5), by = sums] %>%
+  knitr::kable(digits = 4, caption = "Five highest AUC per k (p not corrected for the number of corners)")
+```
+
+
+
+# Clinical, genetic and methylation readouts in TCGA
+These readouts do not come from the RNA matrix, but from the same tumours that were fitted. T-cell receptor reads are counted in the same RNA sequencing.
+```{r}
+patient_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "patient.tsv"), na.strings = "NA")
+purity_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "TCGA_mastercalls.abs_tables_JSedit.fixed.txt"))
+leukocyte_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "leuk.tsv"), header = F)
+tcr_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "mitcr.tsv"))
+subtype_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "TCGASubtype.tsv"))
+copy_mtx <- read_matrix(file.path(DATA_DIR, "tcga_hnsc", "gistic_hnsc.tsv"))
+maf_dt <- fread(
+  file.path(DATA_DIR, "tcga_hnsc", "maf_hnsc.tsv"),
+  header = F,
+  col.names = c("gene", "class", "sample", "filter")
+)
+
+sample15 <- substr(tumours, 1, 15)
+sample16 <- substr(tumours, 1, 16)
+patient <- patient_dt[match(substr(tumours, 1, 12), patient)]
+methylation <- subtype_dt[match(substr(tumours, 1, 12), pan.samplesID), Subtype_DNAmeth]
+leukocyte_dt <- leukocyte_dt[, .(fraction = mean(V3)), by = .(sample = substr(V2, 1, 16))]
+
+altering <- c(
+  "Missense_Mutation", "Nonsense_Mutation", "Frame_Shift_Del", "Frame_Shift_Ins", "Splice_Site",
+  "In_Frame_Del", "In_Frame_Ins", "Nonstop_Mutation", "Translation_Start_Site"
+)
+is_mutated <- function(genes) {
+  mutated <- maf_dt[filter == "PASS" & class %in% altering & gene %in% genes, sample]
+  ifelse(sample15 %in% maf_dt$sample, sample15 %in% mutated, NA)
+}
+is_amplified <- function(gene) copy_mtx[gene, match(sample15, substr(colnames(copy_mtx), 1, 15))] == 2
+
+readouts <- list(
+  "HPV-positive" = patient$SUBTYPE == "HNSC_HPV+",
+  "Leukocyte fraction (methylation)" = leukocyte_dt[match(sample16, sample), fraction],
+  "T-cell receptor reads" = tcr_dt[match(sample16, SampleBarcode), totTCR_reads],
+  "Purity (DNA)" = purity_dt[match(sample15, array), purity],
+  "Hypomethylated subtype" = methylation == "hypo-methylated",
+  "NSD1 mutation" = is_mutated("NSD1"),
+  "NFE2L2/KEAP1/CUL3 mutation" = is_mutated(c("NFE2L2", "KEAP1", "CUL3")),
+  "TP53 mutation" = is_mutated("TP53"),
+  "CASP8 mutation" = is_mutated("CASP8"),
+  "3q (SOX2) amplification" = is_amplified("SOX2"),
+  "11q13 (CCND1) amplification" = is_amplified("CCND1"),
+  "EGFR amplification" = is_amplified("EGFR"),
+  "Grade" = c("G1" = 1, "G2" = 2, "G3" = 3, "G4" = 4)[patient$GRADE],
+  "Larynx" = grepl("^C32", patient$ICD_10),
+  "Oral cavity" = grepl("^C00|^C0[2-6]", patient$ICD_10)
+) %>%
+  lapply(as.numeric)
+
+sapply(readouts, \(x) c("tumours with data" = sum(!is.na(x)), "mean" = round(mean(x, na.rm = T), 2))) %>%
+  t() %>%
+  knitr::kable()
+```
+
+```{r}
+associate <- function(share) {
+  dt <- CJ(corner = seq_len(nrow(share)), readout = names(readouts), sorted = F)
+  tests <- Map(
+    \(j, name) cor.test(share[j, ], readouts[[name]], method = "spearman", exact = F),
+    dt$corner,
+    dt$readout
+  )
+  dt[["rho"]] <- sapply(tests, `[[`, "estimate")
+  dt[["fdr"]] <- p.adjust(sapply(tests, `[[`, "p.value"), method = "BH")
+  dt
+}
+
+associations <- lapply(shares, associate)
+```
+
+```{r readouts, fig.width=11, fig.height=11, dpi=150}
+plot_association <- function(s) {
+  association <- copy(associations[[s]])
+  association[["label"]] <- ifelse(association$fdr < 0.01, sprintf("%.2f", association$rho), "")
+  association[["corner"]] <- factor(association$corner, labels = paste(names(lead_markers[[s]]), sub(" .*", "", lead_markers[[s]])))
+  association[["readout"]] <- factor(association[["readout"]], levels = rev(names(readouts)))
+  plot_tiles(association, x = "corner", y = "readout", fill = "rho", limit = 0.6, label = "label") +
+    labs(title = f("{s}: Spearman correlation of corner share with each readout (numbers: FDR < 0.01)"))
+}
+wrap_plots(lapply(names(SETTINGS), plot_association), ncol = 1, guides = "collect")
+```
+
+
+
+# Second cohort: CPTAC tumours, RNA and protein
+The CPTAC tumours were not used in any fit. Each one is placed on the corners by weighted least squares, which has a
+closed form, so no other optimizer is involved. The corner's share is then compared with the mean abundance of its own
+marker proteins. CPTAC RNA is not divided by gene length, so lengths are estimated from TCGA counts and TPM.
+
+```{r}
+cptac_rna <- read_matrix(file.path(DATA_DIR, "cptac_hnscc", "HS_CPTAC_HNSCC_RNAseq_RSEM_UQ_log2_Tumor.cct"))
+cptac_protein <- read_matrix(file.path(DATA_DIR, "cptac_hnscc", "HS_CPTAC_HNSCC_Proteomics_TMT_Gene_level_Tumor.cct"))
+cptac_protein <- cptac_protein[rowSums(!is.na(cptac_protein)) >= 60, colnames(cptac_rna)] %>%
+  t() %>%
+  scale() %>%
+  t()
+
+count_mtx <- read_matrix(file.path(DATA_DIR, "tcga_hnsc", "TCGA-HNSC.star_counts.tsv.gz"))
+probe_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "gencode.v36.annotation.gtf.gene.probemap"))
+symbols <- probe_dt[match(rownames(count_mtx), id), gene]
+
+shared_tumours <- tumours[sample16 %in% colnames(count_mtx)]
+ratio <- (2^count_mtx[match(fitted_genes, symbols), substr(shared_tumours, 1, 16)] - 1) / tumour_mtx[, shared_tumours]
+ratio[!is.finite(ratio) | ratio == 0] <- NA
+gene_length <- ratio %>%
+  sweep(MARGIN = 2, STATS = matrixStats::colMedians(., na.rm = T), FUN = `/`) %>%
+  matrixStats::rowMedians(na.rm = T) %>%
+  setNames(nm = fitted_genes)
+rm(count_mtx, ratio)
+
+genes <- intersect(names(which(!is.na(gene_length))), rownames(cptac_rna))
+cptac_mtx <- cptac_rna[genes, ] %>%
+  `[<-`(is.na(.), value = 0) %>%
+  `^`(2, .) %>%
+  `-`(1) %>%
+  pmax(0) %>%
+  `/`(gene_length[genes])
+cptac_mtx <- sweep(cptac_mtx, MARGIN = 2, STATS = colSums(cptac_mtx), FUN = `/`)
+dim(cptac_mtx)
+```
+
+```{r}
+place_samples <- function(profile, new_mtx) {
+  genes <- intersect(rownames(new_mtx), rownames(profile))
+  new_mtx <- new_mtx[genes, ]
+  weight <- 1 / sqrt(rowMeans(new_mtx) + 1e-12)
+  basis <- sweep(profile[genes, ], MARGIN = 2, STATS = colSums(profile[genes, ]), FUN = `/`)
+  share <- qr.coef(qr(basis * weight), new_mtx * weight)
+  sweep(share, MARGIN = 2, STATS = colSums(share), FUN = `/`)
+}
+
+protein_support <- function(profile, markers) {
+  placed <- place_samples(profile, cptac_mtx)
+  names(markers) %>%
+    lapply(function(j) {
+      proteins <- intersect(markers[[j]], rownames(cptac_protein))
+      test <- cor.test(placed[j, ], colMeans(cptac_protein[proteins, ], na.rm = T), method = "spearman", exact = F)
+      data.table(corner = as.integer(j), n_proteins = length(proteins), rho = test$estimate, p = test$p.value)
+    }) %>%
+    rbindlist()
+}
+
+protein_dt <- names(SETTINGS) %>%
+  lapply(\(s) data.table(sums = s, protein_support(profiles[[s]], markers[[s]]))) %>%
+  rbindlist()
+protein_dt[["fdr"]] <- p.adjust(protein_dt[["p"]], method = "BH")
+```
+
+
+
+## Is the NRF2 corner higher in CPTAC tumours with NRF2 pathway mutations?
+Test 2 of the plan: mutation in NFE2L2, KEAP1 or CUL3; `p` is one-sided for "higher when mutated".
+
+```{r}
+mutation_mtx <- read_matrix(file.path(DATA_DIR, "cptac_hnscc", "HS_CPTAC_HNSCC_SomaticMutations_gene_level.cbt"))
+known <- intersect(colnames(mutation_mtx), colnames(cptac_mtx))
+nrf2_genes <- intersect(c("NFE2L2", "KEAP1", "CUL3"), rownames(mutation_mtx))
+is_nrf2 <- colSums(mutation_mtx[nrf2_genes, known] > 0) > 0
+c("tumours" = length(known), "mutated" = sum(is_nrf2), rowSums(mutation_mtx[nrf2_genes, known] > 0))
+
+test_nrf2 <- function(s) {
+  placed <- place_samples(profiles[[s]], cptac_mtx)[, known]
+  data.table(
+    sums = s,
+    corner = corner_ids[[s]],
+    markers = lead_markers[[s]],
+    auc = apply(placed, 1, get_auc, is_nrf2),
+    p = apply(placed, 1, \(x) wilcox.test(x[is_nrf2], x[!is_nrf2], alternative = "greater", exact = F)$p.value)
+  )
+}
+nrf2_dt <- lapply(names(SETTINGS), test_nrf2) %>%
+  rbindlist()
+nrf2_dt[order(sums, -auc), head(.SD, 4), by = sums] %>%
+  knitr::kable(digits = 5, caption = "Four highest AUC per k (p not corrected for the number of corners)")
+```
+
+
+
+# Overview
+`splits_found`: half splits, of five, in which the corner returned. `hpv_auc`: HPV+ against HPV- samples in GSE181919. `nrf2_auc`: mutated against other CPTAC tumours.
+
+```{r, results='asis'}
+validation_dt[["splits_found"]] <- mapply(\(s, j) corner_dts[[s]][corner == j, splits_found], validation_dt$sums, validation_dt$corner)
+overview_dt <- validation_dt[, .(sums, corner, markers, splits_found, best_type, auc, samples_top, samples_coherent, verdict)] %>%
+  merge(protein_dt[, .(sums, corner, protein_rho = rho)], by = c("sums", "corner"), sort = F) %>%
+  merge(hpv_dt[, .(sums, corner, hpv_auc = auc)], by = c("sums", "corner"), sort = F) %>%
+  merge(nrf2_dt[, .(sums, corner, nrf2_auc = auc)], by = c("sums", "corner"), sort = F)
+overview_dt[["counts"]] <- overview_dt$splits_found >= 4 & grepl("^supported", overview_dt$verdict)
+for (s in names(SETTINGS)) {
+  print(knitr::kable(overview_dt[sums == s, -"sums"], digits = 2, caption = s))
+  cat("\n\n")
+}
+```
+
+```{r}
+best_readout <- lapply(associations, \(x) x[, .(rho = max(rho), corner = corner[which.max(rho)]), by = readout]) %>%
+  rbindlist(idcol = "sums")
+best_readout[["cell"]] <- best_readout[, sprintf("%.2f (%d)", rho, corner)]
+best_readout[["readout"]] <- factor(best_readout[["readout"]], levels = names(readouts))
+dcast(best_readout, readout ~ sums, value.var = "cell") %>%
+  knitr::kable(caption = "Best corner for each TCGA readout: Spearman rho (corner)")
+```
+
+
+
+```{r}
+fwrite(overview_dt, file.path(REPORT_DIR, "biology_k12_k13_overview.csv"))
+fwrite(rbindlist(corner_dts, idcol = "sums"), file.path(REPORT_DIR, "biology_k12_k13_corners.csv"))
+fwrite(rbindlist(associations, idcol = "sums"), file.path(REPORT_DIR, "biology_k12_k13_readouts.csv"))
+fwrite(hpv_dt, file.path(REPORT_DIR, "biology_k12_k13_hpv.csv"))
+fwrite(nrf2_dt, file.path(REPORT_DIR, "biology_k12_k13_nrf2.csv"))
+```
+
+
+# Session
+```{r}
+sessionInfo()
+```

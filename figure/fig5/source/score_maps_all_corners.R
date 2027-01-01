@@ -8,8 +8,8 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 f <- glue::glue
-IN <- "out/20261228_fig5_tumor-normal"
-MAPS <- "out/20261226_fig5_draft"  # coordinates of Kleverov et al.
+IN <- "out/figures/fig5/tables"
+MAPS <- "out/figures/fig5/kleverov-maps"  # coordinates of Kleverov et al.
 OUT <- file.path(IN, "score_maps")
 NAMES <- c("C1", "HPV-associated", "Technical", "C2", "NRF2", "Immune", "C3", "Fibroblast", "C4", "C6", "C5", "Muscle")
 ORDER <- c(6, 8, 12, 2, 5, 1, 4, 7, 9, 11, 10, 3)  # rows of Figure 5
@@ -17,7 +17,7 @@ TCOL <- c("T cells" = "#1F77B4", "B_Plasma cells" = "#9CC9EA", "Macrophages" = "
           "Fibroblasts" = "#2CA02C", "Endothelial cells" = "#8A8B3A", "Myocytes" = "#8B0000", "Epithelial cells" = "#F7B7A3", "Malignant cells" = "#C46A55")
 HCOL <- c("HPV+" = "#D62728", "HPV-" = "#9A9FA5")
 INK <- "#202b3a"
-dir.create(OUT, showWarnings = F)
+dir.create(OUT, showWarnings = F, recursive = T)
 minus <- \(x) gsub("-", "−", x)
 key <- \(v) gsub("-", ".", v, fixed = T)
 

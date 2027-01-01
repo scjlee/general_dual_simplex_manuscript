@@ -7,8 +7,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "fig1"))
-from assemble_layout import INK, PT_TO_MM, SOD, add, find, import_art, label, layer, tag
+sys.path.insert(0, str(HERE.parent / "shared"))
+from svg_master import INK, PT_TO_MM, SOD, add, find, import_art, label, layer, tag
 
 HEIGHT = 180
 PANEL_OFFSETS = {"C": 85, "D": 134, "E": 134}

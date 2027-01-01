@@ -1,0 +1,7 @@
+# Coordinate-descent settings, compared on fit criteria only.
+suppressMessages({library(GeneralDualSimplex); library(data.table); library(parallel)}); out <- "out/tcga-hnsc/fits/first-analysis"; res <- "out/tcga-hnsc/tables"; P <- readRDS(file.path(out, "filter_sets.rds"))$P
+source("analysis/tcga-hnsc/shared/cd_fit_fun.R")
+J <- CJ(set = c("paper 535 uniform", "coding 548 uniform", "coding 548 expression", "coding 490 expression"), k = c(9, 12), setting = c("default", "kleverov", "h0.1", "h0.01"), start = "select_x", seed = 1:3, sorted = FALSE)   # the same table for start = "random_invertible" is cd_pilot_random_invertible.csv
+r <- mclapply(seq_len(nrow(J)), function(i) cd(P[[J$set[i]]]$p, J$k[i], J$seed[i], J$setting[i], J$start[i]), mc.cores = 15, mc.preschedule = FALSE); J <- cbind(J, rbindlist(lapply(r, `[[`, "stat")))
+J[, agree := { q <- r[.I]; b <- which.min(loss01); round(median(sapply(q[-b], function(x) mean(match_r(q[[b]]$H, x$H)))), 2) }, by = .(set, k, start, setting)]; fwrite(J, file.path(res, "cd_pilot.csv"))
+options(width = 200); print(J[, .(sec = round(median(sec)), dead = paste(dead, collapse = "/"), link = round(median(link), 3), deconv = signif(median(deconv), 2), negW = round(median(negW), 3), negH = round(median(negH), 3), stop = paste(unique(stop), collapse = "/"), agree = agree[1], tries = max(tries), valid = sum(valid)), by = .(set, k, start, setting)], nrows = 100)

@@ -1,0 +1,526 @@
+---
+title: "TCGA-HNSC: 99.9% distance filter at k = 8, 12 and 16"
+author: "Claude, for Chia-Jung Lee"
+date: "2026-12-25"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+library(Matrix)
+
+library(GeneralDualSimplex)
+
+f <- glue::glue
+
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+REPORT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc", "tables")
+DATA_DIR <- file.path(PROJ_DIR, "data")
+SWEEP_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/stability")  # splits
+REGEX_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/informative-genes")  # fits with the regex filter alone
+OUT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/distance-filter_at-k10")  # delete this folder to refit everything
+
+N_CORES <- 6
+K_RANGE <- c(8, 12, 16)
+K_FILTER <- 10
+DISTANCE_QUANTILE <- 0.999
+N_SPLITS <- 5
+N_STARTS <- 8
+N_STARTS_HALF <- 2
+N_MARKERS <- 100
+R_FOUND <- 0.5
+
+
+source(file.path(PROJ_DIR, "analysis/tcga-hnsc/shared/hnsc_functions.R"))
+dir.create(OUT_DIR, showWarnings = F, recursive = T)
+knitr::opts_knit$set(root.dir = PROJ_DIR)
+knitr::opts_chunk$set(message = F)
+theme_set(theme_classic())
+```
+
+
+# Summary
+
+**Superseded by `261226_TCGA-HNSC_k-9-13.html`.** Here the genes were filtered at k = 10 for every k; the filter has to run at the k of the fit.
+
+Genes: regex filter, then one pass of the 99.9% filter on the distances to zero and to the plane (k = 10; 26 genes removed, 13,943 left). Expression sums, 502 tumours, 84 fits.
+
+- **Only k = 8 passes the rule set before fitting.** No corner is lost, every ray has at least 17 genes, all eight corners are found in at least four of five splits, and all 8 starts agree.
+- **k = 12 fails on two weak corners and on the starts.** Corner 3 (technical) has 9 genes on its ray and corner 7 has 3; 3 of 8 starts reach the best solution. It reproduces 9.6 of 12 corners between halves, against 6.8 of 8 at k = 8.
+- **k = 16 is too large.** Four corners have short rays, five are found in at most two splits, and 2 of 8 starts agree. It reproduces fewer corners than k = 12 (8.8).
+- **But k = 8 merges real biology that k = 12 separates.** At k = 12 corner 5 holds the NRF2 target genes and follows NRF2 pathway mutations (AUC 0.82; 0.71 for the best corner at k = 8), and corner 2 follows HPV
+  (AUC 0.91; 0.86 at k = 8, in the immune corner). This check was added after seeing the results. Corner 5 is found in five of five splits, corner 2 in three.
+- **The third failed condition at k = 12, the NRF2 corner, is a labelling error.** The label from the regex fit lands on the HPV corner. With the right corner all seven supported corners are found in every split. The result of the rule does not change.
+- **The technical corner is there at every k** (plate R2 0.26 to 0.28, RIN correlation -0.38 to -0.43).
+
+Limits: k = 9, 10, 11 were not fitted with this filter. The filter was computed on all tumours, not separately in each half. The gene set depends on k: with k = 12 or 16 in the filter, 19 or 17 of the 26 genes are the same.
+
+To rerun from the repository root, after the stability, biology and informative-genes reports (about 15 minutes on 6 processes; stored fits are used unless `OUT_DIR` is deleted):
+
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript -e 'rmarkdown::render("analysis/tcga-hnsc/reports/261225_TCGA-HNSC_distance-filter.Rmd", output_dir = "out/tcga-hnsc/reports")'`
+
+
+# Data and filter
+```{r}
+expr_mtx <- file.path(DATA_DIR, "kleverov2026", "large", "x", "HNSC.Rda") %>%  # TPM matrix of Kleverov et al.
+  readRDS() %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+tumours <- colnames(expr_mtx)[substr(colnames(expr_mtx), 14, 15) == "01"]
+
+regex_fits <- file.path(REGEX_DIR, "fits", f("informative_Expression_0_1_12_{1:4}.rds")) %>%
+  lapply(readRDS)
+regex_genes <- rownames(regex_fits[[1]]$profile)  # expressed coding genes after `gene_regex_filter`
+tumour_mtx <- expr_mtx[regex_genes, tumours]
+rm(expr_mtx)
+
+# Distances of the DualSimplex package within dimensions 2 to k (zero) and to the plane of the first k dimensions
+get_distances <- function(x, k) {
+  projection <- project_expression(x, type = "expression", k = k)$projection
+  scaling <- ScaleDSO(x, type = "expression", max_iterations = 5000L, tolerance = 1e-8)
+  Z <- as.matrix(scaling$scale(x)) %>%
+    `/`(sqrt(projection$r)) %>%
+    sweep(MARGIN = 2, STATS = sqrt(projection$c), FUN = `/`)
+  zero <- colSums((projection$sigma[2:k] * projection$Phi[2:k, ])^2)
+  data.table(
+    name = rownames(x),
+    zero_distance = sqrt(zero),
+    plane_distance = sqrt(pmax(rowSums(Z^2) / projection$r - 1 - zero, 0)),
+    largest_part = apply(sweep(projection$Phi[2:k, ]^2, MARGIN = 2, STATS = projection$r, FUN = `*`), 2, max)
+  )
+}
+
+distance_filter <- function(x, k, quantile) {
+  dt <- get_distances(x, k)
+  dt[zero_distance <= quantile(zero_distance, quantile) & plane_distance <= quantile(plane_distance, quantile), name]
+}
+
+genes <- distance_filter(tumour_mtx, K_FILTER, DISTANCE_QUANTILE)
+length(genes)
+paste(setdiff(regex_genes, genes), collapse = " ")
+```
+
+One pass. Is there an obvious outlier left? The five genes with the largest part of any dimension are named.
+
+```{r, fig.width=12, fig.height=4}
+after_dt <- lapply(setNames(K_RANGE, K_RANGE), \(k) get_distances(tumour_mtx[genes, ], k)) %>%
+  rbindlist(idcol = "k")
+after_dt[["k"]] <- factor(f("k = {after_dt$k}"), levels = f("k = {K_RANGE}"))
+top_dt <- after_dt[order(-largest_part), head(.SD, 5), by = k]
+
+ggplot(after_dt, mapping = aes(x = plane_distance, y = zero_distance)) +
+  ggrastr::geom_point_rast(size = 0.4, color = "gray80") +
+  geom_point(data = top_dt, color = "#EB6834") +
+  geom_text(data = top_dt, aes(label = name), size = 3, hjust = -0.15) +
+  facet_wrap(vars(k)) +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(x = "Distance to the plane", y = "Distance to zero")
+
+top_dt[, .(k, name, largest_part, zero_distance, plane_distance)] %>%
+  knitr::kable(digits = 2)
+```
+
+
+
+# Fits
+```{r}
+split_dt <- fread(file.path(SWEEP_DIR, "splits.csv"))
+
+get_members <- function(split_now, half) {
+  first <- split_dt[split == split_now, tumour]
+  if (split_now == 0) tumours else if (half == 1) first else setdiff(tumours, first)
+}
+
+input_dt <- CJ(split = 0:N_SPLITS, half = 1:2, sorted = F)[split > 0 | half == 1]  # split 0 is the full cohort
+input_dt[["input"]] <- input_dt[, paste(split, half, sep = "_")]
+inputs <- mclapply(
+  seq_len(nrow(input_dt)),
+  \(i) project_expression(tumour_mtx[genes, get_members(input_dt$split[[i]], input_dt$half[[i]])], type = "expression", k = 20),
+  mc.cores = 4,
+  mc.preschedule = F
+) %>%
+  setNames(nm = input_dt$input)
+
+job_dt <- CJ(k = K_RANGE, input = input_dt$input, sorted = F) %>%
+  merge(input_dt, by = "input", sort = F) %>%
+  `[`(, .(seed = seq_len(if (split == 0) N_STARTS else N_STARTS_HALF)), by = .(k, split, half, input))
+job_dt[["id"]] <- job_dt[, paste(k, input, seed, sep = "_")]
+
+run_one <- function(i) {
+  x <- inputs[[job_dt$input[[i]]]]
+  fit <- fit_corners(x$projection, job_dt$k[[i]], job_dt$seed[[i]])
+  fit[["profile"]] <- get_profile(fit, x$a)
+  fit[["W_tilde"]] <- NULL
+  fit
+}
+
+start_time <- Sys.time()
+fits <- run_jobs(
+  job_dt,
+  run_one,
+  fit_dir = file.path(OUT_DIR, "fits"),
+  log_path = file.path(OUT_DIR, "progress.log"),
+  n_cores = N_CORES
+) %>%
+  setNames(nm = job_dt$id)
+message(f("Optimization finished. {format(Sys.time() - start_time)} used."))
+```
+
+
+
+# Corners
+Columns as in the expression-filter report: `ray` counts genes that point towards the corner and lie more than half way out; `plate_R2` is the adjusted R2 of the ranked share on the sequencing plate;
+`RIN` the Spearman correlation with RNA integrity; `splits_found` the splits, of five, in which the corner returned in both halves; `programme` the supported corner of the regex fit (k = 12) with which it is matched one to one, with the correlation of the shares `r`.
+
+```{r}
+cell_dt <- fread(cmd = f("zcat {file.path(DATA_DIR, 'gse181919', 'GSE181919_Barcode_metadata.txt.gz')} | tail -n +2"), header = F)
+setnames(cell_dt, c("cell", "patient", "sample", "sex", "age", "tissue", "subsite", "hpv", "type"))
+cell_dt[["cell"]] <- gsub("-", ".", cell_dt[["cell"]], fixed = T)
+cell_dt[["type"]] <- gsub(".", " ", cell_dt[["type"]], fixed = T)
+sc_mtx <- readRDS(file.path(PROJ_DIR, "out", "shared/gse181919_lognorm.rds"))[, cell_dt$cell]  # written by the biology report
+
+# Seurat's AddModuleScore: 24 expression bins, 100 control genes per marker from the same bin
+gene_bin <- cut(rank(Matrix::rowMeans(sc_mtx), ties.method = "first"), breaks = 24, labels = F) %>%
+  setNames(nm = rownames(sc_mtx))
+genes_by_bin <- split(names(gene_bin), gene_bin)
+
+module_score <- function(genes) {
+  set.seed(1)
+  genes <- intersect(genes, rownames(sc_mtx))
+  controls <- unique(unlist(lapply(genes, \(gene) sample(genes_by_bin[[gene_bin[[gene]]]], 100))))
+  Matrix::colMeans(sc_mtx[genes, ]) - Matrix::colMeans(sc_mtx[controls, ])
+}
+
+find_cell_type <- function(genes) {
+  score <- module_score(genes)
+  best <- names(which.max(tapply(score, cell_dt$type, mean)))
+  is_type <- cell_dt$type == best
+  sample_dt <- cell_dt[, .(sample, type, score = score)][, .(score = mean(score), n = .N), by = .(sample, type)][n >= 20]
+  usable <- sample_dt[, .(ok = best %in% type & .N >= 3), by = sample][ok == T, sample]
+  data.table(
+    best_type = best,
+    auc = (mean(rank(score)[is_type]) - (sum(is_type) + 1) / 2) / sum(!is_type),
+    samples_top = mean(sapply(usable, \(s) sample_dt[sample == s][which.max(score), type] == best))
+  )
+}
+
+```
+
+```{r}
+get_kept_share <- function(fit) get_share(fit)[is_kept(fit), ]
+
+get_markers <- function(fit) {
+  fold_change <- get_fold_change(fit$profile[, is_kept(fit)])
+  colnames(fold_change) %>%
+    setNames(nm = .) %>%
+    lapply(\(j) names(sort(fold_change[, j], decreasing = T))[1:N_MARKERS])
+}
+
+get_gene_points <- function(projection, k) {
+  t(projection$sigma[1:k] * projection$Phi[1:k, ]) %>%
+    `colnames<-`(paste0("dim_", 1:k))
+}
+
+count_ray <- function(points, corners) {
+  cosine <- tcrossprod(points / sqrt(rowSums(points^2)), corners / sqrt(rowSums(corners^2)))
+  way_out <- sweep(tcrossprod(points, corners), MARGIN = 2, STATS = rowSums(corners^2), FUN = `/`)
+  colSums(cosine > 0.8 & way_out > 0.5)
+}
+
+
+housekeeping_genes <- scan(file.path(DATA_DIR, "kleverov2026", "paper_repo", "data", "gene_annotation_lists", "HK.txt"), what = "", quiet = T)
+sequencing_plate <- substr(tumours, 22, 25)
+has_plate <- sequencing_plate %in% names(which(table(sequencing_plate) >= 8))
+get_plate_R2 <- \(x) summary(lm(rank(x[has_plate]) ~ sequencing_plate[has_plate]))$adj.r.squared
+
+extract_dt <- file.path(DATA_DIR, "kleverov2026", "paper_repo", "data", "HNSC", "biomedical", "nationwidechildrens.org_biospecimen_analyte_hnsc.txt") %>%
+  fread(na.strings = c("", "[Not Available]")) %>%
+  `[`(-1)
+RIN <- as.numeric(extract_dt[match(substr(tumours, 1, 20), bcr_analyte_barcode), rinvalue])
+
+job_dt[["loss"]] <- sapply(fits, `[[`, "loss")
+best_dt <- job_dt[, .(id = id[which.min(loss)]), by = .(k, split, half, input)]
+best_full <- best_dt[split == 0] %>%
+  with(setNames(fits[id], k))
+get_log <- function(fit) centred_log(fit$profile[common_genes, is_kept(fit)])
+common_genes <- Reduce(intersect, lapply(fits, \(fit) rownames(fit$profile)))
+
+SUPPORTED <- c("NRF2" = "UGT1A1", "basal edge" = "LAMA3", "T cell" = "IFNG", "epidermal" = "KRT1", "fibroblast" = "COL1A1", "mucosal" = "KRT13", "muscle" = "ACTA1")
+regex_fit <- best_fit(regex_fits)
+reference <- get_share(regex_fit)[sapply(SUPPORTED, \(gene) which.max(regex_fit$profile[gene, ])), ] %>%
+  `rownames<-`(names(SUPPORTED))
+
+describe_corners <- function(k_now) {
+  fit <- best_full[[as.character(k_now)]]
+  kept <- is_kept(fit)
+  share <- get_kept_share(fit)
+  markers <- get_markers(fit)
+
+  found <- best_dt[k == k_now & split > 0] %>%
+    split(by = "id") %>%
+    lapply(function(job) {
+      matched <- match_corners(get_log(fit), get_log(fits[[job$id]]), method = "pearson")
+      data.table(corner = seq_along(markers), split = job$split, r = fcoalesce(matched$r, 0))
+    }) %>%
+    rbindlist() %>%
+    `[`(, .(r = min(r)), by = .(corner, split)) %>%
+    `[`(, .(splits_found = sum(r >= R_FOUND)), by = corner)
+
+  similarity <- cor(t(share), t(reference), method = "spearman")
+  programme <- rep(NA_character_, nrow(share))
+  programme[apply(similarity, 2, which.max)] <- colnames(similarity)
+
+  data.table(
+    k = k_now,
+    corner = which(kept),
+    mass = fit$mass[kept],
+    ray = count_ray(get_gene_points(inputs[["0_1"]]$projection, k_now)[, -1], fit$X[kept, 2:k_now]),
+    plate_R2 = apply(share, 1, get_plate_R2),
+    RIN = cor(t(share), RIN, method = "spearman")[, 1],
+    housekeeping = sapply(markers, \(x) sum(x %in% housekeeping_genes)),
+    largest_tumour = apply(pmax(share, 0), 1, \(x) max(x) / sum(x)),
+    splits_found = found$splits_found,
+    programme,
+    r = apply(similarity, 1, max),
+    rbindlist(mclapply(markers, find_cell_type, mc.cores = N_CORES)),
+    markers = sapply(markers, \(x) paste(x[1:8], collapse = " "))
+  )
+}
+
+corner_dt <- lapply(K_RANGE, describe_corners) %>%
+  rbindlist()
+```
+
+```{r, results='asis'}
+for (k_now in K_RANGE) {
+  corner_dt[k == k_now, -"k"] %>%
+    knitr::kable(digits = 2, caption = f("k = {k_now}")) %>%
+    print()
+  cat("\n\n")
+}
+```
+
+
+
+# Which k?
+The rule was written down before fitting (`00_plan.md`): the largest k with no lost corner, at least 10 genes on every ray, all seven supported corners found in at least four of five splits, and at least 4 of 8 starts agreeing with the best.
+
+```{r}
+half_dt <- best_dt[split > 0, .(first = id[half == 1], second = id[half == 2]), by = .(k, split)]
+half_dt[["reproduced"]] <- mapply(function(x, y) {
+  sum(match_corners(get_log(fits[[x]]), get_log(fits[[y]]), method = "pearson")$r >= R_FOUND, na.rm = T)
+}, half_dt$first, half_dt$second)
+
+start_dt <- job_dt[split == 0]
+start_dt[["lowest_r"]] <- mapply(
+  \(k_now, id) min(fcoalesce(match_corners(get_kept_share(best_full[[as.character(k_now)]]), get_kept_share(fits[[id]]))$r, 0)),
+  start_dt$k, start_dt$id
+)
+start_dt[["lost"]] <- sapply(fits[start_dt$id], \(fit) sum(!is_kept(fit)))
+
+supported_dt <- lapply(K_RANGE, function(k_now) {
+  similarity <- cor(t(get_kept_share(best_full[[as.character(k_now)]])), t(reference), method = "spearman")
+  matched <- apply(similarity, 2, which.max)
+  data.table(k = k_now, programme = names(SUPPORTED), corner = corner_dt[k == k_now, corner][matched], r = apply(similarity, 2, max), splits_found = corner_dt[k == k_now, splits_found][matched])
+}) %>%
+  rbindlist()
+
+choice_dt <- corner_dt[, .(
+  fewest_genes_on_a_ray = min(ray),
+  corners_with_short_ray = sum(ray < 10),
+  largest_plate_R2 = max(plate_R2),
+  corners_in_4_splits = sum(splits_found >= 4)
+), by = k] %>%
+  merge(half_dt[, .(reproduced = mean(reproduced), se = sd(reproduced) / sqrt(.N)), by = k], by = "k") %>%
+  merge(start_dt[, .(lost_in_best = lost[which.min(loss)], starts_agreeing = sum(lowest_r > 0.95)), by = k], by = "k") %>%
+  merge(supported_dt[, .(supported_in_4_splits = sum(splits_found >= 4), distinct = uniqueN(corner)), by = k], by = "k")
+choice_dt[["passes"]] <- choice_dt[, lost_in_best == 0 & fewest_genes_on_a_ray >= 10 & supported_in_4_splits == 7 & distinct == 7 & starts_agreeing >= 4]
+knitr::kable(choice_dt, digits = 2)
+
+supported_dt[, .(k, programme, cell = sprintf("%d: %.2f (%d)", corner, r, splits_found))] %>%
+  dcast(factor(programme, levels = names(SUPPORTED)) ~ k, value.var = "cell") %>%
+  setnames("programme", "corner") %>%
+  knitr::kable(caption = "Supported corners: corner number, correlation with the regex fit, splits found (of five)")
+
+start_dt[order(k, loss), .(k, seed, loss = signif(loss, 4), lost, lowest_r)] %>%
+  knitr::kable(digits = c(0, 0, 6, 0, 2), caption = "Starts on all tumours; lowest_r is the worst matched corner compared with the best start")
+```
+
+
+
+# How corners change with k
+Spearman correlation of the shares over the tumours.
+
+```{r across, fig.width=11, fig.height=5, dpi=150}
+name_corner <- function(k_now) corner_dt[k == k_now, paste0(corner, " ", sub(" .*", "", markers), fifelse(is.na(programme), "", paste0(" (", programme, ")")))]
+compare_k <- function(small, large) {
+  similarity <- cor(t(get_kept_share(best_full[[as.character(small)]])), t(get_kept_share(best_full[[as.character(large)]])), method = "spearman")
+  dimnames(similarity) <- list(name_corner(small), name_corner(large))
+  dt <- as.data.table(as.table(similarity))
+  setnames(dt, c("small", "large", "r"))
+  dt[["label"]] <- fifelse(dt$r > 0.5, sprintf("%.2f", dt$r), "")
+  dt[["small"]] <- factor(dt$small, levels = rev(name_corner(small)))
+  dt[["large"]] <- factor(dt$large, levels = name_corner(large))
+  plot_tiles(dt, "large", "small", "r", label = "label") + labs(title = f("k = {small} (rows) and k = {large} (columns)"))
+}
+compare_k(8, 12) + compare_k(12, 16) + plot_layout(guides = "collect", widths = c(12, 16))
+```
+
+
+
+# Dimension plots
+Genes on neighbouring pairs of dimensions, 25 top markers per corner coloured, corners numbered.
+
+```{r}
+corner_scale <- scale_color_manual(values = setNames(scales::hue_pal()(max(K_RANGE)), seq_len(max(K_RANGE))), na.value = "gray85", guide = "none")
+
+plot_dimensions <- function(k_now) {
+  fit <- best_full[[as.character(k_now)]]
+  points <- get_gene_points(inputs[["0_1"]]$projection, k_now) %>%
+    as.data.table(keep.rownames = "gene")
+  markers <- lapply(get_markers(fit), head, 25)
+  points[["corner"]] <- setNames(rep(names(markers), each = 25), unlist(markers))[points$gene]
+  corners <- as.data.table(`colnames<-`(fit$X, paste0("dim_", 1:k_now)))[is_kept(fit)]
+  corners[["corner"]] <- as.character(which(is_kept(fit)))
+
+  lapply(seq(2, k_now, 2), \(d) if (d == k_now) c(d - 1, d) else c(d, d + 1)) %>%
+    lapply(function(dims) {
+      ggplot(points[order(!is.na(corner))], mapping = aes(x = .data[[paste0("dim_", dims[[1]])]], y = .data[[paste0("dim_", dims[[2]])]])) +
+        ggrastr::geom_point_rast(aes(color = corner), size = 0.4) +
+        geom_label(data = corners, aes(label = corner), size = 3, label.padding = unit(0.1, "lines"), alpha = 0.8) +
+        corner_scale
+    }) %>%
+    wrap_plots(ncol = 4) +
+    plot_annotation(title = f("k = {k_now}"))
+}
+```
+
+```{r, fig.width=14, fig.height=4}
+plot_dimensions(8)
+```
+
+```{r, fig.width=14, fig.height=7}
+plot_dimensions(12)
+plot_dimensions(16)
+```
+
+
+
+# UMAPs of both spaces
+As in Kleverov et al.: dimensions 2 to k, 10 neighbours, corners placed into the finished map. Left: genes with 100 markers per corner. Middle: tumours by the corner with the largest share. Right: tumours by HPV status.
+
+```{r umaps, fig.width=13, fig.height=13, dpi=150}
+patient_dt <- fread(file.path(DATA_DIR, "tcga_hnsc", "patient.tsv"), na.strings = c("NA", ""))
+hpv <- patient_dt[match(substr(tumours, 1, 12), patient), fcase(
+  SUBTYPE == "HNSC_HPV+", "HPV+",
+  SUBTYPE == "HNSC_HPV-", "HPV-",
+  default = "unknown"
+)]
+
+run_umap <- function(points, corners) {
+  set.seed(4)
+  model <- uwot::umap(points, nn_method = "annoy", n_neighbors = 10, ret_model = T, n_threads = 1)
+  placed <- uwot::umap_transform(corners, model = model, n_epochs = 100, learning_rate = 0.001, n_threads = 1)
+  list(
+    "points" = data.table(rn = rownames(points), umap_1 = model$embedding[, 1], umap_2 = model$embedding[, 2]),
+    "corners" = data.table(corner = rownames(corners), umap_1 = placed[, 1], umap_2 = placed[, 2])
+  )
+}
+
+plot_umap <- function(umap, color, title, scale) {
+  dt <- umap$points
+  dt[["color"]] <- color
+  ggplot(dt[order(!is.na(color))], mapping = aes(x = umap_1, y = umap_2)) +
+    ggrastr::geom_point_rast(aes(color = color), size = if (nrow(dt) > 1000) 0.2 else 0.9) +
+    geom_label(data = umap$corners, aes(label = corner), size = 2.8, label.padding = unit(0.1, "lines"), alpha = 0.8) +
+    scale +
+    labs(title = title, color = NULL) +
+    theme(axis.text = element_blank(), axis.ticks = element_blank(), plot.title = element_text(size = 10))
+}
+
+plot_both_spaces <- function(k_now) {
+  fit <- best_full[[as.character(k_now)]]
+  kept <- is_kept(fit)
+  projection <- inputs[["0_1"]]$projection
+  axes <- 2:k_now
+  gene_map <- run_umap(get_gene_points(projection, k_now)[, -1], `rownames<-`(fit$X[kept, axes], which(kept)))
+  tumour_points <- `rownames<-`(t(projection$sigma[axes] * projection$Psi[axes, ]), tumours)
+  tumour_map <- run_umap(tumour_points, `rownames<-`(t(fit$Omega)[kept, axes], which(kept)))
+  markers <- get_markers(fit)
+  marker_corner <- setNames(rep(names(markers), each = N_MARKERS), unlist(markers))
+  share <- get_kept_share(fit)
+
+  list(
+    plot_umap(gene_map, marker_corner[gene_map$points$rn], f("k = {k_now}: genes"), corner_scale),
+    plot_umap(tumour_map, rownames(share)[apply(share, 2, which.max)], "tumours, corner with the largest share", corner_scale),
+    plot_umap(tumour_map, hpv, "tumours, HPV status", scale_color_manual(values = c("HPV+" = "#CC3311", "HPV-" = "#88AACC", "unknown" = "gray85")))
+  )
+}
+
+lapply(K_RANGE, plot_both_spaces) %>%
+  unlist(recursive = F) %>%
+  wrap_plots(ncol = 3)
+```
+
+# Which corner is NRF2, which is HPV?
+Added after seeing the results. At k = 12 the label `NRF2`, taken from the regex fit, lands on a corner without the NRF2 target genes. The first table shows why: that corner of the regex fit is related to both NRF2 mutations and HPV.
+The table uses data that the fits did not see: mutations in the NRF2 pathway and HPV status. AUC of the share of each corner; 0.5 is no information. Only corners with an AUC above 0.65 for either are listed.
+`NRF2_genes` counts how many of NQO1, AKR1C1, GCLM and TXNRD1 are highest in the corner.
+
+```{r}
+get_auc <- function(x, is_case) {
+  known <- !is.na(is_case)
+  x <- x[known]
+  is_case <- is_case[known]
+  (mean(rank(x)[is_case]) - (sum(is_case) + 1) / 2) / sum(!is_case)
+}
+sample_dt <- fread(file.path(REPORT_DIR, "sample_meta.csv"), na.strings = c("", "NA"))[match(tumours, barcode)]
+has_mutation <- as.logical(sample_dt$mut_NRF2)
+has_HPV <- c("HPV+" = T, "HPV-" = F)[hpv]
+c("NRF2 mutated" = sum(has_mutation, na.rm = T), "NRF2 known" = sum(!is.na(has_mutation)), "HPV+" = sum(has_HPV, na.rm = T), "HPV known" = sum(!is.na(has_HPV)), "both" = sum(has_mutation & has_HPV, na.rm = T))
+
+data.table(corner = names(SUPPORTED), AUC_NRF2_mutation = apply(reference, 1, get_auc, has_mutation), AUC_HPV = apply(reference, 1, get_auc, has_HPV)) %>%
+  knitr::kable(digits = 2, caption = "Supported corners of the regex fit, k = 12")
+
+label_dt <- lapply(K_RANGE, function(k_now) {
+  fit <- best_full[[as.character(k_now)]]
+  share <- get_share(fit)
+  highest <- apply(fit$profile[c("NQO1", "AKR1C1", "GCLM", "TXNRD1"), ], 1, which.max)
+  data.table(
+    k = k_now,
+    corner_dt[k == k_now, .(corner, splits_found, ray)],
+    AUC_NRF2_mutation = apply(share, 1, get_auc, has_mutation),
+    AUC_HPV = apply(share, 1, get_auc, has_HPV),
+    NRF2_genes = tabulate(highest, k_now),
+    corner_dt[k == k_now, .(markers)]
+  )
+}) %>%
+  rbindlist()
+label_dt[AUC_NRF2_mutation > 0.65 | AUC_HPV > 0.65] %>%
+  knitr::kable(digits = 2)
+```
+
+```{r}
+fwrite(corner_dt, file.path(REPORT_DIR, "distance_corners.csv"))
+fwrite(label_dt, file.path(REPORT_DIR, "distance_labels.csv"))
+fwrite(choice_dt, file.path(REPORT_DIR, "distance_choice.csv"))
+fwrite(half_dt, file.path(REPORT_DIR, "distance_half_pairs.csv"))
+fwrite(supported_dt, file.path(REPORT_DIR, "distance_supported.csv"))
+```
+
+
+
+# Session
+```{r}
+sessionInfo()
+```

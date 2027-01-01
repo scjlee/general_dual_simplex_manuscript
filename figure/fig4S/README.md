@@ -21,5 +21,5 @@ Reviewed by gpt-6.3-astra, 2026-12-27: calculation correct; its five suggestions
 
 ```sh
 Rscript -e 'rmarkdown::render("figure/fig4S/figure4S_components.Rmd")'   # calculation and checks; writes data/*.csv
-python3 -B figure/fig4S/make_figure4S.py out/figure4S_new.svg            # never overwrites an existing file
+python3 -B figure/fig4S/make_figure4S.py out/figures/fig4S/figure4S_new.svg            # never overwrites an existing file
 ```

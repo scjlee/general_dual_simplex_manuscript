@@ -1,0 +1,276 @@
+---
+title: "TCGA-HNSC: minimal GDS analysis"
+date: "2026-12-29"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+Settings of Figure 5: 502 tumors + 44 normal samples, Empirical marginals, k = 12, 99% distance filter.
+
+```{r setup, message=FALSE}
+library(data.table)
+library(magrittr)
+library(ggplot2)
+library(patchwork)
+library(parallel)
+library(GeneralDualSimplex)  # 0.49.0
+
+f <- glue::glue
+
+PROJ_DIR <- "/workspace/dual_simplex_functional/general_dual_simplex_manuscript"
+TPM_PATH <- file.path(PROJ_DIR, "data/kleverov2026/large/x/HNSC.Rda")  # genes x samples, TPM
+CODING_PATH <- file.path(PROJ_DIR, "data/kleverov2026/paper_repo/data/gene_annotation_lists/CODING_ENSEMBL.txt")
+PATIENT_PATH <- file.path(PROJ_DIR, "data/tcga_hnsc/patient.tsv")
+OUT_DIR <- file.path(PROJ_DIR, "out", "tcga-hnsc/fits/gds-report_k12")  # fits are stored here; use a new folder for new settings
+
+K <- 12
+SCALING <- "expression"  # Empirical marginals; "uniform" and "Landa" are the alternatives
+DISTANCE_QUANTILE <- 0.99
+SEEDS <- 1:8  # random starts, 1 to 3 minutes each
+N_CORES <- 3
+
+dir.create(OUT_DIR, showWarnings = F, recursive = T)
+theme_set(theme_classic())
+```
+
+
+# Functions
+
+```{r functions}
+# Non-coding, mitochondrial, ribosomal and immune receptor genes
+is_unwanted <- function(genes) {
+  pattern <- c(
+    "^LOC\\d+", "orf", "^SNOR.+", "^LINC\\d+", "^A[CFLP]\\d+\\.\\d+", "^FP\\d+\\.\\d+", "-AS\\d$",
+    "^MT-.+", "^(MRPL|MRPS).+", ".+rRNA$", "^(RPL|RPS).+",
+    "^IG[H|K|L]", "^TRA[V|J|C]", "^TRB[V|D|J|C]"
+  ) %>%
+    paste(collapse = "|")
+  keep <- "^RPS6K|^MORF4|^IGHMBP2$|^IGLON5$"  # matched by accident
+  grepl(pattern, genes, ignore.case = T) & !grepl(keep, genes, ignore.case = T)
+}
+
+
+# Distance of each gene to the center (zero) and to the plane of the first k dimensions (plane)
+get_distances <- function(V) {
+  P <- V@projection
+  zero <- colSums((P$sigma[-1] * P$Phi[-1, ])^2)
+  total <- Matrix::rowSums(GetData(V, "biwhitened")^2) / P$r - 1
+  data.table(
+    gene = colnames(P$Phi),
+    zero = sqrt(zero),
+    plane = sqrt(pmax(total - zero, 0))
+  )
+}
+
+
+# Random start of Kleverov et al. (`select_x` of artyomovlab/dualsimplex): extreme genes become the corners X.
+# Draws are repeated until all masses are positive. Copied from analysis/tcga-hnsc/shared/hnsc_functions.R
+select_x_start <- function(projection, k, seed, max_draws = 1000) {
+  set.seed(seed)
+  sigma <- projection$sigma[1:k]
+  points <- sigma * projection$Phi[1:k, ]
+  rays <- sweep(points, MARGIN = 2, STATS = colSums(points * rowMeans(points)), FUN = `/`)
+
+  best <- list("mass" = -Inf)
+  for (draw in 1:max_draws) {
+    chosen <- integer(k)
+    basis <- matrix(0, k, k)
+    basis[k, 1] <- 1
+    for (i in 1:k) {
+      direction <- runif(k)
+      direction <- direction - basis %*% MASS::ginv(basis) %*% direction
+      chosen[[i]] <- which.max(abs(crossprod(direction, rays)))
+      basis[, i] <- rays[, chosen[[i]]]
+    }
+
+    X <- t(points[, chosen])
+    if (rcond(X) < 1e-12) next
+    mass <- solve(t(X), c(1, rep(0, k - 1)))
+    if (min(mass) > min(best[["mass"]])) best <- list("X" = X, "mass" = mass)
+    if (all(mass > 0)) break
+  }
+
+  Omega <- diag(sigma) %*% solve(best[["mass"]] * best[["X"]])
+  list(
+    "Omega_prime" = Omega[-1, ],
+    "X_prime" = best[["X"]][, -1],
+    "M" = diag(best[["mass"]])
+  )
+}
+
+
+# Two stages: a short one with a strong penalty on negative values, then a long one with a weak penalty.
+# The result is stored; a stored fit is read back and not repeated.
+fit_start <- function(V, k, seed) {
+  path <- file.path(OUT_DIR, f("k{k}_seed{seed}.rds"))
+  if (file.exists(path)) return(readRDS(path))
+
+  fit <- V %>%
+    FindSolution(
+      solver = "coordinate_descent",
+      init = select_x_start(V@projection, k, seed),
+      k = k,
+      max_iter = 650L,
+      hinge_weights = list(W = 1, H = 1),
+      step_init = list(Omega = 0.001, X = 0.001)
+    ) %>%
+    FindSolution(
+      warm_start = T,
+      max_iter = 45000L,
+      hinge_weights = list(W = 0.01, H = 0.01),
+      return_dso = F
+    )
+
+  # keep the file small: no trajectories, every 50th iteration of the history
+  fit@raw[c("Omega_history", "X_history", "mass_history", "history")] <- NULL
+  fit@history <- fit@history[fit@history$iteration %% 50 == 0, ]
+  saveRDS(fit, path)
+  fit
+}
+
+
+to_unit <- function(mtx) sweep(mtx, MARGIN = 2, STATS = colSums(mtx), FUN = `/`)
+```
+
+
+# Load TCGA
+
+```{r load}
+tpm <- readRDS(path.expand(TPM_PATH)) %>%
+  as.matrix() %>%
+  `[`(!duplicated(rownames(.)), )
+
+sample_dt <- data.table(sample = colnames(tpm))
+sample_dt[["type"]] <- c("01" = "tumor", "11" = "normal")[substr(sample_dt$sample, 14, 15)]
+sample_dt <- sample_dt[!is.na(type)][order(type != "tumor")]  # tumors first; the 2 metastases are left out
+
+patient_dt <- fread(path.expand(PATIENT_PATH), na.strings = "NA")
+sample_dt[["hpv"]] <- patient_dt$SUBTYPE[match(substr(sample_dt$sample, 1, 12), patient_dt$patient)] %>%
+  sub("HNSC_", "", .)
+sample_dt[["status"]] <- fifelse(sample_dt$type == "normal", "normal", sample_dt$hpv) %>%
+  factor(levels = c("HPV+", "HPV-", "normal"))
+
+# coding genes with TPM >= 1 in at least 10% of the samples
+# keep this gene order: another order changes the numerical SVD slightly, and with it the fit (3 of 883 markers)
+coding_genes <- scan(path.expand(CODING_PATH), what = "", quiet = T) %>%
+  intersect(rownames(tpm))
+tpm <- tpm[coding_genes, sample_dt$sample]
+tpm <- tpm[rowMeans(tpm >= 1) >= 0.1 & !is_unwanted(rownames(tpm)), ]
+
+dim(tpm)
+table(sample_dt$status, useNA = "ifany")
+```
+
+
+# Scale, filter and project
+
+The distance filter runs once, at the k of the fit.
+
+```{r project, fig.width=10, fig.height=4}
+V <- tpm %>%
+  CreateDSO(metadata = list(row = NULL, column = data.frame(sample_dt, row.names = sample_dt$sample))) %>%
+  ScaleDSO(type = SCALING) %>%
+  FindProjection(k = K)
+
+distance_dt <- get_distances(V)
+distance_dt[["kept"]] <- distance_dt[, zero <= quantile(zero, DISTANCE_QUANTILE) & plane <= quantile(plane, DISTANCE_QUANTILE)]
+
+V <- V %>%
+  FilterDSO(rows = distance_dt[kept == T, gene]) %>%
+  ScaleDSO(type = SCALING) %>%
+  FindProjection(k = 20)  # more than K, to see the spectrum; the fit uses the first K
+
+table(distance_dt$kept)
+ggplot(distance_dt, aes(x = zero, y = plane, colour = kept)) +
+  geom_point(size = 0.4) |
+  SpectralPlot(V)
+```
+
+
+# Fit
+
+```{r fit}
+fits <- mclapply(SEEDS, \(seed) fit_start(V, K, seed), mc.cores = N_CORES, mc.preschedule = F)
+
+fit_dt <- data.table(
+  seed = SEEDS,
+  loss = sapply(fits, \(x) x@loss),
+  smallest_mass = sapply(fits, \(x) min(diag(x@solution$M))),  # below 0.001: the corner is lost
+  iterations = sapply(fits, \(x) x@iterations)
+)
+knitr::kable(fit_dt[order(loss)], digits = 6)
+
+V@optimization <- fits[[which.min(fit_dt$loss)]]  # lowest loss
+LossPlot(V)
+```
+
+
+# Simplices and UMAP
+
+Left: genes. Right: samples.
+
+```{r simplex, fig.width=10, fig.height=5}
+V %<>%
+  RunReduction(gsvd_dims = 2:K) %>%
+  RunReduction(gsvd_dims = 2:K, method = "umap", n_sgd_threads = 1)
+
+for (d in seq(2, K - 1, by = 2)) print(DualPlot(V, dims = c(d, d + 1), phi_color_by = "status", history = F))
+DualPlot(V, reduction = "umap", phi_color_by = "status", history = F)
+```
+
+
+# Gene profiles, markers and shares
+
+```{r factors}
+factors <- GetFactors(V, type = "tilde")
+
+# gene profile of each corner in TPM units; columns sum to 1
+profile <- to_unit(pmax(factors$W / V@scaling$a, 0))
+
+# part of each sample explained by each corner; columns sum to 1
+share <- to_unit(diag(factors$M) * factors$H) %>%
+  pmax(0) %>%
+  to_unit()
+colnames(profile) <- rownames(share) <- paste0("corner", 1:K)
+
+# markers: at least 2-fold over the next highest corner, at most 100 per corner
+marker_dt <- lapply(colnames(profile), function(j) {
+  next_best <- apply(profile[, setdiff(colnames(profile), j)], 1, max)
+  data.table(corner = j, gene = rownames(profile), log2_fold = log2((profile[, j] + 1e-7) / (next_best + 1e-7)))
+}) %>%
+  rbindlist() %>%
+  `[`(log2_fold >= 1) %>%
+  `[`(order(-log2_fold), head(.SD, 100), by = corner)
+marker_dt[["corner"]] <- factor(marker_dt$corner, levels = colnames(profile))
+
+marker_dt[order(corner), .(markers = .N, top = paste(head(gene, 10), collapse = ", ")), by = corner] %>%
+  knitr::kable()
+```
+
+```{r shares, fig.width=10, fig.height=6}
+share_dt <- data.table(sample_dt, t(share[, sample_dt$sample]))
+melt(share_dt, id.vars = names(sample_dt), variable.name = "corner", value.name = "share") %>%
+  ggplot(aes(x = status, y = share, colour = status)) +
+  geom_boxplot(outlier.size = 0.4) +
+  facet_wrap(~corner, scales = "free_y") +
+  labs(x = NULL)
+```
+
+Names used in Figure 5. They are valid only for the settings above: corners are ordered by mass, so numbers change with every new fit.
+
+```{r names, eval=FALSE}
+CORNER_NAMES <- c("C1", "HPV-associated", "Technical", "C2", "NRF2", "Immune", "C3", "Fibroblast", "C4", "C6", "C5", "Muscle")
+```
+
+
+# Save
+
+```{r save}
+fwrite(marker_dt[order(corner)], file.path(OUT_DIR, f("k{K}_markers.tsv")), sep = "\t")
+fwrite(share_dt, file.path(OUT_DIR, f("k{K}_shares.tsv")), sep = "\t")
+fwrite(data.table(gene = rownames(profile), profile), file.path(OUT_DIR, f("k{K}_profiles.tsv")), sep = "\t")
+saveRDS(V, file.path(OUT_DIR, f("k{K}_dso.rds")))
+sessionInfo()
+```

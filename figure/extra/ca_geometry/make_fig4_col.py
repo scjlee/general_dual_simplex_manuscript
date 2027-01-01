@@ -52,7 +52,7 @@ def build_col_data():
     """Exact 3-task x 4-performer housetasks subtable (Thiessen & Rohlinger 1988)."""
     tasks = ["Laundry", "Finances", "Repairs"]  # canonical (L, F, R) axis order
     performers = ["Wife", "Alternating", "Husband", "Jointly"]
-    # Raw counts matching factoextra::housetasks (verified against out/slides_261216/geom_examples/data.json)
+    # Raw counts matching factoextra::housetasks (verified against out/archive/2026-12/slides_261216/geom_examples/data.json)
     raw = [
         [156, 14,   2,   4],  # Laundry  (sum = 176)
         [ 13, 13,  21,  66],  # Finances (sum = 113)
